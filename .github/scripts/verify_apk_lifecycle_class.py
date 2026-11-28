@@ -1,10 +1,15 @@
-"""Verify Navigation3's Lifecycle Compose implementation is packaged in an APK."""
+"""Verify Navigation3/Lifecycle classes required by the launcher are packaged in an APK."""
 
 import struct
 import sys
 import zipfile
 
-TARGET_DESCRIPTOR = b"Landroidx/lifecycle/compose/RememberLifecycleOwnerKt;"
+TARGET_DESCRIPTORS = {
+    "androidx.lifecycle.compose.RememberLifecycleOwnerKt":
+        b"Landroidx/lifecycle/compose/RememberLifecycleOwnerKt;",
+    "androidx.navigation3.runtime.NavEntryDecoratorKt":
+        b"Landroidx/navigation3/runtime/NavEntryDecoratorKt;",
+}
 
 
 def read_uleb128(data: bytes, offset: int) -> tuple[int, int]:
@@ -21,7 +26,7 @@ def read_uleb128(data: bytes, offset: int) -> tuple[int, int]:
         shift += 7
 
 
-def dex_defines_target(dex: bytes) -> bool:
+def dex_defines_target(dex: bytes, target_descriptor: bytes) -> bool:
     if len(dex) < 0x70 or dex[:3] != b"dex":
         return False
 
@@ -53,7 +58,7 @@ def dex_defines_target(dex: bytes) -> bool:
             )[0]
             _, string_data_offset = read_uleb128(dex, string_data_offset)
             string_end = dex.find(bytes((0,)), string_data_offset)
-            if string_end >= 0 and dex[string_data_offset:string_end] == TARGET_DESCRIPTOR:
+            if string_end >= 0 and dex[string_data_offset:string_end] == target_descriptor:
                 return True
     except (IndexError, struct.error, ValueError):
         return False
@@ -62,6 +67,7 @@ def dex_defines_target(dex: bytes) -> bool:
 
 
 def verify_apk(apk_path: str) -> None:
+    found_targets: set[str] = set()
     with zipfile.ZipFile(apk_path) as apk:
         dex_names = [
             name
@@ -73,14 +79,23 @@ def verify_apk(apk_path: str) -> None:
                 and name[7:-4].isdigit()
             )
         ]
-        if any(dex_defines_target(apk.read(name)) for name in dex_names):
-            print("Verified RememberLifecycleOwnerKt is defined in the APK DEX files.")
-            return
+        for dex_name in dex_names:
+            dex = apk.read(dex_name)
+            for target_name, descriptor in TARGET_DESCRIPTORS.items():
+                if target_name not in found_targets and dex_defines_target(dex, descriptor):
+                    found_targets.add(target_name)
+            if len(found_targets) == len(TARGET_DESCRIPTORS):
+                break
 
-    raise SystemExit(
-        "APK does not define androidx.lifecycle.compose.RememberLifecycleOwnerKt; "
-        "check that lifecycle-runtime-compose 2.10.0 is packaged."
-    )
+    missing_targets = sorted(set(TARGET_DESCRIPTORS) - found_targets)
+    if missing_targets:
+        raise SystemExit(
+            "APK is missing required DEX class(es): "
+            + ", ".join(missing_targets)
+            + ". Check that the matching Lifecycle 2.11.0 and Navigation3 1.2.0 artifacts are packaged."
+        )
+
+    print("Verified Navigation3 NavEntryDecorator and Lifecycle RememberLifecycleOwner classes in APK DEX.")
 
 
 if __name__ == "__main__":

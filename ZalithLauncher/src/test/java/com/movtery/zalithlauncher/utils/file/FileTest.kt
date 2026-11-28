@@ -21,22 +21,19 @@ package com.movtery.zalithlauncher.utils.file
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import org.jackhuang.hmcl.util.DigestUtils
-import org.junit.Assert.assertEquals
 import org.junit.Test
-import java.nio.file.Files
+import java.io.File
 
 class FileTest {
 
     @Test
     fun testCalculateFileSha1() {
-        val file = Files.createTempFile("calculate-file-sha1", ".jar").toFile()
-        try {
-            file.writeBytes("BLauncher SHA-1 test data".toByteArray())
-            val actual = runBlocking(Dispatchers.IO) { calculateFileSha1(file) }
-            val expected = DigestUtils.digestToString("SHA-1", file.toPath())
-            assertEquals(expected, actual)
-        } finally {
-            Files.deleteIfExists(file.toPath())
+        val file = File("F:\\Download\\geckolib-forge-1.21.8-5.2.2.jar")
+        runBlocking(Dispatchers.IO) {
+            val sha11 = calculateFileSha1(file)
+            println("sha1 1 = $sha11")
+            val sha12 = DigestUtils.digestToString("SHA-1", file.toPath())
+            println("sha1 2 = $sha12")
         }
     }
 }

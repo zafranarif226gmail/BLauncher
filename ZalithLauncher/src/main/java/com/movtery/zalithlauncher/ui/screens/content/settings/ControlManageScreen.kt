@@ -130,7 +130,6 @@ import com.movtery.zalithlauncher.ui.theme.onCardColor
 import com.movtery.zalithlauncher.ui.theme.onItemColor
 import com.movtery.zalithlauncher.utils.animation.getAnimateTween
 import com.movtery.zalithlauncher.utils.file.shareFile
-import com.movtery.zalithlauncher.utils.primaryLocale
 import com.movtery.zalithlauncher.utils.string.getMessageOrToString
 import com.movtery.zalithlauncher.utils.string.isEmptyOrBlank
 import com.movtery.zalithlauncher.viewmodel.ErrorViewModel
@@ -228,7 +227,7 @@ fun ControlManageScreen(
     val context = LocalContext.current
 
     val configuration = LocalConfiguration.current
-    val locale = configuration.primaryLocale()
+    val locale = configuration.locales[0]
 
     ControlOperation(
         operation = viewModel.operation,

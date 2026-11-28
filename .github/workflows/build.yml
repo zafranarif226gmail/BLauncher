@@ -102,6 +102,12 @@ jobs:
           print(f"::warning title=Resolved Lifecycle Compose artifacts::{' | '.join(resolved)}")
           PY
 
+      - name: Test FPS Boost options preset
+        if: inputs.variant == 'Debug' && matrix.arch == 'all'
+        run: |
+          chmod +x gradlew
+          ./gradlew :ZalithLauncher:testDebugUnitTest --tests 'com.movtery.zalithlauncher.game.launch.FpsBoostPresetTest' --no-daemon --max-workers=2
+
       - name: Build APK for ${{ matrix.arch }}
         run: |
           set -o pipefail
@@ -134,7 +140,7 @@ jobs:
               print(f"::error title=Gradle diagnostic line {index + 1}::{line}")
           PY
 
-      - name: Verify Debug APK contains Navigation3 Lifecycle class
+      - name: Verify Debug APK contains required Navigation3 and Lifecycle classes
         if: inputs.variant == 'Debug' && (matrix.arch == 'all' || matrix.arch == 'arm64')
         run: |
           set -e
@@ -150,8 +156,8 @@ jobs:
           APK=$(find ZalithLauncher/build/outputs/apk/debug -maxdepth 1 -name "*.apk" -print -quit)
           test -n "$APK"
           APK_DIR=$(dirname "$APK")
-          mv "$APK" "$APK_DIR/BLauncher_Beta1.apk"
-          test -s "$APK_DIR/BLauncher_Beta1.apk"
+          mv "$APK" "$APK_DIR/BLauncher_Beta2.apk"
+          test -s "$APK_DIR/BLauncher_Beta2.apk"
 
       - name: Upload Release APK for ${{ matrix.arch }}
         if: inputs.variant == 'Release'

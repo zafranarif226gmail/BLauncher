@@ -1,6 +1,6 @@
 # BLauncher Beta download site
 
-Static Vercel site for the Android beta download. No build step, dependencies, analytics, or secrets are required.
+Static Vercel site for the Android beta download. No build step, dependencies, analytics, or secrets are required. The landing page autoplays the user-provided BLauncher walkthrough muted (browser autoplay policy) and retains visible player controls and a YouTube link.
 
 ## Download and deployment
 

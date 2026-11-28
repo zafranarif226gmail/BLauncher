@@ -160,47 +160,6 @@ val lwjglNativeAarPreparations = fileTree("libs") {
     }
 }
 
-// Keep transitive AndroidX artifacts on versions that preserve the API 21 install floor.
-configurations.configureEach {
-    resolutionStrategy.eachDependency {
-        if (requested.group == "androidx.window") {
-            useVersion(libs.versions.windowManager.get())
-        }
-        if (requested.group == "androidx.activity") {
-            useVersion(libs.versions.androidxActivity.get())
-        }
-        // Navigation3 1.2.0 calls RememberLifecycleOwnerKt from Lifecycle Compose 2.10.0.
-        // Keep every published runtime-compose variant on 2.10.0; pin the API-21 adapter line.
-        if (requested.group == "androidx.lifecycle" &&
-            requested.name.startsWith("lifecycle-viewmodel-navigation3")
-        ) {
-            useVersion(libs.versions.navigation3Lifecycle.get())
-        }
-        if (requested.group == "androidx.lifecycle" &&
-            !requested.name.startsWith("lifecycle-runtime-compose") &&
-            !requested.name.startsWith("lifecycle-viewmodel-navigation3")
-        ) {
-            useVersion(libs.versions.lifecycleRuntimeKtx.get())
-        }
-        if (requested.group == "androidx.savedstate") {
-            useVersion(libs.versions.savedState.get())
-        }
-        if (requested.group == "org.jetbrains.compose.runtime") {
-            useVersion(libs.versions.jetbrainsComposeRuntime.get())
-        }
-        if (requested.group == "androidx.graphics" &&
-            requested.name.startsWith("graphics-shapes")
-        ) {
-            useVersion(libs.versions.graphicsShapes.get())
-        }
-        if (requested.group == "androidx.core" &&
-            (requested.name == "core" || requested.name == "core-ktx")
-        ) {
-            useVersion(libs.versions.androidxCore.get())
-        }
-    }
-}
-
 android {
     namespace = zalithPackageName
     compileSdk {
@@ -227,7 +186,7 @@ android {
     defaultConfig {
         applicationId = zalithPackageName
         applicationIdSuffix = ".v2"
-        minSdk = libs.versions.minSdk.get().toInt()
+        minSdk = 26
         targetSdk = 34
         versionCode = launcherVersionCode
         versionName = launcherVersionName
@@ -411,8 +370,8 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.graphics)
-    // Preview annotations are compile-time only and should not raise the runtime minSdk.
-    compileOnly(libs.androidx.ui.tooling.preview)
+    implementation(libs.androidx.ui.tooling.preview)
+    debugImplementation(libs.androidx.ui.tooling)
     implementation(libs.androidx.material3)
     implementation(libs.androidx.constraintlayout.compose)
     implementation(libs.androidx.navigation3.runtime)
@@ -420,6 +379,7 @@ dependencies {
     implementation(libs.androidx.media3.exoplayer)
     implementation(libs.androidx.media3.ui)
     implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.webkit)
     implementation(libs.documentfile)
     implementation(libs.coil.compose)
     implementation(libs.coil.gif)
@@ -436,8 +396,7 @@ dependencies {
     implementation(platform(libs.editor.bom))
     implementation(libs.editor)
     implementation(libs.editor.language.textmate)
-    // Backport java.time and java.nio.file APIs used by the app to API 21.
-    coreLibraryDesugaring(libs.desugar.jdk.libs.nio)
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
     //Project
     implementation(project(":LayerController"))
     implementation(project(":ColorPicker"))
@@ -487,6 +446,7 @@ dependencies {
     //Safe
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
+    implementation(libs.sqlcipher.android)
     ksp(libs.androidx.room.compiler)
     //Support
     implementation(libs.proxy.client.android)

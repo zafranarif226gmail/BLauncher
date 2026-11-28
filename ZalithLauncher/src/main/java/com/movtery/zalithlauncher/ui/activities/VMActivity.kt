@@ -104,6 +104,7 @@ import com.movtery.zalithlauncher.game.input.CharacterSenderStrategy
 import com.movtery.zalithlauncher.game.input.LWJGLCharSender
 import com.movtery.zalithlauncher.game.launch.GameLauncher
 import com.movtery.zalithlauncher.game.launch.GameService
+import com.movtery.zalithlauncher.game.launch.GameSessionState
 import com.movtery.zalithlauncher.game.launch.JvmLaunchInfo
 import com.movtery.zalithlauncher.game.launch.JvmLauncher
 import com.movtery.zalithlauncher.game.launch.LaunchConfig
@@ -403,6 +404,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
 
     /** View used to locate the layout hosting SDL's text input bridge. */
     private var gameTextureView: TextureView? = null
+    @Volatile private var trackedGameDirectory: File? = null
 
     private var magnifierBitmap: Bitmap? = null
     private var magnifierFrame by mutableStateOf<ImageBitmap?>(null)
@@ -414,6 +416,13 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
 
     private inline fun <T> withLauncher(block: Launcher.() -> T): T {
         return vmViewModel.session.launcher.block()
+    }
+
+    @Synchronized
+    private fun clearTrackedGameSession() {
+        val gameDirectory = trackedGameDirectory
+        trackedGameDirectory = null
+        gameDirectory?.let { GameSessionState.onGameStopped(it) }
     }
 
     private fun captureMagnifierFrame() {
@@ -455,6 +464,13 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
         }
 
         val bundle = intent.extras ?: throw IllegalStateException("Unknown VM launch state!")
+        if (bundle.getBoolean(INTENT_RUN_GAME)) {
+            val config = bundle.getParcelableSafely(INTENT_GAME_CONFIG, LaunchConfig::class.java)
+                ?: throw IllegalStateException("No launch config has been set.")
+            val gameDirectory = config.version.getGameDir()
+            GameSessionState.onGameStarted(gameDirectory, filesDir)
+            trackedGameDirectory = gameDirectory
+        }
 
         vmViewModel.initSession(
             activity = this,
@@ -463,6 +479,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
             eventViewModel = eventViewModel,
             gamepadViewModel = gamepadViewModel,
             exitListener = { exitCode: Int, isSignal: Boolean ->
+                clearTrackedGameSession()
                 stopAllService()
                 if (exitCode != 0) {
                     val logPath = withLauncher {
@@ -483,13 +500,13 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
 
         window?.apply {
             setBackgroundDrawable(NativeColor.BLACK.toDrawable())
-            if (AllSettings.sustainedPerformance.getValue() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            if (AllSettings.sustainedPerformance.getValue()) {
                 setSustainedPerformanceMode(true)
             }
             addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) // 防止系统息屏
         }
 
-        (getSystemService(Context.DISPLAY_SERVICE) as? DisplayManager)?.registerDisplayListener(displayListener, null)
+        getSystemService(DisplayManager::class.java)?.registerDisplayListener(displayListener, null)
         applyMaxRefreshRatePolicy()
 
         val logFile = withLauncher { getLogFile() }
@@ -719,7 +736,8 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
     }
 
     override fun onDestroy() {
-        (getSystemService(Context.DISPLAY_SERVICE) as? DisplayManager)?.unregisterDisplayListener(displayListener)
+        getSystemService(DisplayManager::class.java)?.unregisterDisplayListener(displayListener)
+        clearTrackedGameSession()
         stopAllService()
         withHandler { onDestroy() }
         SdlBridge.reset()
@@ -821,7 +839,6 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
         override fun onDisplayRemoved(displayId: Int) {}
 
         override fun onDisplayChanged(displayId: Int) {
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return
             if (SystemClock.uptimeMillis() - lastRequestAt < 1000L) return
             val display = currentDisplay() ?: return
             if (display.displayId != displayId ||
@@ -840,11 +857,6 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
      * 关闭时清除两类请求，回落系统自适应刷新。
      */
     fun applyMaxRefreshRatePolicy() {
-        // Display.Mode and preferredDisplayModeId are available from API 23.
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
-            requestedRefreshRate = 0f
-            return
-        }
         val display = currentDisplay() ?: return
         if (!AllSettings.requestMaxRefreshRate.getValue()) {
             requestedRefreshRate = 0f

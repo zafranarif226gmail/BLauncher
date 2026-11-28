@@ -48,6 +48,8 @@ import com.movtery.zalithlauncher.context.copyLocalFile
 import com.movtery.zalithlauncher.contract.MediaPickerContract
 import com.movtery.zalithlauncher.coroutine.Task
 import com.movtery.zalithlauncher.coroutine.TaskSystem
+import com.movtery.zalithlauncher.game.launch.FpsBoostPreset
+import com.movtery.zalithlauncher.game.launch.GameSessionState
 import com.movtery.zalithlauncher.game.version.installed.Version
 import com.movtery.zalithlauncher.game.version.installed.VersionFolders
 import com.movtery.zalithlauncher.game.version.installed.VersionsManager
@@ -78,6 +80,7 @@ import com.movtery.zalithlauncher.viewmodel.ErrorViewModel
 import com.movtery.zalithlauncher.viewmodel.EventViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 import org.apache.commons.io.FileUtils
 import java.io.File
 
@@ -104,16 +107,29 @@ fun VersionOverViewScreen(
         ),
         Triple(NormalNavKey.Versions.OverView, versionsScreenKey, false)
     ) { isVisible ->
+        val gameDir = remember(version) { version.getGameDir() }
+        val appFilesDir = LocalContext.current.applicationContext.filesDir
+        val fpsBoostOptionsReady = remember(version) {
+            FpsBoostPreset.hasUsableOptionsFile(gameDir)
+        }
+        val fpsBoostGameRunning = remember(version, appFilesDir) {
+            GameSessionState.isGameRunning(gameDir, appFilesDir)
+        }
         var versionSummary by remember { mutableStateOf(version.getVersionSummary()) }
         var refreshVersionIcon by remember { mutableIntStateOf(0) }
 
         var iconFileExists by remember { mutableStateOf(version.getVersionIconFile().exists()) }
 
         var versionsOperation by remember { mutableStateOf<VersionsOperation>(VersionsOperation.None) }
+        var hasFpsBoostBackup by remember(version) {
+            mutableStateOf(FpsBoostPreset.hasBackup(version.getGameDir()))
+        }
         VersionsOperation(
             versionsOperation = versionsOperation,
             updateOperation = { versionsOperation = it },
             submitError = submitError,
+            appFilesDir = appFilesDir,
+            onFpsBoostBackupChanged = { hasFpsBoostBackup = it },
             resetIcon = {
                 val iconFile = version.getVersionIconFile()
                 FileUtils.deleteQuietly(iconFile)
@@ -150,6 +166,17 @@ fun VersionOverViewScreen(
                         refreshVersionIcon++
                     },
                     resetIcon = { versionsOperation = VersionsOperation.ResetIconAlert }
+                )
+            }
+
+            AnimatedItem { ctx ->
+                VersionPerformanceLayout(
+                    modifier = Modifier.animated(ctx),
+                    optionsReady = fpsBoostOptionsReady,
+                    gameRunning = fpsBoostGameRunning,
+                    hasBackup = hasFpsBoostBackup,
+                    onApply = { versionsOperation = VersionsOperation.ApplyFpsBoost(version) },
+                    onRestore = { versionsOperation = VersionsOperation.RestoreFpsBoost(version) }
                 )
             }
 
@@ -304,6 +331,71 @@ private fun VersionInfoLayout(
                         contentDescription = stringResource(R.string.versions_overview_reset_version_icon),
                         text = stringResource(R.string.versions_overview_reset_version_icon)
                     )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun VersionPerformanceLayout(
+    modifier: Modifier = Modifier,
+    optionsReady: Boolean,
+    gameRunning: Boolean,
+    hasBackup: Boolean,
+    onApply: () -> Unit,
+    onRestore: () -> Unit
+) {
+    VersionChunkBackground(
+        modifier = modifier,
+        paddingValues = PaddingValues(all = 8.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 4.dp)
+        ) {
+            Text(
+                modifier = Modifier
+                    .padding(horizontal = 8.dp)
+                    .padding(top = 4.dp, bottom = 8.dp),
+                text = stringResource(R.string.versions_overview_fps_boost_title),
+                style = MaterialTheme.typography.labelLarge
+            )
+            Text(
+                modifier = Modifier.padding(horizontal = 8.dp),
+                text = stringResource(R.string.versions_overview_fps_boost_summary),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodySmall
+            )
+            if (gameRunning || !optionsReady) {
+                Text(
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+                    text = stringResource(
+                        if (gameRunning) R.string.versions_overview_fps_boost_close_game
+                        else R.string.versions_overview_fps_boost_needs_options
+                    ),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+
+            FlowRow {
+                OutlinedButton(
+                    modifier = Modifier.padding(end = 12.dp),
+                    enabled = optionsReady && !gameRunning,
+                    onClick = onApply
+                ) {
+                    Text(text = stringResource(R.string.versions_overview_fps_boost_apply))
+                }
+                if (hasBackup) {
+                    OutlinedButton(
+                        modifier = Modifier.padding(end = 12.dp),
+                        enabled = !gameRunning,
+                        onClick = onRestore
+                    ) {
+                        Text(text = stringResource(R.string.versions_overview_fps_boost_restore))
+                    }
                 }
             }
         }
@@ -496,6 +588,8 @@ sealed interface VersionsOperation {
     data class EditSummary(val version: Version): VersionsOperation
     data class Rename(val version: Version): VersionsOperation
     data class Delete(val version: Version): VersionsOperation
+    data class ApplyFpsBoost(val version: Version): VersionsOperation
+    data class RestoreFpsBoost(val version: Version): VersionsOperation
     data class RunTask(val title: Int, val task: suspend () -> Unit): VersionsOperation
 }
 
@@ -504,6 +598,8 @@ private fun VersionsOperation(
     versionsOperation: VersionsOperation,
     updateOperation: (VersionsOperation) -> Unit,
     submitError: (ErrorViewModel.ThrowableMessage) -> Unit,
+    appFilesDir: File,
+    onFpsBoostBackupChanged: (Boolean) -> Unit = {},
     resetIcon: () -> Unit = {},
     setVersionSummary: (String) -> Unit = {}
 ) {
@@ -552,6 +648,56 @@ private fun VersionsOperation(
                         VersionsOperation.RunTask(
                             title = title,
                             task = task
+                        )
+                    )
+                }
+            )
+        }
+        is VersionsOperation.ApplyFpsBoost -> {
+            val version = versionsOperation.version
+            SimpleAlertDialog(
+                title = stringResource(R.string.versions_overview_fps_boost_confirm_title),
+                text = stringResource(R.string.versions_overview_fps_boost_confirm_message),
+                onDismiss = { updateOperation(VersionsOperation.None) },
+                onConfirm = {
+                    updateOperation(
+                        VersionsOperation.RunTask(
+                            title = R.string.versions_overview_fps_boost_apply,
+                            task = {
+                                try {
+                                    FpsBoostPreset.apply(version.getGameDir(), appFilesDir)
+                                } finally {
+                                    val hasBackup = FpsBoostPreset.hasBackup(version.getGameDir())
+                                    withContext(Dispatchers.Main) {
+                                        onFpsBoostBackupChanged(hasBackup)
+                                    }
+                                }
+                            }
+                        )
+                    )
+                }
+            )
+        }
+        is VersionsOperation.RestoreFpsBoost -> {
+            val version = versionsOperation.version
+            SimpleAlertDialog(
+                title = stringResource(R.string.versions_overview_fps_boost_restore),
+                text = stringResource(R.string.versions_overview_fps_boost_restore_confirm_message),
+                onDismiss = { updateOperation(VersionsOperation.None) },
+                onConfirm = {
+                    updateOperation(
+                        VersionsOperation.RunTask(
+                            title = R.string.versions_overview_fps_boost_restore,
+                            task = {
+                                try {
+                                    FpsBoostPreset.restore(version.getGameDir(), appFilesDir)
+                                } finally {
+                                    val hasBackup = FpsBoostPreset.hasBackup(version.getGameDir())
+                                    withContext(Dispatchers.Main) {
+                                        onFpsBoostBackupChanged(hasBackup)
+                                    }
+                                }
+                            }
                         )
                     )
                 }

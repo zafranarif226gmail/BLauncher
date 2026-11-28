@@ -85,8 +85,7 @@ class JvmService : Service() {
                 onExit = { code, _ ->
                     Logger.info(TAG, "Process exit with code $code")
                     //移除前台通知再停止服务，让系统知道这是正常关闭
-                    // The boolean overload is available on Android 5.x; the flags overload needs API 24.
-                    stopForeground(true)
+                    stopForeground(STOP_FOREGROUND_REMOVE)
                     //必须同步发送退出码
                     sendCode(code)
                     stopSelf()

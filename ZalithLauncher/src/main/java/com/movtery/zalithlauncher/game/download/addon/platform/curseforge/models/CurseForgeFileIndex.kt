@@ -30,7 +30,7 @@ class CurseForgeFileIndex(
     @SerialName("fileId")
     val fileId: Int,
 
-    @SerialName("filename")
+    @SerialName("String")
     val filename: String? = null,
 
     @SerialName("releaseType")
