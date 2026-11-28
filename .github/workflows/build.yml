@@ -105,8 +105,9 @@ jobs:
       - name: Test FPS Boost options preset
         if: inputs.variant == 'Debug' && matrix.arch == 'all'
         run: |
+          set -o pipefail
           chmod +x gradlew
-          ./gradlew :ZalithLauncher:testDebugUnitTest --tests 'com.movtery.zalithlauncher.game.launch.FpsBoostPresetTest' --no-daemon --max-workers=2
+          ./gradlew :ZalithLauncher:testDebugUnitTest --tests 'com.movtery.zalithlauncher.game.launch.FpsBoostPresetTest' --stacktrace --no-daemon --max-workers=2 2>&1 | tee gradle-fps-boost-tests.log
 
       - name: Build APK for ${{ matrix.arch }}
         run: |
@@ -120,24 +121,26 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
 
-          log = Path(f"gradle-${{ matrix.arch }}.log")
-          if not log.is_file():
+          logs = [Path(f"gradle-${{ matrix.arch }}.log"), Path("gradle-fps-boost-tests.log")]
+          logs = [log for log in logs if log.is_file()]
+          if not logs:
               raise SystemExit(0)
-          lines = log.read_text(errors="replace").splitlines()
           markers = (
               "what went wrong:", "* exception is:", "* where:", "execution failed for task",
               "could not resolve", "could not find", "no matching variant", "manifest merger failed",
               "duplicate class", "caused by:", "e: file://", "error:", "unresolved reference",
-              "type mismatch", "build failed",
+              "type mismatch", "build failed", "failed", "assertionerror",
           )
-          selected = set()
-          for index, line in enumerate(lines):
-              if any(marker in line.lower() for marker in markers):
-                  selected.update(range(max(0, index - 2), min(len(lines), index + 12)))
-          selected.update(range(max(0, len(lines) - 30), len(lines)))
-          for index in sorted(selected)[:45]:
-              line = lines[index].replace("%", "%25")
-              print(f"::error title=Gradle diagnostic line {index + 1}::{line}")
+          for log in logs:
+              lines = log.read_text(errors="replace").splitlines()
+              selected = set()
+              for index, line in enumerate(lines):
+                  if any(marker in line.lower() for marker in markers):
+                      selected.update(range(max(0, index - 2), min(len(lines), index + 12)))
+              selected.update(range(max(0, len(lines) - 30), len(lines)))
+              for index in sorted(selected)[:45]:
+                  line = lines[index].replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+                  print(f"::error title=Gradle diagnostic {log.name} line {index + 1}::{line}")
           PY
 
       - name: Verify Debug APK contains required Navigation3 and Lifecycle classes

@@ -99,7 +99,7 @@
     <!-- Date and time format pattern used for timestamps; letters like MMM are format symbols -->
     <string name="date_format">MMM d, yyyy, h:mm:ss a</string>
     <!-- Playtime shown in the save info dialog; the three %s are the day, hour and minute counts -->
-    <string name="duration_format">%s Days %s Hours %s Minutes</string>
+    <string name="duration_format">%1$s Days %2$s Hours %3$s Minutes</string>
     <!-- Relative time label used across the UI, such as for last played times -->
     <string name="just_now">just now</string>
     <!-- Relative time label used across the UI; %d is the number of minutes -->
@@ -1172,7 +1172,7 @@
     <!-- Placeholder shown in the file selector when the current folder is empty -->
     <string name="files_no_selectable_content">No selectable content</string>
     <!-- Error when a file or folder name is too long; first %d is the current length, second %d the limit -->
-    <string name="file_invalid_length">Name too long! (Current: %d, Max: %d)</string>
+    <string name="file_invalid_length">Name too long! (Current: %1$d, Max: %2$d)</string>
     <!-- Error when a file or folder name starts or ends with a space -->
     <string name="file_invalid_leading_or_trailing_space">Cannot start or end with a space!</string>
     <!-- Label for a corrupted Java runtime in the Java runtime list -->
@@ -1332,7 +1332,7 @@
     <string name="versions_overview_fps_boost_apply">Apply FPS Boost</string>
     <string name="versions_overview_fps_boost_restore">Restore Original Settings</string>
     <string name="versions_overview_fps_boost_confirm_title">Apply FPS Boost?</string>
-    <string name="versions_overview_fps_boost_confirm_message">Close the game first. This lowers visual quality and changes this version's Minecraft options. The original options.txt is backed up on the first apply so you can restore it later. FPS gains are not guaranteed. Continue?</string>
+    <string name="versions_overview_fps_boost_confirm_message">Close the game first. This lowers visual quality and changes this version\'s Minecraft options. The original options.txt is backed up on the first apply so you can restore it later. FPS gains are not guaranteed. Continue?</string>
     <string name="versions_overview_fps_boost_restore_confirm_message">Restore the original options.txt snapshot from before the first FPS Boost apply? This replaces current options, including any edits made since.</string>
     <string name="versions_overview_fps_boost_needs_options">Launch this game version once first so Minecraft creates options.txt, and make sure the file can be written.</string>
     <string name="versions_overview_fps_boost_close_game">Close this game version before changing its options.</string>

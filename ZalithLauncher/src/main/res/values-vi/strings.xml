@@ -380,7 +380,7 @@
     <string name="files_select_dir">Chọn thư mục này</string>
     <string name="files_current_path">Đường dẫn: %s</string>
     <string name="files_no_selectable_content">Thư mục rỗng</string>
-    <string name="file_invalid_length">Tên dài quá! (Hiện tại: %d, Tối đa: %d)</string>
+    <string name="file_invalid_length">Tên dài quá! (Hiện tại: %1$d, Tối đa: %2$d)</string>
     <string name="multirt_runtime_corrupt">Môi trường chạy Java bị hỏng</string>
     <string name="multirt_runtime_incompatible_arch">Kiến trúc không tương thích: %s</string>
     <string name="multirt_runtime_delete_message">Xóa Java runtime %s? Không lấy lại được đâu!</string>
@@ -1244,7 +1244,7 @@
     <string name="guide_joystick_events_lock_text4">Hãy nhấn vào nút để chỉnh sửa sự kiện kích hoạt</string>
     <string name="guide_joystick_events_events_text1">Các sự kiện có thể kích hoạt giống hệt nút thông thường, độ tự do rất cao</string>
     <string name="guide_joystick_events_events_text2">Nếu chỉ muốn dùng để điều khiển trò chơi, chỉ cần chỉnh sửa kết hợp phím thực tế trong mục “Phím”</string>
-    <string name="duration_format">%s Ngày %s Giờ %s Phút</string>
+    <string name="duration_format">%1$s Ngày %2$s Giờ %3$s Phút</string>
     <string name="notification_task_service_name">Dịch vụ giữ cho tiến trình sống sót</string>
     <string name="notification_task_service_running">Các nhiệm vụ đang chạy nền. Hãy giữ cho launcher chạy.</string>
     <string name="launch_check_mods">Đang kiểm tra các bản mod</string>

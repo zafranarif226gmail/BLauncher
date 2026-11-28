@@ -72,7 +72,7 @@
     <!--  单位  -->
     <string name="unit_day">天</string>
     <string name="date_format">yyyy \'年\' MM \'月\' dd \'日\' HH:mm:ss</string>
-    <string name="duration_format">%s 天 %s 小时 %s 分钟</string>
+    <string name="duration_format">%1$s 天 %2$s 小时 %3$s 分钟</string>
     <string name="just_now">刚刚</string>
     <string name="minutes_ago">%d 分钟前</string>
     <string name="hours_ago">%d 小时前</string>
@@ -629,7 +629,7 @@
     <string name="files_select_dir">选择此目录</string>
     <string name="files_current_path">当前路径：%s</string>
     <string name="files_no_selectable_content">该目录没有可选内容</string>
-    <string name="file_invalid_length">名称过长！(当前长度：%d，最大长度：%d)</string>
+    <string name="file_invalid_length">名称过长！(当前长度：%1$d，最大长度：%2$d)</string>
     <string name="file_invalid_leading_or_trailing_space">不能以空格开头或结尾！</string>
     <!--  Jre  -->
     <string name="multirt_runtime_corrupt">Java 运行环境损坏</string>
