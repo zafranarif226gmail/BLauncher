@@ -111,7 +111,7 @@ include $(BUILD_SHARED_LIBRARY)
 
 
 # delete fake libs after linked
-$(info $(shell (rm $(HERE_PATH)/../jniLibs/*/libawt_headless.so)))
+$(info $(shell (rm -f $(HERE_PATH)/../jniLibs/*/libawt_headless.so)))
 
 
 # 模块：jsound - OpenJDK libjsound 核心 + OpenAL 平台后端

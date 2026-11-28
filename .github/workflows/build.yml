@@ -120,16 +120,18 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
+          import os
 
           logs = [Path(f"gradle-${{ matrix.arch }}.log"), Path("gradle-fps-boost-tests.log")]
           logs = [log for log in logs if log.is_file()]
           if not logs:
               raise SystemExit(0)
           markers = (
-              "what went wrong:", "* exception is:", "* where:", "execution failed for task",
-              "could not resolve", "could not find", "no matching variant", "manifest merger failed",
-              "duplicate class", "caused by:", "e: file://", "error:", "unresolved reference",
-              "type mismatch", "build failed", "failed", "assertionerror",
+              "what went wrong", "exception", "execution failed for task", "could not resolve",
+              "could not find", "no matching variant", "manifest merger failed", "duplicate class",
+              "caused by:", "e: file://", "error", "fatal", "unresolved reference", "type mismatch",
+              "build failed", "failed", "assertionerror", "ninja:", "make:", "undefined reference",
+              "no rule to make target", "cannot remove",
           )
           for log in logs:
               lines = log.read_text(errors="replace").splitlines()
@@ -137,10 +139,15 @@ jobs:
               for index, line in enumerate(lines):
                   if any(marker in line.lower() for marker in markers):
                       selected.update(range(max(0, index - 2), min(len(lines), index + 12)))
-              selected.update(range(max(0, len(lines) - 30), len(lines)))
-              for index in sorted(selected)[:45]:
+              tail = set(range(max(0, len(lines) - 25), len(lines)))
+              prioritized = sorted(selected - tail)[-20:] + sorted(tail)
+              for index in dict.fromkeys(prioritized):
                   line = lines[index].replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
                   print(f"::error title=Gradle diagnostic {log.name} line {index + 1}::{line}")
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                  summary.write(f"### {log.name} diagnostic tail\n\n```text\n")
+                  summary.write("\n".join(lines[-100:]))
+                  summary.write("\n```\n")
           PY
 
       - name: Verify Debug APK contains required Navigation3 and Lifecycle classes
