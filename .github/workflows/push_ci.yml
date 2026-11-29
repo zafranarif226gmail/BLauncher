@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       publish_beta:
-        description: Publish a verified all-architecture Debug APK as the 2.8.2 Beta 3 prerelease
+        description: Publish the verified all-architecture APK to the 2.8.2 Beta 3 release
         required: true
         type: boolean
         default: false

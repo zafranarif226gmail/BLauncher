@@ -86,14 +86,20 @@ jobs:
           set -euo pipefail
           TAG="v2.8.2-beta3"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Release $TAG already exists; refusing to overwrite a published beta." >&2
-            exit 1
+            existing_assets=$(gh release view "$TAG" --json assets --jq '[.assets[].name] | .[]')
+            if grep -Fxq "BlauncherBeta.apk" <<<"$existing_assets" || grep -Fxq "BlauncherBeta.apk.sha256" <<<"$existing_assets"; then
+              echo "Release $TAG already contains the renamed APK or checksum; refusing to overwrite assets." >&2
+              exit 1
+            fi
+            gh release upload "$TAG" "$APK_PATH" "$SHA256_PATH"
+            echo "Added the renamed APK and checksum to existing release $TAG." >> "$GITHUB_STEP_SUMMARY"
+          else
+            gh release create "$TAG" \
+              "$APK_PATH" \
+              "$SHA256_PATH" \
+              --title "BLauncher Beta 3 (2.8.2)" \
+              --notes "BLauncher 2.8.2 Beta 3: selectively ports official Zalith Launcher 2.8.2 updates while preserving BLauncher-specific features, adds the requested intro video with audio enabled by default, the reversible FPS Boost preset, and a Navigation3/Lifecycle alignment targeting the reported Download Mod class-resolution crash. Browser autoplay policies may require tapping play to start with sound. Build CI run ${BUILD_RUN_ID} passed the five-architecture build matrix, FPS Boost unit test, and DEX verifier for Navigation3/Lifecycle classes, including the unresolved legacy facade check. This is a debug beta; on-device retesting of the reported crash is still pending. SHA-256 checksum included." \
+              --prerelease \
+              --target "$BUILD_SHA"
+            echo "Release created: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}" >> "$GITHUB_STEP_SUMMARY"
           fi
-          gh release create "$TAG" \
-            "$APK_PATH" \
-            "$SHA256_PATH" \
-            --title "BLauncher Beta 3 (2.8.2)" \
-            --notes "BLauncher 2.8.2 Beta 3: selectively ports official Zalith Launcher 2.8.2 updates while preserving BLauncher-specific features, adds the requested intro video with audio enabled by default, the reversible FPS Boost preset, and a Navigation3/Lifecycle alignment targeting the reported Download Mod class-resolution crash. Browser autoplay policies may require tapping play to start with sound. Build CI run ${BUILD_RUN_ID} passed the five-architecture build matrix, FPS Boost unit test, and DEX verifier for Navigation3/Lifecycle classes, including the unresolved legacy facade check. This is a debug beta; on-device retesting of the reported crash is still pending. SHA-256 checksum included." \
-            --prerelease \
-            --target "$BUILD_SHA"
-          echo "Release published: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}" >> "$GITHUB_STEP_SUMMARY"
