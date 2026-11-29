@@ -167,8 +167,8 @@ jobs:
           APK=$(find ZalithLauncher/build/outputs/apk/debug -maxdepth 1 -name "*.apk" -print -quit)
           test -n "$APK"
           APK_DIR=$(dirname "$APK")
-          mv "$APK" "$APK_DIR/BLauncher_Beta2.apk"
-          test -s "$APK_DIR/BLauncher_Beta2.apk"
+          mv "$APK" "$APK_DIR/BLauncher_Beta3.apk"
+          test -s "$APK_DIR/BLauncher_Beta3.apk"
 
       - name: Upload Release APK for ${{ matrix.arch }}
         if: inputs.variant == 'Release'

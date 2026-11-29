@@ -46,7 +46,7 @@ import com.movtery.zalithlauncher.R
 
 private const val YOUTUBE_VIDEO_URL = "https://www.youtube.com/watch?v=TCUQjATDOwE"
 private const val YOUTUBE_EMBED_URL =
-    "https://www.youtube-nocookie.com/embed/TCUQjATDOwE?autoplay=1&mute=1&playsinline=1&controls=1&rel=0"
+    "https://www.youtube-nocookie.com/embed/TCUQjATDOwE?autoplay=1&playsinline=1&controls=1&rel=0"
 
 /** Shows the requested BLauncher walkthrough automatically, with an explicit skip action. */
 @Composable

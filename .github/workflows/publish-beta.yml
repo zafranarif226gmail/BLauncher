@@ -4,13 +4,13 @@ on:
   workflow_call:
     inputs:
       build_run_id:
-        description: Successful Build CI run containing the verified all-architecture Beta 2 Debug APK
+        description: Successful Build CI run containing the verified all-architecture Beta 3 Debug APK
         required: true
         type: string
   workflow_dispatch:
     inputs:
       build_run_id:
-        description: Successful Build CI run containing the verified all-architecture Beta 2 Debug APK
+        description: Successful Build CI run containing the verified all-architecture Beta 3 Debug APK
         required: true
         type: string
 
@@ -63,20 +63,20 @@ jobs:
       - name: Verify APK and create checksum
         run: |
           set -euo pipefail
-          mapfile -t APK_FILES < <(find artifact -type f -name "BLauncher_Beta2.apk" -print)
+          mapfile -t APK_FILES < <(find artifact -type f -name "BLauncher_Beta3.apk" -print)
           if [ "${#APK_FILES[@]}" -ne 1 ]; then
-            echo "Expected exactly one BLauncher_Beta2.apk; found ${#APK_FILES[@]}" >&2
+            echo "Expected exactly one BLauncher_Beta3.apk; found ${#APK_FILES[@]}" >&2
             exit 1
           fi
           APK=${APK_FILES[0]}
           test -s "$APK"
           unzip -t "$APK" >/dev/null
           python3 .github/scripts/verify_apk_lifecycle_class.py "$APK"
-          cp "$APK" "$RUNNER_TEMP/BLauncher_Beta2.apk"
-          sha256sum "$RUNNER_TEMP/BLauncher_Beta2.apk" | awk '{ print $1 "  BLauncher_Beta2.apk" }' > "$RUNNER_TEMP/BLauncher_Beta2.apk.sha256"
-          echo "APK_PATH=$RUNNER_TEMP/BLauncher_Beta2.apk" >> "$GITHUB_ENV"
-          echo "SHA256_PATH=$RUNNER_TEMP/BLauncher_Beta2.apk.sha256" >> "$GITHUB_ENV"
-          cat "$RUNNER_TEMP/BLauncher_Beta2.apk.sha256"
+          cp "$APK" "$RUNNER_TEMP/BLauncher_Beta3.apk"
+          sha256sum "$RUNNER_TEMP/BLauncher_Beta3.apk" | awk '{ print $1 "  BLauncher_Beta3.apk" }' > "$RUNNER_TEMP/BLauncher_Beta3.apk.sha256"
+          echo "APK_PATH=$RUNNER_TEMP/BLauncher_Beta3.apk" >> "$GITHUB_ENV"
+          echo "SHA256_PATH=$RUNNER_TEMP/BLauncher_Beta3.apk.sha256" >> "$GITHUB_ENV"
+          cat "$RUNNER_TEMP/BLauncher_Beta3.apk.sha256"
 
       - name: Publish direct APK download
         env:
@@ -84,7 +84,7 @@ jobs:
           BUILD_RUN_ID: ${{ inputs.build_run_id }}
         run: |
           set -euo pipefail
-          TAG="v2.8.2-beta2"
+          TAG="v2.8.2-beta3"
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "Release $TAG already exists; refusing to overwrite a published beta." >&2
             exit 1
@@ -92,8 +92,8 @@ jobs:
           gh release create "$TAG" \
             "$APK_PATH" \
             "$SHA256_PATH" \
-            --title "BLauncher Beta 2 (2.8.2)" \
-            --notes "BLauncher 2.8.2 Beta 2: selectively ports official Zalith Launcher 2.8.2 updates while preserving BLauncher-specific features, adds the requested intro video and reversible FPS Boost preset, and includes a Navigation3/Lifecycle alignment targeting the reported Download Mod class-resolution crash. Build CI run ${BUILD_RUN_ID} passed the five-architecture build matrix, FPS Boost unit test, and DEX verifier for Navigation3/Lifecycle classes, including the unresolved legacy facade check. This is a debug beta; on-device retesting of the reported crash is still pending. SHA-256 checksum included." \
+            --title "BLauncher Beta 3 (2.8.2)" \
+            --notes "BLauncher 2.8.2 Beta 3: selectively ports official Zalith Launcher 2.8.2 updates while preserving BLauncher-specific features, adds the requested intro video with audio enabled by default, the reversible FPS Boost preset, and a Navigation3/Lifecycle alignment targeting the reported Download Mod class-resolution crash. Browser autoplay policies may require tapping play to start with sound. Build CI run ${BUILD_RUN_ID} passed the five-architecture build matrix, FPS Boost unit test, and DEX verifier for Navigation3/Lifecycle classes, including the unresolved legacy facade check. This is a debug beta; on-device retesting of the reported crash is still pending. SHA-256 checksum included." \
             --prerelease \
             --target "$BUILD_SHA"
           echo "Release published: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}" >> "$GITHUB_STEP_SUMMARY"
