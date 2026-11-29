@@ -93,7 +93,7 @@ jobs:
             "$APK_PATH" \
             "$SHA256_PATH" \
             --title "BLauncher Beta 2 (2.8.2)" \
-            --notes "BLauncher 2.8.2 Beta 2: includes the official Zalith Launcher 2.8.2 source updates, fixes the Download Mod Navigation3 crash, and adds the user-requested intro video plus a reversible FPS Boost preset. Verified by Build CI run ${BUILD_RUN_ID}; SHA-256 checksum included. This is a beta build." \
+            --notes "BLauncher 2.8.2 Beta 2: selectively ports official Zalith Launcher 2.8.2 updates while preserving BLauncher-specific features, adds the requested intro video and reversible FPS Boost preset, and includes a Navigation3/Lifecycle alignment targeting the reported Download Mod class-resolution crash. Build CI run ${BUILD_RUN_ID} passed the five-architecture build matrix, FPS Boost unit test, and DEX verifier for Navigation3/Lifecycle classes, including the unresolved legacy facade check. This is a debug beta; on-device retesting of the reported crash is still pending. SHA-256 checksum included." \
             --prerelease \
             --target "$BUILD_SHA"
           echo "Release published: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}" >> "$GITHUB_STEP_SUMMARY"

@@ -85,6 +85,7 @@ jobs:
 
       - name: Report resolved Lifecycle Compose artifacts
         if: inputs.variant == 'Debug' && matrix.arch == 'all'
+        continue-on-error: true
         run: |
           chmod +x gradlew
           ./gradlew :ZalithLauncher:dependencies --configuration debugRuntimeClasspath --no-daemon --max-workers=2 > dependency-report.txt

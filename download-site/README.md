@@ -9,5 +9,5 @@ The page links directly to the public GitHub Release asset `BLauncher_Beta2.apk`
 ## Current deployment
 
 - Live: <https://blauncher-beta-download.vercel.app>
-- The Vercel GitHub login connection is not configured, so this initial deployment was uploaded as static files rather than linked to automatic Git deployments. The source remains in this folder; connect GitHub in Vercel to enable automatic redeploys after future site edits.
+- Beta 2 is live as a static-file production deployment. The project is not linked to automatic Git deployments; redeploy the files through Vercel after future site edits, or connect GitHub to enable automatic redeploys.
 - No custom domain was configured.
