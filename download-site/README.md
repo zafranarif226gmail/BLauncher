@@ -4,7 +4,7 @@ Static Vercel site for the Android beta download. No build step, dependencies, a
 
 ## Download and deployment
 
-The page links directly to the public GitHub Release asset `BLauncher_Beta1.apk` (no Actions-artifact ZIP). A matching `.sha256` checksum is published alongside it. To publish a beta from this branch, manually dispatch `Build CI` with `publish_beta` enabled and the run ID of a successful `Build CI` run; it calls the reusable `Publish Beta APK` workflow, which validates the source run and artifact, downloads and re-verifies the APK, then creates the prerelease and checksum asset.
+The page links directly to the public GitHub Release asset `BLauncher_Beta2.apk` (no Actions-artifact ZIP). A matching `.sha256` checksum is published alongside it. Beta 2 was published after Build CI run `46204539784` passed all five architecture jobs, the FPS Boost unit test, and the APK DEX verifier. The Download Mod flow still needs on-device retesting on the originally reported device. To publish a future beta from this branch, manually dispatch `Build CI` with `publish_beta` enabled and the run ID of a successful `Build CI` run; it calls the reusable `Publish Beta APK` workflow, which validates the source run and artifact, downloads and re-verifies the APK, then creates the prerelease and checksum asset.
 
 ## Current deployment
 
