@@ -63,20 +63,20 @@ jobs:
       - name: Verify APK and create checksum
         run: |
           set -euo pipefail
-          mapfile -t APK_FILES < <(find artifact -type f -name "BLauncher_Beta3.apk" -print)
+          mapfile -t APK_FILES < <(find artifact -type f -name "BlauncherBeta.apk" -print)
           if [ "${#APK_FILES[@]}" -ne 1 ]; then
-            echo "Expected exactly one BLauncher_Beta3.apk; found ${#APK_FILES[@]}" >&2
+            echo "Expected exactly one BlauncherBeta.apk; found ${#APK_FILES[@]}" >&2
             exit 1
           fi
           APK=${APK_FILES[0]}
           test -s "$APK"
           unzip -t "$APK" >/dev/null
           python3 .github/scripts/verify_apk_lifecycle_class.py "$APK"
-          cp "$APK" "$RUNNER_TEMP/BLauncher_Beta3.apk"
-          sha256sum "$RUNNER_TEMP/BLauncher_Beta3.apk" | awk '{ print $1 "  BLauncher_Beta3.apk" }' > "$RUNNER_TEMP/BLauncher_Beta3.apk.sha256"
-          echo "APK_PATH=$RUNNER_TEMP/BLauncher_Beta3.apk" >> "$GITHUB_ENV"
-          echo "SHA256_PATH=$RUNNER_TEMP/BLauncher_Beta3.apk.sha256" >> "$GITHUB_ENV"
-          cat "$RUNNER_TEMP/BLauncher_Beta3.apk.sha256"
+          cp "$APK" "$RUNNER_TEMP/BlauncherBeta.apk"
+          sha256sum "$RUNNER_TEMP/BlauncherBeta.apk" | awk '{ print $1 "  BlauncherBeta.apk" }' > "$RUNNER_TEMP/BlauncherBeta.apk.sha256"
+          echo "APK_PATH=$RUNNER_TEMP/BlauncherBeta.apk" >> "$GITHUB_ENV"
+          echo "SHA256_PATH=$RUNNER_TEMP/BlauncherBeta.apk.sha256" >> "$GITHUB_ENV"
+          cat "$RUNNER_TEMP/BlauncherBeta.apk.sha256"
 
       - name: Publish direct APK download
         env:

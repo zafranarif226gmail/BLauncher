@@ -45,7 +45,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.movtery.zalithlauncher.R
 
 private const val YOUTUBE_VIDEO_URL = "https://www.youtube.com/watch?v=TCUQjATDOwE"
-private const val YOUTUBE_EMBED_BASE_URL = "https://blauncher-beta-download.vercel.app/"
+private const val YOUTUBE_EMBED_BASE_URL = "https://blauncher.com/"
 private val YOUTUBE_EMBED_HTML = """
     <!doctype html>
     <html lang="en">
