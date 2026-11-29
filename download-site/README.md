@@ -8,7 +8,7 @@ The page links directly to the public GitHub Release asset `BlauncherBeta.apk` (
 
 ## Current deployment
 
-- Current Vercel custom-domain attachment: <https://blauncher.com>. The original request also mentioned `Blaunchers.com`; confirm the intended spelling before treating the singular domain as final.
+- Confirmed Vercel custom domain: <https://blauncher.com>. The alternate spelling `Blaunchers.com` is not attached.
 - Vercel fallback: <https://blauncher-beta-download.vercel.app>. Vercel protection currently requires sign-in for this fallback; custom domains are exempt once DNS points to Vercel.
 - Vercel reports the apex DNS as misconfigured. Its current recommended `@` A records are `216.198.79.1` and `64.29.17.1`. Replace the existing apex parking A records at the domain's DNS provider, then recheck Vercel.
 - The project is not linked to automatic Git deployments; redeploy the files through Vercel after future site edits, or connect GitHub to enable automatic redeploys.
