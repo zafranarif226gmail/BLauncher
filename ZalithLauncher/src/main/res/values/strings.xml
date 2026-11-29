@@ -1338,8 +1338,9 @@
     <string name="versions_overview_fps_boost_restore_confirm_message">Restore the original options.txt snapshot from before the first FPS Boost apply? This replaces current options, including any edits made since.</string>
     <string name="versions_overview_fps_boost_needs_options">Launch this game version once first so Minecraft creates options.txt, and make sure the file can be written.</string>
     <string name="versions_overview_fps_boost_close_game">Close this game version before changing its options.</string>
-    <string name="intro_video_open_youtube">Open in YouTube</string>
-    <string name="intro_video_skip">Skip video</string>
+    <string name="modrinth_intro_video_title">Modrinth download walkthrough</string>
+    <string name="modrinth_intro_video_not_now">Not now</string>
+    <string name="modrinth_intro_video_dont_show_again">Don\'t show again</string>
     <!-- Title of the version configuration page in version settings -->
     <string name="versions_settings_config">Configuration</string>
     <!-- Action on the version overview page to choose a custom icon for the version -->

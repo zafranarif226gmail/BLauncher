@@ -624,6 +624,11 @@ object AllSettings : SettingsRegistry() {
     val lastSponsorReportMonth = stringSetting("lastSponsorReportMonth", "")
 
     /**
+     * 选择 Modrinth 时是否自动播放介绍视频
+     */
+    val showModrinthIntroVideo = boolSetting("showModrinthIntroVideo", true)
+
+    /**
      * 搜索模组的初始搜索平台
      */
     val searchModPlatform = enumSetting("searchModPlatform", Platform.CURSEFORGE)

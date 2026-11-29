@@ -19,7 +19,10 @@
 package com.movtery.zalithlauncher.ui.screens.content.download.addon.search
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import com.movtery.zalithlauncher.game.download.addon.platform.Platform
 import com.movtery.zalithlauncher.game.download.addon.platform.PlatformClasses
 import com.movtery.zalithlauncher.game.download.addon.platform.curseforge.models.CurseForgeModCategory
@@ -29,6 +32,7 @@ import com.movtery.zalithlauncher.game.download.addon.platform.modrinth.models.M
 import com.movtery.zalithlauncher.game.download.addon.platform.modrinth.models.modrinthModLoaderFilters
 import com.movtery.zalithlauncher.game.version.mod.InstalledMod
 import com.movtery.zalithlauncher.setting.AllSettings
+import com.movtery.zalithlauncher.ui.components.ModrinthIntroVideoDialog
 import com.movtery.zalithlauncher.ui.screens.NormalNavKey
 import com.movtery.zalithlauncher.ui.screens.TitledNavKey
 
@@ -45,6 +49,8 @@ fun SearchModScreen(
     val initialPlatform = remember {
         AllSettings.searchModPlatform.getValue()
     }
+    var showModrinthVideo by remember { mutableStateOf(false) }
+
     SearchAddonScreen(
         mainScreenKey = mainScreenKey,
         parentScreenKey = downloadModScreenKey,
@@ -53,9 +59,12 @@ fun SearchModScreen(
         currentKey = downloadModScreenCurrentKey,
         platformClasses = PlatformClasses.MOD,
         initialPlatform = initialPlatform,
-        onPlatformChange = {
-            AllSettings.searchModPlatform.save(it)
-            onPlatformChange(it)
+        onPlatformChange = { platform ->
+            AllSettings.searchModPlatform.save(platform)
+            onPlatformChange(platform)
+            if (platform == Platform.MODRINTH && AllSettings.showModrinthIntroVideo.getValue()) {
+                showModrinthVideo = true
+            }
         },
         getCategories = { platform ->
             when (platform) {
@@ -84,4 +93,14 @@ fun SearchModScreen(
         swapToDownload = swapToDownload,
         installedInfo = installedInfo
     )
+
+    if (showModrinthVideo) {
+        ModrinthIntroVideoDialog(
+            onDismiss = { showModrinthVideo = false },
+            onDisableFuturePlayback = {
+                AllSettings.showModrinthIntroVideo.save(false)
+                showModrinthVideo = false
+            }
+        )
+    }
 }

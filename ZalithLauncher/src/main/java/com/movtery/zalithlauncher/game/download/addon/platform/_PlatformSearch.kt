@@ -19,6 +19,7 @@
 package com.movtery.zalithlauncher.game.download.addon.platform
 
 import android.util.Log
+import com.movtery.zalithlauncher.BuildKeys
 import com.movtery.zalithlauncher.game.addons.mirror.MirrorPriority
 import com.movtery.zalithlauncher.game.addons.mirror.resolveMirrorPriority
 import com.movtery.zalithlauncher.game.download.addon.mapExceptionToMessage
@@ -107,18 +108,38 @@ suspend fun <E: AbstractPlatformSearcher, T> mirroredPlatformSearcher(
 }
 
 /**
- * 镜像源只能在中国地区使用
+ * Mainland source selection respects the configured priority. Elsewhere, use MCIM only as a
+ * fallback after the official CurseForge API fails, so a rejected API key does not blank search.
  */
 fun mirroredCurseForgeSource(
-    enabledMirror: Boolean = isChinaMainland()
+    mainland: Boolean = isChinaMainland()
 ): List<CurseForgeSearcher> {
-    val source = resolveMirrorPriority(AllSettings.addonPlatformSource.getValue(), mainland = enabledMirror)
-    val mirrorSource = mirrorCurseForgeSearcher.takeIf { enabledMirror }
-    return when (source) {
-        MirrorPriority.OFFICIAL -> listOf(curseForgeSearcher)
-        MirrorPriority.MIRROR_FIRST ->
-            listOfNotNull(mirrorSource, curseForgeSearcher)
-    }
+    val priority = resolveMirrorPriority(AllSettings.addonPlatformSource.getValue(), mainland = mainland)
+    return orderCurseForgeSources(
+        official = curseForgeSearcher,
+        mirror = mirrorCurseForgeSearcher,
+        priority = priority,
+        mainland = mainland,
+        hasOfficialApiKey = BuildKeys.CURSEFORGE_API.isNotBlank()
+    )
+}
+
+/**
+ * Outside mainland China, fall back to MCIM when the official key is absent, rejected
+ * (including the 403 shown in the download UI), or the official API is temporarily down.
+ * Mainland settings retain their explicit source order.
+ */
+internal fun <T> orderCurseForgeSources(
+    official: T,
+    mirror: T,
+    priority: MirrorPriority,
+    mainland: Boolean,
+    hasOfficialApiKey: Boolean
+): List<T> = when {
+    !mainland && !hasOfficialApiKey -> listOf(mirror, official)
+    !mainland -> listOf(official, mirror)
+    priority == MirrorPriority.OFFICIAL -> listOf(official)
+    else -> listOf(mirror, official)
 }
 
 /**

@@ -31,8 +31,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
@@ -65,7 +63,6 @@ import com.movtery.zalithlauncher.ui.base.BaseAppCompatActivity
 import com.movtery.zalithlauncher.ui.base.ObserveFullScreenSetting
 import com.movtery.zalithlauncher.ui.buildAppendedText
 import com.movtery.zalithlauncher.ui.components.SimpleAlertDialog
-import com.movtery.zalithlauncher.ui.components.YouTubeIntroDialog
 import com.movtery.zalithlauncher.ui.guide.GuideKeys
 import com.movtery.zalithlauncher.ui.guide.GuideProgress
 import com.movtery.zalithlauncher.ui.guide.NextTipLabel
@@ -204,7 +201,6 @@ class MainActivity : BaseAppCompatActivity() {
      * 是否开启捕获按键模式
      */
     private var isCaptureKey = false
-    private var showIntroVideo by mutableStateOf(false)
 
     /**
      * 文件管理器事件监听
@@ -215,7 +211,6 @@ class MainActivity : BaseAppCompatActivity() {
         super.onCreate(savedInstanceState)
         //处理外部导入
         val isImporting = handleImportIfNeeded(intent)
-        showIntroVideo = savedInstanceState == null && !isImporting
 
         //加载渲染器
         Renderers.init()
@@ -558,18 +553,13 @@ class MainActivity : BaseAppCompatActivity() {
                     }
                 )
 
-                if (showIntroVideo) {
-                    YouTubeIntroDialog(
-                        onDismiss = { showIntroVideo = false }
-                    )
-                }
             }
         }
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        showIntroVideo = !handleImportIfNeeded(intent)
+        handleImportIfNeeded(intent)
         // 重载渲染器
         Renderers.init(true)
         // 重载插件

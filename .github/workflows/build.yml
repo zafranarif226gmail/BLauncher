@@ -103,12 +103,15 @@ jobs:
           print(f"::warning title=Resolved Lifecycle Compose artifacts::{' | '.join(resolved)}")
           PY
 
-      - name: Test FPS Boost options preset
+      - name: Test FPS Boost and CurseForge source routing
         if: inputs.variant == 'Debug' && matrix.arch == 'all'
         run: |
           set -o pipefail
           chmod +x gradlew
-          ./gradlew :ZalithLauncher:testDebugUnitTest --tests 'com.movtery.zalithlauncher.game.launch.FpsBoostPresetTest' --stacktrace --no-daemon --max-workers=2 2>&1 | tee gradle-fps-boost-tests.log
+          ./gradlew :ZalithLauncher:testDebugUnitTest \
+            --tests 'com.movtery.zalithlauncher.game.launch.FpsBoostPresetTest' \
+            --tests 'com.movtery.zalithlauncher.game.download.addon.platform.CurseForgeSourceOrderTest' \
+            --stacktrace --no-daemon --max-workers=2 2>&1 | tee gradle-regression-tests.log
 
       - name: Build APK for ${{ matrix.arch }}
         run: |
@@ -123,7 +126,7 @@ jobs:
           from pathlib import Path
           import os
 
-          logs = [Path(f"gradle-${{ matrix.arch }}.log"), Path("gradle-fps-boost-tests.log")]
+          logs = [Path(f"gradle-${{ matrix.arch }}.log"), Path("gradle-regression-tests.log")]
           logs = [log for log in logs if log.is_file()]
           if not logs:
               raise SystemExit(0)
