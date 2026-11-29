@@ -1,15 +1,27 @@
-"""Verify Navigation3/Lifecycle classes required by the launcher are packaged in an APK."""
+"""Check that required Navigation3/Lifecycle classes are packaged and the reported
+legacy Navigation3 class is not left as an unresolved DEX reference.
+"""
 
 import struct
 import sys
 import zipfile
 
-TARGET_DESCRIPTORS = {
+REQUIRED_CLASSES = {
     "androidx.lifecycle.compose.RememberLifecycleOwnerKt":
         b"Landroidx/lifecycle/compose/RememberLifecycleOwnerKt;",
-    "androidx.navigation3.runtime.NavEntryDecoratorKt":
-        b"Landroidx/navigation3/runtime/NavEntryDecoratorKt;",
+    "androidx.lifecycle.viewmodel.navigation3.ViewModelStoreNavEntryDecoratorKt":
+        b"Landroidx/lifecycle/viewmodel/navigation3/ViewModelStoreNavEntryDecoratorKt;",
+    "androidx.lifecycle.viewmodel.navigation3.ViewModelStoreNavEntryDecorator":
+        b"Landroidx/lifecycle/viewmodel/navigation3/ViewModelStoreNavEntryDecorator;",
+    "androidx.navigation3.runtime.NavEntryDecorator":
+        b"Landroidx/navigation3/runtime/NavEntryDecorator;",
 }
+
+# Navigation3 1.2 removed the old top-level navEntryDecorator function, whose
+# generated JVM facade was NavEntryDecoratorKt. If an APK still references that
+# facade but does not define it, ART can fail while resolving the ViewModelStore
+# decorator—the class-not-found crash this check is intended to catch.
+LEGACY_DECORATOR_FACADE = b"Landroidx/navigation3/runtime/NavEntryDecoratorKt;"
 
 
 def read_uleb128(data: bytes, offset: int) -> tuple[int, int]:
@@ -24,50 +36,61 @@ def read_uleb128(data: bytes, offset: int) -> tuple[int, int]:
         if byte < 0x80:
             return value, offset
         shift += 7
+        if shift > 35:
+            raise ValueError("Invalid DEX ULEB128 value")
 
 
-def dex_defines_target(dex: bytes, target_descriptor: bytes) -> bool:
-    if len(dex) < 0x70 or dex[:3] != b"dex":
-        return False
+def _string_data(dex: bytes, string_index: int, string_count: int, string_offset: int) -> bytes:
+    if string_index >= string_count:
+        raise ValueError("DEX type references an invalid string index")
+    data_offset = struct.unpack_from("<I", dex, string_offset + string_index * 4)[0]
+    if data_offset >= len(dex):
+        raise ValueError("DEX string data offset is out of bounds")
+    _, data_offset = read_uleb128(dex, data_offset)
+    end = dex.find(b"\0", data_offset)
+    if end < 0:
+        raise ValueError("DEX string is missing its terminator")
+    return dex[data_offset:end]
 
-    try:
-        string_count, string_offset = struct.unpack_from("<II", dex, 0x38)
-        type_count, type_offset = struct.unpack_from("<II", dex, 0x40)
-        class_count, class_offset = struct.unpack_from("<II", dex, 0x60)
 
-        if class_offset + class_count * 32 > len(dex):
-            return False
-        if type_offset + type_count * 4 > len(dex):
-            return False
-        if string_offset + string_count * 4 > len(dex):
-            return False
+def dex_class_metadata(dex: bytes) -> tuple[set[bytes], set[bytes]]:
+    """Return (defined class descriptors, all referenced type descriptors)."""
+    if len(dex) < 0x70 or dex[:4] != b"dex\n":
+        raise ValueError("APK contains an invalid or truncated DEX file")
 
-        for index in range(class_count):
-            class_index = struct.unpack_from("<I", dex, class_offset + index * 32)[0]
-            if class_index >= type_count:
-                continue
+    string_count, string_offset = struct.unpack_from("<II", dex, 0x38)
+    type_count, type_offset = struct.unpack_from("<II", dex, 0x40)
+    class_count, class_offset = struct.unpack_from("<II", dex, 0x60)
 
-            descriptor_index = struct.unpack_from(
-                "<I", dex, type_offset + class_index * 4
-            )[0]
-            if descriptor_index >= string_count:
-                continue
+    if string_offset + string_count * 4 > len(dex):
+        raise ValueError("DEX string table is out of bounds")
+    if type_offset + type_count * 4 > len(dex):
+        raise ValueError("DEX type table is out of bounds")
+    if class_offset + class_count * 32 > len(dex):
+        raise ValueError("DEX class table is out of bounds")
 
-            string_data_offset = struct.unpack_from(
-                "<I", dex, string_offset + descriptor_index * 4
-            )[0]
-            _, string_data_offset = read_uleb128(dex, string_data_offset)
-            string_end = dex.find(bytes((0,)), string_data_offset)
-            if string_end >= 0 and dex[string_data_offset:string_end] == target_descriptor:
-                return True
-    except (IndexError, struct.error, ValueError):
-        return False
+    type_descriptors: list[bytes] = []
+    for type_index in range(type_count):
+        descriptor_index = struct.unpack_from("<I", dex, type_offset + type_index * 4)[0]
+        type_descriptors.append(
+            _string_data(dex, descriptor_index, string_count, string_offset)
+        )
 
-    return False
+    defined_classes: set[bytes] = set()
+    for class_index in range(class_count):
+        type_index = struct.unpack_from("<I", dex, class_offset + class_index * 32)[0]
+        if type_index >= type_count:
+            raise ValueError("DEX class references an invalid type index")
+        defined_classes.add(type_descriptors[type_index])
+
+    return defined_classes, set(type_descriptors)
 
 
 def verify_apk(apk_path: str) -> None:
-    found_targets: set[str] = set()
+    found_classes: set[bytes] = set()
+    referenced_types: set[bytes] = set()
+    dex_count = 0
+
     with zipfile.ZipFile(apk_path) as apk:
         dex_names = [
             name
@@ -80,22 +103,37 @@ def verify_apk(apk_path: str) -> None:
             )
         ]
         for dex_name in dex_names:
-            dex = apk.read(dex_name)
-            for target_name, descriptor in TARGET_DESCRIPTORS.items():
-                if target_name not in found_targets and dex_defines_target(dex, descriptor):
-                    found_targets.add(target_name)
-            if len(found_targets) == len(TARGET_DESCRIPTORS):
-                break
+            defined, referenced = dex_class_metadata(apk.read(dex_name))
+            dex_count += 1
+            found_classes.update(defined)
+            referenced_types.update(referenced)
 
-    missing_targets = sorted(set(TARGET_DESCRIPTORS) - found_targets)
-    if missing_targets:
-        raise SystemExit(
-            "APK is missing required DEX class(es): "
-            + ", ".join(missing_targets)
-            + ". Check that the matching Lifecycle 2.11.0 and Navigation3 1.2.0 artifacts are packaged."
+    if dex_count == 0:
+        raise SystemExit("APK contains no DEX files")
+
+    missing_classes = sorted(
+        name for name, descriptor in REQUIRED_CLASSES.items() if descriptor not in found_classes
+    )
+    unresolved_legacy_facade = (
+        LEGACY_DECORATOR_FACADE in referenced_types
+        and LEGACY_DECORATOR_FACADE not in found_classes
+    )
+
+    failures = []
+    if missing_classes:
+        failures.append("missing required DEX class(es): " + ", ".join(missing_classes))
+    if unresolved_legacy_facade:
+        failures.append(
+            "DEX references the removed androidx.navigation3.runtime.NavEntryDecoratorKt "
+            "facade without packaging its definition"
         )
+    if failures:
+        raise SystemExit("APK verification failed: " + "; ".join(failures))
 
-    print("Verified Navigation3 NavEntryDecorator and Lifecycle RememberLifecycleOwner classes in APK DEX.")
+    print(
+        "Verified Navigation3 NavEntryDecorator and Lifecycle Navigation3/Compose classes "
+        "across APK DEX files; no unresolved legacy NavEntryDecoratorKt reference."
+    )
 
 
 if __name__ == "__main__":
