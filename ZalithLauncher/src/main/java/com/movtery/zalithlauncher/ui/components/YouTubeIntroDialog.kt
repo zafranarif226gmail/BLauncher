@@ -45,8 +45,29 @@ import androidx.compose.ui.window.DialogProperties
 import com.movtery.zalithlauncher.R
 
 private const val YOUTUBE_VIDEO_URL = "https://www.youtube.com/watch?v=TCUQjATDOwE"
-private const val YOUTUBE_EMBED_URL =
-    "https://www.youtube-nocookie.com/embed/TCUQjATDOwE?autoplay=1&playsinline=1&controls=1&rel=0"
+private const val YOUTUBE_EMBED_BASE_URL = "https://blauncher-beta-download.vercel.app/"
+private val YOUTUBE_EMBED_HTML = """
+    <!doctype html>
+    <html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <style>
+            html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #000; }
+            iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        </style>
+    </head>
+    <body>
+        <iframe
+            src="https://www.youtube.com/embed/TCUQjATDOwE?autoplay=1&amp;playsinline=1&amp;controls=1&amp;rel=0"
+            title="BLauncher first launch walkthrough"
+            allow="autoplay; encrypted-media; picture-in-picture; web-share"
+            referrerpolicy="origin"
+            allowfullscreen>
+        </iframe>
+    </body>
+    </html>
+""".trimIndent()
 
 /** Shows the requested BLauncher walkthrough automatically, with an explicit skip action. */
 @Composable
@@ -62,7 +83,13 @@ fun YouTubeIntroDialog(onDismiss: () -> Unit) {
             settings.setSupportMultipleWindows(false)
             webChromeClient = WebChromeClient()
             webViewClient = WebViewClient()
-            loadUrl(YOUTUBE_EMBED_URL)
+            loadDataWithBaseURL(
+                YOUTUBE_EMBED_BASE_URL,
+                YOUTUBE_EMBED_HTML,
+                "text/html",
+                "UTF-8",
+                null
+            )
         }
     }
 

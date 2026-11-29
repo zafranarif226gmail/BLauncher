@@ -1,6 +1,6 @@
 # BLauncher Beta download site
 
-Static Vercel site for the Android beta download. No build step, dependencies, analytics, or secrets are required. The landing page requests autoplay for the user-provided BLauncher walkthrough without forcing mute; if a browser blocks autoplay with sound, visitors can start it with the player controls. A direct YouTube link is also provided.
+Static Vercel site for the Android beta download. No build step, dependencies, analytics, or secrets are required. The landing page uses YouTube's standard embed domain for the user-provided BLauncher walkthrough, requests autoplay without forcing mute, and provides a direct YouTube link if the iframe is unavailable. Browsers may still require visitors to press play to start with sound.
 
 ## Download and deployment
 
