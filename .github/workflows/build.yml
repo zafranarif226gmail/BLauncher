@@ -103,13 +103,15 @@ jobs:
           print(f"::warning title=Resolved Lifecycle Compose artifacts::{' | '.join(resolved)}")
           PY
 
-      - name: Test FPS Boost and CurseForge source routing
+      - name: Test FPS limits, mod preflight, and CurseForge routing
         if: inputs.variant == 'Debug' && matrix.arch == 'all'
         run: |
           set -o pipefail
           chmod +x gradlew
           ./gradlew :ZalithLauncher:testDebugUnitTest \
             --tests 'com.movtery.zalithlauncher.game.launch.FpsBoostPresetTest' \
+            --tests 'com.movtery.zalithlauncher.game.launch.GameFrameRateLimitTest' \
+            --tests 'com.movtery.zalithlauncher.game.version.mod.PcModCompatibilityCheckerTest' \
             --tests 'com.movtery.zalithlauncher.game.download.addon.platform.CurseForgeSourceOrderTest' \
             --stacktrace --no-daemon --max-workers=2 2>&1 | tee gradle-regression-tests.log
 
