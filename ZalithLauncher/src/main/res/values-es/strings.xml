@@ -71,9 +71,9 @@
     <string name="crash_exit_message">JVM se cerró con el codigo %d.</string>
     <string name="crash_singnal_message">JVM abortada por señal fatal %d.</string>
     <string name="crash_exit_note">Revisa el archivo de registro para conocer los detalles de la causa. Si no puedes resolver el problema por tu cuenta, envía el archivo a alguien que pueda analizarlo para ayudarte a diagnosticar y solucionar el error. No envíes capturas de pantalla de la pantalla actual, ya que no suelen proporcionar información suficiente para resolver el problema.</string>
-    <string name="crash_type">Tipo de cierre inesperado: %s</string>
-    <string name="crash_type_launcher">Cierre inesperado del launcher</string>
-    <string name="crash_type_game">Cierre inesperado del juego</string>
+    <string name="crash_type">Tipo de cierre anómalo: %s</string>
+    <string name="crash_type_launcher">Cierre anómalo del iniciador</string>
+    <string name="crash_type_game">Cierre anómalo del juego</string>
     <string name="crash_share_logs">Compartir registros</string>
     <string name="crash_restart">Reiniciar</string>
     <string name="crash_exit">Salir</string>
@@ -93,6 +93,12 @@
     <string name="generic_got_it">Entendido</string>
     <string name="generic_input_failed_to_number">El valor no es un número</string>
     <string name="splash_screen_agree">Instalar</string>
+    <string name="splash_arch_mismatch_title">¡Parece que has instalado la versión incorrecta!</string>
+    <string name="splash_arch_mismatch_package_arch">Arquitectura de compilación del launcher instalado: %s</string>
+    <string name="splash_arch_mismatch_device_arch">Arquitectura de tu dispositivo: %s</string>
+    <string name="splash_arch_mismatch_desc1">Los runtimes incluidos en el APK no coinciden con tu dispositivo y no se pueden usar para iniciar el juego.</string>
+    <string name="splash_arch_mismatch_desc2">Descarga el APK para dispositivos %s desde el canal oficial e instálalo sobre el existente.</string>
+    <string name="splash_arch_mismatch_footer">La información de arquitectura proviene de la configuración de compilación del APK y del sistema, y es solo de referencia.</string>
     <string name="notification_title">Verificar permiso de notificación</string>
     <string name="notification_request">Solicitar permiso</string>
     <string name="notification_data_jvm_service_message">Para asegurar una instalación fluida, el launcher necesita ejecutar el instalador en primer plano. Intentaremos iniciar un servicio en primer plano para mantener la estabilidad, pero esto requiere permisos de notificación. ¿Podrías activar los permisos de notificación? Esto ayudará a evitar que la instalación se interrumpa.</string>
@@ -665,7 +671,6 @@
     <string name="minecraft_download_verifying_and_repairing_files">Verificando archivos \n(%1$d/%2$d, %3$s/%4$s)</string>
     <string name="minecraft_download_failed">Ocurrió un error al descargar Minecraft</string>
     <string name="minecraft_download_failed_notfound">Algunos archivos de dependencia no se pudieron descargar. Si el problema persiste después de múltiples intentos, es posible que al juego le falten archivos de biblioteca requeridos. Se recomienda reinstalar el juego.</string>
-    <string name="settings_element_selected">Seleccionado: %s</string>
     <string name="settings_label_ignore_if_blank">Dejar vacío para ignorar</string>
     <string name="settings_tab_renderer">Renderizador</string>
     <string name="settings_tab_game">Juego</string>
@@ -673,7 +678,7 @@
     <string name="settings_tab_gamepad">Gamepad</string>
     <string name="settings_tab_launcher">Launcher</string>
     <string name="settings_tab_java_manage">Java</string>
-    <string name="settings_tab_control_manage">Lista de controles</string>
+    <string name="settings_tab_control_manage">Controles</string>
     <string name="settings_tab_info_about">Acerca de</string>
     <string name="settings_renderer_global_renderer_title">Renderizador global</string>
     <string name="settings_renderer_global_renderer_summary">El renderizador predeterminado global utiliza una capa de traducción de biblioteca dinámica para asegurar que el juego funcione sin problemas en dispositivos móviles</string>
@@ -681,7 +686,6 @@
     <string name="settings_renderer_from_plugins">Del plugin %s</string>
     <string name="settings_renderer_resolution_scale_title">Escala de resolución</string>
     <string name="settings_renderer_resolution_scale_summary">Los valores más bajos mejoran el rendimiento; los valores más altos mejoran la calidad gráfica. Ajusta según tus necesidades</string>
-
     <string name="settings_renderer_resolution_rule_title">Regla de resolución</string>
     <string name="settings_renderer_resolution_rule_summary">Elige cómo se calcula la resolución de la ventana del juego</string>
     <string name="settings_renderer_resolution_rule_percentage">Porcentaje</string>
@@ -999,11 +1003,13 @@
     <string name="crash_link_share_failed_link_not_found">No se encontró un enlace disponible. Por favor, inténtelo de nuevo más tarde.</string>
     <string name="error_bad_request">(%s) El servidor no pudo entender la petición</string>
     <string name="error_forbidden">(%s) No tienes permisos para acceder a este recurso</string>
-
     <string name="guide_main_welcome_title">¡Bienvenido a %s!</string>
     <string name="guide_main_welcome_text">Echemos un vistazo rápido a las funciones de la pantalla principal.</string>
     <string name="guide_main_account">Toca aquí para abrir la gestión de cuentas, donde puedes agregar o administrar tus cuentas de Minecraft</string>
     <string name="guide_main_version_list">Toca aquí para abrir la lista de versiones: todas las versiones del juego que instales se mostrarán aquí</string>
+    <string name="guide_main_version_icon_title">Icono de versión y acceso a ajustes</string>
+    <string name="guide_main_version_icon_text">Toca aquí para abrir los ajustes de la versión actual y configurar sus opciones específicas</string>
+    <string name="guide_main_version_launch">El botón de iniciar juego de la derecha inicia directamente la versión actual</string>
     <string name="guide_main_card_drag_title">¿No te gusta dónde está el menú de acciones?</string>
     <string name="guide_main_card_drag_text">Mantén pulsada la tarjeta para levantarla, arrástrala y suéltala para acoplarla en el otro lado</string>
     <string name="guide_main_card_tip_title">¿Se ve un poco vacío aquí?</string>
@@ -1035,7 +1041,6 @@
     <string name="control_editor_style_cabinet_conflict_overwrite">Sobrescribir el existente</string>
     <string name="control_editor_style_cabinet_conflict_independent">Guardar como copia independiente</string>
     <string name="control_editor_style_cabinet_delete">¿Seguro que deseas eliminar el estilo guardado %s?</string>
-
     <string name="guide_editor_style_cabinet_title">¡También puedes añadir tus estilos favoritos a la colección de estilos compartida!</string>
     <string name="guide_editor_style_cabinet_text">La colección de estilos es global: estés editando el diseño de controles que estés, siempre verás los estilos que hay dentro~</string>
     <string name="guide_editor_style_cabinet_note">Aquí puedes añadir los estilos guardados al diseño de controles actual para usarlos~</string>
@@ -1053,4 +1058,34 @@
     <string name="guide_joystick_events_lock_text4">Toca el botón para editar sus eventos de activación</string>
     <string name="guide_joystick_events_events_text1">Los eventos activables son los mismos que los de los botones normales, así que hay mucha libertad</string>
     <string name="guide_joystick_events_events_text2">Si solo quieres controlar el juego, edita las asignaciones de teclas reales en la sección “Tecla”</string>
+    <string name="generic_retry">Reintentar</string>
+    <string name="generic_move_up">Subir</string>
+    <string name="generic_move_down">Bajar</string>
+    <string name="generic_plugin">Complemento</string>
+    <string name="page_title_version_list">Lista de versiones</string>
+    <string name="page_title_account_list">Lista de cuentas</string>
+    <string name="page_title_select_files">Seleccionar ruta</string>
+    <string name="files_browse_folder">Examinar carpeta</string>
+    <string name="files_delete_file">¿Confirma que quiere eliminar %s?</string>
+    <string name="agreement_content_unavailable">Este documento no está disponible.</string>
+    <string name="duration_format">%s días, %s horas y %s minutos</string>
+    <string name="favorites_sort_title">Nombre del proyecto</string>
+    <string name="fm_new_name">Nombre</string>
+    <string name="fm_editor_read_only">Solo lectura</string>
+    <string name="fm_compress_format">Formato</string>
+    <string name="fm_progress_kind_compress">Comprimiendo…</string>
+    <string name="fm_progress_kind_import">Importando…</string>
+    <string name="fm_archive">Comprimir</string>
+    <string name="fm_sort_ascending">Ascendente</string>
+    <string name="fm_new_file">Archivo</string>
+    <string name="fm_editor_undo">Deshacer</string>
+    <string name="fm_progress_kind_extract">Extrayendo…</string>
+    <string name="screenshots_manage_export">Exportar</string>
+    <string name="game_vulkan_check_features">Funcionalidades:</string>
+    <string name="fm_extract">Extraer</string>
+    <string name="fm_trash_purge">Purgar</string>
+    <string name="fm_progress_kind_delete">Eliminando…</string>
+    <string name="servers_list">Servidores</string>
+    <string name="renderer_config_mg_fsr1_quality">Calidad</string>
+    <string name="game_vulkan_check_dep_optional">Opcional:</string>
 </resources>

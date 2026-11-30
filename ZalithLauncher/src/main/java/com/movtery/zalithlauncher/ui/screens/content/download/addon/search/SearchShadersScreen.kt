@@ -22,10 +22,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import com.movtery.zalithlauncher.game.download.addon.platform.Platform
 import com.movtery.zalithlauncher.game.download.addon.platform.PlatformClasses
+import com.movtery.zalithlauncher.game.download.addon.platform.PlatformSearchData
 import com.movtery.zalithlauncher.game.download.addon.platform.curseforge.models.CurseForgeShadersCategory
 import com.movtery.zalithlauncher.game.download.addon.platform.modrinth.models.ModrinthFeatures
 import com.movtery.zalithlauncher.game.download.addon.platform.modrinth.models.ModrinthShadersCategory
-import com.movtery.zalithlauncher.setting.AllSettings
+import com.movtery.zalithlauncher.setting.MiscSettings
 import com.movtery.zalithlauncher.ui.screens.NormalNavKey
 import com.movtery.zalithlauncher.ui.screens.TitledNavKey
 
@@ -35,10 +36,11 @@ fun SearchShadersScreen(
     downloadScreenKey: TitledNavKey?,
     downloadShadersScreenKey: TitledNavKey,
     downloadShadersScreenCurrentKey: TitledNavKey?,
-    swapToDownload: (Platform, projectId: String, iconUrl: String?) -> Unit = { _, _, _ -> }
+    swapToDownload: (Platform, projectId: String, iconUrl: String?) -> Unit = { _, _, _ -> },
+    onQuickDownload: ((PlatformSearchData) -> Unit)? = null,
 ) {
     val initialPlatform = remember {
-        AllSettings.searchShadersPlatform.getValue()
+        MiscSettings.searchShadersPlatform.getValue()
     }
     SearchAddonScreen(
         mainScreenKey = mainScreenKey,
@@ -49,7 +51,7 @@ fun SearchShadersScreen(
         platformClasses = PlatformClasses.SHADERS,
         initialPlatform = initialPlatform,
         onPlatformChange = {
-            AllSettings.searchShadersPlatform.save(it)
+            MiscSettings.searchShadersPlatform.save(it)
         },
         getCategories = { platform ->
             when (platform) {
@@ -68,6 +70,7 @@ fun SearchShadersScreen(
                 }
             }
         },
-        swapToDownload = swapToDownload
+        swapToDownload = swapToDownload,
+        onQuickDownload = onQuickDownload,
     )
 }

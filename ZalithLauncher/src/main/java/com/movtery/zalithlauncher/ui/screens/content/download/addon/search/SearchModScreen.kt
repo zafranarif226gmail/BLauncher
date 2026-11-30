@@ -25,13 +25,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import com.movtery.zalithlauncher.game.download.addon.platform.Platform
 import com.movtery.zalithlauncher.game.download.addon.platform.PlatformClasses
+import com.movtery.zalithlauncher.game.download.addon.platform.PlatformSearchData
 import com.movtery.zalithlauncher.game.download.addon.platform.curseforge.models.CurseForgeModCategory
 import com.movtery.zalithlauncher.game.download.addon.platform.curseforge.models.curseForgeModLoaderFilters
 import com.movtery.zalithlauncher.game.download.addon.platform.modrinth.models.ModrinthFeatures
 import com.movtery.zalithlauncher.game.download.addon.platform.modrinth.models.ModrinthModCategory
 import com.movtery.zalithlauncher.game.download.addon.platform.modrinth.models.modrinthModLoaderFilters
 import com.movtery.zalithlauncher.game.version.mod.InstalledMod
-import com.movtery.zalithlauncher.setting.AllSettings
+import com.movtery.zalithlauncher.setting.MiscSettings
 import com.movtery.zalithlauncher.ui.components.ModrinthIntroVideoDialog
 import com.movtery.zalithlauncher.ui.screens.NormalNavKey
 import com.movtery.zalithlauncher.ui.screens.TitledNavKey
@@ -44,10 +45,11 @@ fun SearchModScreen(
     downloadModScreenCurrentKey: TitledNavKey?,
     onPlatformChange: (Platform) -> Unit = {},
     installedInfo: ((Platform, projectId: String) -> InstalledMod?)? = null,
-    swapToDownload: (Platform, projectId: String, iconUrl: String?) -> Unit = { _, _, _ -> }
+    swapToDownload: (Platform, projectId: String, iconUrl: String?) -> Unit = { _, _, _ -> },
+    onQuickDownload: ((PlatformSearchData) -> Unit)? = null,
 ) {
     val initialPlatform = remember {
-        AllSettings.searchModPlatform.getValue()
+        MiscSettings.searchModPlatform.getValue()
     }
     var showModrinthVideo by remember { mutableStateOf(false) }
 
@@ -60,9 +62,9 @@ fun SearchModScreen(
         platformClasses = PlatformClasses.MOD,
         initialPlatform = initialPlatform,
         onPlatformChange = { platform ->
-            AllSettings.searchModPlatform.save(platform)
+            MiscSettings.searchModPlatform.save(platform)
             onPlatformChange(platform)
-            if (platform == Platform.MODRINTH && AllSettings.showModrinthIntroVideo.getValue()) {
+            if (platform == Platform.MODRINTH && MiscSettings.showModrinthIntroVideo.getValue()) {
                 showModrinthVideo = true
             }
         },
@@ -91,14 +93,15 @@ fun SearchModScreen(
             }
         },
         swapToDownload = swapToDownload,
-        installedInfo = installedInfo
+        installedInfo = installedInfo,
+        onQuickDownload = onQuickDownload,
     )
 
     if (showModrinthVideo) {
         ModrinthIntroVideoDialog(
             onDismiss = { showModrinthVideo = false },
             onDisableFuturePlayback = {
-                AllSettings.showModrinthIntroVideo.save(false)
+                MiscSettings.showModrinthIntroVideo.save(false)
                 showModrinthVideo = false
             }
         )

@@ -118,6 +118,12 @@
     <string name="splash_screen_unpack_desc">런처가 Minecraft를 정상적으로 실행하기 위해 필요한 파일들을 설치해야 합니다. 이 파일들은 앱에 포함되어 있으며, 먼저 압축을 해제해야 합니다. 아래 버튼을 눌러 압축 해제 및 업데이트를 시작하세요.</string>
     <string name="splash_screen_installing">런처가 파일을 추출하고 있습니다. 추출이 완료되면 자동으로 메인 화면으로 이동합니다. 잠시만 기다려 주세요.</string>
     <string name="splash_screen_agree">동의 및 설치</string>
+    <string name="splash_arch_mismatch_title">잘못된 버전을 설치한 것 같습니다!</string>
+    <string name="splash_arch_mismatch_package_arch">설치된 런처의 빌드 아키텍처: %s</string>
+    <string name="splash_arch_mismatch_device_arch">기기의 아키텍처: %s</string>
+    <string name="splash_arch_mismatch_desc1">APK에 포함된 런타임이 기기와 일치하지 않아 게임을 실행할 수 없습니다.</string>
+    <string name="splash_arch_mismatch_desc2">공식 채널에서 %s 기기용 APK를 다운로드하여 기존 앱 위에 설치해 주세요.</string>
+    <string name="splash_arch_mismatch_footer">아키텍처 정보는 APK 빌드 구성과 시스템 결과를 기반으로 하며 참고용입니다.</string>
     <string name="notification_title">알림 권한 확인</string>
     <string name="notification_request">권한 요청</string>
     <string name="notification_data_jvm_service_message">원활한 설치를 위해 런처를 백그라운드에서 실행해야 합니다. 설치 안정성을 유지하기 위해 백그라운드 서비스를 시작하려 하며, 이 과정에서 알림 권한이 필요합니다. 설치가 중단되지 않도록 알림 권한을 허용해 주시겠어요? 이것은 안정적인 설치를 위해 꼭 필요한 과정입니다!</string>
@@ -787,7 +793,6 @@
     <string name="minecraft_download_failed">Minecraft를 다운로드하는 중에 오류가 발생했습니다</string>
     <string name="minecraft_download_failed_notfound">몇몇 필수 파일을 다운로드할 수 없습니다. 문제가 계속되는 경우, 게임에 필요한 라이브러리가 누락되었을 수 있습니다. 게임을 재설치해 보세요.</string>
     <string name="settings_title_blur">블러 효과</string>
-    <string name="settings_element_selected">현재 선택: %s</string>
     <string name="settings_label_ignore_if_blank">빈칸으로 두면 설정은 무시됩니다</string>
     <string name="settings_tab_renderer">렌더러</string>
     <string name="settings_tab_game">게임</string>
@@ -803,7 +808,6 @@
     <string name="settings_renderer_from_plugins">플러그인 \'%s\'에서</string>
     <string name="settings_renderer_resolution_scale_title">해상도</string>
     <string name="settings_renderer_resolution_scale_summary">낮을수록 성능이, 높을수록 그래픽 품질이 향상됩니다. 필요에 따라 조정해 주세요</string>
-
     <string name="settings_renderer_resolution_rule_title">해상도 규칙</string>
     <string name="settings_renderer_resolution_rule_summary">게임 창 해상도의 계산 방식을 선택하세요</string>
     <string name="settings_renderer_resolution_rule_percentage">백분율</string>
@@ -981,11 +985,13 @@
     <string name="about_acknowledgements_pojav_text">%s은(는) PojavLauncher의 실행 백엔드를 사용합니다</string>
     <string name="about_acknowledgements_modrinth_text">%s은(는) Modrinth의 플레이어 모델 애니메이션 프리셋을 이식합니다</string>
     <string name="vibrate_kind_one_shot">상수</string>
-
     <string name="guide_main_welcome_title">%s에 오신 것을 환영합니다!</string>
     <string name="guide_main_welcome_text">메인 화면의 기능을 간단히 살펴볼게요.</string>
     <string name="guide_main_account">여기를 눌러 계정 관리 화면을 여세요. Minecraft 계정을 추가하거나 관리할 수 있습니다</string>
     <string name="guide_main_version_list">여기를 눌러 버전 목록을 열어 보세요. 설치한 모든 게임 버전이 여기에 표시됩니다</string>
+    <string name="guide_main_version_icon_title">버전 아이콘 및 설정 진입점</string>
+    <string name="guide_main_version_icon_text">여기를 눌러 현재 버전의 설정을 열고 해당 버전 전용 옵션을 조정하세요</string>
+    <string name="guide_main_version_launch">오른쪽 게임 실행 버튼으로 현재 버전을 바로 실행할 수 있습니다</string>
     <string name="guide_main_card_drag_title">작업 메뉴 위치가 마음에 들지 않으신가요?</string>
     <string name="guide_main_card_drag_text">카드를 길게 눌러 들어올린 뒤, 드래그해서 반대쪽에 놓을 수 있어요</string>
     <string name="guide_main_card_tip_title">여기가 좀 텅 빈 것 같나요?</string>
@@ -1017,7 +1023,6 @@
     <string name="control_editor_style_cabinet_conflict_overwrite">기존 항목 덮어쓰기</string>
     <string name="control_editor_style_cabinet_conflict_independent">별도 사본으로 컬렉션</string>
     <string name="control_editor_style_cabinet_delete">컬렉션된 스타일 %s을(를) 삭제하시겠습니까?</string>
-
     <string name="guide_editor_style_cabinet_title">마음에 드는 스타일을 공용 컬렉션에 추가할 수도 있어요!</string>
     <string name="guide_editor_style_cabinet_text">스타일 컬렉션은 전역으로 적용되어, 어떤 컨트롤 레이아웃을 편집할 때도 이 안의 스타일을 볼 수 있어요~</string>
     <string name="guide_editor_style_cabinet_note">여기서 컬렉션된 스타일을 현재 컨트롤 레이아웃에 추가해 사용할 수 있어요~</string>
@@ -1035,4 +1040,5 @@
     <string name="guide_joystick_events_lock_text4">버튼을 탭하여 트리거 이벤트를 편집하세요</string>
     <string name="guide_joystick_events_events_text1">트리거할 수 있는 이벤트는 일반 버튼과 동일하며 자유도가 매우 높습니다</string>
     <string name="guide_joystick_events_events_text2">게임 조작만 하려는 경우라면 “키” 섹션에서 실제 키 바인딩만 편집하면 됩니다</string>
+    <string name="generic_retry">재시도</string>
 </resources>

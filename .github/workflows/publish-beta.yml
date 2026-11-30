@@ -4,13 +4,13 @@ on:
   workflow_call:
     inputs:
       build_run_id:
-        description: Successful Build CI run containing the verified all-architecture Beta 3 Debug APK
+        description: Successful Build CI run containing the verified all-architecture Beta 1 Debug APK
         required: true
         type: string
   workflow_dispatch:
     inputs:
       build_run_id:
-        description: Successful Build CI run containing the verified all-architecture Beta 3 Debug APK
+        description: Successful Build CI run containing the verified all-architecture Beta 1 Debug APK
         required: true
         type: string
 
@@ -89,13 +89,13 @@ jobs:
           BUILD_RUN_ID: ${{ inputs.build_run_id }}
         run: |
           set -euo pipefail
-          TAG="v2.8.2-beta3"
+          TAG="v2.9-beta1"
           RELEASE_NOTES=$(cat <<EOF
-          BLauncher 2.8.2 Beta 3 refreshed build.
+          BLauncher 2.9 Beta 1 port of ZalithLauncher 2.9 with BLauncher-specific features retained.
 
-          - Includes a configurable native game frame-rate cap (1–900 FPS, or 1–1209 on Android 12+) and launch-time static preflight warnings for Valkyrien Skies, Clockwork, and Trackwork.
+          - Updates the launcher core to upstream ZalithLauncher 2.9 while retaining BLauncher branding, the configurable native game frame-rate cap, and launch-time PC-mod compatibility preflight.
           - The preflight checks known Minecraft/loader/dependency and bundled-native mismatches; it does not certify Android renderer or in-game compatibility.
-          - Build CI run ${BUILD_RUN_ID} passed all five architecture builds, the FPS-limit and PC-mod preflight regression tests, and the all-ABI Navigation3/Lifecycle DEX check.
+          - Build CI run ${BUILD_RUN_ID} passed all five architecture builds, regression tests, and the all-ABI Navigation3/Lifecycle DEX check.
           - On-device FPS and renderer validation are still pending. This is a debug beta, not a Play Store release.
 
           Downloads include the direct all-ABI installer BlauncherBeta.apk and BlauncherBeta.zip, which contains the APK and its SHA-256 checksum. Separate SHA-256 files are included.
@@ -111,7 +111,7 @@ jobs:
               "$SHA256_PATH" \
               "$ZIP_PATH" \
               "$ZIP_SHA256_PATH" \
-              --title "BLauncher Beta 3 (2.8.2)" \
+              --title "BLauncher Beta 1 (2.9)" \
               --notes "$RELEASE_NOTES" \
               --prerelease \
               --target "$BUILD_SHA"
