@@ -5,6 +5,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <errno.h>
 #include <stdlib.h>
 #include <sys/types.h>
 #include <unistd.h>
@@ -263,8 +264,67 @@ EXTERNAL_API void pojavSetWindowHint(int hint, int value) {
     }
 }
 
+#define ZALITH_FPS_LIMIT_ENV "ZALITH_FPS_LIMIT"
+#define ZALITH_FPS_LIMIT_MAX 1209
+
+static int cachedFrameRateLimit = -1;
+static char cachedFrameRateLimitText[32];
+static bool hasCachedFrameRateLimit = false;
+static int64_t nextFrameDeadlineNs = 0;
+
+static int64_t timespecToNanoseconds(const struct timespec *time) {
+    return ((int64_t) time->tv_sec * 1000000000LL) + (int64_t) time->tv_nsec;
+}
+
+/**
+ * Apply a frame cap at the common GLFW swap boundary. Unlike a display refresh-rate request,
+ * this also limits rendering on devices whose panel refresh rate cannot be changed. A zero or
+ * missing value leaves the game's existing frame pacing untouched.
+ */
+static void limitGameFrameRate(void) {
+    const char *configuredText = getenv(ZALITH_FPS_LIMIT_ENV);
+    if (configuredText == NULL) configuredText = "";
+
+    if (!hasCachedFrameRateLimit || strcmp(configuredText, cachedFrameRateLimitText) != 0) {
+        snprintf(cachedFrameRateLimitText, sizeof(cachedFrameRateLimitText), "%s", configuredText);
+        hasCachedFrameRateLimit = true;
+        nextFrameDeadlineNs = 0;
+
+        char *end = NULL;
+        long parsedLimit = strtol(configuredText, &end, 10);
+        if (end == configuredText || *end != '\0' || parsedLimit <= 0) {
+            cachedFrameRateLimit = 0;
+        } else if (parsedLimit > ZALITH_FPS_LIMIT_MAX) {
+            cachedFrameRateLimit = ZALITH_FPS_LIMIT_MAX;
+        } else {
+            cachedFrameRateLimit = (int) parsedLimit;
+        }
+    }
+
+    if (cachedFrameRateLimit <= 0) return;
+
+    const int64_t intervalNs = 1000000000LL / cachedFrameRateLimit;
+    struct timespec now;
+    if (clock_gettime(CLOCK_MONOTONIC, &now) != 0) return;
+
+    const int64_t nowNs = timespecToNanoseconds(&now);
+    if (nextFrameDeadlineNs == 0 || nowNs >= nextFrameDeadlineNs) {
+        nextFrameDeadlineNs = nowNs + intervalNs;
+        return;
+    }
+
+    const int64_t deadlineNs = nextFrameDeadlineNs;
+    struct timespec deadline = {
+        .tv_sec = (time_t) (deadlineNs / 1000000000LL),
+        .tv_nsec = (long) (deadlineNs % 1000000000LL)
+    };
+    while (clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &deadline, NULL) == EINTR) {}
+    nextFrameDeadlineNs = deadlineNs + intervalNs;
+}
+
 EXTERNAL_API void pojavSwapBuffers() {
     calculateFPS();
+    limitGameFrameRate();
 
     if (pojav_environ->config_renderer == RENDERER_VK_ZINK
      || pojav_environ->config_renderer == RENDERER_GL4ES)

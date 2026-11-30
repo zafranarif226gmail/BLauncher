@@ -110,6 +110,16 @@ object AllSettings : SettingsRegistry() {
     val requestMaxRefreshRate = boolSetting("requestMaxRefreshRate", true)
 
     /**
+     * 是否启用启动器级游戏帧率上限（在 OpenGL/GLFW 帧交换时限速）
+     */
+    val gameFrameRateLimitEnabled = boolSetting("gameFrameRateLimitEnabled", false)
+
+    /**
+     * 启动器级游戏帧率上限，设备可用上限由 Android API 版本决定
+     */
+    val gameFrameRateLimit = intSetting("gameFrameRateLimit", 60, 1..1209)
+
+    /**
      * 使用系统的 Vulkan 驱动
      */
     val zinkPreferSystemDriver = boolSetting("zinkPreferSystemDriver", false)

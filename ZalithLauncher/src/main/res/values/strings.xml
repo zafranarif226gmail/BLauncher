@@ -864,6 +864,7 @@
     <string name="renderer_version_storage_permissions_sdk30">The current renderer %s can be configured via a config file. Please enable the "Manage All Files" permission for the launcher first, otherwise it will not be able to read and load the renderer\'s configuration!</string>
     <!-- Warning dialog on game launch; %s is the list of plugins not supporting this game version -->
     <string name="plugin_unsupported_warning">The plugin %s is not supported for this game version. Continuing to use it may cause the game to crash! Are you sure you want to ignore the risk and proceed?</string>
+    <string name="game_pc_mod_compatibility_warning_title">PC Mod Compatibility Check</string>
     <!-- Title of the dialog offering plugin download links -->
     <string name="plugin_download_title">Download Plugin</string>
     <!-- Message of the plugin download dialog, explaining the plugin is installed like an app -->
@@ -1872,6 +1873,14 @@
     <string name="settings_renderer_max_refresh_rate_title">Request Max Refresh Rate</string>
     <!-- Summary of the request max refresh rate switch in the Renderer settings tab -->
     <string name="settings_renderer_max_refresh_rate_summary">Request the display to switch to the highest refresh rate supported at the current resolution, lifting the frame rate cap on some devices</string>
+    <!-- Switch title in the Renderer settings tab for the launcher-level game frame cap -->
+    <string name="settings_renderer_game_fps_limit_enabled_title">Enable Launcher FPS Cap</string>
+    <!-- Summary of the launcher-level game frame cap switch -->
+    <string name="settings_renderer_game_fps_limit_enabled_summary">Adds frame pacing at GLFW/OpenGL frame swaps. Minecraft, VSync, the display, or the GPU may still enforce a lower rate. Applies on the next game launch; direct Vulkan clients are not covered.</string>
+    <!-- Slider title for the launcher-level game frame cap -->
+    <string name="settings_renderer_game_fps_limit_title">Maximum Game FPS</string>
+    <!-- Summary of the launcher-level game frame cap slider -->
+    <string name="settings_renderer_game_fps_limit_summary">Choose an upper limit from 1–900 FPS (1–1209 on Android 12 and newer). Higher values do not guarantee the device can render that fast.</string>
     <!-- Switch title in the Renderer settings tab to log converted shader code to a file -->
     <string name="settings_renderer_shader_dump_title">Shader Logging</string>
     <!-- Summary of the shader logging switch in the Renderer settings tab -->

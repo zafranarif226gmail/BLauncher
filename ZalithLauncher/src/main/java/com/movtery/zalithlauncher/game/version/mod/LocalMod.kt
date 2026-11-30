@@ -34,6 +34,14 @@ private const val TAG = "LocalMod"
 /** 已禁用的模组的文件后缀 */
 const val DISABLED_MOD_SUFFIX = ".disabled"
 
+/** A dependency declaration preserved from a mod's Fabric/Quilt/Forge metadata. */
+data class ModDependency(
+    val modId: String,
+    val required: Boolean = true,
+    val versionRange: String? = null,
+    val side: String? = null
+)
+
 /** 本地模组信息 */
 class LocalMod(
     /** 本地模组对应的文件 */
@@ -72,6 +80,9 @@ class LocalMod(
      * 是否从远端获取模组信息
      */
     val checkRemote: Boolean = true,
+
+    /** 可从模组清单中读取到的依赖，供启动前兼容性检查使用 */
+    val dependencies: List<ModDependency> = emptyList(),
 ) {
     var file by mutableStateOf(modFile)
         private set

@@ -21,6 +21,7 @@ package com.movtery.zalithlauncher.game.version.mod.reader
 import com.moandjiezana.toml.Toml
 import com.movtery.zalithlauncher.game.addons.modloader.ModLoader
 import com.movtery.zalithlauncher.game.version.mod.LocalMod
+import com.movtery.zalithlauncher.game.version.mod.ModDependency
 import com.movtery.zalithlauncher.game.version.mod.ModMetadataReader
 import com.movtery.zalithlauncher.game.version.mod.meta.ForgeNewModMetadata
 import com.movtery.zalithlauncher.utils.GSON
@@ -116,9 +117,21 @@ object ForgeNewModMetadataReader : ModMetadataReader {
                 description = mod.description,
                 version = resolvedVersion,
                 authors = mod.authors ?: emptyList(),
-                icon = icon
+                icon = icon,
+                dependencies = parseDependencies(metadata.dependencies)
             )
         }
+    }
+
+    private fun parseDependencies(
+        dependencies: Map<String, List<ForgeNewModMetadata.Dependency>>?
+    ): List<ModDependency> = dependencies.orEmpty().values.flatten().map { dependency ->
+        ModDependency(
+            modId = dependency.modId,
+            required = dependency.mandatory != false,
+            versionRange = dependency.versionRange,
+            side = dependency.side
+        )
     }
 
     private fun readVersion(zip: JDKZipFile, modFile: File): String? {
@@ -202,7 +215,8 @@ object ForgeNewModMetadataReader : ModMetadataReader {
                 description = mod.description,
                 version = resolvedVersion,
                 authors = mod.authors ?: emptyList(),
-                icon = icon
+                icon = icon,
+                dependencies = parseDependencies(metadata.dependencies)
             )
         }
     }

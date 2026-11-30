@@ -188,6 +188,12 @@ class GameLauncher(
 
         envMap["DRIVER_PATH"] = DriverPluginManager.getDriver(version.getDriver()).path
 
+        envMap[GameFrameRateLimit.ENVIRONMENT_VARIABLE] = GameFrameRateLimit.resolveForLaunch(
+            enabled = AllSettings.gameFrameRateLimitEnabled.getValue(),
+            requestedFps = AllSettings.gameFrameRateLimit.getValue(),
+            apiLevel = Build.VERSION.SDK_INT
+        ).toString()
+
         checkAndUsedJSPH(envMap, runtime)
         version.getVersionInfo()?.loaderInfos?.forEach { info ->
             info.getLoaderEnvKey()?.let { loaderKey ->

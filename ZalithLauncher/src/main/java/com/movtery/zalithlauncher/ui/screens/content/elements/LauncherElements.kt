@@ -80,7 +80,10 @@ import com.movtery.zalithlauncher.game.renderer.RendererInterface
 import com.movtery.zalithlauncher.game.renderer.Renderers
 import com.movtery.zalithlauncher.game.renderer.isSfpewConfiguredFor
 import com.movtery.zalithlauncher.game.version.installed.Version
+import com.movtery.zalithlauncher.game.version.installed.VersionFolders
 import com.movtery.zalithlauncher.game.version.installed.hasVulkanBackend
+import com.movtery.zalithlauncher.game.version.mod.AllModReader
+import com.movtery.zalithlauncher.game.version.mod.PcModCompatibilityChecker
 import com.movtery.zalithlauncher.game.version.installed.utils.isBiggerVer
 import com.movtery.zalithlauncher.game.version.installed.utils.isLowerVer
 import com.movtery.zalithlauncher.setting.AllSettings
@@ -98,6 +101,7 @@ import com.movtery.zalithlauncher.ui.screens.content.FirstLoginMenu
 import com.movtery.zalithlauncher.ui.theme.cardColor
 import com.movtery.zalithlauncher.ui.theme.onCardColor
 import com.movtery.zalithlauncher.utils.canHandlePermission
+import com.movtery.zalithlauncher.utils.device.Architecture
 import com.movtery.zalithlauncher.utils.checkStoragePermissions
 import com.movtery.zalithlauncher.utils.file.InvalidFilenameException
 import com.movtery.zalithlauncher.utils.file.checkFilenameValidity
@@ -155,10 +159,18 @@ sealed interface LaunchGameOperation {
         val quickPlay: QuickPlay?
     ): LaunchGameOperation
 
+    /** 已检测到未验证 Android 兼容性的 PC 模组；允许用户查看静态预检结果后选择继续 */
+    data class PcModCompatibilityWarning(
+        val report: String,
+        val version: Version,
+        val quickPlay: QuickPlay?
+    ) : LaunchGameOperation
+
     /** 尝试启动：启动前检查一些东西 */
     data class TryLaunch(
         val version: Version?,
-        val quickPlay: QuickPlay? = null
+        val quickPlay: QuickPlay? = null,
+        val skipPcModCompatibilityCheck: Boolean = false
     ) : LaunchGameOperation
 
     /** 账号凭据已被服务端拒绝，需要重新登录 */
@@ -280,6 +292,25 @@ fun LaunchGameOperation(
                 }
             )
         }
+        is LaunchGameOperation.PcModCompatibilityWarning -> {
+            SimpleAlertDialog(
+                title = stringResource(R.string.game_pc_mod_compatibility_warning_title),
+                text = operation.report,
+                confirmText = stringResource(R.string.generic_anyway),
+                onConfirm = {
+                    launchGameViewModel.updateOperation(
+                        LaunchGameOperation.TryLaunch(
+                            version = operation.version,
+                            quickPlay = operation.quickPlay,
+                            skipPcModCompatibilityCheck = true
+                        )
+                    )
+                },
+                onDismiss = {
+                    launchGameViewModel.updateOperation(LaunchGameOperation.None)
+                }
+            )
+        }
         is LaunchGameOperation.TryLaunch -> {
             LaunchedEffect(Unit) {
                 val version = operation.version ?: run {
@@ -304,7 +335,30 @@ fun LaunchGameOperation(
                 Renderers.setCurrentRenderer(version.getRenderer())
                 val currentRenderer = Renderers.getCurrentRenderer()
 
-                val mcVer = version.getVersionInfo()!!.minecraftVersion
+                val versionInfo = version.getVersionInfo()!!
+                val mcVer = versionInfo.minecraftVersion
+
+                if (!operation.skipPcModCompatibilityCheck) {
+                    val modList = AllModReader(VersionFolders.MOD.getDir(version.getGameDir())).readAllLocals()
+                    val compatibilityReport = PcModCompatibilityChecker.createWarningReport(
+                        mods = modList,
+                        minecraftVersion = mcVer,
+                        loader = versionInfo.primaryLoader?.loader,
+                        loaderVersion = versionInfo.primaryLoader?.version,
+                        deviceArchitecture = Architecture.archAsString(Architecture.getDeviceArchitecture()),
+                        rendererName = currentRenderer.getRendererName()
+                    )
+                    if (compatibilityReport != null) {
+                        launchGameViewModel.updateOperation(
+                            LaunchGameOperation.PcModCompatibilityWarning(
+                                report = compatibilityReport,
+                                version = version,
+                                quickPlay = quickPlay
+                            )
+                        )
+                        return@LaunchedEffect
+                    }
+                }
 
                 // 设备完全支持 Vulkan 时跳过渲染器的版本支持检查
                 if (!version.hasVulkanBackend() || !ensureVulkanSupported(version)) {

@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.settings
 
+import android.os.Build
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -47,6 +48,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.movtery.zalithlauncher.R
+import com.movtery.zalithlauncher.game.launch.GameFrameRateLimit
 import com.movtery.zalithlauncher.game.plugin.Plugin
 import com.movtery.zalithlauncher.game.plugin.driver.Driver
 import com.movtery.zalithlauncher.game.plugin.driver.DriverPluginManager
@@ -343,6 +345,26 @@ fun RendererSettingsScreen(
                         unit = AllSettings.requestMaxRefreshRate,
                         title = stringResource(R.string.settings_renderer_max_refresh_rate_title),
                         summary = stringResource(R.string.settings_renderer_max_refresh_rate_summary)
+                    )
+
+                    SwitchSettingsCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        position = CardPosition.Middle,
+                        unit = AllSettings.gameFrameRateLimitEnabled,
+                        title = stringResource(R.string.settings_renderer_game_fps_limit_enabled_title),
+                        summary = stringResource(R.string.settings_renderer_game_fps_limit_enabled_summary)
+                    )
+
+                    IntSliderSettingsCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        position = CardPosition.Middle,
+                        unit = AllSettings.gameFrameRateLimit,
+                        title = stringResource(R.string.settings_renderer_game_fps_limit_title),
+                        summary = stringResource(R.string.settings_renderer_game_fps_limit_summary),
+                        valueRange = GameFrameRateLimit.MIN_FPS.toFloat()..GameFrameRateLimit.maximumForApiLevel(Build.VERSION.SDK_INT).toFloat(),
+                        suffix = " FPS",
+                        enabled = AllSettings.gameFrameRateLimitEnabled.state,
+                        fineTuningControl = true
                     )
 
                     if (checkVulkanSupport(LocalContext.current.packageManager)) {
