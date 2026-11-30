@@ -4,13 +4,13 @@ on:
   workflow_call:
     inputs:
       build_run_id:
-        description: Successful Build CI run containing the verified all-architecture Beta 1 Debug APK
+        description: Successful Build CI run containing the verified all-architecture and arm64 Beta 1 Debug APKs
         required: true
         type: string
   workflow_dispatch:
     inputs:
       build_run_id:
-        description: Successful Build CI run containing the verified all-architecture Beta 1 Debug APK
+        description: Successful Build CI run containing the verified all-architecture and arm64 Beta 1 Debug APKs
         required: true
         type: string
 
@@ -45,8 +45,11 @@ jobs:
           fi
           build_sha=$(jq -r '.head_sha' <<<"$run_json")
           artifacts=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${BUILD_RUN_ID}/artifacts?per_page=100")
-          if ! jq -e '[.artifacts[] | select(.name == "debug apk (all)" and .expired == false)] | length == 1' <<<"$artifacts" >/dev/null; then
-            echo "The run does not have exactly one unexpired all-architecture Debug APK artifact" >&2
+          if ! jq -e '
+            ([.artifacts[] | select(.name == "debug apk (all)" and .expired == false)] | length == 1)
+            and ([.artifacts[] | select(.name == "debug apk (arm64)" and .expired == false)] | length == 1)
+          ' <<<"$artifacts" >/dev/null; then
+            echo "The run must have exactly one unexpired all-architecture and arm64 Debug APK artifact" >&2
             exit 1
           fi
           echo "BUILD_SHA=$build_sha" >> "$GITHUB_ENV"
@@ -60,28 +63,60 @@ jobs:
           run-id: ${{ inputs.build_run_id }}
           github-token: ${{ github.token }}
 
-      - name: Verify APK, create checksums, and package ZIP
+      - name: Download verified arm64 APK
+        uses: actions/download-artifact@v8
+        with:
+          name: debug apk (arm64)
+          path: ./artifact-arm64
+          run-id: ${{ inputs.build_run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Set up Android SDK tools
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'build-tools;35.0.0'
+
+      - name: Verify APKs, create checksums, and package ZIP
         run: |
           set -euo pipefail
           mapfile -t APK_FILES < <(find artifact -type f -name "BlauncherBeta.apk" -print)
+          mapfile -t ARM64_APK_FILES < <(find artifact-arm64 -type f -name "*.apk" -print)
           if [ "${#APK_FILES[@]}" -ne 1 ]; then
             echo "Expected exactly one BlauncherBeta.apk; found ${#APK_FILES[@]}" >&2
             exit 1
           fi
+          if [ "${#ARM64_APK_FILES[@]}" -ne 1 ]; then
+            echo "Expected exactly one arm64 APK; found ${#ARM64_APK_FILES[@]}" >&2
+            exit 1
+          fi
           APK=${APK_FILES[0]}
-          test -s "$APK"
-          unzip -t "$APK" >/dev/null
-          python3 .github/scripts/verify_apk_lifecycle_class.py "$APK"
+          ARM64_APK=${ARM64_APK_FILES[0]}
+          BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          APKSIGNER="$BUILD_TOOLS/apksigner"
+          AAPT="$BUILD_TOOLS/aapt"
+          test -x "$APKSIGNER"
+          test -x "$AAPT"
+          for candidate in "$APK" "$ARM64_APK"; do
+            test -s "$candidate"
+            unzip -t "$candidate" >/dev/null
+            "$APKSIGNER" verify --verbose --print-certs "$candidate"
+            "$AAPT" dump badging "$candidate" | sed -n '1p'
+            python3 .github/scripts/verify_apk_lifecycle_class.py "$candidate"
+          done
           cp "$APK" "$RUNNER_TEMP/BlauncherBeta.apk"
+          cp "$ARM64_APK" "$RUNNER_TEMP/BlauncherBeta-arm64.apk"
           sha256sum "$RUNNER_TEMP/BlauncherBeta.apk" | awk '{ print $1 "  BlauncherBeta.apk" }' > "$RUNNER_TEMP/BlauncherBeta.apk.sha256"
+          sha256sum "$RUNNER_TEMP/BlauncherBeta-arm64.apk" | awk '{ print $1 "  BlauncherBeta-arm64.apk" }' > "$RUNNER_TEMP/BlauncherBeta-arm64.apk.sha256"
           (cd "$RUNNER_TEMP" && zip -0 -q BlauncherBeta.zip BlauncherBeta.apk BlauncherBeta.apk.sha256)
           unzip -t "$RUNNER_TEMP/BlauncherBeta.zip" >/dev/null
           sha256sum "$RUNNER_TEMP/BlauncherBeta.zip" | awk '{ print $1 "  BlauncherBeta.zip" }' > "$RUNNER_TEMP/BlauncherBeta.zip.sha256"
           echo "APK_PATH=$RUNNER_TEMP/BlauncherBeta.apk" >> "$GITHUB_ENV"
           echo "SHA256_PATH=$RUNNER_TEMP/BlauncherBeta.apk.sha256" >> "$GITHUB_ENV"
+          echo "ARM64_APK_PATH=$RUNNER_TEMP/BlauncherBeta-arm64.apk" >> "$GITHUB_ENV"
+          echo "ARM64_SHA256_PATH=$RUNNER_TEMP/BlauncherBeta-arm64.apk.sha256" >> "$GITHUB_ENV"
           echo "ZIP_PATH=$RUNNER_TEMP/BlauncherBeta.zip" >> "$GITHUB_ENV"
           echo "ZIP_SHA256_PATH=$RUNNER_TEMP/BlauncherBeta.zip.sha256" >> "$GITHUB_ENV"
-          cat "$RUNNER_TEMP/BlauncherBeta.apk.sha256" "$RUNNER_TEMP/BlauncherBeta.zip.sha256"
+          cat "$RUNNER_TEMP/BlauncherBeta.apk.sha256" "$RUNNER_TEMP/BlauncherBeta-arm64.apk.sha256" "$RUNNER_TEMP/BlauncherBeta.zip.sha256"
 
       - name: Publish direct APK and ZIP downloads
         env:
@@ -96,19 +131,21 @@ jobs:
           - Updates the launcher core to upstream ZalithLauncher 2.9 while retaining BLauncher branding, the configurable native game frame-rate cap, and launch-time PC-mod compatibility preflight.
           - The preflight checks known Minecraft/loader/dependency and bundled-native mismatches; it does not certify Android renderer or in-game compatibility.
           - Build CI run ${BUILD_RUN_ID} passed all five architecture builds, regression tests, and the all-ABI Navigation3/Lifecycle DEX check.
-          - On-device FPS and renderer validation are still pending. This is a debug beta, not a Play Store release.
+          - The all-ABI and arm64 APKs are verified with Android's package metadata and signature tools. On-device FPS and renderer validation are still pending. This is a debug beta, not a Play Store release.
 
-          Downloads include the direct all-ABI installer BlauncherBeta.apk and BlauncherBeta.zip, which contains the APK and its SHA-256 checksum. Separate SHA-256 files are included.
+          Downloads include BlauncherBeta.apk (all ABIs), BlauncherBeta-arm64.apk (64-bit ARM devices), and BlauncherBeta.zip (all-ABI APK plus its SHA-256 checksum). Separate SHA-256 files are included.
           EOF
           )
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$APK_PATH" "$SHA256_PATH" "$ZIP_PATH" "$ZIP_SHA256_PATH" --clobber
+            gh release upload "$TAG" "$APK_PATH" "$SHA256_PATH" "$ARM64_APK_PATH" "$ARM64_SHA256_PATH" "$ZIP_PATH" "$ZIP_SHA256_PATH" --clobber
             gh release edit "$TAG" --notes "$RELEASE_NOTES"
-            echo "Refreshed the APK, APK ZIP, and checksums on release $TAG." >> "$GITHUB_STEP_SUMMARY"
+            echo "Refreshed the all-ABI and arm64 APKs, APK ZIP, and checksums on release $TAG." >> "$GITHUB_STEP_SUMMARY"
           else
             gh release create "$TAG" \
               "$APK_PATH" \
               "$SHA256_PATH" \
+              "$ARM64_APK_PATH" \
+              "$ARM64_SHA256_PATH" \
               "$ZIP_PATH" \
               "$ZIP_SHA256_PATH" \
               --title "BLauncher Beta 1 (2.9)" \
