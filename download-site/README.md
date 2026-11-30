@@ -1,22 +1,23 @@
-# BLauncher Beta download site
+# BLauncher Android download site
 
-Static Vercel site for the Android beta download. No build step, dependencies, analytics, or secrets are required. The landing page uses YouTube's standard embed domain for the BLauncher walkthrough, requests autoplay without forcing mute, and provides a direct YouTube link if the iframe is unavailable. Browsers may still require visitors to press play to start with sound.
+A dependency-free static Vercel page for the BLauncher Android beta. `index.html` is self-contained: the current BLauncher launcher mark is embedded from `ZalithLauncher/src/main/res/mipmap-xxxhdpi/ic_launcher.webp`, so it stays visible when the page is deployed as a single file.
 
-## Downloads
+## Current release: BLauncher 2.9 Beta 1
 
-The page offers both release assets from `v2.8.2-beta3`:
+- [Download the all-ABI APK](https://github.com/zafranarif226gmail/BLauncher/releases/download/v2.9-beta1/BlauncherBeta.apk)
+- [Download the APK ZIP](https://github.com/zafranarif226gmail/BLauncher/releases/download/v2.9-beta1/BlauncherBeta.zip) — contains the APK and its SHA-256 file.
+- [APK SHA-256](https://github.com/zafranarif226gmail/BLauncher/releases/download/v2.9-beta1/BlauncherBeta.apk.sha256)
+- [ZIP SHA-256](https://github.com/zafranarif226gmail/BLauncher/releases/download/v2.9-beta1/BlauncherBeta.zip.sha256)
+- [Release notes](https://github.com/zafranarif226gmail/BLauncher/releases/tag/v2.9-beta1)
 
-- `BlauncherBeta.apk` — direct all-ABI Android installer.
-- `BlauncherBeta.zip` — ZIP containing the same APK and its SHA-256 checksum.
-- Matching `.sha256` files are linked on the page for verification.
+The APK was built from commit `7c605d068e72368d5b263cb02a2e3b693cd75084` in [Build CI run 46339675286](https://github.com/zafranarif226gmail/BLauncher/actions/runs/46339675286). All five ABI builds passed, along with the selected FPS-limit, PC-mod preflight, and CurseForge-routing regression tests and the Navigation3/Lifecycle DEX checks. This is a debug beta; real-device FPS, renderer, and in-game compatibility testing remains pending.
 
-These release assets are refreshed from verified Build CI run `46332655469` on commit `ff74babae422e6bc1d9181747c4469e20d15a74f`. CI passed all five architecture builds, the FPS-limit and PC-mod preflight regression tests, and the all-ABI Navigation3/Lifecycle DEX check. Native pacing had a host smoke test; actual in-game FPS and renderer compatibility still require testing on an Android device. The mod preflight is a static warning, not a compatibility guarantee.
+## Refreshing the page
 
-To publish another build, use the successful `Build CI` run ID with the `publish_beta` input in `.github/workflows/push_ci.yml`. The publisher verifies and packages the all-architecture APK, then refreshes the APK, ZIP, and checksums on the Beta 3 prerelease.
+Update the release links and version text in `index.html` only after a verified all-ABI APK is published. The current site offers a direct APK and a ZIP/checksum bundle, plus the source build and release-note links.
 
-## Current deployment
+`BlauncherWebsite.zip` at the repository root is the source archive for this page. Recreate it with `index.html` and this README at the archive root after editing either file.
 
-- Confirmed Vercel custom domain: <https://blauncher.com>. The alternate spelling `Blaunchers.com` is not attached.
-- Vercel fallback: <https://blauncher-beta-download.vercel.app>. Vercel protection may require sign-in on this fallback; the custom domain is exempt once DNS points to Vercel.
-- Vercel currently reports the apex DNS as misconfigured. Its recommended `@` A records are `216.198.79.1` and `64.29.17.1`. Replace the existing apex parking A records at the domain's DNS provider, then recheck Vercel.
-- The project is not linked to automatic Git deployments; deploy the updated static files through Vercel after site edits, or connect GitHub to enable automatic redeploys.
+## Vercel
+
+The static download project is `blauncher-beta-download`; it serves `index.html` from the deployment root with no install step. After deployment, verify the production page and the `blauncher.com` alias in Vercel. The download buttons point to GitHub release assets, not expiring Actions artifacts.
