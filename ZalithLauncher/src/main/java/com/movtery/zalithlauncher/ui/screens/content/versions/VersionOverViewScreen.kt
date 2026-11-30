@@ -31,6 +31,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -109,11 +110,11 @@ fun VersionOverViewScreen(
     ) { isVisible ->
         val gameDir = remember(version) { version.getGameDir() }
         val appFilesDir = LocalContext.current.applicationContext.filesDir
-        val fpsBoostOptionsReady = remember(version) {
-            FpsBoostPreset.hasUsableOptionsFile(gameDir)
+        var fpsBoostOptionsReady by remember(version) {
+            mutableStateOf(FpsBoostPreset.hasUsableOptionsFile(gameDir))
         }
-        val fpsBoostGameRunning = remember(version, appFilesDir) {
-            GameSessionState.isGameRunning(gameDir, appFilesDir)
+        var fpsBoostGameRunning by remember(version, appFilesDir) {
+            mutableStateOf(GameSessionState.isGameRunning(gameDir, appFilesDir))
         }
         var versionSummary by remember { mutableStateOf(version.getVersionSummary()) }
         var refreshVersionIcon by remember { mutableIntStateOf(0) }
@@ -123,6 +124,13 @@ fun VersionOverViewScreen(
         var versionsOperation by remember { mutableStateOf<VersionsOperation>(VersionsOperation.None) }
         var hasFpsBoostBackup by remember(version) {
             mutableStateOf(FpsBoostPreset.hasBackup(version.getGameDir()))
+        }
+        LaunchedEffect(isVisible, version, appFilesDir) {
+            if (isVisible) {
+                fpsBoostOptionsReady = FpsBoostPreset.hasUsableOptionsFile(gameDir)
+                fpsBoostGameRunning = GameSessionState.isGameRunning(gameDir, appFilesDir)
+                hasFpsBoostBackup = FpsBoostPreset.hasBackup(gameDir)
+            }
         }
         VersionsOperation(
             versionsOperation = versionsOperation,
@@ -153,6 +161,17 @@ fun VersionOverViewScreen(
             isVisible = isVisible
         ) {
             AnimatedItem { ctx ->
+                VersionPerformanceLayout(
+                    modifier = Modifier.animated(ctx),
+                    optionsReady = fpsBoostOptionsReady,
+                    gameRunning = fpsBoostGameRunning,
+                    hasBackup = hasFpsBoostBackup,
+                    onApply = { versionsOperation = VersionsOperation.ApplyFpsBoost(version) },
+                    onRestore = { versionsOperation = VersionsOperation.RestoreFpsBoost(version) }
+                )
+            }
+
+            AnimatedItem { ctx ->
                 VersionInfoLayout(
                     modifier = Modifier.animated(ctx),
                     version = version,
@@ -166,17 +185,6 @@ fun VersionOverViewScreen(
                         refreshVersionIcon++
                     },
                     resetIcon = { versionsOperation = VersionsOperation.ResetIconAlert }
-                )
-            }
-
-            AnimatedItem { ctx ->
-                VersionPerformanceLayout(
-                    modifier = Modifier.animated(ctx),
-                    optionsReady = fpsBoostOptionsReady,
-                    gameRunning = fpsBoostGameRunning,
-                    hasBackup = hasFpsBoostBackup,
-                    onApply = { versionsOperation = VersionsOperation.ApplyFpsBoost(version) },
-                    onRestore = { versionsOperation = VersionsOperation.RestoreFpsBoost(version) }
                 )
             }
 

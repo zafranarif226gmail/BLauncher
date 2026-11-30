@@ -72,9 +72,11 @@ import com.movtery.colorpicker.rememberColorPickerController
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.contract.MediaPickerContract
 import com.movtery.zalithlauncher.coroutine.Task
+import com.movtery.zalithlauncher.game.download.addon.platform.Platform
 import com.movtery.zalithlauncher.coroutine.TaskSystem
 import com.movtery.zalithlauncher.path.PathManager
 import com.movtery.zalithlauncher.setting.LauncherSettings
+import com.movtery.zalithlauncher.setting.MiscSettings
 import com.movtery.zalithlauncher.setting.enums.AppLanguage
 import com.movtery.zalithlauncher.setting.enums.BackgroundBlur
 import com.movtery.zalithlauncher.setting.enums.DarkMode
@@ -83,6 +85,7 @@ import com.movtery.zalithlauncher.setting.enums.applyLanguage
 import com.movtery.zalithlauncher.setting.unit.floatRange
 import com.movtery.zalithlauncher.ui.androidText
 import com.movtery.zalithlauncher.ui.base.BaseScreen
+import com.movtery.zalithlauncher.ui.components.AddonPlatformIntroVideoDialog
 import com.movtery.zalithlauncher.ui.components.AnimatedColumn
 import com.movtery.zalithlauncher.ui.components.AppDialog
 import com.movtery.zalithlauncher.ui.components.IconTextButton
@@ -118,6 +121,7 @@ import com.movtery.zalithlauncher.utils.logging.Logger
 import com.movtery.zalithlauncher.utils.string.getMessageOrToString
 import com.movtery.zalithlauncher.viewmodel.BackgroundViewModel
 import com.movtery.zalithlauncher.viewmodel.ErrorViewModel
+import com.movtery.zalithlauncher.viewmodel.EventViewModel
 import com.movtery.zalithlauncher.viewmodel.LocalBackgroundViewModel
 import kotlinx.coroutines.Dispatchers
 import java.io.File
@@ -136,6 +140,9 @@ fun LauncherSettingsScreen(
     settingsScreenKey: TitledNavKey?,
     mainScreenKey: TitledNavKey?,
     submitError: (ErrorViewModel.ThrowableMessage) -> Unit,
+    replayLauncherGuide: () -> Unit,
+    eventViewModel: EventViewModel,
+    openCurrentVersionFpsBoost: () -> Unit,
 ) {
     val context = LocalContext.current
 
@@ -143,6 +150,8 @@ fun LauncherSettingsScreen(
         Triple(key, mainScreenKey, false),
         Triple(NormalNavKey.Settings.Launcher, settingsScreenKey, false)
     ) { isVisible ->
+        var selectedIntroPlatform by remember { mutableStateOf<Platform?>(null) }
+
         AnimatedColumn(
             modifier = Modifier
                 .fillMaxWidth()
@@ -233,6 +242,90 @@ fun LauncherSettingsScreen(
                 }
             }
 
+            AnimatedItem { ctx ->
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .animated(ctx),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                        text = stringResource(R.string.settings_launcher_guides_title),
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                    SettingsCardColumn(modifier = Modifier.fillMaxWidth()) {
+                        SettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Top,
+                            title = stringResource(R.string.settings_launcher_guide_replay_title),
+                            summary = stringResource(R.string.settings_launcher_guide_replay_summary),
+                            onClick = replayLauncherGuide
+                        )
+                        SettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Middle,
+                            title = stringResource(R.string.settings_launcher_intro_video_title),
+                            summary = stringResource(R.string.settings_launcher_intro_video_summary),
+                            onClick = {
+                                eventViewModel.sendEvent(
+                                    EventViewModel.Event.OpenLink("https://youtu.be/TCUQjATDOwE")
+                                )
+                            }
+                        )
+                        SwitchSettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Middle,
+                            unit = MiscSettings.showModrinthIntroVideo,
+                            title = stringResource(R.string.settings_launcher_modrinth_auto_title),
+                            summary = stringResource(R.string.settings_launcher_modrinth_auto_summary),
+                            onCheckedChange = { enabled ->
+                                if (enabled) MiscSettings.hasShownModrinthIntroVideo.save(false)
+                            }
+                        )
+                        SettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Middle,
+                            title = stringResource(R.string.settings_launcher_modrinth_watch_title),
+                            summary = stringResource(R.string.settings_launcher_modrinth_watch_summary),
+                            onClick = {
+                                MiscSettings.hasShownModrinthIntroVideo.save(true)
+                                selectedIntroPlatform = Platform.MODRINTH
+                            }
+                        )
+                        SwitchSettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Middle,
+                            unit = MiscSettings.showCurseForgeIntroVideo,
+                            title = stringResource(R.string.settings_launcher_curseforge_auto_title),
+                            summary = stringResource(R.string.settings_launcher_curseforge_auto_summary),
+                            onCheckedChange = { enabled ->
+                                if (enabled) MiscSettings.hasShownCurseForgeIntroVideo.save(false)
+                            }
+                        )
+                        SettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Bottom,
+                            title = stringResource(R.string.settings_launcher_curseforge_watch_title),
+                            summary = stringResource(R.string.settings_launcher_curseforge_watch_summary),
+                            onClick = {
+                                MiscSettings.hasShownCurseForgeIntroVideo.save(true)
+                                selectedIntroPlatform = Platform.CURSEFORGE
+                            }
+                        )
+                    }
+                    SettingsCardColumn(modifier = Modifier.fillMaxWidth()) {
+                        SettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Single,
+                            title = stringResource(R.string.settings_launcher_fps_boost_title),
+                            summary = stringResource(R.string.settings_launcher_fps_boost_summary),
+                            onClick = openCurrentVersionFpsBoost
+                        )
+                    }
+                }
+            }
+
             //启动器背景设置板块
             LocalBackgroundViewModel.current?.let { backgroundViewModel ->
                 AnimatedItem { ctx ->
@@ -251,6 +344,14 @@ fun LauncherSettingsScreen(
                                 submitError = submitError
                             )
                         }
+
+                        SwitchSettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Middle,
+                            unit = LauncherSettings.launcherBackgroundVideoEnabled,
+                            title = stringResource(R.string.settings_launcher_background_video_enabled_title),
+                            summary = stringResource(R.string.settings_launcher_background_video_enabled_summary)
+                        )
 
                         IntSliderSettingsCard(
                             modifier = Modifier.fillMaxWidth(),
@@ -426,6 +527,19 @@ fun LauncherSettingsScreen(
                     )
                 }
             }
+        }
+        selectedIntroPlatform?.let { platform ->
+            AddonPlatformIntroVideoDialog(
+                platform = platform,
+                onDismiss = { selectedIntroPlatform = null },
+                onDisableFuturePlayback = {
+                    when (platform) {
+                        Platform.MODRINTH -> MiscSettings.showModrinthIntroVideo.save(false)
+                        Platform.CURSEFORGE -> MiscSettings.showCurseForgeIntroVideo.save(false)
+                    }
+                    selectedIntroPlatform = null
+                }
+            )
         }
     }
 }

@@ -1380,8 +1380,9 @@
     <string name="versions_overview_fps_boost_needs_options">Launch this game version once first so Minecraft creates options.txt, and make sure the file can be written.</string>
     <string name="versions_overview_fps_boost_close_game">Close this game version before changing its options.</string>
     <string name="modrinth_intro_video_title">Modrinth download walkthrough</string>
-    <string name="modrinth_intro_video_not_now">Not now</string>
-    <string name="modrinth_intro_video_dont_show_again">Don\'t show again</string>
+    <string name="curseforge_intro_video_title">CurseForge download walkthrough</string>
+    <string name="platform_intro_video_not_now">Not now</string>
+    <string name="platform_intro_video_dont_show_again">Turn off auto-play</string>
     <!-- Title of the version configuration page in version settings -->
     <string name="versions_settings_config">Configuration</string>
     <!-- Action on the version overview page to choose a custom icon for the version -->
@@ -1772,6 +1773,29 @@
     <string name="settings_tab_gamepad">Gamepad</string>
     <!-- Name of the Launcher category on the settings screen and the title of its page -->
     <string name="settings_tab_launcher">Launcher</string>
+    <!-- Heading for launcher onboarding and platform walkthrough controls -->
+    <string name="settings_launcher_guides_title">Getting Started &amp; Tutorials</string>
+    <!-- Action to replay the guided tour of the launcher home screen -->
+    <string name="settings_launcher_guide_replay_title">Replay Launcher Home Tour</string>
+    <string name="settings_launcher_guide_replay_summary">Show the interactive home-screen tour again.</string>
+    <!-- Action to open the BLauncher first-launch walkthrough video -->
+    <string name="settings_launcher_intro_video_title">Watch BLauncher Intro Video</string>
+    <string name="settings_launcher_intro_video_summary">Open the first-launch walkthrough on YouTube.</string>
+    <!-- Switch to automatically show the Modrinth walkthrough once -->
+    <string name="settings_launcher_modrinth_auto_title">Auto-play Modrinth Walkthrough</string>
+    <string name="settings_launcher_modrinth_auto_summary">Show it the first time you open Modrinth in the mod browser. You can always replay it below.</string>
+    <!-- Action to manually play the bundled Modrinth walkthrough -->
+    <string name="settings_launcher_modrinth_watch_title">Play Modrinth Walkthrough Now</string>
+    <string name="settings_launcher_modrinth_watch_summary">Open the bundled video introduction to searching and downloading mods from Modrinth.</string>
+    <!-- Switch to automatically show the CurseForge walkthrough once -->
+    <string name="settings_launcher_curseforge_auto_title">Auto-play CurseForge Walkthrough</string>
+    <string name="settings_launcher_curseforge_auto_summary">Show it the first time you open CurseForge in the mod browser. You can always replay it below.</string>
+    <!-- Action to manually play the bundled CurseForge walkthrough -->
+    <string name="settings_launcher_curseforge_watch_title">Play CurseForge Walkthrough Now</string>
+    <string name="settings_launcher_curseforge_watch_summary">Open the bundled video introduction to searching and downloading mods from CurseForge.</string>
+    <!-- Shortcut to the selected game version's reversible FPS boost preset -->
+    <string name="settings_launcher_fps_boost_title">Open FPS Booster</string>
+    <string name="settings_launcher_fps_boost_summary">Open the current game version\'s Overview to apply or restore its reversible FPS graphics preset.</string>
     <!-- Name of the Java management category on the settings screen and the title of its page -->
     <string name="settings_tab_java_manage">Java</string>
     <!-- Title of the control layout management page in the launcher settings -->
@@ -2277,6 +2301,10 @@
     <string name="settings_launcher_background_title">Launcher Background</string>
     <!-- Description of the launcher background setting -->
     <string name="settings_launcher_background_summary">Choose an image or video as the launcher background</string>
+    <!-- Switch title in Launcher settings to allow or pause video backgrounds -->
+    <string name="settings_launcher_background_video_enabled_title">Enable launcher background video</string>
+    <!-- Summary of the launcher background video switch -->
+    <string name="settings_launcher_background_video_enabled_summary">Play the selected video as a moving background. Turn this off to stop playback while keeping the selected file.</string>
     <!-- Progress message while a launcher background file is being imported -->
     <string name="settings_launcher_background_importing">Importing launcher background file</string>
     <!-- Confirmation text when resetting the launcher background -->
@@ -3070,7 +3098,7 @@
     <!-- Title of the callout pointing to the version icon and its settings shortcut -->
     <string name="guide_main_version_icon_title">Version icon and settings shortcut</string>
     <!-- Body of the version-icon callout; tapping opens settings specific to the current game version -->
-    <string name="guide_main_version_icon_text">Tap here to open the current version\'s settings and adjust its version-specific options</string>
+    <string name="guide_main_version_icon_text">Tap here to open the current version\'s settings. Its Overview includes the reversible FPS Booster.</string>
     <!-- Body of the version-list callout explaining that the right-side button launches the current version -->
     <string name="guide_main_version_launch">The launch button on the right directly starts the current version</string>
     <!-- Title of the guide card for the draggable action menu card -->

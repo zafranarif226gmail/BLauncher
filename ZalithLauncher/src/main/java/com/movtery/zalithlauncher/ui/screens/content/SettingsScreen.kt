@@ -74,7 +74,9 @@ import com.movtery.zalithlauncher.viewmodel.ScreenBackStackViewModel
 fun SettingsScreen(
     key: NestedNavKey.Settings,
     backStackViewModel: ScreenBackStackViewModel,
+    replayLauncherGuide: () -> Unit,
     openLicenseScreen: (raw: Int) -> Unit,
+    openCurrentVersionFpsBoost: () -> Unit,
     eventViewModel: EventViewModel,
     submitError: (ErrorViewModel.ThrowableMessage) -> Unit
 ) {
@@ -217,6 +219,9 @@ private fun NavigationUI(
                         settingsScreenKey = settingsScreenKey,
                         mainScreenKey = mainScreenKey,
                         submitError = submitError,
+                        replayLauncherGuide = replayLauncherGuide,
+                        eventViewModel = eventViewModel,
+                        openCurrentVersionFpsBoost = openCurrentVersionFpsBoost,
                     )
                 }
                 entry<NormalNavKey.Settings.JavaManager> {

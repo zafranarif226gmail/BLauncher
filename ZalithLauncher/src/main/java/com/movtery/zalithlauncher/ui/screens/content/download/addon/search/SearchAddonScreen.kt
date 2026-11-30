@@ -23,10 +23,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -282,6 +284,7 @@ fun SearchAddonScreen(
         initialPlatform = initialPlatform,
         platformClasses = platformClasses
     )
+    val currentOnPlatformChange by rememberUpdatedState(onPlatformChange)
 
     //跟随平台自动变更的内容
     val categories = remember(viewModel.searchPlatform) {
@@ -298,6 +301,10 @@ fun SearchAddonScreen(
         Triple(parentScreenKey, parentCurrentKey, false),
         Triple(screenKey, currentKey, false)
     ) { isVisible ->
+        LaunchedEffect(isVisible, viewModel.searchPlatform) {
+            if (isVisible) currentOnPlatformChange(viewModel.searchPlatform)
+        }
+
         Row {
             val resultCtx = rememberAnimatedContext(isVisible = isVisible)
             ResultListLayout(
@@ -376,7 +383,6 @@ fun SearchAddonScreen(
                     viewModel.researchWithFilter(
                         viewModel.searchFilter.copy(categories = emptyList(), modloader = null)
                     )
-                    onPlatformChange(it)
                 },
                 searchName = viewModel.searchFilter.searchName,
                 onSearchNameChange = {

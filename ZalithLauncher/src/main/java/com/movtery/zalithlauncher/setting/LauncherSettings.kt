@@ -96,6 +96,11 @@ object LauncherSettings : SettingsRegistry() {
     val launcherBackgroundOpacity = intSetting("launcherBackgroundOpacity", 80, 20..100)
 
     /**
+     * Whether to play a selected video as the launcher background.
+     */
+    val launcherBackgroundVideoEnabled = boolSetting("launcherBackgroundVideoEnabled", true)
+
+    /**
      * 启动器视频背景音量
      */
     val videoBackgroundVolume = intSetting("videoBackgroundVolume", 0, 0..100)

@@ -33,7 +33,7 @@ import com.movtery.zalithlauncher.game.download.addon.platform.modrinth.models.M
 import com.movtery.zalithlauncher.game.download.addon.platform.modrinth.models.modrinthModLoaderFilters
 import com.movtery.zalithlauncher.game.version.mod.InstalledMod
 import com.movtery.zalithlauncher.setting.MiscSettings
-import com.movtery.zalithlauncher.ui.components.ModrinthIntroVideoDialog
+import com.movtery.zalithlauncher.ui.components.AddonPlatformIntroVideoDialog
 import com.movtery.zalithlauncher.ui.screens.NormalNavKey
 import com.movtery.zalithlauncher.ui.screens.TitledNavKey
 
@@ -51,7 +51,25 @@ fun SearchModScreen(
     val initialPlatform = remember {
         MiscSettings.searchModPlatform.getValue()
     }
-    var showModrinthVideo by remember { mutableStateOf(false) }
+    var introPlatform by remember { mutableStateOf<Platform?>(null) }
+
+    fun maybeShowPlatformIntro(platform: Platform) {
+        val autoShowEnabled = when (platform) {
+            Platform.MODRINTH -> MiscSettings.showModrinthIntroVideo.getValue()
+            Platform.CURSEFORGE -> MiscSettings.showCurseForgeIntroVideo.getValue()
+        }
+        val alreadyShown = when (platform) {
+            Platform.MODRINTH -> MiscSettings.hasShownModrinthIntroVideo.getValue()
+            Platform.CURSEFORGE -> MiscSettings.hasShownCurseForgeIntroVideo.getValue()
+        }
+        if (!autoShowEnabled || alreadyShown) return
+
+        when (platform) {
+            Platform.MODRINTH -> MiscSettings.hasShownModrinthIntroVideo.save(true)
+            Platform.CURSEFORGE -> MiscSettings.hasShownCurseForgeIntroVideo.save(true)
+        }
+        introPlatform = platform
+    }
 
     SearchAddonScreen(
         mainScreenKey = mainScreenKey,
@@ -64,9 +82,7 @@ fun SearchModScreen(
         onPlatformChange = { platform ->
             MiscSettings.searchModPlatform.save(platform)
             onPlatformChange(platform)
-            if (platform == Platform.MODRINTH && MiscSettings.showModrinthIntroVideo.getValue()) {
-                showModrinthVideo = true
-            }
+            maybeShowPlatformIntro(platform)
         },
         getCategories = { platform ->
             when (platform) {
@@ -97,12 +113,16 @@ fun SearchModScreen(
         onQuickDownload = onQuickDownload,
     )
 
-    if (showModrinthVideo) {
-        ModrinthIntroVideoDialog(
-            onDismiss = { showModrinthVideo = false },
+    introPlatform?.let { platform ->
+        AddonPlatformIntroVideoDialog(
+            platform = platform,
+            onDismiss = { introPlatform = null },
             onDisableFuturePlayback = {
-                MiscSettings.showModrinthIntroVideo.save(false)
-                showModrinthVideo = false
+                when (platform) {
+                    Platform.MODRINTH -> MiscSettings.showModrinthIntroVideo.save(false)
+                    Platform.CURSEFORGE -> MiscSettings.showCurseForgeIntroVideo.save(false)
+                }
+                introPlatform = null
             }
         )
     }

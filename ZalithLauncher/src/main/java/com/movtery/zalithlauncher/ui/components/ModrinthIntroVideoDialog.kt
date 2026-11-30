@@ -47,20 +47,30 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.AspectRatioFrameLayout
 import com.movtery.zalithlauncher.R
+import com.movtery.zalithlauncher.game.download.addon.platform.Platform
 
 /**
- * Plays the bundled Modrinth walkthrough after the user selects Modrinth in the mod search.
- * The clip comes from https://github.com/zafranarif226gmail/blauncher-video.
+ * Plays a bundled walkthrough for the selected mod platform.
+ * Clips are sourced from the BLauncher video repository.
  */
 @OptIn(UnstableApi::class)
 @Composable
-fun ModrinthIntroVideoDialog(
+fun AddonPlatformIntroVideoDialog(
+    platform: Platform,
     onDismiss: () -> Unit,
     onDisableFuturePlayback: () -> Unit
 ) {
     val context = LocalContext.current
-    val videoUri = remember(context) {
-        Uri.parse("android.resource://${context.packageName}/${R.raw.modrinth_tayar_intro}")
+    val videoResource = when (platform) {
+        Platform.MODRINTH -> R.raw.intro_modrinth
+        Platform.CURSEFORGE -> R.raw.intro_curseforge
+    }
+    val titleResource = when (platform) {
+        Platform.MODRINTH -> R.string.modrinth_intro_video_title
+        Platform.CURSEFORGE -> R.string.curseforge_intro_video_title
+    }
+    val videoUri = remember(context, videoResource) {
+        Uri.parse("android.resource://${context.packageName}/$videoResource")
     }
 
     Dialog(
@@ -80,7 +90,7 @@ fun ModrinthIntroVideoDialog(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Text(
-                    text = stringResource(R.string.modrinth_intro_video_title),
+                    text = stringResource(titleResource),
                     style = MaterialTheme.typography.titleMedium
                 )
 
@@ -106,10 +116,10 @@ fun ModrinthIntroVideoDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     TextButton(onClick = onDismiss) {
-                        Text(stringResource(R.string.modrinth_intro_video_not_now))
+                        Text(stringResource(R.string.platform_intro_video_not_now))
                     }
                     TextButton(onClick = onDisableFuturePlayback) {
-                        Text(stringResource(R.string.modrinth_intro_video_dont_show_again))
+                        Text(stringResource(R.string.platform_intro_video_dont_show_again))
                     }
                 }
             }

@@ -610,7 +610,7 @@ private fun AccountRefreshFailedDialog(
 fun Background(
     viewModel: BackgroundViewModel,
     modifier: Modifier = Modifier,
-    allowVideo: Boolean = true
+    allowVideo: Boolean = LauncherSettings.launcherBackgroundVideoEnabled.state
 ) {
     val blur = LauncherSettings.backgroundBlur.state
     val opacity = LauncherSettings.launcherBackgroundOpacity.state

@@ -63,8 +63,17 @@ object MiscSettings : SettingsRegistry() {
      */
     val searchModPlatform = enumSetting("searchModPlatform", Platform.CURSEFORGE)
 
-    /** Whether to show BLauncher's bundled Modrinth walkthrough when switching to Modrinth. */
+    /** Whether to auto-play the bundled Modrinth walkthrough on first visit. */
     val showModrinthIntroVideo = boolSetting("showModrinthIntroVideo", true)
+
+    /** Whether to auto-play the bundled CurseForge walkthrough on first visit. */
+    val showCurseForgeIntroVideo = boolSetting("showCurseForgeIntroVideo", true)
+
+    /** Whether the Modrinth walkthrough has already been auto-shown. */
+    val hasShownModrinthIntroVideo = boolSetting("hasShownModrinthIntroVideo", false)
+
+    /** Whether the CurseForge walkthrough has already been auto-shown. */
+    val hasShownCurseForgeIntroVideo = boolSetting("hasShownCurseForgeIntroVideo", false)
 
     /**
      * 搜索整合包的初始搜索平台
