@@ -60,7 +60,7 @@ jobs:
           run-id: ${{ inputs.build_run_id }}
           github-token: ${{ github.token }}
 
-      - name: Verify APK and create checksum
+      - name: Verify APK, create checksums, and package ZIP
         run: |
           set -euo pipefail
           mapfile -t APK_FILES < <(find artifact -type f -name "BlauncherBeta.apk" -print)
@@ -74,31 +74,45 @@ jobs:
           python3 .github/scripts/verify_apk_lifecycle_class.py "$APK"
           cp "$APK" "$RUNNER_TEMP/BlauncherBeta.apk"
           sha256sum "$RUNNER_TEMP/BlauncherBeta.apk" | awk '{ print $1 "  BlauncherBeta.apk" }' > "$RUNNER_TEMP/BlauncherBeta.apk.sha256"
+          (cd "$RUNNER_TEMP" && zip -0 -q BlauncherBeta.zip BlauncherBeta.apk BlauncherBeta.apk.sha256)
+          unzip -t "$RUNNER_TEMP/BlauncherBeta.zip" >/dev/null
+          sha256sum "$RUNNER_TEMP/BlauncherBeta.zip" | awk '{ print $1 "  BlauncherBeta.zip" }' > "$RUNNER_TEMP/BlauncherBeta.zip.sha256"
           echo "APK_PATH=$RUNNER_TEMP/BlauncherBeta.apk" >> "$GITHUB_ENV"
           echo "SHA256_PATH=$RUNNER_TEMP/BlauncherBeta.apk.sha256" >> "$GITHUB_ENV"
-          cat "$RUNNER_TEMP/BlauncherBeta.apk.sha256"
+          echo "ZIP_PATH=$RUNNER_TEMP/BlauncherBeta.zip" >> "$GITHUB_ENV"
+          echo "ZIP_SHA256_PATH=$RUNNER_TEMP/BlauncherBeta.zip.sha256" >> "$GITHUB_ENV"
+          cat "$RUNNER_TEMP/BlauncherBeta.apk.sha256" "$RUNNER_TEMP/BlauncherBeta.zip.sha256"
 
-      - name: Publish direct APK download
+      - name: Publish direct APK and ZIP downloads
         env:
           GH_TOKEN: ${{ github.token }}
           BUILD_RUN_ID: ${{ inputs.build_run_id }}
         run: |
           set -euo pipefail
           TAG="v2.8.2-beta3"
+          RELEASE_NOTES=$(cat <<EOF
+          BLauncher 2.8.2 Beta 3 refreshed build.
+
+          - Includes a configurable native game frame-rate cap (1–900 FPS, or 1–1209 on Android 12+) and launch-time static preflight warnings for Valkyrien Skies, Clockwork, and Trackwork.
+          - The preflight checks known Minecraft/loader/dependency and bundled-native mismatches; it does not certify Android renderer or in-game compatibility.
+          - Build CI run ${BUILD_RUN_ID} passed all five architecture builds, the FPS-limit and PC-mod preflight regression tests, and the all-ABI Navigation3/Lifecycle DEX check.
+          - On-device FPS and renderer validation are still pending. This is a debug beta, not a Play Store release.
+
+          Downloads include the direct all-ABI installer BlauncherBeta.apk and BlauncherBeta.zip, which contains the APK and its SHA-256 checksum. Separate SHA-256 files are included.
+          EOF
+          )
           if gh release view "$TAG" >/dev/null 2>&1; then
-            existing_assets=$(gh release view "$TAG" --json assets --jq '[.assets[].name] | .[]')
-            if grep -Fxq "BlauncherBeta.apk" <<<"$existing_assets" || grep -Fxq "BlauncherBeta.apk.sha256" <<<"$existing_assets"; then
-              echo "Release $TAG already contains the renamed APK or checksum; refusing to overwrite assets." >&2
-              exit 1
-            fi
-            gh release upload "$TAG" "$APK_PATH" "$SHA256_PATH"
-            echo "Added the renamed APK and checksum to existing release $TAG." >> "$GITHUB_STEP_SUMMARY"
+            gh release upload "$TAG" "$APK_PATH" "$SHA256_PATH" "$ZIP_PATH" "$ZIP_SHA256_PATH" --clobber
+            gh release edit "$TAG" --notes "$RELEASE_NOTES"
+            echo "Refreshed the APK, APK ZIP, and checksums on release $TAG." >> "$GITHUB_STEP_SUMMARY"
           else
             gh release create "$TAG" \
               "$APK_PATH" \
               "$SHA256_PATH" \
+              "$ZIP_PATH" \
+              "$ZIP_SHA256_PATH" \
               --title "BLauncher Beta 3 (2.8.2)" \
-              --notes "BLauncher 2.8.2 Beta 3: selectively ports official Zalith Launcher 2.8.2 updates while preserving BLauncher-specific features, adds the requested intro video with audio enabled by default, the reversible FPS Boost preset, and a Navigation3/Lifecycle alignment targeting the reported Download Mod class-resolution crash. Browser autoplay policies may require tapping play to start with sound. Build CI run ${BUILD_RUN_ID} passed the five-architecture build matrix, FPS Boost unit test, and DEX verifier for Navigation3/Lifecycle classes, including the unresolved legacy facade check. This is a debug beta; on-device retesting of the reported crash is still pending. SHA-256 checksum included." \
+              --notes "$RELEASE_NOTES" \
               --prerelease \
               --target "$BUILD_SHA"
             echo "Release created: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}" >> "$GITHUB_STEP_SUMMARY"
