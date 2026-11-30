@@ -43,14 +43,14 @@ class PcModCompatibilityCheckerTest {
             val report = PcModCompatibilityChecker.createWarningReport(
                 mods = listOf(clockwork),
                 minecraftVersion = "1.19.2",
-                loader = ModLoader.FABRIC,
+                loader = ModLoader.QUILT,
                 loaderVersion = "0.16.0",
                 deviceArchitecture = "arm64",
                 rendererName = "Zink"
             ) ?: error("Expected a compatibility report for Clockwork")
 
             assertTrue(report.contains("targets Minecraft 1.20.1, not 1.19.2"))
-            assertTrue(report.contains("selected Fabric"))
+            assertTrue(report.contains("selected Quilt"))
             assertTrue(report.contains("missing required dependency 'valkyrienskies'"))
             assertTrue(report.contains("missing required dependency 'kelvin'"))
             assertTrue(report.contains("Renderer: Zink"))
