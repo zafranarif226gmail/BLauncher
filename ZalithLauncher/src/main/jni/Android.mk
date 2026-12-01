@@ -13,9 +13,16 @@ LOCAL_PATH := $(HERE_PATH)
 
 
 include $(CLEAR_VARS)
+LOCAL_MODULE := openal_atfork_compat
+LOCAL_SRC_FILES := openal_atfork_compat.c
+LOCAL_LDFLAGS := -Wl,--version-script=$(LOCAL_PATH)/openal_atfork_compat.map
+include $(BUILD_SHARED_LIBRARY)
+
+
+include $(CLEAR_VARS)
 LOCAL_LDLIBS := -ldl -llog -landroid
 LOCAL_MODULE := pojavexec
-LOCAL_SHARED_LIBRARIES := driver_helper
+LOCAL_SHARED_LIBRARIES := driver_helper openal_atfork_compat
 LOCAL_CFLAGS += -rdynamic
 LOCAL_C_INCLUDES := $(LOCAL_PATH)
 LOCAL_SRC_FILES := \

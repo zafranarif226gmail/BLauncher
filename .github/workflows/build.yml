@@ -112,7 +112,10 @@ jobs:
         run: |
           set -o pipefail
           chmod +x gradlew
-          python3 .github/scripts/check_api21_native_symbols.py "$ANDROID_NDK_HOME"
+          ./gradlew :ZalithLauncher:externalNativeBuildDebug --stacktrace --no-daemon --max-workers=2 \
+            2>&1 | tee api21-native-build.log
+          python3 .github/scripts/check_api21_native_symbols.py "$ANDROID_NDK_HOME" \
+            --app-native-dir ZalithLauncher/build/intermediates/cxx/Debug
           ./gradlew :ZalithLauncher:lintDebug --stacktrace --no-daemon --max-workers=2 2>&1 | tee api21-lint.log
 
       - name: Test FPS limits, mod preflight, and CurseForge routing
@@ -140,7 +143,7 @@ jobs:
           from pathlib import Path
           import os
 
-          logs = [Path(f"gradle-${{ matrix.arch }}.log"), Path("gradle-regression-tests.log"), Path("api21-lint.log")]
+          logs = [Path(f"gradle-${{ matrix.arch }}.log"), Path("gradle-regression-tests.log"), Path("api21-lint.log"), Path("api21-native-build.log")]
           logs = [log for log in logs if log.is_file()]
           if not logs:
               raise SystemExit(0)
@@ -192,6 +195,14 @@ jobs:
           AAPT=$(find "$ANDROID_HOME/build-tools" -maxdepth 2 -type f -name aapt -print | sort -V | tail -n 1)
           test -n "$AAPT"
           "$AAPT" dump badging "$APK" | grep -F "sdkVersion:'21'"
+          case "${{ matrix.arch }}" in
+            all) abis=(armeabi-v7a arm64-v8a x86 x86_64) ;;
+            arm64) abis=(arm64-v8a) ;;
+          esac
+          entries=$(unzip -Z1 "$APK")
+          for abi in "${abis[@]}"; do
+            grep -Fx "lib/$abi/libopenal_atfork_compat.so" <<<"$entries"
+          done
           python3 .github/scripts/verify_apk_lifecycle_class.py "$APK"
 
       - name: Name all-architecture Debug APK

@@ -49,12 +49,12 @@ object Renderers {
             currentRenderer = null
         }
 
+        // These optional renderer bundles import native APIs newer than the API-21 baseline.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            addRenderers(NGGL4ESRenderer)
+            addRenderers(NGGL4ESRenderer, KopperZinkRenderer)
         }
         addRenderers(
             GL4ESRenderer,
-            KopperZinkRenderer,
             MobileGluesRenderer,
             VirGLRenderer,
             FreedrenoRenderer,

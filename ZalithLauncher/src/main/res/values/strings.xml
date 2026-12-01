@@ -3209,6 +3209,8 @@
     <string name="guide_joystick_events_events_text1">The triggerable events are the same as those of regular buttons, so you have plenty of freedom here</string>
     <!-- Closing line of the guide card about editing actual key bindings in the Key section -->
     <string name="guide_joystick_events_events_text2">If you only want to control the game, just edit the actual key bindings in the \"Key\" section</string>
+    <!-- Explains why NoteWeaver cannot be opened on Android versions below API 26 -->
+    <string name="note_weaver_requires_android_o">Note Weaver audio playback requires Android 8.0 or later.</string>
     <!-- Body paragraph of the NoteWeaver help dialog describing what Note Weaver does -->
     <string name="note_weaver_help_text1">Note Weaver is an NBS music player that recognizes .nbs project files, reuses the game resources installed in the launcher to obtain sound sources, and plays them as songs.</string>
     <!-- Body paragraph of the NoteWeaver help dialog about importing songs -->

@@ -450,6 +450,9 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
     private val vmViewModel: VMViewModel by viewModels()
 
     private val noteWeaverViewModel: NoteWeaverViewModel by viewModels()
+    // The bundled NoteWeaver Android backend declares API 26 as its minimum.
+    private val isNoteWeaverSupported: Boolean
+        get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
 
     /** View used to locate the layout hosting SDL's text input bridge. */
     private var gameTextureView: TextureView? = null
@@ -508,7 +511,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
             GameSessionState.onGameStarted(gameDirectory, filesDir)
             trackedGameDirectory = gameDirectory
         }
-        noteWeaverViewModel.attach(this)
+        if (isNoteWeaverSupported) noteWeaverViewModel.attach(this)
 
         //初始化物理鼠标连接检查器
         PhysicalMouseChecker.initChecker(this)
@@ -550,7 +553,15 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
                         vmViewModel.onConfigurationChanged()
                     }
                     is EventViewModel.Event.Game.OpenNoteWeaver -> {
-                        noteWeaverViewModel.openPlayer()
+                        if (isNoteWeaverSupported) {
+                            noteWeaverViewModel.openPlayer()
+                        } else {
+                            Toast.makeText(
+                                this@VMActivity,
+                                R.string.note_weaver_requires_android_o,
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
                     }
                     is EventViewModel.Event.Game.SwitchIme -> {
                         vmViewModel.textInputMode = event.mode ?: vmViewModel.textInputMode.switch()
@@ -641,7 +652,9 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
                     )
                 }
 
-                NoteWeaverPanel(viewModel = noteWeaverViewModel)
+                if (isNoteWeaverSupported) {
+                    NoteWeaverPanel(viewModel = noteWeaverViewModel)
+                }
             }
         }
 
@@ -947,7 +960,9 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
     @SuppressLint("RestrictedApi")
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         val layout = vmViewModel.currentLayout ?: return super.dispatchKeyEvent(event)
-        if (noteWeaverViewModel.operation != NoteWeaverOperation.None || !vmViewModel.keyHandle) {
+        if ((isNoteWeaverSupported && noteWeaverViewModel.operation != NoteWeaverOperation.None) ||
+            !vmViewModel.keyHandle
+        ) {
             return super.dispatchKeyEvent(event)
         }
 

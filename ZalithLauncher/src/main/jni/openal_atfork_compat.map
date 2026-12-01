@@ -1,0 +1,6 @@
+LIBC {
+    global:
+        __register_atfork;
+    local:
+        *;
+};

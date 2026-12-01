@@ -538,6 +538,12 @@ abstract class Launcher(
 
     @CallSuper
     protected open fun dlopenEngine() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+            val atforkCompat = "${PathManager.DIR_NATIVE_LIB}/libopenal_atfork_compat.so"
+            check(ZLBridge.dlopen(atforkCompat)) {
+                "Failed to load the API-21/22 OpenAL atfork compatibility shim: $atforkCompat"
+            }
+        }
         ZLBridge.dlopen("${PathManager.DIR_NATIVE_LIB}/libopenal.so")
     }
 }
