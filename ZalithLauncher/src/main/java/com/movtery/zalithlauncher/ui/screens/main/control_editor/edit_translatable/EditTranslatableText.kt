@@ -71,6 +71,7 @@ import com.movtery.zalithlauncher.ui.theme.cardColor
 import com.movtery.zalithlauncher.ui.theme.itemColor
 import com.movtery.zalithlauncher.ui.theme.onCardColor
 import com.movtery.zalithlauncher.ui.theme.onItemColor
+import com.movtery.zalithlauncher.utils.firstLocaleCompat
 import com.movtery.zalithlauncher.utils.string.isEmptyOrBlank
 
 /**
