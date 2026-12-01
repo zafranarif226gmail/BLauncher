@@ -23,6 +23,7 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.database.ContentObserver
 import android.hardware.display.DisplayManager
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
