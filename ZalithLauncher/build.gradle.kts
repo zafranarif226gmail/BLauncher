@@ -548,7 +548,11 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.material)
     implementation(libs.material.color.utilities)
-    implementation(libs.materialKolor)
+    implementation(libs.materialKolor) {
+        // MaterialKolor compiles its Android target against AndroidX Material3; use the app's
+        // AndroidX dependency instead of bundling its separate JetBrains Material3 runtime AAR.
+        exclude(group = "org.jetbrains.compose.material3", module = "material3")
+    }
     implementation(libs.reorderable)
     implementation(libs.commonmark)
     implementation(libs.commonmark.autolink)
