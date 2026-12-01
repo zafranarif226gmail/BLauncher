@@ -146,6 +146,7 @@ jobs:
           markers = (
               "what went wrong", "exception", "execution failed for task", "could not resolve",
               "could not find", "no matching variant", "manifest merger failed", "duplicate class",
+              "aar metadata", "minSdkVersion", "min sdk version", "requires min sdk", "minSdk",
               "caused by:", "e: file://", "error", "fatal", "unresolved reference", "type mismatch",
               "build failed", "failed", "assertionerror", "ninja:", "make:", "undefined reference",
               "no rule to make target", "cannot remove",
