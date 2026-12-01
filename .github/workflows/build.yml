@@ -158,12 +158,22 @@ jobs:
               "could not find", "no matching variant", "manifest merger failed", "duplicate class",
               "aar metadata", "minSdkVersion", "min sdk version", "requires min sdk", "minSdk",
               "caused by:", "e: file://", "error", "fatal", "unresolved reference", "type mismatch",
-              "none of the following candidates is applicable",
+              "cannot access", "none of the following candidates is applicable",
               "build failed", "failed", "assertionerror", "ninja:", "make:", "undefined reference",
               "no rule to make target", "cannot remove",
           )
           for log in logs:
               lines = log.read_text(errors="replace").splitlines()
+              candidate_indexes = [
+                  index for index, line in enumerate(lines)
+                  if "none of the following candidates is applicable" in line.lower()
+              ]
+              for candidate_index in candidate_indexes[:3]:
+                  context = " | ".join(
+                      line.strip() for line in lines[max(0, candidate_index - 4):min(len(lines), candidate_index + 32)]
+                  )
+                  context = context.replace("%", "%25")
+                  print(f"::error title=Kotlin overload diagnostic::{context}")
               aar_header = next((
                   index for index, line in enumerate(lines)
                   if "issues were found when checking aar metadata" in line.lower()

@@ -44,8 +44,8 @@ androidxCompose = "1.8.3"
 lunarcalendar = "4.0.7"
 # Material Components 1.14.0 ships a malformed Arabic duration_format resource for AAPT.
 material = "1.12.0"
-# Alpha17 moved to API-23 Compose dependencies; alpha16 retains the API-21-compatible Compose line.
-material3 = "1.5.0-alpha16"
+# Use the last Material3 1.4 alpha built on API-21 Compose artifacts; 1.5 raises its Android floor.
+material3 = "1.4.0-alpha18"
 materialKolor = "5.0.1"
 mavenArtifact = "3.10.2"
 # Media3 1.9.0 raised minSdk to 23; keep 1.8.1 for API 21 support.
