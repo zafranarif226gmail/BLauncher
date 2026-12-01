@@ -19,20 +19,29 @@
 package com.movtery.zalithlauncher.ui.screens
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.saveable.rememberSerializable
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.navigation3.runtime.NavKey
 import com.movtery.zalithlauncher.ui.AndroidStringText
+import kotlinx.serialization.decodeFromString
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 
 interface TitledNavKey: NavKey {
     val title: AndroidStringText?
         get() = null
 }
 
+private val titledNavBackStackSerializer =
+    NavBackStackSerializer<TitledNavKey>(NavKeySerializer<TitledNavKey>())
+
+private val titledNavBackStackSaver = Saver<NavBackStack<TitledNavKey>, String>(
+    save = { Json.encodeToString(titledNavBackStackSerializer, it) },
+    restore = { encoded -> Json.decodeFromString(titledNavBackStackSerializer, encoded) },
+)
+
 @Composable
-fun rememberTitledNavBackStack(vararg elements: TitledNavKey): NavBackStack<TitledNavKey> {
-    return rememberSerializable(
-        serializer = NavBackStackSerializer(elementSerializer = NavKeySerializer())
-    ) {
+fun rememberTitledNavBackStack(vararg elements: TitledNavKey): NavBackStack<TitledNavKey> =
+    rememberSaveable(saver = titledNavBackStackSaver) {
         NavBackStack(*elements)
     }
-}
