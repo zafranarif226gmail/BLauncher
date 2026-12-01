@@ -166,7 +166,7 @@ private fun ErrorScreenLandscape(
         containerColor = backgroundColor(),
         contentColor = onBackgroundColor(),
         contentWindowInsets = if (LauncherSettings.launcherFullScreen.state) {
-            WindowInsets()
+            WindowInsets(0, 0, 0, 0)
         } else {
             WindowInsets.safeContent.only(WindowInsetsSides.Horizontal)
         }
