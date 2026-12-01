@@ -39,8 +39,8 @@ graphicsShapes = "1.0.1"
 # Activity 1.12 raised minSdk to 23; keep the API 21-compatible line.
 activityCompose = "1.11.0"
 composeBom = "2026.09.00"
-# Compose Animation 1.12.1 raised the Android manifest floor to API 23.
-composeAnimation = "1.8.3"
+# Compose 1.12.1 core Android artifacts require API 23; keep the Compose base libraries on 1.8.3.
+androidxCompose = "1.8.3"
 lunarcalendar = "4.0.7"
 # Material Components 1.14.0 ships a malformed Arabic duration_format resource for AAPT.
 material = "1.12.0"

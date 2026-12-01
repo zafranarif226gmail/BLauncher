@@ -229,10 +229,15 @@ androidComponents {
 // Keep transitive AndroidX artifacts on versions that preserve the API 21 install floor.
 configurations.configureEach {
     resolutionStrategy.eachDependency {
-        if (requested.group == "androidx.compose.animation" &&
-            requested.name.startsWith("animation")
+        if (requested.group in setOf(
+                "androidx.compose.animation",
+                "androidx.compose.foundation",
+                "androidx.compose.material",
+                "androidx.compose.runtime",
+                "androidx.compose.ui",
+            )
         ) {
-            useVersion(libs.versions.composeAnimation.get())
+            useVersion(libs.versions.androidxCompose.get())
         }
         if (requested.group == "androidx.window") {
             useVersion(libs.versions.windowManager.get())

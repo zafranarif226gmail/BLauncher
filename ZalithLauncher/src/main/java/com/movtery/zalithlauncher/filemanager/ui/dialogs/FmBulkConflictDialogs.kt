@@ -147,10 +147,9 @@ private fun FmBulkActionItem(
                 painter = icon,
                 contentDescription = null
             )
-        }
-    ) {
-        Text(text = text)
-    }
+        },
+        headlineContent = { Text(text = text) }
+    )
 }
 
 /**
