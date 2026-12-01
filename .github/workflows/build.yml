@@ -112,6 +112,7 @@ jobs:
         run: |
           set -o pipefail
           chmod +x gradlew
+          python3 .github/scripts/check_api21_native_symbols.py "$ANDROID_NDK_HOME"
           ./gradlew :ZalithLauncher:lintDebug --stacktrace --no-daemon --max-workers=2 2>&1 | tee api21-lint.log
 
       - name: Test FPS limits, mod preflight, and CurseForge routing
