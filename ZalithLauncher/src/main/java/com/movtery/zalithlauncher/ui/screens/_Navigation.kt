@@ -27,8 +27,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.navigation3.runtime.NavBackStack
-import androidx.navigation3.scene.Scene
 import com.movtery.zalithlauncher.setting.LauncherSettings
 import com.movtery.zalithlauncher.utils.animation.SwapClock
 import com.movtery.zalithlauncher.utils.animation.SwapTimeline
@@ -121,10 +119,10 @@ fun rememberSwapTween(): FiniteAnimationSpec<Float> {
  * 串行页面切换编排
  */
 @Composable
-fun <T : Any> rememberTransitionSpec(): AnimatedContentTransitionScope<Scene<T>>.() -> ContentTransform {
+fun rememberTransitionSpec(): AnimatedContentTransitionScope<*>.() -> ContentTransform {
     val level = LauncherSettings.launcherAnimateSpeedLevel.state
     return remember(level) {
-        val transform: AnimatedContentTransitionScope<Scene<T>>.() -> ContentTransform = {
+        val transform: AnimatedContentTransitionScope<*>.() -> ContentTransform = {
             val window = SwapClock.record(initialState, targetState)
             ContentTransform(
                 fadeIn(animationSpec = snap(delayMillis = window.enterDelayMillis)),

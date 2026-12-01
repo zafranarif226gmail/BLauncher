@@ -18,7 +18,7 @@
 
 package com.movtery.zalithlauncher.filemanager.ui
 
-import androidx.navigation3.runtime.NavBackStack
+import com.movtery.zalithlauncher.ui.screens.NavBackStack
 import java.nio.file.Path
 
 /**

@@ -19,8 +19,12 @@
 package com.movtery.zalithlauncher.ui.screens
 
 import androidx.compose.runtime.Composable
-import com.movtery.zalithlauncher.ui.screens.rememberViewModelStoreNavEntryDecorator as rememberLegacyDecorator
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.SaveableStateHolder
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator as rememberLegacyViewModelDecorator
 import androidx.navigation3.runtime.NavEntryDecorator
+import androidx.navigation3.runtime.SavedStateNavEntryDecorator
 
 /**
  * The API-21-compatible Lifecycle Navigation3 adapter exposes its decorator for [Any] keys.
@@ -30,4 +34,19 @@ import androidx.navigation3.runtime.NavEntryDecorator
 @Composable
 @Suppress("UNCHECKED_CAST")
 fun <T : Any> rememberViewModelStoreNavEntryDecorator(): NavEntryDecorator<T> =
-    rememberLegacyDecorator<T>() as NavEntryDecorator<T>
+    rememberLegacyViewModelDecorator() as NavEntryDecorator<T>
+
+/**
+ * Adapt Navigation3's untyped saveable-state decorator to the entry key type used by BLauncher.
+ * Pass a shared holder when nested navigation state is owned by an outer key.
+ */
+@Composable
+@Suppress("UNCHECKED_CAST")
+fun <T : Any> rememberSaveableStateHolderNavEntryDecorator(
+    saveableStateHolder: SaveableStateHolder? = null,
+): NavEntryDecorator<T> {
+    val holder = saveableStateHolder ?: rememberSaveableStateHolder()
+    return remember(holder) {
+        SavedStateNavEntryDecorator(holder) as NavEntryDecorator<T>
+    }
+}

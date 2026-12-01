@@ -54,7 +54,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.navigation3.runtime.NavBackStack
+import com.movtery.zalithlauncher.ui.screens.NavBackStack
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import com.movtery.layer_controller.event.ClickEvent
@@ -333,7 +333,7 @@ private fun EditWidgetNavigation(
         NavDisplay(
             modifier = modifier,
             backStack = backStack,
-            onBack = { /* 忽略 */ },
+            onBack = { _ -> /* 忽略 */ },
             transitionSpec = rememberTransitionSpec(),
             popTransitionSpec = rememberTransitionSpec(),
             entryProvider = entryProvider {
