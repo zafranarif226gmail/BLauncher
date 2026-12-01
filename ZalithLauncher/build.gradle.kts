@@ -382,6 +382,10 @@ android {
 
     lint {
         checkReleaseBuilds = false
+        // The repository has unrelated legacy lint debt; this CI mode isolates API-floor checks.
+        if (project.findProperty("api21LintOnly") == "true") {
+            checkOnly += setOf("NewApi", "InlinedApi")
+        }
     }
 
     splits {

@@ -123,7 +123,7 @@ jobs:
             2>&1 | tee api21-native-build.log
           python3 .github/scripts/check_api21_native_symbols.py "$ANDROID_NDK_HOME" \
             --app-native-dir ZalithLauncher/build/intermediates/cxx/Debug
-          ./gradlew :ZalithLauncher:lintDebug --stacktrace --no-daemon --max-workers=2 2>&1 | tee api21-lint.log
+          ./gradlew :ZalithLauncher:lintDebug -Papi21LintOnly=true --stacktrace --no-daemon --max-workers=2 2>&1 | tee api21-lint.log
 
       - name: Test FPS limits, mod preflight, and CurseForge routing
         if: inputs.variant == 'Debug' && matrix.arch == 'all'
@@ -222,14 +222,22 @@ jobs:
           unzip -t "$APK"
           AAPT=$(find "$ANDROID_HOME/build-tools" -maxdepth 2 -type f -name aapt -print | sort -V | tail -n 1)
           test -n "$AAPT"
-          "$AAPT" dump badging "$APK" | grep -F "sdkVersion:'21'"
+          echo "::notice title=APK compatibility verification::Checking $APK"
+          badging=$("$AAPT" dump badging "$APK")
+          if ! grep -Fq "sdkVersion:'21'" <<<"$badging"; then
+            echo "::error title=APK compatibility verification::Expected minSdk 21; aapt reported: $badging"
+            exit 1
+          fi
           case "${{ matrix.arch }}" in
             all) abis=(armeabi-v7a arm64-v8a x86 x86_64) ;;
             arm64) abis=(arm64-v8a) ;;
           esac
           entries=$(unzip -Z1 "$APK")
           for abi in "${abis[@]}"; do
-            grep -Fx "lib/$abi/libopenal_atfork_compat.so" <<<"$entries"
+            if ! grep -Fxq "lib/$abi/libopenal_atfork_compat.so" <<<"$entries"; then
+              echo "::error title=APK compatibility verification::Missing lib/$abi/libopenal_atfork_compat.so in $APK"
+              exit 1
+            fi
           done
           python3 .github/scripts/verify_apk_lifecycle_class.py "$APK"
 

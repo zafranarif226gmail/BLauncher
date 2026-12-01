@@ -128,7 +128,10 @@ def verify_apk(apk_path: str) -> None:
             "facade without packaging its definition"
         )
     if failures:
-        raise SystemExit("APK verification failed: " + "; ".join(failures))
+        message = "APK verification failed: " + "; ".join(failures)
+        annotation = message.replace("%", "%25").replace("\r", "").replace("\n", " ")
+        print(f"::error title=APK compatibility verification::{annotation}")
+        raise SystemExit(message)
 
     print(
         "Verified Navigation3 NavEntryDecorator and Lifecycle Navigation3/Compose classes "
