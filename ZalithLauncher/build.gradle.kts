@@ -549,9 +549,11 @@ dependencies {
     implementation(libs.material)
     implementation(libs.material.color.utilities)
     implementation(libs.materialKolor) {
-        // MaterialKolor compiles its Android target against AndroidX Material3; use the app's
-        // AndroidX dependency instead of bundling its separate JetBrains Material3 runtime AAR.
+        // AndroidX Compose is already supplied by the app. Avoid MaterialKolor's newer JetBrains
+        // Compose Android artifacts, which raise minSdk to 23 and are unnecessary on Android.
         exclude(group = "org.jetbrains.compose.material3", module = "material3")
+        exclude(group = "org.jetbrains.compose.foundation", module = "foundation")
+        exclude(group = "org.jetbrains.compose.ui", module = "ui")
     }
     implementation(libs.reorderable)
     implementation(libs.commonmark)
