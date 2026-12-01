@@ -19,6 +19,7 @@
 package com.movtery.zalithlauncher.ui.components
 
 import android.view.ViewConfiguration
+import androidx.core.view.ViewConfigurationCompat
 import androidx.compose.foundation.OverscrollEffect
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.gestures.FlingBehavior

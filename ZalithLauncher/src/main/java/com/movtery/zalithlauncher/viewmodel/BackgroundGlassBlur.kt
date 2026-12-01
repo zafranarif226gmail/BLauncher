@@ -23,6 +23,7 @@ import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Rect
+import android.os.Build
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.neverEqualPolicy
@@ -212,7 +213,10 @@ class BackgroundGlassBlur(private val backgroundFile: File) {
     ): ImageBitmap {
         val androidBitmap = snapshot.asAndroidBitmap()
         // API 28+ 的层快照通常是 HARDWARE，CPU 读取前只需转换硬件位图。
-        val source = if (androidBitmap.config == Bitmap.Config.HARDWARE) {
+        val source = if (
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+            androidBitmap.config == Bitmap.Config.HARDWARE
+        ) {
             androidBitmap.copy(Bitmap.Config.ARGB_8888, false) ?: androidBitmap
         } else {
             androidBitmap

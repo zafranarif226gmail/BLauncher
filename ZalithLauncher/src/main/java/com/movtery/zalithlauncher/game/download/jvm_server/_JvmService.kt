@@ -58,7 +58,7 @@ fun startJvmService(
     val intent = Intent(context, JvmService::class.java).apply {
         putExtras(bundle)
     }
-    context.startForegroundService(intent)
+    ContextCompat.startForegroundService(context, intent)
 }
 
 /**

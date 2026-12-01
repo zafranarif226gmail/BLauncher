@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.control.input
 
+import android.os.Build
 import android.text.InputType
 import android.view.View
 import android.view.inputmethod.EditorInfo
@@ -58,8 +59,12 @@ fun HidableInputLayout(
 
                 imeOptions = EditorInfo.IME_FLAG_NO_FULLSCREEN or
                         EditorInfo.IME_FLAG_NO_EXTRACT_UI or
-                        EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING or
-                        EditorInfo.IME_ACTION_DONE
+                        EditorInfo.IME_ACTION_DONE or
+                        (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                            EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+                        } else {
+                            0
+                        })
                 inputType = InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS or
                         InputType.TYPE_TEXT_VARIATION_FILTER or
                         InputType.TYPE_TEXT_FLAG_MULTI_LINE

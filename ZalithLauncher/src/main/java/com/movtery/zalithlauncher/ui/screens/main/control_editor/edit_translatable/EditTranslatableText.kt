@@ -133,7 +133,7 @@ fun EditTranslatableTextDialog(
                 )
 
                 Spacer(modifier = Modifier.size(4.dp))
-                val locale = LocalConfiguration.current.locales[0]
+                val locale = LocalConfiguration.current.firstLocaleCompat()
                 Text(
                     modifier = Modifier.fillMaxWidth(),
                     text = stringResource(R.string.control_editor_edit_translatable_other_tip, locale.toSimpleLangTag()),

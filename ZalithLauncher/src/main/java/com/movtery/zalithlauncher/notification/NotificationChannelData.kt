@@ -18,9 +18,12 @@
 
 package com.movtery.zalithlauncher.notification
 
-import android.app.NotificationManager.IMPORTANCE_LOW
 import android.content.Context
 import com.movtery.zalithlauncher.R
+
+// NotificationManager.IMPORTANCE_LOW is a compile-time value of 2, but its
+// platform field is not present on the API 21-23 runtime.
+private const val IMPORTANCE_LOW_API_INDEPENDENT = 2
 
 enum class NotificationChannelData(
     val channelId: String,
@@ -32,20 +35,20 @@ enum class NotificationChannelData(
     /**
      * Jvm 任务服务
      */
-    JVM_SERVICE_CHANNEL("jvm.service", { it.getString(R.string.notification_data_jvm_service_name) }, null, IMPORTANCE_LOW),
+    JVM_SERVICE_CHANNEL("jvm.service", { it.getString(R.string.notification_data_jvm_service_name) }, null, IMPORTANCE_LOW_API_INDEPENDENT),
 
     /**
      * JVM 保活服务
      */
-    GAME_SERVICE_CHANNEL("game.service", { it.getString(R.string.notification_jvm_running_name) }, null, IMPORTANCE_LOW),
+    GAME_SERVICE_CHANNEL("game.service", { it.getString(R.string.notification_jvm_running_name) }, null, IMPORTANCE_LOW_API_INDEPENDENT),
 
     /**
      * 任务保活服务
      */
-    TASK_SERVICE_CHANNEL("task.service", { it.getString(R.string.notification_task_service_name) }, null, IMPORTANCE_LOW),
+    TASK_SERVICE_CHANNEL("task.service", { it.getString(R.string.notification_task_service_name) }, null, IMPORTANCE_LOW_API_INDEPENDENT),
 
     /**
      * 陶瓦联机 VPN 状态显示服务
      */
-    TERRACOTTA_VPN_CHANNEL("terracotta_vpn_channel", { "Terracotta VPN" }, { it.getString(R.string.terracotta_terracotta) }, IMPORTANCE_LOW, false)
+    TERRACOTTA_VPN_CHANNEL("terracotta_vpn_channel", { "Terracotta VPN" }, { it.getString(R.string.terracotta_terracotta) }, IMPORTANCE_LOW_API_INDEPENDENT, false)
 }

@@ -20,7 +20,6 @@ package com.movtery.zalithlauncher.game.launch
 
 import android.content.Context
 import android.os.Build
-import android.os.LocaleList
 import android.system.Os
 import android.util.ArrayMap
 import androidx.annotation.CallSuper
@@ -308,7 +307,7 @@ abstract class Launcher(
                 ?.let { addAll(it) }
 
             // 按地区获取公共 DNS
-            if (LocaleList.getDefault().get(0).displayName != Locale.CHINA.displayName) {
+            if (Locale.getDefault().displayName != Locale.CHINA.displayName) {
                 add("1.1.1.1")
                 add("1.0.0.1")
             } else {

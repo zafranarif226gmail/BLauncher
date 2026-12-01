@@ -338,7 +338,7 @@ fun killProgress() {
 }
 
 fun formatNumberByLocale(context: Context, number: Long): String {
-    val locale = context.resources.configuration.locales.get(0)
+    val locale = context.resources.configuration.firstLocaleCompat()
 
     return when {
         isSimplifiedChinese(locale) || isTraditionalChinese(locale) -> formatChineseNumber(number)
@@ -429,7 +429,7 @@ fun isChinese(context: Context? = null): Boolean {
 
     //检查实际区域设置
     val resources = context?.resources
-    return resources != null && isChineseLocale(resources.configuration.locales[0])
+    return resources != null && isChineseLocale(resources.configuration.firstLocaleCompat())
 }
 
 /**

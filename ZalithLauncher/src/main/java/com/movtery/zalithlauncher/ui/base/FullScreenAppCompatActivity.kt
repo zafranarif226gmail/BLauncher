@@ -73,7 +73,9 @@ abstract class FullScreenAppCompatActivity : AbstractAppCompatActivity() {
         val originalCallback = window.callback
         val controller = FullScreenWindow(
             window = window,
-            isInMultiWindowMode = { isInMultiWindowMode },
+            isInMultiWindowMode = {
+                Build.VERSION.SDK_INT >= VERSION_CODES.N && isInMultiWindowMode
+            },
             isIgnoreNotch = { isIgnoreNotch() },
             // 修正后的事件需要交还给 Dialog 自己的原始回调继续分发
             dispatch = { event -> originalCallback.dispatchTouchEvent(event) }
@@ -101,7 +103,9 @@ abstract class FullScreenAppCompatActivity : AbstractAppCompatActivity() {
     private fun newWindowController(window: Window): FullScreenWindow =
         FullScreenWindow(
             window = window,
-            isInMultiWindowMode = { isInMultiWindowMode },
+            isInMultiWindowMode = {
+                Build.VERSION.SDK_INT >= VERSION_CODES.N && isInMultiWindowMode
+            },
             isIgnoreNotch = { isIgnoreNotch() },
             dispatch = { event -> super.dispatchTouchEvent(event) }
         )

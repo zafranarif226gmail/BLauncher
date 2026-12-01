@@ -21,7 +21,6 @@ package com.movtery.zalithlauncher.utils.network
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import androidx.core.net.toUri
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -68,8 +67,8 @@ private const val DOWNLOAD_SOURCES_TIMEOUT = 5 * 60 * 1000L
  * @return 当前网络是否可用
  */
 fun isNetworkAvailable(context: Context): Boolean {
-    val connectivityManager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return false
-    val activeNetwork = connectivityManager.activeNetwork ?: return false
+    val connectivityManager = context.connectivityManagerCompat() ?: return false
+    val activeNetwork = connectivityManager.activeNetworkCompat() ?: return false
     val capabilities = connectivityManager.getNetworkCapabilities(activeNetwork) ?: return false
     return capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) ||
             capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) ||
@@ -80,8 +79,8 @@ fun isNetworkAvailable(context: Context): Boolean {
  * @return 当前是否正在使用移动网络
  */
 fun isUsingMobileData(context: Context): Boolean {
-    val connectivityManager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager ?: return false
-    val activeNetwork = connectivityManager.activeNetwork ?: return false
+    val connectivityManager = context.connectivityManagerCompat() ?: return false
+    val activeNetwork = connectivityManager.activeNetworkCompat() ?: return false
     val networkCapabilities = connectivityManager.getNetworkCapabilities(activeNetwork) ?: return false
     return networkCapabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)
 }

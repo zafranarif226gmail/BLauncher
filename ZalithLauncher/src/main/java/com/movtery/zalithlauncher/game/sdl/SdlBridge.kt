@@ -115,7 +115,7 @@ object SdlBridge {
     /** 注册系统输入设备监听，手柄插拔时主动同步 SDL 设备列表 */
     private fun registerInputDeviceListener(context: Context) {
         if (inputListenerRegistered) return
-        val inputManager = context.getSystemService(InputManager::class.java) ?: return
+        val inputManager = context.getSystemService(Context.INPUT_SERVICE) as? InputManager ?: return
         inputListenerRegistered = true
 
         val listener = object : InputManager.InputDeviceListener {

@@ -33,6 +33,7 @@ import com.movtery.zalithlauncher.ui.components.SimpleAlertDialog
 import com.movtery.zalithlauncher.ui.components.SimpleListDialog
 import com.movtery.zalithlauncher.ui.components.SimpleListItem
 import com.movtery.zalithlauncher.ui.screens.main.control_editor.orUnspecified
+import com.movtery.zalithlauncher.utils.firstLocaleCompat
 import java.io.File
 
 sealed interface ReplacementControlState {

@@ -37,6 +37,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import java.io.FileNotFoundException
+import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
 
@@ -55,7 +56,7 @@ class ModDownloader(
 
         val resolvedFailures = AtomicInteger(0)
         val missingMods = AtomicInteger(0)
-        val skippedMods = ConcurrentHashMap.newKeySet<String>()
+        val skippedMods = Collections.newSetFromMap(ConcurrentHashMap<String, Boolean>())
         val tasks = prepareAll(resolvedFailures, missingMods)
 
         try {

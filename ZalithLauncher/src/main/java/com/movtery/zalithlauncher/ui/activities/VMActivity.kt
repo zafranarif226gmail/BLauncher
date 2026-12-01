@@ -42,6 +42,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.annotation.Keep
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -524,13 +525,16 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
 
         window?.apply {
             setBackgroundDrawable(NativeColor.BLACK.toDrawable())
-            if (RendererSettings.sustainedPerformance.getValue()) {
+            if (RendererSettings.sustainedPerformance.getValue() &&
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.N
+            ) {
                 setSustainedPerformanceMode(true)
             }
             addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) // 防止系统息屏
         }
 
-        getSystemService(DisplayManager::class.java)?.registerDisplayListener(displayListener, null)
+        (getSystemService(Context.DISPLAY_SERVICE) as? DisplayManager)
+            ?.registerDisplayListener(displayListener, null)
         applyMaxRefreshRatePolicy()
 
         //错误信息展示
@@ -941,7 +945,8 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
         cancelPendingSurfaceLaunch()
         availableSurfaceTexture = null
         surfaceGeneration++
-        getSystemService(DisplayManager::class.java)?.unregisterDisplayListener(displayListener)
+        (getSystemService(Context.DISPLAY_SERVICE) as? DisplayManager)
+            ?.unregisterDisplayListener(displayListener)
         stopAllService()
         vmViewModel.currentLayout?.session?.handler?.onDestroy()
         SdlBridge.reset()
@@ -1046,6 +1051,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
         override fun onDisplayRemoved(displayId: Int) {}
 
         override fun onDisplayChanged(displayId: Int) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return
             if (SystemClock.uptimeMillis() - lastRequestAt < 1000L) return // 1 秒冷却防御部分 ROM 频繁回调
             val display = currentDisplay() ?: return
             if (
@@ -1060,6 +1066,11 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
 
     /** 应用“请求最高刷新率”策略 */
     fun applyMaxRefreshRatePolicy() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+            // Android 5.0-5.1 没有可选显示模式 API，保持系统默认刷新率。
+            requestedRefreshRate = 0f
+            return
+        }
         val display = currentDisplay() ?: return
         if (!RendererSettings.requestMaxRefreshRate.getValue()) {
             requestedRefreshRate = 0f
@@ -1078,6 +1089,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
     }
 
     /** 在与当前模式同分辨率的档位中取最高刷新率档（只比同分辨率，避免选到低分辨率高刷档） */
+    @RequiresApi(Build.VERSION_CODES.M)
     private fun maxRefreshRateMode(display: Display): Display.Mode {
         val current = display.mode
         return display.supportedModes.fold(current) { best, mode ->
@@ -1089,6 +1101,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener {
     }
 
     /** modeId 传 0 表示清除窗口的显示模式偏好 */
+    @RequiresApi(Build.VERSION_CODES.M)
     private fun setPreferredDisplayModeId(modeId: Int) {
         val attributes = window.attributes
         if (attributes.preferredDisplayModeId == modeId) return
