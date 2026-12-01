@@ -28,6 +28,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.movtery.zalithlauncher.ui.screens.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.entry
 import androidx.navigation3.runtime.entryProvider
 import com.movtery.zalithlauncher.game.download.addon.platform.Platform
 import com.movtery.zalithlauncher.game.download.addon.platform.PlatformClasses
