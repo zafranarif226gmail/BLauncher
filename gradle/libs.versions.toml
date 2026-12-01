@@ -13,6 +13,7 @@ commonsIo = "2.22.0"
 constraintlayoutCompose = "1.1.2"
 buildKeys = "1.0.0"
 coreSplashscreen = "1.2.0"
+# Use the NIO desugaring variant to backport java.nio.file APIs for the API 21 file manager.
 desugarJdkLibs = "2.1.5"
 # Sora Editor 0.24.7 raised minSdk to 23; 0.24.6 is the last API 21 release.
 editorBom = "0.24.6"
@@ -86,7 +87,7 @@ buildkeys = { module = "com.github.MovTery.BuildKeys:core", version.ref = "build
 noteweaver-android = { module = "com.github.MovTery.noteweaver-lib:noteweaver-android", version.ref = "noteweaver" }
 noteweaver-core = { module = "com.github.MovTery.noteweaver-lib:noteweaver-core", version.ref = "noteweaver" }
 noteweaver-provider-minecraft = { module = "com.github.MovTery.noteweaver-lib:noteweaver-provider-minecraft", version.ref = "noteweaver" }
-desugar-jdk-libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugarJdkLibs" }
+desugar-jdk-libs = { module = "com.android.tools:desugar_jdk_libs_nio", version.ref = "desugarJdkLibs" }
 editor = { module = "io.github.rosemoe:editor" }
 editor-bom = { module = "io.github.rosemoe:editor-bom", version.ref = "editorBom" }
 editor-language-textmate = { module = "io.github.rosemoe:language-textmate" }

@@ -158,8 +158,8 @@ jobs:
                   if re.search(r"\[(?:NewApi|InlinedApi)\]\s*$", line)
               ]
               if api_findings:
-                  for start in range(0, len(api_findings), 40):
-                      end = min(start + 40, len(api_findings))
+                  for start in range(0, len(api_findings), 16):
+                      end = min(start + 16, len(api_findings))
                       batch = " | ".join(api_findings[start:end]).replace("%", "%25")
                       print(f"::error title=Android 5 API findings {start + 1}-{end}::{batch}")
                   with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
