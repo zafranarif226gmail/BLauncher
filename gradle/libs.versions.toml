@@ -4,7 +4,7 @@ targetSdk = "34"
 minSdk = "21"
 #noinspection GradleDependency,NewerVersionAvailable
 bytehook = "1.0.10"
-coilCompose = "3.6.3"
+coilCompose = "3.4.0"
 compress = "1.28.0"
 documentfile = "1.1.0"
 zip4j = "2.11.6"
@@ -14,38 +14,54 @@ constraintlayoutCompose = "1.1.2"
 buildKeys = "1.0.0"
 coreSplashscreen = "1.2.0"
 desugarJdkLibs = "2.1.5"
-editorBom = "0.24.7"
-fishnet = "1.1.0"
+# Sora Editor 0.24.7 raised minSdk to 23; 0.24.6 is the last API 21 release.
+editorBom = "0.24.6"
+# Fishnet 1.1.0 raises minSdk to 23; 1.0.6 retains API 21 support.
+fishnet = "1.0.6"
 gson = "2.15.0"
 jetbrainsAnnotations = "26.1.0"
 kotlin = "2.4.21"
 kspPlugin = "2.3.12"
-coreKtx = "1.19.1"
+# Core 1.18.0 raised minSdk to 23; keep Core/Core-ktx on the API 21 line.
+coreKtx = "1.17.0"
 kotlinxCoroutinesAndroid = "1.11.0"
 ktor = "3.6.2"
-lifecycleRuntimeKtx = "2.11.1"
-activityCompose = "1.13.0"
-composeBom = "2026.11.01"
+# Keep Lifecycle core modules on the API 21-compatible 2.9 line.
+lifecycleRuntimeKtx = "2.9.4"
+# Navigation3 1.2.0 needs this Lifecycle Compose API.
+lifecycleRuntimeCompose = "2.10.0"
+# SavedState 1.4 raised its minSdk; keep SavedState on the API 21 line.
+savedState = "1.3.3"
+# Compose Multiplatform 1.9.3 uses Compose Runtime 1.9.4, before the API 23 floor.
+jetbrainsComposeRuntime = "1.9.3"
+# Material3 1.5 expressive shapes remain API 21-compatible on this line.
+graphicsShapes = "1.0.1"
+# Activity 1.12 raised minSdk to 23; keep the API 21-compatible line.
+activityCompose = "1.11.0"
+composeBom = "2026.09.00"
 lunarcalendar = "4.0.7"
 # Material Components 1.14.0 ships a malformed Arabic duration_format resource for AAPT.
 material = "1.12.0"
-material3 = "1.5.0"
+material3 = "1.5.0-beta02"
 materialKolor = "5.0.1"
 mavenArtifact = "3.10.2"
-media3Exoplayer = "1.11.1"
+# Media3 1.9.0 raised minSdk to 23; keep 1.8.1 for API 21 support.
+media3Exoplayer = "1.8.1"
 minidnsHla = "1.1.3"
 #noinspection GradleDependency,NewerVersionAvailable
 mmkv = "1.3.14"
 compose-richtext = "1.0.0-alpha05"
-navigation3 = "1.2.2"
-navigation3Lifecycle = "2.11.1"
+navigation3 = "1.2.0"
+# Keep the standalone Navigation3 adapter on its API 21-compatible alpha release.
+navigation3Lifecycle = "1.0.0-alpha04"
 noteweaver = "1.2.0"
 okhttp = "5.5.1"
 okio = "3.18.2"
 processPhoenix = "3.0.0"
 proxyClientAndroid = "0.0.5"
 reorderable = "3.1.0"
-room = "2.8.5"
+# Room 2.8 raised its Android minimum from API 21 to 23.
+room = "2.7.2"
 toml4j = "0.7.2"
 xz = "1.12"
 sqlcipher = "4.20.0"
@@ -53,10 +69,12 @@ jspecify = "1.0.1"
 junit = "4.13.2"
 junitVersion = "1.3.0"
 espressoCore = "3.7.0"
-appcompat = "1.8.0"
+appcompat = "1.7.1"
 dagger = "2.60.1"
 hilt = "1.4.0"
 webkit = "1.18.0"
+# WindowManager 1.5.0 Android artifacts require API 23.
+windowManager = "1.4.0"
 
 [libraries]
 androidx-media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "media3Exoplayer" }
@@ -78,7 +96,7 @@ androidx-constraintlayout-compose = { module = "androidx.constraintlayout:constr
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "coreSplashscreen" }
 androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycleRuntimeKtx" }
-androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycleRuntimeKtx" }
+androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycleRuntimeCompose" }
 androidx-lifecycle-viewmodel-ktx = { module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "lifecycleRuntimeKtx" }
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
 androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }

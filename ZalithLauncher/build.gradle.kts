@@ -226,6 +226,43 @@ androidComponents {
 }
 
 
+// Keep transitive AndroidX artifacts on versions that preserve the API 21 install floor.
+configurations.configureEach {
+    resolutionStrategy.eachDependency {
+        if (requested.group == "androidx.window") {
+            useVersion(libs.versions.windowManager.get())
+        }
+        if (requested.group == "androidx.activity") {
+            useVersion(libs.versions.activityCompose.get())
+        }
+        if (requested.group == "androidx.lifecycle") {
+            when {
+                requested.name.startsWith("lifecycle-runtime-compose") ->
+                    useVersion(libs.versions.lifecycleRuntimeCompose.get())
+                requested.name.startsWith("lifecycle-viewmodel-navigation3") ->
+                    useVersion(libs.versions.navigation3Lifecycle.get())
+                else -> useVersion(libs.versions.lifecycleRuntimeKtx.get())
+            }
+        }
+        if (requested.group == "androidx.savedstate") {
+            useVersion(libs.versions.savedState.get())
+        }
+        if (requested.group == "org.jetbrains.compose.runtime") {
+            useVersion(libs.versions.jetbrainsComposeRuntime.get())
+        }
+        if (requested.group == "androidx.graphics" &&
+            requested.name.startsWith("graphics-shapes")
+        ) {
+            useVersion(libs.versions.graphicsShapes.get())
+        }
+        if (requested.group == "androidx.core" &&
+            (requested.name == "core" || requested.name == "core-ktx")
+        ) {
+            useVersion(libs.versions.coreKtx.get())
+        }
+    }
+}
+
 // These AARs contain only LWJGL native assets, but both upstream manifests use the same
 // package name. Give each a distinct manifest namespace in build output to satisfy AGP 9.
 val lwjglNativeAarPreparations = fileTree("libs") {
