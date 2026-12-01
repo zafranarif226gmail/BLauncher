@@ -23,7 +23,7 @@ import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.animate
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.LocalMotionScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Stable
@@ -131,9 +131,9 @@ fun rememberActionMenuDragState(
     onCommit: (ActionMenuSide) -> Unit
 ): ActionMenuDragState {
     val scope = rememberCoroutineScope()
-    val settleSpec = MaterialTheme.motionScheme.fastSpatialSpec<Offset>()
-    val scaleSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
-    val previewSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
+    val settleSpec = LocalMotionScheme.current.fastSpatialSpec<Offset>()
+    val scaleSpec = LocalMotionScheme.current.fastSpatialSpec<Float>()
+    val previewSpec = LocalMotionScheme.current.fastSpatialSpec<Float>()
     val currentOnCommit by rememberUpdatedState(onCommit)
     return remember {
         ActionMenuDragState(
