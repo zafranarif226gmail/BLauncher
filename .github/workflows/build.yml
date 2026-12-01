@@ -158,6 +158,7 @@ jobs:
               "could not find", "no matching variant", "manifest merger failed", "duplicate class",
               "aar metadata", "minSdkVersion", "min sdk version", "requires min sdk", "minSdk",
               "caused by:", "e: file://", "error", "fatal", "unresolved reference", "type mismatch",
+              "none of the following candidates is applicable",
               "build failed", "failed", "assertionerror", "ninja:", "make:", "undefined reference",
               "no rule to make target", "cannot remove",
           )
