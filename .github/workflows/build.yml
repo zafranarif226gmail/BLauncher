@@ -164,6 +164,16 @@ jobs:
           )
           for log in logs:
               lines = log.read_text(errors="replace").splitlines()
+              access_indexes = [
+                  index for index, line in enumerate(lines)
+                  if "cannot access 'annotation class experimentalmaterial3expressiveapi" in line.lower()
+              ]
+              for access_index in access_indexes[:1]:
+                  context = " | ".join(
+                      line.strip() for line in lines[max(0, access_index - 80):min(len(lines), access_index + 12)]
+                  )
+                  context = context.replace("%", "%25")
+                  print(f"::error title=Material3 visibility diagnostic::{context}")
               candidate_indexes = [
                   index for index, line in enumerate(lines)
                   if "none of the following candidates is applicable" in line.lower()
