@@ -107,10 +107,11 @@ jobs:
               line.strip() for line in lines
               if "androidx.lifecycle:lifecycle-runtime-compose" in line
               or "androidx.lifecycle:lifecycle-viewmodel-navigation3" in line
+              or "androidx.compose.material3:material3" in line
           })
           if not resolved:
-              raise SystemExit("No Lifecycle Compose artifact appeared in debugRuntimeClasspath")
-          print(f"::warning title=Resolved Lifecycle Compose artifacts::{' | '.join(resolved)}")
+              raise SystemExit("No API-sensitive Compose artifacts appeared in debugRuntimeClasspath")
+          print(f"::warning title=Resolved API-sensitive Compose artifacts::{' | '.join(resolved)}")
           PY
 
       - name: Check Android 5 API compatibility
