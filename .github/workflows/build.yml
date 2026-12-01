@@ -149,6 +149,23 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import os
+          import re
+
+          lint_report = Path("ZalithLauncher/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt")
+          if lint_report.is_file():
+              api_findings = [
+                  line.strip() for line in lint_report.read_text(errors="replace").splitlines()
+                  if re.search(r"\[(?:NewApi|InlinedApi)\]\s*$", line)
+              ]
+              if api_findings:
+                  for start in range(0, len(api_findings), 40):
+                      end = min(start + 40, len(api_findings))
+                      batch = " | ".join(api_findings[start:end]).replace("%", "%25")
+                      print(f"::error title=Android 5 API findings {start + 1}-{end}::{batch}")
+                  with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                      summary.write(f"### Android 5 API lint findings ({len(api_findings)})\n\n```text\n")
+                      summary.write("\n".join(api_findings))
+                      summary.write("\n```\n")
 
           logs = [Path(f"gradle-${{ matrix.arch }}.log"), Path("gradle-regression-tests.log"), Path("api21-lint.log"), Path("api21-native-build.log")]
           logs = [log for log in logs if log.is_file()]

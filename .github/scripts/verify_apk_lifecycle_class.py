@@ -6,13 +6,10 @@ import struct
 import sys
 import zipfile
 
+# Match only classes present in the API-21-compatible Lifecycle/Navigation3 pins.
 REQUIRED_CLASSES = {
-    "androidx.lifecycle.compose.RememberLifecycleOwnerKt":
-        b"Landroidx/lifecycle/compose/RememberLifecycleOwnerKt;",
     "androidx.lifecycle.viewmodel.navigation3.ViewModelStoreNavEntryDecoratorKt":
         b"Landroidx/lifecycle/viewmodel/navigation3/ViewModelStoreNavEntryDecoratorKt;",
-    "androidx.lifecycle.viewmodel.navigation3.ViewModelStoreNavEntryDecorator":
-        b"Landroidx/lifecycle/viewmodel/navigation3/ViewModelStoreNavEntryDecorator;",
     "androidx.navigation3.runtime.NavEntryDecorator":
         b"Landroidx/navigation3/runtime/NavEntryDecorator;",
 }
