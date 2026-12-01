@@ -153,13 +153,21 @@ jobs:
           )
           for log in logs:
               lines = log.read_text(errors="replace").splitlines()
-              selected = set()
-              for index, line in enumerate(lines):
-                  if any(marker in line.lower() for marker in markers):
-                      selected.update(range(max(0, index - 2), min(len(lines), index + 12)))
-              tail = set(range(max(0, len(lines) - 25), len(lines)))
-              prioritized = sorted(selected - tail)[-20:] + sorted(tail)
-              for index in dict.fromkeys(prioritized):
+              aar_header = next((
+                  index for index, line in enumerate(lines)
+                  if "issues were found when checking aar metadata" in line.lower()
+              ), None)
+              if aar_header is not None:
+                  # The actionable AAR compatibility messages precede Gradle's repeated stack-trace cause.
+                  indexes = range(max(0, aar_header - 2), min(len(lines), aar_header + 24))
+              else:
+                  selected = set()
+                  for index, line in enumerate(lines):
+                      if any(marker in line.lower() for marker in markers):
+                          selected.update(range(max(0, index - 2), min(len(lines), index + 12)))
+                  tail = set(range(max(0, len(lines) - 25), len(lines)))
+                  indexes = dict.fromkeys(sorted(selected - tail)[-20:] + sorted(tail))
+              for index in indexes:
                   line = lines[index].replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
                   print(f"::error title=Gradle diagnostic {log.name} line {index + 1}::{line}")
               with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
