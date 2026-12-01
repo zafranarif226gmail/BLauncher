@@ -10,6 +10,7 @@
 .cxx
 local.properties
 .oauth_client_id.txt
+.dropbox_app_key.txt
 .store_password.txt
 .key_password.txt
 .curseforge_api.txt

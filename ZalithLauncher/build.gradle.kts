@@ -31,6 +31,19 @@ val launcherVersionCode = (project.findProperty("launcher_version_code") as? Str
 val launcherVersionName = project.findProperty("launcher_version_name") as? String ?: error("The \"launcher_version_name\" property is not set in gradle.properties.")
 
 val defaultOAuthClientID = project.findProperty("oauth_client_id") as? String
+// Dropbox app keys are public OAuth client identifiers (not secrets) and may be embedded in the APK.
+val defaultDropboxAppKey = "44mxqfysgkqydff"
+val dropboxAppKey = getKeyFromLocal(
+    "DROPBOX_APP_KEY",
+    ".dropbox_app_key.txt",
+    project.findProperty("dropbox_app_key") as? String ?: defaultDropboxAppKey
+)
+
+if (dropboxAppKey.isNotBlank() && !Regex("[A-Za-z0-9]{10,64}").matches(dropboxAppKey.trim())) {
+    throw GradleException("DROPBOX_APP_KEY must be a Dropbox app key. Never put a Dropbox access token or app secret in Android.")
+}
+val dropboxRedirectKey = dropboxAppKey.trim().ifBlank { "unconfigured" }
+
 val defaultStorePassword = project.findProperty("default_store_password") as? String ?: error("The \"default_store_password\" property is not set in gradle.properties.")
 val defaultKeyPassword = project.findProperty("default_key_password") as? String ?: error("The \"default_key_password\" property is not set in gradle.properties.")
 val defaultCurseForgeApiKey = project.findProperty("curseforge_api_key") as? String
@@ -38,7 +51,7 @@ val defaultCurseForgeApiKey = project.findProperty("curseforge_api_key") as? Str
 val projectArch: String = System.getProperty("arch", "all")
 
 fun getKeyFromLocal(envKey: String, fileName: String? = null, default: String? = null): String {
-    val key = System.getenv(envKey)
+    val key = System.getenv(envKey)?.takeIf { it.isNotBlank() }
     return key ?: fileName?.let {
         val file = File(rootDir, fileName)
         if (file.canRead() && file.isFile) file.readText() else null
@@ -291,12 +304,15 @@ android {
     defaultConfig {
         applicationId = zalithPackageName
         applicationIdSuffix = ".v2"
-        minSdk = 26
+        minSdk = 21
         targetSdk = 34
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         versionCode = launcherVersionCode
         versionName = launcherVersionName
         manifestPlaceholders["launcher_name"] = launcherAPPName
+        manifestPlaceholders["dropbox_redirect_scheme"] = "db-$dropboxRedirectKey"
+        buildConfigField("String", "DROPBOX_APP_KEY", JsonOutput.toJson(dropboxAppKey.trim()))
+        buildConfigField("String", "DROPBOX_REDIRECT_URI", JsonOutput.toJson("db-$dropboxRedirectKey://2/token"))
     }
 
     buildTypes {

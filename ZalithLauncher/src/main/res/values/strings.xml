@@ -1773,6 +1773,48 @@
     <string name="settings_tab_gamepad">Gamepad</string>
     <!-- Name of the Launcher category on the settings screen and the title of its page -->
     <string name="settings_tab_launcher">Launcher</string>
+    <!-- Name of the cloud backup category on the settings screen -->
+    <string name="settings_tab_cloud_sync">Cloud backup</string>
+    <!-- Title for the Dropbox sign-in and cloud backup settings page -->
+    <string name="cloud_sync_title">Cloud backup &amp; sync</string>
+    <!-- Summary of cloud backup scope and versioned snapshots -->
+    <string name="cloud_sync_description">Back up launcher data and configured game folders to your Dropbox App Folder. Each backup is a separate revision; matching files are reused within your Dropbox account. Close Minecraft before scanning or restoring, and keep BLauncher open during uploads.</string>
+    <!-- Notice shown when the build has no Dropbox app key -->
+    <string name="cloud_sync_not_configured">Dropbox backup is not configured in this build. Add DROPBOX_APP_KEY and enable the required Dropbox API scopes for the app.</string>
+    <!-- Explains that Dropbox login is separate from Minecraft login and excludes local account credentials -->
+    <string name="cloud_sync_privacy_note">Dropbox is used only for cloud backups; BLauncher never asks for your Dropbox password. Minecraft/Microsoft tokens and auth-server passwords stay on this device. Game or mod config files may contain secrets. Files are stored in the signed-in Dropbox account and are not end-to-end encrypted by BLauncher.</string>
+    <!-- Button that starts Dropbox OAuth for cloud backups -->
+    <string name="cloud_sync_sign_in_dropbox">Sign in with Dropbox</string>
+    <!-- Button that signs the cloud backup account out of this device -->
+    <string name="cloud_sync_sign_out">Sign out</string>
+    <!-- Account label showing the Dropbox email currently connected to cloud backups -->
+    <string name="cloud_sync_signed_in_as">Signed in as %1$s</string>
+    <!-- Button that scans and uploads launcher files as a new versioned snapshot -->
+    <string name="cloud_sync_backup_now">Back up all data</string>
+    <!-- Button that reloads the user's private cloud backup revision list -->
+    <string name="cloud_sync_refresh">Refresh backups</string>
+    <!-- Heading above the cloud backup revision list -->
+    <string name="cloud_sync_revisions_title">Backup revisions</string>
+    <!-- Empty state shown when the signed-in account has no completed backups -->
+    <string name="cloud_sync_no_revisions">No cloud backups yet.</string>
+    <!-- Button that restores one selected cloud backup revision -->
+    <string name="cloud_sync_restore">Restore</string>
+    <!-- Confirmation dialog title before uploading a full launcher and game backup -->
+    <string name="cloud_sync_backup_confirm_title">Upload a full backup?</string>
+    <!-- Confirmation dialog explaining scope, excluded credentials, and Dropbox storage before upload -->
+    <string name="cloud_sync_backup_confirm_message">This uploads %1$d files (%2$s) from launcher data and configured game folders to your Dropbox account. Logs, caches, account databases, and known credential files are excluded. Old revisions are not automatically deleted, so check available Dropbox space. Minecraft must be closed before scanning; keep BLauncher open during upload.</string>
+    <!-- Confirmation dialog title before replacing matching local files from a cloud revision -->
+    <string name="cloud_sync_restore_confirm_title">Restore this revision?</string>
+    <!-- Confirmation dialog warning that matching local files will be replaced and extras left in place -->
+    <string name="cloud_sync_restore_confirm_message">Matching files will be replaced. Runtime files may need reinstalling on a different device. Launcher settings (MMKV) are restored as a unit and require an app restart; other files absent from the snapshot are left alone. Make sure Minecraft is closed.</string>
+    <!-- Progress line for a cloud sync operation; values are completed and total files -->
+    <string name="cloud_sync_progress_files">%1$d of %2$d files</string>
+    <!-- Action shown after restoring launcher settings that require a process restart -->
+    <string name="cloud_sync_restart_now">Restart now</string>
+    <!-- Generic close action shown on a cloud sync confirmation dialog -->
+    <string name="cloud_sync_not_now">Not now</string>
+    <!-- Heading shown after the launcher scans local data for an upcoming backup -->
+    <string name="cloud_sync_scan_result">Backup size: %1$s (%2$d files)</string>
     <!-- Heading for launcher onboarding and platform walkthrough controls -->
     <string name="settings_launcher_guides_title">Getting Started &amp; Tutorials</string>
     <!-- Action to replay the guided tour of the launcher home screen -->

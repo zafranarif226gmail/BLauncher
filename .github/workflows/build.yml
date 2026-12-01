@@ -34,6 +34,7 @@ jobs:
       OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
       CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
       LEGAL_DOCS_TOKEN: ${{ secrets.LEGAL_DOCS_TOKEN }}
+      DROPBOX_APP_KEY: ${{ vars.DROPBOX_APP_KEY }}
 
     steps:
       - name: Checkout
@@ -106,6 +107,13 @@ jobs:
           print(f"::warning title=Resolved Lifecycle Compose artifacts::{' | '.join(resolved)}")
           PY
 
+      - name: Check Android 5 API compatibility
+        if: inputs.variant == 'Debug' && matrix.arch == 'all'
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew :ZalithLauncher:lintDebug --stacktrace --no-daemon --max-workers=2 2>&1 | tee api21-lint.log
+
       - name: Test FPS limits, mod preflight, and CurseForge routing
         if: inputs.variant == 'Debug' && matrix.arch == 'all'
         run: |
@@ -131,7 +139,7 @@ jobs:
           from pathlib import Path
           import os
 
-          logs = [Path(f"gradle-${{ matrix.arch }}.log"), Path("gradle-regression-tests.log")]
+          logs = [Path(f"gradle-${{ matrix.arch }}.log"), Path("gradle-regression-tests.log"), Path("api21-lint.log")]
           logs = [log for log in logs if log.is_file()]
           if not logs:
               raise SystemExit(0)
@@ -166,6 +174,9 @@ jobs:
           APK=$(find ZalithLauncher/build/outputs/apk/debug -maxdepth 1 -name "*.apk" -print -quit)
           test -n "$APK"
           unzip -t "$APK"
+          AAPT=$(find "$ANDROID_HOME/build-tools" -maxdepth 2 -type f -name aapt -print | sort -V | tail -n 1)
+          test -n "$AAPT"
+          "$AAPT" dump badging "$APK" | grep -F "sdkVersion:'21'"
           python3 .github/scripts/verify_apk_lifecycle_class.py "$APK"
 
       - name: Name all-architecture Debug APK
