@@ -20,10 +20,10 @@ package com.movtery.zalithlauncher.ui.components
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults.Indicator
 import androidx.compose.material3.pulltorefresh.PullToRefreshState
+import androidx.compose.material3.pulltorefresh.pullToRefresh
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -45,20 +45,15 @@ fun PullToRefreshLayout(
 ) {
     val thresholdPx = with(LocalDensity.current) { threshold.toPx() }
 
-    PullToRefreshBox(
-        isRefreshing = isRefreshing,
-        onRefresh = onRefresh,
-        modifier = modifier,
-        state = state,
-        enabled = enabled,
-        threshold = threshold,
-        indicator = {
-            Indicator(
-                modifier = Modifier.align(Alignment.TopCenter),
-                isRefreshing = isRefreshing,
-                state = state
-            )
-        }
+    Box(
+        modifier = modifier.pullToRefresh(
+            isRefreshing = isRefreshing,
+            state = state,
+            enabled = enabled,
+            threshold = threshold,
+            onRefresh = onRefresh
+        ),
+        contentAlignment = contentAlignment
     ) {
         Box(
             modifier = Modifier
@@ -68,5 +63,11 @@ fun PullToRefreshLayout(
         ) {
             content()
         }
+        Indicator(
+            modifier = Modifier.align(Alignment.TopCenter),
+            isRefreshing = isRefreshing,
+            state = state,
+            threshold = threshold
+        )
     }
 }

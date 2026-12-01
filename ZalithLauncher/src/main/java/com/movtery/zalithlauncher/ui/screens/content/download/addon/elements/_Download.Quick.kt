@@ -35,7 +35,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.nonInteractiveScrollbar
+import com.movtery.zalithlauncher.ui.components.nonInteractiveScrollbar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -220,7 +220,7 @@ private fun QuickDownloadDialog(
                             .fillMaxWidth()
                             .fadeEdge(listState)
                             .nonInteractiveScrollbar(
-                                state = listState.scrollIndicatorState!!,
+                                state = listState,
                                 orientation = Orientation.Vertical
                             ),
                         state = listState,

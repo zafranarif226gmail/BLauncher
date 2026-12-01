@@ -46,7 +46,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.nonInteractiveScrollbar
+import com.movtery.zalithlauncher.ui.components.nonInteractiveScrollbar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -129,7 +129,7 @@ fun JoystickStyleListDialog(
                                 .weight(1f, fill = false)
                                 .fillMaxWidth()
                                 .nonInteractiveScrollbar(
-                                    state = scrollState.scrollIndicatorState!!,
+                                    state = scrollState,
                                     orientation = Orientation.Vertical,
                                 )
                                 .animateContentSize(),

@@ -43,7 +43,7 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.nonInteractiveScrollbar
+import com.movtery.zalithlauncher.ui.components.nonInteractiveScrollbar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -313,7 +313,7 @@ private fun ModsUpdateListDialog(
                             .fadeEdge(state = scrollState)
                             .weight(1f, fill = false)
                             .nonInteractiveScrollbar(
-                                state = scrollState.scrollIndicatorState!!,
+                                state = scrollState,
                                 orientation = Orientation.Vertical,
                             ),
                         state = scrollState,

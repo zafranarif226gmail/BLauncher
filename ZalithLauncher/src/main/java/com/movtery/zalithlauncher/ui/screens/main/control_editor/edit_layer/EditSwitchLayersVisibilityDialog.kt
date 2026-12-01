@@ -35,7 +35,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.nonInteractiveScrollbar
+import com.movtery.zalithlauncher.ui.components.nonInteractiveScrollbar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateListOf
@@ -146,7 +146,7 @@ fun EditSwitchLayersVisibilityDialog(
                             .weight(1f, fill = false)
                             .fillMaxWidth()
                             .nonInteractiveScrollbar(
-                                state = scrollState.scrollIndicatorState!!,
+                                state = scrollState,
                                 orientation = Orientation.Vertical,
                             ),
                         state = scrollState,

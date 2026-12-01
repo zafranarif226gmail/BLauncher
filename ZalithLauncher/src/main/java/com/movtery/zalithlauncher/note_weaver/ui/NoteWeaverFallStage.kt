@@ -106,7 +106,7 @@ fun NoteWeaverFallStage(
     modifier: Modifier = Modifier,
     basicAlpha: Float = 0.85f,
 ) {
-    val resources = LocalResources.current
+    val resources = LocalContext.current.resources
     val noteImage = remember(resources) { decodePixelArt(resources, R.drawable.img_note) }
     val density = LocalDensity.current
     val tickSizePx = with(density) { FALL_TICK_SIZE.toPx() }

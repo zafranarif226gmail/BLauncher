@@ -93,7 +93,7 @@ jobs:
           test -f "$ndk/source.properties"
           echo "ANDROID_NDK_HOME=$ndk" >> "$GITHUB_ENV"
 
-      - name: Report resolved Lifecycle Compose artifacts
+      - name: Report resolved API-sensitive Compose artifacts
         if: inputs.variant == 'Debug' && matrix.arch == 'all'
         continue-on-error: true
         run: |

@@ -47,7 +47,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.nonInteractiveScrollbar
+import com.movtery.zalithlauncher.ui.components.nonInteractiveScrollbar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
@@ -305,7 +305,7 @@ private fun DownloadDialog(
                                         .fadeEdge(state = listState)
                                         .weight(1f)
                                         .nonInteractiveScrollbar(
-                                            state = listState.scrollIndicatorState!!,
+                                            state = listState,
                                             orientation = Orientation.Vertical,
                                         ),
                                     contentPadding = PaddingValues(vertical = 8.dp),
@@ -430,7 +430,7 @@ private fun ChoseGameVersionLayout(
     if (versions.isNotEmpty()) {
         LazyColumn(
             modifier = modifier.nonInteractiveScrollbar(
-                state = listState.scrollIndicatorState!!,
+                state = listState,
                 orientation = Orientation.Vertical,
             ),
             contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),

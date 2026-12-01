@@ -26,10 +26,9 @@ kspPlugin = "2.3.12"
 coreKtx = "1.17.0"
 kotlinxCoroutinesAndroid = "1.11.0"
 ktor = "3.6.2"
-# Keep Lifecycle core modules on the API 21-compatible 2.9 line.
+# Keep Lifecycle core and Compose modules on the API 21-compatible 2.9 line.
 lifecycleRuntimeKtx = "2.9.4"
-# Navigation3 1.2.0 needs this Lifecycle Compose API.
-lifecycleRuntimeCompose = "2.10.0"
+lifecycleRuntimeCompose = "2.9.4"
 # SavedState 1.4 raised its minSdk; keep SavedState on the API 21 line.
 savedState = "1.3.3"
 # Compose Multiplatform 1.9.3 uses Compose Runtime 1.9.4, before the API 23 floor.

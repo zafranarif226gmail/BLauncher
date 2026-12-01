@@ -103,8 +103,8 @@ fun FmBulkActionsDialog(
                 text = stringResource(R.string.generic_delete),
                 icon = painterResource(R.drawable.ic_delete_filled),
                 colors = ListItemDefaults.colors(
-                    contentColor = MaterialTheme.colorScheme.error,
-                    leadingContentColor = MaterialTheme.colorScheme.error
+                    headlineColor = MaterialTheme.colorScheme.error,
+                    leadingIconColor = MaterialTheme.colorScheme.error
                 ),
                 onClick = {
                     onDismiss()

@@ -49,7 +49,7 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.nonInteractiveScrollbar
+import com.movtery.zalithlauncher.ui.components.nonInteractiveScrollbar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -664,7 +664,7 @@ private fun CustomThemeDialog(
                                     .weight(1f)
                                     .fadeEdge(scrollState)
                                     .nonInteractiveScrollbar(
-                                        state = scrollState.scrollIndicatorState!!,
+                                        state = scrollState,
                                         orientation = Orientation.Vertical,
                                     ),
                                 verticalArrangement = Arrangement.spacedBy(12.dp),

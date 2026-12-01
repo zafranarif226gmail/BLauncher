@@ -38,10 +38,7 @@ private fun DialogProperties.toFullSpanProperties(): DialogProperties = DialogPr
     dismissOnClickOutside = dismissOnClickOutside,
     securePolicy = securePolicy,
     usePlatformDefaultWidth = usePlatformDefaultWidth,
-    decorFitsSystemWindows = false,
-    windowTitle = windowTitle,
-    windowType = windowType,
-    windowToken = windowToken
+    decorFitsSystemWindows = false
 )
 
 @Composable

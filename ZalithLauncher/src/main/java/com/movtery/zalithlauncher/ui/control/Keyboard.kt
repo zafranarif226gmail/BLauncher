@@ -43,7 +43,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SecondaryTabRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
-import androidx.compose.material3.nonInteractiveScrollbar
+import com.movtery.zalithlauncher.ui.components.nonInteractiveScrollbar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -372,7 +372,7 @@ fun GamepadSpecialArea(
     LazyColumn(
         modifier = modifier
             .nonInteractiveScrollbar(
-                state = scrollState.scrollIndicatorState!!,
+                state = scrollState,
                 orientation = Orientation.Vertical,
             )
             .padding(horizontal = 2.dp),

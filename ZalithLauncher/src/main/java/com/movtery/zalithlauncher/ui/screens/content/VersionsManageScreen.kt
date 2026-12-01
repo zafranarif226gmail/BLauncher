@@ -42,7 +42,7 @@ import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.nonInteractiveScrollbar
+import com.movtery.zalithlauncher.ui.components.nonInteractiveScrollbar
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
@@ -527,7 +527,7 @@ private fun VersionsLayout(
                             .nestedScroll(scrollBehavior.nestedScrollConnection)
                             .topBarWheelFallback(topAppBarState)
                             .nonInteractiveScrollbar(
-                                state = listState.scrollIndicatorState!!,
+                                state = listState,
                                 orientation = Orientation.Vertical,
                             )
                             .clipToBounds()

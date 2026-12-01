@@ -44,7 +44,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.nonInteractiveScrollbar
+import com.movtery.zalithlauncher.ui.components.nonInteractiveScrollbar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -227,7 +227,7 @@ fun JavaManageScreen(
                     .fillMaxWidth()
                     .weight(1f)
                     .nonInteractiveScrollbar(
-                        state = scrollState.scrollIndicatorState!!,
+                        state = scrollState,
                         orientation = Orientation.Vertical,
                     ),
                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
@@ -492,7 +492,7 @@ private fun SelectJavaRuntimeDialog(
                             .fillMaxWidth()
                             .weight(1f, fill = false)
                             .nonInteractiveScrollbar(
-                                state = scrollState.scrollIndicatorState!!,
+                                state = scrollState,
                                 orientation = Orientation.Vertical,
                             ),
                         state = scrollState,

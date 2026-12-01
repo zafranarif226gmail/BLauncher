@@ -283,11 +283,6 @@ private fun EffectSlider(
         )
         Slider(
             state = state,
-            onValueChange = {
-                state.value = it
-                onValueChange(it)
-            },
-            onValueChangeFinished = onValueChangeFinished,
             enabled = enabled,
             modifier = Modifier.weight(6f),
             track = { sliderState ->
