@@ -75,7 +75,7 @@ private fun ReplacementControlDialog(
     val controls = remember(dataList) { dataList.filter { it.isSupport } }
 
     if (controls.isNotEmpty()) {
-        val locale = LocalConfiguration.current.locales[0]
+        val locale = LocalConfiguration.current.firstLocaleCompat()
 
         val current = remember(controls) {
             controls.find { currentLayout?.name == it.file.name }
