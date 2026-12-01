@@ -80,6 +80,7 @@ fun CloudSyncSettingsScreen(
     val repository = remember(context) { CloudBackupRepository(context.applicationContext) }
     val authState by CloudAuthManager.state.collectAsStateWithLifecycle()
     val progress by repository.progress.collectAsStateWithLifecycle()
+    val signedInUser = authState.user
     val scope = rememberCoroutineScope()
 
     var snapshots by remember { mutableStateOf<List<CloudSnapshotInfo>>(emptyList()) }
@@ -139,7 +140,7 @@ fun CloudSyncSettingsScreen(
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }
-            } else if (authState.user == null) {
+            } else if (signedInUser == null) {
                 Button(
                     onClick = {
                         localMessage = null
@@ -152,7 +153,7 @@ fun CloudSyncSettingsScreen(
                 }
             } else {
                 Text(
-                    stringResource(R.string.cloud_sync_signed_in_as, authState.user.email ?: authState.user.displayName ?: authState.user.id),
+                    stringResource(R.string.cloud_sync_signed_in_as, signedInUser.email ?: signedInUser.displayName ?: signedInUser.id),
                     style = MaterialTheme.typography.titleMedium
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
