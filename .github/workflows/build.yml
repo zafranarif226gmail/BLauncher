@@ -158,8 +158,13 @@ jobs:
                   if "issues were found when checking aar metadata" in line.lower()
               ), None)
               if aar_header is not None:
-                  # The actionable AAR compatibility messages precede Gradle's repeated stack-trace cause.
-                  indexes = range(max(0, aar_header - 2), min(len(lines), aar_header + 24))
+                  # Bundle the actionable AAR details into one annotation; GitHub caps annotations per check.
+                  context = " | ".join(
+                      line.strip() for line in lines[max(0, aar_header - 2):min(len(lines), aar_header + 24)]
+                  )
+                  context = context.replace("%", "%25").replace("\r", "").replace("\n", " ")
+                  print(f"::error title=Gradle AAR metadata diagnostics::{context}")
+                  indexes = ()
               else:
                   selected = set()
                   for index, line in enumerate(lines):
