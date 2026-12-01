@@ -42,7 +42,8 @@ composeBom = "2026.09.00"
 lunarcalendar = "4.0.7"
 # Material Components 1.14.0 ships a malformed Arabic duration_format resource for AAPT.
 material = "1.12.0"
-material3 = "1.5.0-beta02"
+# Material3 1.5's split ripple artifact declares API 24; stay on the pre-split 1.4 line for API 21.
+material3 = "1.4.0"
 materialKolor = "5.0.1"
 mavenArtifact = "3.10.2"
 # Media3 1.9.0 raised minSdk to 23; keep 1.8.1 for API 21 support.
