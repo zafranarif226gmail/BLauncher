@@ -262,7 +262,7 @@ private fun EffectSlider(
     onValueChange: (Float) -> Unit,
     onValueChangeFinished: () -> Unit
 ) {
-    val state = rememberSliderState(value = value, trackRange = valueRange)
+    val state = rememberSliderState(value = value, valueRange = valueRange)
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,

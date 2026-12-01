@@ -217,7 +217,7 @@ fun IndicatorSlider(
             val state = rememberSliderState(
                 value = value,
                 steps = steps,
-                trackRange = valueRange,
+                valueRange = valueRange,
             )
             Slider(
                 state = state,
