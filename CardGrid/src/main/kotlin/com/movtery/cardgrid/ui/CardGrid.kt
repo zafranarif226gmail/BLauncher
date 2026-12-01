@@ -35,6 +35,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.LocalMotionScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -112,6 +114,7 @@ fun CardGrid(
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun CardGridCanvas(
     state: CardGridState,
@@ -122,7 +125,7 @@ private fun CardGridCanvas(
     contentDirection: LayoutDirection
 ) {
     val density = LocalDensity.current
-    val motionScheme = MaterialTheme.motionScheme
+    val motionScheme = LocalMotionScheme.current
     LaunchedEffect(motionScheme) {
         state.fastSpec = motionScheme.fastSpatialSpec()
         state.defaultSpec = motionScheme.defaultSpatialSpec()
