@@ -388,7 +388,11 @@ private fun DrawScope.drawScrollIndicator(
 fun Modifier.topBarWheelFallback(state: TopAppBarState): Modifier {
     //滚轮的原始增量以刻度为单位（每格 ±1），需按系统滚动系数换算为像素，
     //与系统列表路径 foundation AndroidConfig.calculateMouseWheelScroll 的换算保持一致
-    val scrollFactor = ViewConfiguration.get(LocalView.current.context).scaledVerticalScrollFactor
+    val context = LocalView.current.context
+    val scrollFactor = ViewConfigurationCompat.getScaledVerticalScrollFactor(
+        ViewConfiguration.get(context),
+        context
+    )
     return pointerInput(state, scrollFactor) {
         awaitPointerEventScope {
             while (true) {
