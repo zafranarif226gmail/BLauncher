@@ -22,6 +22,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.InternalSerializationApi
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.descriptors.SerialDescriptor
@@ -39,6 +40,7 @@ import kotlinx.serialization.serializer
  * The backing [SnapshotStateList] makes mutations observable to Navigation3 and Compose. A custom
  * serializer keeps the same process-restoration behavior as the newer Navigation3 back-stack API.
  */
+@Serializable(with = NavBackStackSerializer::class)
 class NavBackStack<T : NavKey> private constructor(
     private val entries: SnapshotStateList<T>,
 ) : MutableList<T> by entries {
