@@ -1,6 +1,6 @@
 # BLauncher Android download site
 
-A dependency-free static Vercel page for the BLauncher Android beta. `index.html` is self-contained, including the launcher mark, and can be served from the deployment root.
+A dependency-free static Vercel page for the BLauncher Android beta. `index.html` is self-contained and can be served from the deployment root. The existing Vercel project is configured with `download-site` as its root directory.
 
 ## Current release: BLauncher 2.9 Beta 1 (updated APK)
 
