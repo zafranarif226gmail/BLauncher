@@ -21,6 +21,9 @@ package com.movtery.zalithlauncher.ui.base
 import android.app.ActivityManager
 import android.os.Bundle
 import androidx.annotation.CallSuper
+import androidx.navigationevent.NavigationEventDispatcher
+import androidx.navigationevent.NavigationEventDispatcherOwner
+import androidx.navigationevent.setViewTreeNavigationEventDispatcherOwner
 import com.movtery.zalithlauncher.BuildKeys
 import com.movtery.zalithlauncher.context.refreshContext
 import com.movtery.zalithlauncher.game.account.AccountsManager
@@ -30,10 +33,21 @@ import com.movtery.zalithlauncher.utils.checkStoragePermissionsForInit
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
-open class BaseAppCompatActivity : FullScreenAppCompatActivity() {
+open class BaseAppCompatActivity : FullScreenAppCompatActivity(), NavigationEventDispatcherOwner {
+    private val navigationEventOwnerDelegate = lazy(LazyThreadSafetyMode.NONE) {
+        CompatNavigationEventDispatcherOwner(this)
+    }
+
+    override val navigationEventDispatcher: NavigationEventDispatcher
+        get() = navigationEventOwnerDelegate.value.navigationEventDispatcher
+
     @CallSuper
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Activity 1.11 is required for API 21 compatibility and does not install the Navigation3
+        // dispatcher owner that NavDisplay expects. Expose the backported owner through the view tree.
+        window.decorView.setViewTreeNavigationEventDispatcherOwner(this)
 
         refreshContext(this)
         checkStoragePermissions()
@@ -45,6 +59,14 @@ open class BaseAppCompatActivity : FullScreenAppCompatActivity() {
         loadAllSettings(this, true)
         checkStoragePermissions()
         refreshTaskDescription()
+    }
+
+    @CallSuper
+    override fun onDestroy() {
+        super.onDestroy()
+        if (navigationEventOwnerDelegate.isInitialized()) {
+            navigationEventOwnerDelegate.value.dispose()
+        }
     }
 
     /**

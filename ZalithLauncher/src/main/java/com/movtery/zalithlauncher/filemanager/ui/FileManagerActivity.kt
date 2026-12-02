@@ -37,10 +37,14 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.MutableCreationExtras
+import androidx.navigationevent.NavigationEventDispatcher
+import androidx.navigationevent.NavigationEventDispatcherOwner
+import androidx.navigationevent.setViewTreeNavigationEventDispatcherOwner
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.filemanager.FileManagerLauncher
 import com.movtery.zalithlauncher.filemanager.os.FmLog
 import com.movtery.zalithlauncher.filemanager.viewmodel.FileManagerViewModel
+import com.movtery.zalithlauncher.ui.base.CompatNavigationEventDispatcherOwner
 import com.movtery.zalithlauncher.setting.loadAllSettings
 import com.movtery.zalithlauncher.ui.theme.ZalithLauncherTheme
 import dagger.hilt.android.AndroidEntryPoint
@@ -60,7 +64,14 @@ sealed interface FileManagerInitResult {
  * 文件管理器 Activity
  */
 @AndroidEntryPoint
-class FileManagerActivity : ComponentActivity() {
+class FileManagerActivity : ComponentActivity(), NavigationEventDispatcherOwner {
+    private val navigationEventOwnerDelegate = lazy(LazyThreadSafetyMode.NONE) {
+        CompatNavigationEventDispatcherOwner(this)
+    }
+
+    override val navigationEventDispatcher: NavigationEventDispatcher
+        get() = navigationEventOwnerDelegate.value.navigationEventDispatcher
+
     private var initResult by mutableStateOf<FileManagerInitResult>(FileManagerInitResult.Pending)
 
     /** Intent 中的可访问范围目录（仅字符串，作用域校验交给 ViewModel 初始化） */
@@ -83,6 +94,7 @@ class FileManagerActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        window.decorView.setViewTreeNavigationEventDispatcherOwner(this)
         enableEdgeToEdge()
         initializeFromIntent()
 
@@ -154,6 +166,9 @@ class FileManagerActivity : ComponentActivity() {
     override fun onDestroy() {
         FmLog.close()
         super.onDestroy()
+        if (navigationEventOwnerDelegate.isInitialized()) {
+            navigationEventOwnerDelegate.value.dispose()
+        }
     }
 
     private fun applySystemUiByOrientation() {
