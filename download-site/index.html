@@ -28,14 +28,14 @@
         <div>
           <div class="eyebrow"><span class="dot" aria-hidden="true"></span> Android · Beta 1</div>
           <h1 id="title">Your next world<br>starts <em>here.</em></h1>
-          <p class="lede">BLauncher 2.9 Beta 1 is based on upstream ZalithLauncher 2.9 with BLauncher features retained. This updated build aligns Compose Runtime with Navigation3's save-state API and includes a DEX check for the reported startup ABI mismatch.</p>
+          <p class="lede">BLauncher 2.9 Beta 1 is based on upstream ZalithLauncher 2.9 with BLauncher features retained. This build aligns Compose Runtime with Navigation3's save-state API and Compose UI across Guide and launcher to address the reported startup ABI mismatch.</p>
           <div class="actions">
             <a class="button" href="https://github.com/zafranarif226gmail/BLauncher/releases/download/v2.9-beta1/BlauncherBeta-arm64.apk"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.75v11.5m0 0 4.25-4.25M12 15.25l-4.25-4.25M5 16.75v2.5h14v-2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Download Arm64 APK</a>
             <a class="button alt" href="https://github.com/zafranarif226gmail/BLauncher/releases/download/v2.9-beta1/BlauncherBeta.apk">All-ABI APK</a>
             <a class="button alt" href="https://github.com/zafranarif226gmail/BLauncher/releases/download/v2.9-beta1/BlauncherBeta.zip">APK + checksum ZIP</a>
           </div>
           <p class="subline">Arm64 recommended for most modern phones. <a href="https://github.com/zafranarif226gmail/BLauncher/releases/tag/v2.9-beta1">Read release notes ↗</a></p>
-          <p class="status"><strong>Latest published build: 875a31f</strong> · all five ABI builds and Android 5.0+ compatibility passed in CI. Please retest on CPH2483 / Android 15; device confirmation is still pending.</p>
+          <p class="status"><strong>Latest published build: 8046419</strong> · all five ABI builds and Android 5.0+ compatibility passed in CI. Please retest on CPH2483 / Android 15; device confirmation is still pending.</p>
         </div>
         <div class="card" aria-label="BLauncher beta build details">
           <div class="cardtop"><b>✓ VERIFIED IN CI</b><span>ANDROID BUILD</span></div>
@@ -55,11 +55,11 @@
       </section>
       <section class="facts" aria-label="Build details">
         <div class="fact"><b>Android 5.0+</b><span>Compatible with Android API 21 and newer. The universal APK includes supported Android CPU architectures.</span></div>
-        <div class="fact"><b>Startup fix candidate</b><span>Compose Runtime was aligned with Navigation3's save-state API. The crash fix is not confirmed until tested on the reported phone.</span></div>
+        <div class="fact"><b>Startup-fix APK</b><span>Compose Runtime and UI are aligned across Guide and launcher; CI checks for unresolved ComposeUiNode getter links. Startup verification on CPH2483 / Android 15 is still pending.</span></div>
         <div class="fact"><b>Offline backup</b><span>ZIP backup is included under Settings → Cloud backup and works without Dropbox or internet.</span></div>
       </section>
       <aside class="notice"><div><strong>Before installing:</strong> This is a debug beta, not a Play Store release. CI and APK checks passed, but a real-device retest on CPH2483 / Android 15 is still required. Renderer, FPS, and in-game compatibility also need device testing. The universal APK is for other supported CPU architectures; use the arm64 APK for most current phones.
-        <div class="links"><a href="https://github.com/zafranarif226gmail/BLauncher/releases/download/v2.9-beta1/BlauncherBeta-arm64.apk.sha256">Arm64 SHA-256</a><a href="https://github.com/zafranarif226gmail/BLauncher/releases/download/v2.9-beta1/BlauncherBeta.apk.sha256">All-ABI SHA-256</a><a href="https://github.com/zafranarif226gmail/BLauncher/releases/download/v2.9-beta1/BlauncherBeta.zip.sha256">ZIP SHA-256</a><a href="https://github.com/zafranarif226gmail/BLauncher/actions/runs/46814493179">Verified CI run</a><a href="https://github.com/zafranarif226gmail/BLauncher/actions/runs/46887904622">Publish run</a></div>
+        <div class="links"><a href="https://github.com/zafranarif226gmail/BLauncher/releases/download/v2.9-beta1/BlauncherBeta-arm64.apk.sha256">Arm64 SHA-256</a><a href="https://github.com/zafranarif226gmail/BLauncher/releases/download/v2.9-beta1/BlauncherBeta.apk.sha256">All-ABI SHA-256</a><a href="https://github.com/zafranarif226gmail/BLauncher/releases/download/v2.9-beta1/BlauncherBeta.zip.sha256">ZIP SHA-256</a><a href="https://github.com/zafranarif226gmail/BLauncher/actions/runs/46892798780">Verified CI run</a><a href="https://github.com/zafranarif226gmail/BLauncher/actions/workflows/publish-beta.yml">Publish history</a></div>
       </div></aside>
     </main>
     <footer><span>Beta software · Use at your own discretion.</span><span class="footlinks"><a href="https://github.com/zafranarif226gmail/BLauncher/releases/tag/v2.9-beta1">Release notes</a><a href="https://github.com/zafranarif226gmail/BLauncher/actions/workflows/push_ci.yml">Build history</a><a href="https://github.com/zafranarif226gmail/BLauncher">GitHub ↗</a></span></footer>

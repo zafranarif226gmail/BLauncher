@@ -126,12 +126,15 @@ jobs:
           set -euo pipefail
           TAG="v2.9-beta1"
           RELEASE_NOTES=$(cat <<EOF
-          BLauncher 2.9 Beta 1 port of ZalithLauncher 2.9 with BLauncher-specific features retained.
+          BLauncher 2.9 Beta 1, refreshed from commit ${BUILD_SHA}, with BLauncher-specific features retained.
 
           - Updates the launcher core to upstream ZalithLauncher 2.9 while retaining BLauncher branding, the configurable native game frame-rate cap, and launch-time PC-mod compatibility preflight.
-          - The preflight checks known Minecraft/loader/dependency and bundled-native mismatches; it does not certify Android renderer or in-game compatibility.
-          - Build CI run ${BUILD_RUN_ID} passed all five architecture builds, regression tests, and the all-ABI Navigation3/Lifecycle DEX check.
-          - The all-ABI and arm64 APKs are verified with Android's package metadata and signature tools. On-device FPS and renderer validation are still pending. This is a debug beta, not a Play Store release.
+          - Aligns Compose UI, animation, foundation, and runtime across the app and local Guide library on the API-21-compatible versions. This targets the reported missing ComposeUiNode getter at startup; the APK verifier rejects an unresolved reference to that method.
+          - Keeps the Compose Runtime ABI alignment for Navigation3's rememberSaveable(stateSaver = ...) API.
+          - Build CI run ${BUILD_RUN_ID} passed all five architecture builds, Android 5.0+ compatibility checks, regression tests, and the Navigation3/Lifecycle/Compose DEX checks. The all-ABI and arm64 APKs also passed Android package metadata and signature verification.
+          - Includes offline ZIP backup under Settings → Cloud backup; it does not require Dropbox or internet access.
+
+          This is a debug startup-fix beta, not a Play Store release. The build and DEX checks pass, but startup still needs confirmation on the reported CPH2483 / Android 15 device. Renderer, FPS, and in-game compatibility also remain subject to device testing.
 
           Downloads include BlauncherBeta.apk (all ABIs), BlauncherBeta-arm64.apk (64-bit ARM devices), and BlauncherBeta.zip (all-ABI APK plus its SHA-256 checksum). Separate SHA-256 files are included.
           EOF
