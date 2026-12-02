@@ -22,11 +22,14 @@ import android.content.Context
 import android.system.Os
 import android.util.Base64
 import com.movtery.zalithlauncher.BuildConfig
+import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.game.path.GamePath
 import com.movtery.zalithlauncher.game.path.GamePathManager
 import com.movtery.zalithlauncher.path.PathManager
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
@@ -42,6 +45,7 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileInputStream
 import java.io.IOException
+import java.io.OutputStream
 import java.security.MessageDigest
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -50,9 +54,9 @@ import java.util.TimeZone
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 
-private const val MAX_RELATIVE_PATH_LENGTH = 2048
-private const val MAX_MANIFEST_FILES = 100_000
-private const val MAX_MANIFEST_BYTES = 64L * 1024L * 1024L
+internal const val MAX_RELATIVE_PATH_LENGTH = 2048
+internal const val MAX_MANIFEST_FILES = 100_000
+internal const val MAX_MANIFEST_BYTES = 64L * 1024L * 1024L
 private const val MAX_SUMMARY_BYTES = 1024L * 1024L
 private const val SIMPLE_UPLOAD_LIMIT_BYTES = 100L * 1024L * 1024L
 private const val UPLOAD_SESSION_CHUNK_BYTES = 8L * 1024L * 1024L
@@ -68,7 +72,7 @@ data class CloudBackupProgress(
     val currentPath: String? = null,
     val detail: String? = null
 ) {
-    enum class Phase { IDLE, SCANNING, UPLOADING, RESTORING, COMPLETE, FAILED }
+    enum class Phase { IDLE, SCANNING, UPLOADING, EXPORTING, RESTORING, COMPLETE, FAILED }
 }
 
 data class CloudSnapshotInfo(
@@ -127,9 +131,17 @@ class CloudBackupRepository(private val context: Context) {
         _progress.value = CloudBackupProgress()
     }
 
-    suspend fun createPlan(): CloudBackupPlan = withContext(Dispatchers.IO) {
-        CloudConfig.requireConfigured()
-        _progress.value = CloudBackupProgress(phase = CloudBackupProgress.Phase.SCANNING)
+    suspend fun createPlan(): CloudBackupPlan = scanBackupFiles(requireDropboxConfiguration = true)
+
+    /** Scans the same protected backup roots without requiring Dropbox configuration or sign-in. */
+    suspend fun createOfflineBackupPlan(): CloudBackupPlan = scanBackupFiles(requireDropboxConfiguration = false)
+
+    private suspend fun scanBackupFiles(requireDropboxConfiguration: Boolean): CloudBackupPlan = withContext(Dispatchers.IO) {
+        if (requireDropboxConfiguration) CloudConfig.requireConfigured()
+        _progress.value = CloudBackupProgress(
+            phase = CloudBackupProgress.Phase.SCANNING,
+            detail = context.getString(R.string.cloud_sync_scan_progress)
+        )
         try {
             GamePathManager.waitForRefresh()
             val planned = mutableListOf<PlannedCloudFile>()
@@ -160,7 +172,7 @@ class CloudBackupRepository(private val context: Context) {
                         val logical = "$prefix/$relative"
                         if (!isSafeRelativePath(logical)) return@fileLoop
                         if (planned.size >= MAX_MANIFEST_FILES) {
-                            throw IOException("This backup contains too many files for a Dropbox snapshot manifest.")
+                            throw IOException("This backup contains too many files for a safe backup manifest.")
                         }
                         val fileSize = canonicalFile.length()
                         totalBytes = Math.addExact(totalBytes, fileSize)
@@ -179,7 +191,7 @@ class CloudBackupRepository(private val context: Context) {
                     phase = CloudBackupProgress.Phase.IDLE,
                     totalFiles = it.fileCount,
                     totalBytes = it.totalBytes,
-                    detail = "Found ${it.fileCount} files. Review the size before uploading."
+                    detail = "Found ${it.fileCount} files. Review the size before backing up."
                 )
             }
         } catch (cancellation: CancellationException) {
@@ -189,6 +201,58 @@ class CloudBackupRepository(private val context: Context) {
             _progress.value = CloudBackupProgress(
                 phase = CloudBackupProgress.Phase.FAILED,
                 detail = safeErrorMessage(failure)
+            )
+            throw failure
+        }
+    }
+
+    /** Creates a downloadable ZIP backup without using Dropbox or consuming temporary disk space. */
+    suspend fun exportOfflineBackup(plan: CloudBackupPlan, output: OutputStream) = withContext(Dispatchers.IO) {
+        val transferContext = currentCoroutineContext()
+        _progress.value = CloudBackupProgress(
+            phase = CloudBackupProgress.Phase.EXPORTING,
+            totalFiles = plan.fileCount,
+            totalBytes = plan.totalBytes,
+            detail = context.getString(R.string.cloud_sync_offline_backup_preparing)
+        )
+        try {
+            OfflineBackupArchiveWriter.write(
+                plan = plan,
+                appVersion = BuildConfig.VERSION_NAME,
+                createdAt = formatTimestamp(System.currentTimeMillis()),
+                output = output,
+                ensureActive = { transferContext.ensureActive() },
+                onProgress = { completedFiles, completedBytes, currentPath ->
+                    _progress.value = CloudBackupProgress(
+                        phase = CloudBackupProgress.Phase.EXPORTING,
+                        completedFiles = completedFiles,
+                        totalFiles = plan.fileCount,
+                        completedBytes = completedBytes.coerceAtMost(plan.totalBytes),
+                        totalBytes = plan.totalBytes,
+                        currentPath = currentPath,
+                        detail = context.getString(
+                            R.string.cloud_sync_offline_backup_progress,
+                            completedFiles,
+                            plan.fileCount
+                        )
+                    )
+                }
+            )
+            _progress.value = CloudBackupProgress(
+                phase = CloudBackupProgress.Phase.COMPLETE,
+                completedFiles = plan.fileCount,
+                totalFiles = plan.fileCount,
+                completedBytes = plan.totalBytes,
+                totalBytes = plan.totalBytes,
+                detail = context.getString(R.string.cloud_sync_offline_backup_complete)
+            )
+        } catch (cancellation: CancellationException) {
+            _progress.value = CloudBackupProgress()
+            throw cancellation
+        } catch (failure: Exception) {
+            _progress.value = CloudBackupProgress(
+                phase = CloudBackupProgress.Phase.FAILED,
+                detail = failure.message?.take(300) ?: context.getString(R.string.cloud_sync_offline_backup_failed)
             )
             throw failure
         }

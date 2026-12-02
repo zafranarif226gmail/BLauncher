@@ -41,6 +41,8 @@ The app writes only under its Dropbox App Folder, in `/BLauncher/`:
 
 Large file data uses Dropbox upload sessions. Restore validates the manifest and every downloaded file's size and SHA-256 before replacing it. Files absent from the snapshot are left alone. Launcher MMKV settings are staged and require an app restart. Old snapshots are not automatically pruned, so monitor available Dropbox space and remove old revisions from the App Folder only if you understand that they will no longer appear in BLauncher.
 
+Settings → Cloud backup also offers **Create & download offline backup**. It uses the same protected file scan and writes the files plus a SHA-256 manifest into a ZIP through Android's save-file picker. This works without Dropbox configuration, sign-in, or internet access. The archive is not encrypted; choose a private destination and keep it secure.
+
 The scanner includes launcher-private files, MMKV settings, installed Java runtimes/runtime mods, configured game directories, and control layouts. It skips caches, logs, temporary files, common credential names, keystores, and `.env` files. Minecraft/Microsoft account tokens and auth-server passwords are outside the scanned roots. Game or mod configuration files may still contain sensitive information.
 
 BLauncher does not provide end-to-end encryption: Dropbox and anyone with authorized access to the Dropbox account can access stored backup contents. Keep Minecraft closed during scanning/restores and keep BLauncher open during large transfers.

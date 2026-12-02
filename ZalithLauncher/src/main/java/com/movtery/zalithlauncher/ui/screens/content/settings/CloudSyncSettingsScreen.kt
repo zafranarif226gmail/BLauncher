@@ -18,6 +18,11 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.settings
 
+import android.content.Context
+import android.net.Uri
+import android.provider.DocumentsContract
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -64,11 +69,18 @@ import com.movtery.zalithlauncher.ui.screens.NormalNavKey
 import com.movtery.zalithlauncher.ui.screens.TitledNavKey
 import com.movtery.zalithlauncher.utils.file.formatFileSize
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.IOException
+import java.text.SimpleDateFormat
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import java.util.Date
+import java.util.Locale
 
 @Composable
 fun CloudSyncSettingsScreen(
@@ -88,11 +100,39 @@ fun CloudSyncSettingsScreen(
     var backupPlan by remember { mutableStateOf<CloudBackupPlan?>(null) }
     var backupConfirmation by remember { mutableStateOf(false) }
     var restoreConfirmation by remember { mutableStateOf<CloudSnapshotInfo?>(null) }
+    var offlineBackupConfirmation by remember { mutableStateOf(false) }
     var localMessage by remember { mutableStateOf<String?>(null) }
     var restartRequired by remember { mutableStateOf(false) }
 
+    val offlineBackupLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/zip")
+    ) { uri ->
+        if (uri != null) {
+            localMessage = null
+            repository.resetProgress()
+            scope.launch {
+                try {
+                    val plan = repository.createOfflineBackupPlan()
+                    val output = withContext(Dispatchers.IO) {
+                        context.contentResolver.openOutputStream(uri, "w")
+                    } ?: throw IOException(context.getString(R.string.cloud_sync_offline_backup_open_failed))
+                    repository.exportOfflineBackup(plan, output)
+                    localMessage = null
+                } catch (cancellation: CancellationException) {
+                    deletePartialBackupDocument(context, uri)
+                    repository.resetProgress()
+                    throw cancellation
+                } catch (failure: Exception) {
+                    deletePartialBackupDocument(context, uri)
+                    localMessage = failure.message ?: context.getString(R.string.cloud_sync_offline_backup_failed)
+                }
+            }
+        }
+    }
+
     val operationRunning = progress.phase == CloudBackupProgress.Phase.SCANNING ||
             progress.phase == CloudBackupProgress.Phase.UPLOADING ||
+            progress.phase == CloudBackupProgress.Phase.EXPORTING ||
             progress.phase == CloudBackupProgress.Phase.RESTORING
 
     suspend fun refreshSnapshots() {
@@ -198,6 +238,21 @@ fun CloudSyncSettingsScreen(
                 }
             }
 
+            OutlinedButton(
+                modifier = Modifier.fillMaxWidth(),
+                onClick = {
+                    localMessage = null
+                    offlineBackupConfirmation = true
+                },
+                enabled = !operationRunning && !refreshing && !restartRequired && !authState.busy
+            ) {
+                Text(stringResource(R.string.cloud_sync_offline_backup_button))
+            }
+            Text(
+                stringResource(R.string.cloud_sync_offline_backup_description),
+                style = MaterialTheme.typography.bodySmall
+            )
+
             authState.message?.let { message ->
                 Text(message, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
             }
@@ -224,7 +279,7 @@ fun CloudSyncSettingsScreen(
                 }
             } else if (progress.phase == CloudBackupProgress.Phase.COMPLETE) {
                 progress.detail?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
-            } else if (progress.phase == CloudBackupProgress.Phase.FAILED) {
+            } else if (progress.phase == CloudBackupProgress.Phase.FAILED && localMessage == null) {
                 progress.detail?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
             }
 
@@ -286,6 +341,30 @@ fun CloudSyncSettingsScreen(
             }
             Spacer(modifier = Modifier.height(8.dp))
         }
+    }
+
+    if (offlineBackupConfirmation) {
+        AlertDialog(
+            onDismissRequest = { offlineBackupConfirmation = false },
+            title = { Text(stringResource(R.string.cloud_sync_offline_backup_confirm_title)) },
+            text = { Text(stringResource(R.string.cloud_sync_offline_backup_confirm_message)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        offlineBackupConfirmation = false
+                        offlineBackupLauncher.launch(newOfflineBackupFilename())
+                    },
+                    enabled = !operationRunning
+                ) {
+                    Text(stringResource(R.string.cloud_sync_offline_backup_choose_location))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { offlineBackupConfirmation = false }) {
+                    Text(stringResource(R.string.cloud_sync_not_now))
+                }
+            }
+        )
     }
 
     if (backupConfirmation && backupPlan != null) {
@@ -378,4 +457,13 @@ private fun formatSnapshotDate(value: String): String {
     return DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM)
         .withZone(ZoneId.systemDefault())
         .format(instant)
+}
+
+private fun newOfflineBackupFilename(): String =
+    "BLauncher-backup-${SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())}.zip"
+
+private suspend fun deletePartialBackupDocument(context: Context, uri: Uri) {
+    withContext(NonCancellable + Dispatchers.IO) {
+        runCatching { DocumentsContract.deleteDocument(context.contentResolver, uri) }
+    }
 }
