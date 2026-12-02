@@ -55,19 +55,19 @@ internal class CompatNavigationEventDispatcherOwner(
 
         backCallback = object : OnBackPressedCallback(true) {
             override fun handleOnBackStarted(backEvent: BackEventCompat) {
-                inputHandler.handleOnStarted(backEvent.toNavigationEvent())
+                inputHandler.sendOnStarted(backEvent.toNavigationEvent())
             }
 
             override fun handleOnBackProgressed(backEvent: BackEventCompat) {
-                inputHandler.handleOnProgressed(backEvent.toNavigationEvent())
+                inputHandler.sendOnProgressed(backEvent.toNavigationEvent())
             }
 
             override fun handleOnBackCancelled() {
-                inputHandler.handleOnCancelled()
+                inputHandler.sendOnCancelled()
             }
 
             override fun handleOnBackPressed() {
-                inputHandler.handleOnCompleted()
+                inputHandler.sendOnCompleted()
             }
         }
         activity.onBackPressedDispatcher.addCallback(activity, backCallback)
