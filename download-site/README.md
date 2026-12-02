@@ -24,4 +24,4 @@ The APK links target stable GitHub release assets, not expiring Actions artifact
 
 ## Vercel
 
-The static download project is `blauncher-beta-download`; serve `index.html` from the deployment root. The project uses `blauncher.com` as its production alias. The download buttons point to GitHub release assets.
+The static download project is `blauncher-beta-download`; its production URL is https://blauncher-beta-download.vercel.app. The Vercel project also lists `blauncher.com`, but that domain currently resolves to a for-sale page rather than this site, so use the Vercel URL unless its DNS/routing is fixed. The download buttons point to GitHub release assets.
