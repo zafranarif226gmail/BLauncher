@@ -107,6 +107,9 @@ jobs:
               line.strip() for line in lines
               if "androidx.lifecycle:lifecycle-runtime-compose" in line
               or "androidx.lifecycle:lifecycle-viewmodel-navigation3" in line
+              or "androidx.compose.runtime:runtime" in line
+              or "androidx.navigation3:navigation3-runtime" in line
+              or "androidx.navigation3:navigation3-ui" in line
               or "androidx.compose.material3:material3" in line
           })
           if not resolved:

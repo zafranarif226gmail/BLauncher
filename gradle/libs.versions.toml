@@ -39,8 +39,9 @@ graphicsShapes = "1.0.1"
 # Activity 1.12 raised minSdk to 23; keep the API 21-compatible line.
 activityCompose = "1.11.0"
 composeBom = "2026.09.00"
-# Compose 1.12.1 core Android artifacts require API 23; keep the Compose base libraries on 1.8.3.
-androidxCompose = "1.8.3"
+# Navigation3 1.0.0-alpha06 calls the stateSaver rememberSaveable overload added in Compose 1.9.
+# Keep runtime on the API-21-compatible 1.9.5 line; 1.8.3 causes startup NoSuchMethodError.
+androidxCompose = "1.9.5"
 lunarcalendar = "4.0.7"
 # Material Components 1.14.0 ships a malformed Arabic duration_format resource for AAPT.
 material = "1.12.0"
