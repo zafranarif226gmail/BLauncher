@@ -98,23 +98,37 @@ jobs:
         continue-on-error: true
         run: |
           chmod +x gradlew
+          ./gradlew :Guide:dependencies --configuration debugCompileClasspath --no-daemon --max-workers=2 > guide-dependency-report.txt
           ./gradlew :ZalithLauncher:dependencies --configuration debugRuntimeClasspath --no-daemon --max-workers=2 > dependency-report.txt
           python3 - <<'PY'
           from pathlib import Path
 
-          lines = Path("dependency-report.txt").read_text(errors="replace").splitlines()
-          resolved = sorted({
-              line.strip() for line in lines
-              if "androidx.lifecycle:lifecycle-runtime-compose" in line
-              or "androidx.lifecycle:lifecycle-viewmodel-navigation3" in line
-              or "androidx.compose.runtime:runtime" in line
-              or "androidx.navigation3:navigation3-runtime" in line
-              or "androidx.navigation3:navigation3-ui" in line
-              or "androidx.compose.material3:material3" in line
-          })
-          if not resolved:
-              raise SystemExit("No API-sensitive Compose artifacts appeared in debugRuntimeClasspath")
-          print(f"::warning title=Resolved API-sensitive Compose artifacts::{' | '.join(resolved)}")
+          artifacts = (
+              "androidx.compose.animation:",
+              "androidx.compose.foundation:",
+              "androidx.compose.material:",
+              "androidx.compose.runtime:",
+              "androidx.compose.ui:",
+              "org.jetbrains.compose.runtime:",
+              "androidx.compose.material3:material3",
+              "androidx.lifecycle:lifecycle-runtime-compose",
+              "androidx.lifecycle:lifecycle-viewmodel-navigation3",
+              "androidx.navigation3:navigation3-runtime",
+              "androidx.navigation3:navigation3-ui",
+          )
+          reports = {
+              "Guide compile classpath": Path("guide-dependency-report.txt"),
+              "APK runtime classpath": Path("dependency-report.txt"),
+          }
+          for label, path in reports.items():
+              lines = path.read_text(errors="replace").splitlines()
+              resolved = sorted({
+                  line.strip() for line in lines
+                  if any(artifact in line for artifact in artifacts)
+              })
+              if not resolved:
+                  raise SystemExit(f"No API-sensitive Compose artifacts appeared in {label}")
+              print(f"::warning title={label} Compose artifacts::{' | '.join(resolved)}")
           PY
 
       - name: Check Android 5 API compatibility

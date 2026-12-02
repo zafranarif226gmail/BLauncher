@@ -226,19 +226,10 @@ androidComponents {
 }
 
 
-// Keep transitive AndroidX artifacts on versions that preserve the API 21 install floor.
+// The root build pins Compose for all modules. Keep the remaining app-specific AndroidX APIs
+// on versions that preserve the API 21 install floor.
 configurations.configureEach {
     resolutionStrategy.eachDependency {
-        if (requested.group in setOf(
-                "androidx.compose.animation",
-                "androidx.compose.foundation",
-                "androidx.compose.material",
-                "androidx.compose.runtime",
-                "androidx.compose.ui",
-            )
-        ) {
-            useVersion(libs.versions.androidxCompose.get())
-        }
         if (requested.group == "androidx.window") {
             useVersion(libs.versions.windowManager.get())
         }
@@ -256,9 +247,6 @@ configurations.configureEach {
         }
         if (requested.group == "androidx.savedstate") {
             useVersion(libs.versions.savedState.get())
-        }
-        if (requested.group == "org.jetbrains.compose.runtime") {
-            useVersion(libs.versions.jetbrainsComposeRuntime.get())
         }
         if (requested.group == "androidx.graphics" &&
             requested.name.startsWith("graphics-shapes")

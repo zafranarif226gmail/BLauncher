@@ -25,6 +25,15 @@ REMEMBER_SAVEABLE_STATE_SAVER_METHOD = (
     b"Landroidx/compose/runtime/MutableState;",
 )
 
+# Guide and other local Compose libraries must compile against the same UI API
+# that the APK packages. A newer BOM can inline a call to this getter into
+# GuideHostKt while the app's API-21 pin packages an older Compose UI without it.
+COMPOSE_UI_APPLY_ON_DEACTIVATED_NODE_ASSERTION = (
+    b"Landroidx/compose/ui/node/ComposeUiNode$Companion;",
+    b"getApplyOnDeactivatedNodeAssertion",
+    b"()Lkotlin/jvm/functions/Function1;",
+)
+
 # Navigation3 1.2 removed the old top-level navEntryDecorator function, whose
 # generated JVM facade was NavEntryDecoratorKt. If an APK still references that
 # facade but does not define it, ART can fail while resolving the ViewModelStore
@@ -110,8 +119,13 @@ def _method_definitions(
 
 def dex_class_metadata(
     dex: bytes,
-) -> tuple[set[bytes], set[bytes], set[tuple[bytes, bytes, bytes]]]:
-    """Return (defined classes, all referenced types, defined method signatures)."""
+) -> tuple[
+    set[bytes],
+    set[bytes],
+    set[tuple[bytes, bytes, bytes]],
+    set[tuple[bytes, bytes, bytes]],
+]:
+    """Return defined classes/types and both referenced and defined method signatures."""
     if len(dex) < 0x70 or dex[:4] != b"dex\n":
         raise ValueError("APK contains an invalid or truncated DEX file")
 
@@ -187,12 +201,13 @@ def dex_class_metadata(
     defined_methods = _method_definitions(
         dex, class_offset, class_count, type_descriptors, method_ids
     )
-    return defined_classes, set(type_descriptors), defined_methods
+    return defined_classes, set(type_descriptors), defined_methods, set(method_ids)
 
 
 def verify_apk(apk_path: str) -> None:
     found_classes: set[bytes] = set()
     referenced_types: set[bytes] = set()
+    referenced_methods: set[tuple[bytes, bytes, bytes]] = set()
     found_methods: set[tuple[bytes, bytes, bytes]] = set()
     dex_count = 0
 
@@ -208,10 +223,11 @@ def verify_apk(apk_path: str) -> None:
             )
         ]
         for dex_name in dex_names:
-            defined, referenced, methods = dex_class_metadata(apk.read(dex_name))
+            defined, referenced, methods, method_ids = dex_class_metadata(apk.read(dex_name))
             dex_count += 1
             found_classes.update(defined)
             referenced_types.update(referenced)
+            referenced_methods.update(method_ids)
             found_methods.update(methods)
 
     if dex_count == 0:
@@ -223,6 +239,10 @@ def verify_apk(apk_path: str) -> None:
     unresolved_legacy_facade = (
         LEGACY_DECORATOR_FACADE in referenced_types
         and LEGACY_DECORATOR_FACADE not in found_classes
+    )
+    unresolved_compose_ui_method = (
+        COMPOSE_UI_APPLY_ON_DEACTIVATED_NODE_ASSERTION in referenced_methods
+        and COMPOSE_UI_APPLY_ON_DEACTIVATED_NODE_ASSERTION not in found_methods
     )
 
     failures = []
@@ -238,6 +258,12 @@ def verify_apk(apk_path: str) -> None:
             "DEX references the removed androidx.navigation3.runtime.NavEntryDecoratorKt "
             "facade without packaging its definition"
         )
+    if unresolved_compose_ui_method:
+        failures.append(
+            "DEX references ComposeUiNode.Companion.getApplyOnDeactivatedNodeAssertion() "
+            "without packaging its definition; check that every Compose library compiled against "
+            "the same API-21-pinned Compose UI version as the app"
+        )
     if failures:
         message = "APK verification failed: " + "; ".join(failures)
         annotation = message.replace("%", "%25").replace("\r", "").replace("\n", " ")
@@ -246,8 +272,8 @@ def verify_apk(apk_path: str) -> None:
 
     print(
         "Verified Compose Runtime rememberSaveable(stateSaver) ABI, Navigation3 NavEntryDecorator, "
-        "and Lifecycle Navigation3/Compose classes across APK DEX files; no unresolved legacy "
-        "NavEntryDecoratorKt reference."
+        "and Lifecycle Navigation3/Compose classes across APK DEX files; no unresolved ComposeUiNode "
+        "deactivated-node assertion or legacy NavEntryDecoratorKt reference."
     )
 
 
