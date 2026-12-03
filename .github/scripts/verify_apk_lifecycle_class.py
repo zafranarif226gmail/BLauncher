@@ -146,7 +146,8 @@ def _code_item_invocations(
     dex: bytes,
     code_offset: int,
     method_ids: list[tuple[bytes, bytes, bytes]],
-) -> dict[tuple[bytes, bytes, bytes], set[str]]:
+    caller: tuple[bytes, bytes, bytes],
+) -> dict[tuple[bytes, bytes, bytes], set[tuple[str, tuple[bytes, bytes, bytes]]]]:
     """Read actual invoke instructions from a method's code_item."""
     if code_offset + 16 > len(dex):
         raise ValueError("DEX code item header is out of bounds")
@@ -155,7 +156,9 @@ def _code_item_invocations(
     if insns_offset + insns_size * 2 > len(dex):
         raise ValueError("DEX code item instructions are out of bounds")
     code_units = list(struct.unpack_from(f"<{insns_size}H", dex, insns_offset)) if insns_size else []
-    invocations: dict[tuple[bytes, bytes, bytes], set[str]] = {}
+    invocations: dict[
+        tuple[bytes, bytes, bytes], set[tuple[str, tuple[bytes, bytes, bytes]]]
+    ] = {}
 
     offset = 0
     while offset < len(code_units):
@@ -167,7 +170,7 @@ def _code_item_invocations(
             if method_index >= len(method_ids):
                 raise ValueError("DEX invoke references an invalid method index")
             signature = method_ids[method_index]
-            invocations.setdefault(signature, set()).add(INVOKE_OPCODES[opcode])
+            invocations.setdefault(signature, set()).add((INVOKE_OPCODES[opcode], caller))
         width = _instruction_width(code_units, offset)
         if width < 1 or offset + width > len(code_units):
             raise ValueError("Invalid or truncated DEX instruction")
@@ -197,11 +200,15 @@ def _method_definitions(
     method_ids: list[tuple[bytes, bytes, bytes]],
 ) -> tuple[
     set[tuple[bytes, bytes, bytes]],
-    dict[tuple[bytes, bytes, bytes], set[str]],
+    dict[
+        tuple[bytes, bytes, bytes], set[tuple[str, tuple[bytes, bytes, bytes]]]
+    ],
 ]:
     """Return exact method definitions and methods actually invoked by their code."""
     definitions: set[tuple[bytes, bytes, bytes]] = set()
-    invocations: dict[tuple[bytes, bytes, bytes], set[str]] = {}
+    invocations: dict[
+        tuple[bytes, bytes, bytes], set[tuple[str, tuple[bytes, bytes, bytes]]]
+    ] = {}
 
     for class_index in range(class_count):
         item_offset = class_offset + class_index * 32
@@ -237,8 +244,11 @@ def _method_definitions(
                     raise ValueError("DEX class data method owner does not match its class")
                 definitions.add((method_owner, method_name, method_descriptor))
                 if code_offset:
-                    for signature, kinds in _code_item_invocations(dex, code_offset, method_ids).items():
-                        invocations.setdefault(signature, set()).update(kinds)
+                    caller = (method_owner, method_name, method_descriptor)
+                    for signature, callsites in _code_item_invocations(
+                        dex, code_offset, method_ids, caller
+                    ).items():
+                        invocations.setdefault(signature, set()).update(callsites)
 
     return definitions, invocations
 
@@ -249,7 +259,9 @@ def dex_class_metadata(
     set[bytes],
     set[bytes],
     set[tuple[bytes, bytes, bytes]],
-    dict[tuple[bytes, bytes, bytes], set[str]],
+    dict[
+        tuple[bytes, bytes, bytes], set[tuple[str, tuple[bytes, bytes, bytes]]]
+    ],
 ]:
     """Return defined classes, referenced types, definitions, and actual method invocations."""
     if len(dex) < 0x70 or dex[:4] != b"dex\n":
@@ -333,7 +345,9 @@ def dex_class_metadata(
 def verify_apk(apk_path: str) -> None:
     found_classes: set[bytes] = set()
     referenced_types: set[bytes] = set()
-    invoked_methods: dict[tuple[bytes, bytes, bytes], set[str]] = {}
+    invoked_methods: dict[
+        tuple[bytes, bytes, bytes], set[tuple[str, tuple[bytes, bytes, bytes]]]
+    ] = {}
     found_methods: set[tuple[bytes, bytes, bytes]] = set()
     dex_count = 0
 
@@ -353,8 +367,8 @@ def verify_apk(apk_path: str) -> None:
             dex_count += 1
             found_classes.update(defined)
             referenced_types.update(referenced)
-            for signature, kinds in invoked.items():
-                invoked_methods.setdefault(signature, set()).update(kinds)
+            for signature, callsites in invoked.items():
+                invoked_methods.setdefault(signature, set()).update(callsites)
             found_methods.update(methods)
 
     if dex_count == 0:
@@ -408,15 +422,22 @@ def verify_apk(apk_path: str) -> None:
         suspect_methods = []
         for method in unresolved_abi_methods:
             owner, name, signature = method
-            kinds = invoked_methods[method]
+            callsites = invoked_methods[method]
+            kinds = {kind for kind, _ in callsites}
             high_risk = owner not in found_classes or bool(
                 kinds & {"static", "static/range", "direct", "direct/range", "object-init/range"}
             )
             if high_risk:
+                callers = sorted({
+                    f"{caller_owner.decode('utf-8', errors='replace')}->{caller_name.decode('utf-8', errors='replace')}"
+                    f"{caller_signature.decode('utf-8', errors='replace')}"
+                    for _, (caller_owner, caller_name, caller_signature) in callsites
+                })
                 suspect_methods.append(
                     f"invoke[{','.join(sorted(kinds))}] "
                     f"{owner.decode('utf-8', errors='replace')}->{name.decode('utf-8', errors='replace')}"
-                    f"{signature.decode('utf-8', errors='replace')}"
+                    f"{signature.decode('utf-8', errors='replace')} "
+                    f"from {', '.join(callers[:3])}"
                 )
 
         groups = []
@@ -429,9 +450,10 @@ def verify_apk(apk_path: str) -> None:
             ]
             suspect_count = sum(
                 method[0] not in found_classes
-                or bool(invoked_methods[method] & {
-                    "static", "static/range", "direct", "direct/range", "object-init/range"
-                })
+                or bool(
+                    {kind for kind, _ in invoked_methods[method]}
+                    & {"static", "static/range", "direct", "direct/range", "object-init/range"}
+                )
                 for method in missing_methods
             )
             groups.append(
