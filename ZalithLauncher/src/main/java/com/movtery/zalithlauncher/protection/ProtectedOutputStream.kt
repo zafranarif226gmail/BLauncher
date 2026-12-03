@@ -6,6 +6,13 @@ import java.io.File
 
 /** Periodically reserve space while expanding archives whose final size is unknown. */
 class ProtectedOutputStream(output: OutputStream, private val target: File) : FilterOutputStream(output) {
+    companion object {
+        fun open(target: File): ProtectedOutputStream {
+            // Check before opening/truncating an existing destination, not after it.
+            DeviceProtection.requireSafeWrite(target)
+            return ProtectedOutputStream(target.outputStream(), target)
+        }
+    }
     private var remaining = 0L
     override fun write(b: Int) {
         checkBudget(1)

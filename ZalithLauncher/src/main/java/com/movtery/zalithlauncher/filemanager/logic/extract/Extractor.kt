@@ -283,7 +283,7 @@ object Extractor {
                         continue
                     }
                     input.use { ins ->
-                        BufferedOutputStream(com.movtery.zalithlauncher.protection.ProtectedOutputStream(Files.newOutputStream(target), target.toFile())).use { out ->
+                        BufferedOutputStream(com.movtery.zalithlauncher.protection.ProtectedOutputStream.open(target.toFile())).use { out ->
                             copyBuffer(ins, out, checkCancel, onBytesN)
                         }
                     }
@@ -390,7 +390,7 @@ object Extractor {
             Files.createDirectories(target.parent)
             val input = sevenZ.getInputStream(entry)
             input.use { ins ->
-                BufferedOutputStream(com.movtery.zalithlauncher.protection.ProtectedOutputStream(Files.newOutputStream(target), target.toFile())).use { out ->
+                BufferedOutputStream(com.movtery.zalithlauncher.protection.ProtectedOutputStream.open(target.toFile())).use { out ->
                     copyBuffer(ins, out, checkCancel, onBytesN)
                 }
             }
@@ -438,7 +438,7 @@ object Extractor {
                             continue
                         }
                         Files.createDirectories(target.parent)
-                        BufferedOutputStream(com.movtery.zalithlauncher.protection.ProtectedOutputStream(Files.newOutputStream(target), target.toFile())).use { out ->
+                        BufferedOutputStream(com.movtery.zalithlauncher.protection.ProtectedOutputStream.open(target.toFile())).use { out ->
                             copyBuffer(tar, out, checkCancel, onBytesN)
                         }
                         FilePermissions.apply(target)
@@ -521,7 +521,7 @@ object Extractor {
         if (path.isAbsolute) return null
         val normalized = path.normalize()
         if (normalized.startsWith("..")) return null
-        if (normalized.nameCount == 0) return null
+        if (normalized.nameCount == 0 || normalized.toString().isEmpty()) return null
         return normalized
     }
 

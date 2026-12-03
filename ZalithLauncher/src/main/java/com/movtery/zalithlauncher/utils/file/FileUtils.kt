@@ -352,6 +352,8 @@ private suspend fun <T : ZipEntryBase> extractZipEntries(
                 throw SecurityException("Illegal path traversal detected: $name")
             }
 
+            // Archives commonly contain a harmless explicit './' root directory entry.
+            if (entry.isDirectory && File(relative).toPath().normalize().toString().isEmpty()) continue
             val targetFile = safeDestination(outputDir, relative)
             val targetPath = targetFile.toPath().normalize()
 

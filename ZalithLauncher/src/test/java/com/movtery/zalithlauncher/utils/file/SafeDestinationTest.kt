@@ -19,6 +19,17 @@ class SafeDestinationTest {
             assertThrows(IllegalArgumentException::class.java) { safeDestination(root, name) }
         }
     }
+    @Test fun extractionAllowsExplicitRootDirectoryEntries() = kotlinx.coroutines.runBlocking {
+        val root = temp.newFolder()
+        val archive = temp.newFile("root-entry.zip")
+        java.util.zip.ZipOutputStream(archive.outputStream()).use { zip ->
+            zip.putNextEntry(java.util.zip.ZipEntry("./")); zip.closeEntry()
+            zip.putNextEntry(java.util.zip.ZipEntry("./mods/example.jar"))
+            zip.write("sample".toByteArray()); zip.closeEntry()
+        }
+        java.util.zip.ZipFile(archive).use { it.extractFromZip("", root) }
+        assertEquals("sample", File(root, "mods/example.jar").readText())
+    }
     @Test fun rejectsExistingSymlinkEscapes() {
         val root = temp.newFolder()
         val outside = temp.newFolder()
