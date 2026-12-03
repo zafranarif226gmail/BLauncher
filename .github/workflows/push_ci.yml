@@ -60,7 +60,7 @@ jobs:
           run-id: ${{ inputs.diagnose_run_id }}
           github-token: ${{ github.token }}
 
-      - name: Report unresolved Compose DEX symbols
+      - name: Report unresolved Compose and Navigation3 DEX symbols
         run: |
           set -euo pipefail
           mapfile -t APKS < <(find diagnostic/arm64 -type f -name "*.apk" -print)
