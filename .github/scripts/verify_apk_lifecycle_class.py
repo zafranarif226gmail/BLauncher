@@ -40,6 +40,11 @@ COMPOSE_UI_APPLY_ON_DEACTIVATED_NODE_ASSERTION = (
 # decorator—the class-not-found crash this check is intended to catch.
 LEGACY_DECORATOR_FACADE = b"Landroidx/navigation3/runtime/NavEntryDecoratorKt;"
 
+COMPOSE_PACKAGE_PREFIXES = (
+    b"Landroidx/compose/",
+    b"Lorg/jetbrains/compose/",
+)
+
 
 def read_uleb128(data: bytes, offset: int) -> tuple[int, int]:
     value = 0
@@ -264,6 +269,38 @@ def verify_apk(apk_path: str) -> None:
             "without packaging its definition; check that every Compose library compiled against "
             "the same API-21-pinned Compose UI version as the app"
         )
+
+    # Report any other unresolved Compose symbols as a diagnostic. Keep this non-fatal for now:
+    # virtual calls can legally resolve through a superclass/interface, but static Kotlin facade
+    # calls should have an exact DEX definition and can expose additional click-time ABI gaps.
+    unresolved_compose_types = sorted(
+        descriptor
+        for descriptor in referenced_types
+        if descriptor.startswith(COMPOSE_PACKAGE_PREFIXES) and descriptor not in found_classes
+    )
+    unresolved_compose_methods = sorted(
+        method
+        for method in referenced_methods
+        if method[0].startswith(COMPOSE_PACKAGE_PREFIXES) and method not in found_methods
+    )
+    if unresolved_compose_types or unresolved_compose_methods:
+        details = []
+        details.extend(
+            f"class {descriptor.decode('utf-8', errors='replace')}"
+            for descriptor in unresolved_compose_types[:12]
+        )
+        details.extend(
+            f"method {owner.decode('utf-8', errors='replace')}->{name.decode('utf-8', errors='replace')}"
+            f"{signature.decode('utf-8', errors='replace')}"
+            for owner, name, signature in unresolved_compose_methods[:20]
+        )
+        count = len(unresolved_compose_types) + len(unresolved_compose_methods)
+        message = f"DEX references {count} Compose symbols without exact local definitions: " + " | ".join(details)
+        annotation = message.replace("%", "%25").replace("\r", "").replace("\n", " ")
+        print(f"::warning title=Compose DEX linkage diagnostics::{annotation}")
+    else:
+        print("::notice title=Compose DEX linkage diagnostics::No unresolved Compose class or method references detected.")
+
     if failures:
         message = "APK verification failed: " + "; ".join(failures)
         annotation = message.replace("%", "%25").replace("\r", "").replace("\n", " ")
