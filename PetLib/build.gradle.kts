@@ -75,10 +75,9 @@ val cargoBuild = tasks.register("cargoBuild") {
         val output = petlibJniLibs.get().asFile
 
         val command = listOf(
-            "cargo", "ndk", "--platform", "26", "-o", output.absolutePath,
-            "-t", "arm64-v8a", "-t", "armeabi-v7a", "-t", "x86", "-t", "x86_64",
-            "build", "--release", "--locked", "-j", "2"
-        )
+            "cargo", "ndk", "--platform", "26", "-o", output.absolutePath
+        ) + rustAbis.keys.flatMap { listOf("-t", it) } +
+            listOf("build", "--release", "--locked", "-j", "2")
 
         val process = ProcessBuilder(command)
             .directory(rustDir)
@@ -93,12 +92,11 @@ val cargoBuild = tasks.register("cargoBuild") {
             throw GradleException("PetLib Rust cargo-ndk build failed:\n$log")
         }
 
-        val library = File(output, "arm64-v8a/libpetlib.so")
-        if (!library.isFile) {
-            throw GradleException("libpetlib.so was not generated: ${library.absolutePath}")
+        rustAbis.keys.forEach { abi ->
+            val library = File(output, "$abi/libpetlib.so")
+            check(library.isFile) { "libpetlib.so was not generated: ${library.absolutePath}" }
         }
-
-        println("PetLib ARM64 library built at ${library.absolutePath}")
+        println("PetLib libraries built for ${rustAbis.keys}")
     }
 }
 
