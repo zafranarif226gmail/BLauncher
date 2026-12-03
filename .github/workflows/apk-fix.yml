@@ -1,6 +1,8 @@
 name: BLauncher Fix APK
 on:
   workflow_dispatch:
+  push:
+    branches: [arena/3d10ec35-blauncher]
 permissions:
   contents: read
 jobs:
