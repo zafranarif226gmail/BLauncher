@@ -23,7 +23,6 @@ import android.content.Context
 import android.content.res.Configuration
 import android.content.res.Resources
 import android.os.Build
-import android.os.LocaleList
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -32,11 +31,21 @@ import androidx.compose.ui.platform.LocalContext
 /**
  * 获取不受应用内语言设置影响的系统语言列表
  */
-private fun getSystemLocaleList(context: Context): LocaleList {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        context.getSystemService(LocaleManager::class.java)?.systemLocales?.let { return it }
+private fun getSystemLocaleConfiguration(context: Context): Configuration {
+    val systemConfiguration = Resources.getSystem().configuration
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+        val systemLocales = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            context.getSystemService(LocaleManager::class.java)?.systemLocales
+        } else {
+            null
+        }
+        return Configuration().apply {
+            setLocales(systemLocales ?: systemConfiguration.locales)
+        }
     }
-    return Resources.getSystem().configuration.locales
+
+    @Suppress("DEPRECATION")
+    return Configuration().apply { locale = systemConfiguration.locale }
 }
 
 /**
@@ -45,10 +54,8 @@ private fun getSystemLocaleList(context: Context): LocaleList {
 @Composable
 fun systemLocaleStringResource(@StringRes id: Int): String {
     val context = LocalContext.current
-    val systemLocales = remember { getSystemLocaleList(context) }
-    return remember(id, systemLocales) {
-        val configuration = Configuration()
-        configuration.setLocales(systemLocales)
-        context.createConfigurationContext(configuration).getString(id)
+    val systemLocaleConfiguration = remember { getSystemLocaleConfiguration(context) }
+    return remember(id, systemLocaleConfiguration) {
+        context.createConfigurationContext(systemLocaleConfiguration).getString(id)
     }
 }

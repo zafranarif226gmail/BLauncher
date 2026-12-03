@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.game.version.mod.meta
 
+import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.google.gson.annotations.SerializedName
 
@@ -33,8 +34,19 @@ data class QuiltModMetadata(
         @SerializedName("version")
         val version: String,
         @SerializedName("metadata")
-        val metadata: Metadata
+        val metadata: Metadata,
+        @SerializedName("depends")
+        val depends: List<Dependency>? = null
     ) {
+        data class Dependency(
+            @SerializedName("id")
+            val id: String,
+            @SerializedName("versions")
+            val versions: JsonElement? = null,
+            @SerializedName("unless")
+            val unless: JsonElement? = null
+        )
+
         data class Metadata(
             @SerializedName("name")
             val name: String,

@@ -20,7 +20,6 @@ package com.movtery.zalithlauncher.game.launch
 
 import android.content.Context
 import android.os.Build
-import android.os.LocaleList
 import android.system.Os
 import android.util.ArrayMap
 import androidx.annotation.CallSuper
@@ -41,7 +40,8 @@ import com.movtery.zalithlauncher.game.plugin.natives.NativePluginManager
 import com.movtery.zalithlauncher.game.plugin.renderer.RendererPluginManager
 import com.movtery.zalithlauncher.path.LibPath
 import com.movtery.zalithlauncher.path.PathManager
-import com.movtery.zalithlauncher.setting.AllSettings
+import com.movtery.zalithlauncher.setting.GameSettings
+import com.movtery.zalithlauncher.setting.RendererSettings
 import com.movtery.zalithlauncher.setting.unit.getOrMin
 import com.movtery.zalithlauncher.utils.device.Architecture
 import com.movtery.zalithlauncher.utils.device.Architecture.ARCH_X86
@@ -307,7 +307,7 @@ abstract class Launcher(
                 ?.let { addAll(it) }
 
             // 按地区获取公共 DNS
-            if (LocaleList.getDefault().get(0).displayName != Locale.CHINA.displayName) {
+            if (Locale.getDefault().displayName != Locale.CHINA.displayName) {
                 add("1.1.1.1")
                 add("1.0.0.1")
             } else {
@@ -323,7 +323,7 @@ abstract class Launcher(
      */
     protected open fun progressFinalUserArgs(
         args: MutableList<String>,
-        ramAllocation: Int = AllSettings.ramAllocation.getOrMin()
+        ramAllocation: Int = GameSettings.ramAllocation.getOrMin()
     ) {
         args.purgeArg("-Xms")
         args.purgeArg("-Xmx")
@@ -421,6 +421,7 @@ abstract class Launcher(
         val path = listOfNotNull(
             // per-version LWJGL natives 优先，避免 APK 内旧版 native 抢占
             lwjglNativesDir,
+            FFmpegPluginManager.takeIf { it.isAvailable }?.libraryPath,
             "/system/$libDirName",
             "/vendor/$libDirName",
             "/vendor/$libDirName/hw",
@@ -484,7 +485,11 @@ abstract class Launcher(
         screenSize: IntSize,
         envMap: () -> MutableMap<String, String>
     ) {
-        val path = listOfNotNull("$runtimeHome/bin", Os.getenv("PATH"))
+        val path = listOfNotNull(
+            FFmpegPluginManager.binPath,
+            "$runtimeHome/bin",
+            Os.getenv("PATH")
+        )
 
         envMap().let { map ->
             map["POJAV_NATIVEDIR"] = PathManager.DIR_NATIVE_LIB
@@ -500,9 +505,8 @@ abstract class Launcher(
             map["DALVIK_APPLICATION"] = ZLBridge.jObjectToString(GlobalContext.applicationContext)
             map["ALSOFT_DRIVERS"] = "opensl"
 
-            if (AllSettings.dumpShaders.getValue()) map["LIBGL_VGPU_DUMP"] = "1"
-            if (AllSettings.zinkPreferSystemDriver.getValue()) map["POJAV_ZINK_PREFER_SYSTEM_DRIVER"] = "1"
-            if (AllSettings.vsyncInZink.getValue()) map["POJAV_VSYNC_IN_ZINK"] = "1"
+            if (RendererSettings.dumpShaders.getValue()) map["LIBGL_VGPU_DUMP"] = "1"
+            if (RendererSettings.vsyncInZink.getValue()) map["POJAV_VSYNC_IN_ZINK"] = "1"
 
             if (FFmpegPluginManager.isAvailable) map["POJAV_FFMPEG_PATH"] = FFmpegPluginManager.executablePath!!
         }
@@ -533,6 +537,12 @@ abstract class Launcher(
 
     @CallSuper
     protected open fun dlopenEngine() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+            val atforkCompat = "${PathManager.DIR_NATIVE_LIB}/libopenal_atfork_compat.so"
+            check(ZLBridge.dlopen(atforkCompat)) {
+                "Failed to load the API-21/22 OpenAL atfork compatibility shim: $atforkCompat"
+            }
+        }
         ZLBridge.dlopen("${PathManager.DIR_NATIVE_LIB}/libopenal.so")
     }
 }

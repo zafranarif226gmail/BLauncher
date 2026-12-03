@@ -21,6 +21,7 @@ package com.movtery.zalithlauncher.game.version.mod.reader
 import com.google.gson.JsonParseException
 import com.movtery.zalithlauncher.game.addons.modloader.ModLoader
 import com.movtery.zalithlauncher.game.version.mod.LocalMod
+import com.movtery.zalithlauncher.game.version.mod.ModDependency
 import com.movtery.zalithlauncher.game.version.mod.ModMetadataReader
 import com.movtery.zalithlauncher.game.version.mod.meta.FabricModMetadata
 import com.movtery.zalithlauncher.utils.GSON
@@ -77,7 +78,8 @@ object FabricModMetadataReader : ModMetadataReader {
             description = metadata.description,
             version = metadata.version,
             authors = authors,
-            icon = icon
+            icon = icon,
+            dependencies = parseDependencies(metadata.depends)
         )
     }
 
@@ -106,11 +108,19 @@ object FabricModMetadataReader : ModMetadataReader {
                     description = metadata.description,
                     version = metadata.version,
                     authors = authors,
-                    icon = icon
+                    icon = icon,
+                    dependencies = parseDependencies(metadata.depends)
                 )
             }
         }
     }
+
+    private fun parseDependencies(
+        dependencies: Map<String, com.google.gson.JsonElement>?
+    ): List<ModDependency> = dependencies?.map { (modId, requirement) ->
+        val versionRange = if (requirement.isJsonPrimitive) requirement.asString else requirement.toString()
+        ModDependency(modId = modId, versionRange = versionRange)
+    }.orEmpty()
 
     private fun parseAuthors(authors: List<FabricModMetadata.FabricModAuthor>?): List<String> {
         return authors?.mapNotNull { it.name } ?: emptyList()

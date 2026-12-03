@@ -54,7 +54,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.nonInteractiveScrollbar
+import com.movtery.zalithlauncher.ui.components.nonInteractiveScrollbar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -77,7 +77,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
@@ -97,12 +96,13 @@ import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.game.control.ControlData
 import com.movtery.zalithlauncher.game.control.ControlManager
 import com.movtery.zalithlauncher.path.PathManager
-import com.movtery.zalithlauncher.setting.AllSettings
+import com.movtery.zalithlauncher.setting.ControlSettings
 import com.movtery.zalithlauncher.ui.activities.startEditorActivity
 import com.movtery.zalithlauncher.ui.androidText
 import com.movtery.zalithlauncher.ui.base.BaseScreen
 import com.movtery.zalithlauncher.ui.components.AnimatedDirection
 import com.movtery.zalithlauncher.ui.components.AnimatedRow
+import com.movtery.zalithlauncher.ui.components.AppDialog
 import com.movtery.zalithlauncher.ui.components.BackgroundCard
 import com.movtery.zalithlauncher.ui.components.CardTitleLayout
 import com.movtery.zalithlauncher.ui.components.EdgeDirection
@@ -129,6 +129,7 @@ import com.movtery.zalithlauncher.ui.theme.itemColor
 import com.movtery.zalithlauncher.ui.theme.onCardColor
 import com.movtery.zalithlauncher.ui.theme.onItemColor
 import com.movtery.zalithlauncher.utils.animation.getAnimateTween
+import com.movtery.zalithlauncher.utils.firstLocaleCompat
 import com.movtery.zalithlauncher.utils.file.shareFile
 import com.movtery.zalithlauncher.utils.string.getMessageOrToString
 import com.movtery.zalithlauncher.utils.string.isEmptyOrBlank
@@ -227,7 +228,7 @@ fun ControlManageScreen(
     val context = LocalContext.current
 
     val configuration = LocalConfiguration.current
-    val locale = configuration.locales[0]
+    val locale = configuration.firstLocaleCompat()
 
     ControlOperation(
         operation = viewModel.operation,
@@ -478,7 +479,7 @@ private fun ControlLayoutList(
                         .fillMaxWidth()
                         .weight(1f)
                         .nonInteractiveScrollbar(
-                            state = scrollState.scrollIndicatorState!!,
+                            state = scrollState,
                             orientation = Orientation.Vertical,
                         ),
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
@@ -491,7 +492,7 @@ private fun ControlLayoutList(
                                 .padding(vertical = 6.dp),
                             data = data,
                             locale = locale,
-                            selected = data.file.name == AllSettings.controlLayout.state,
+                            selected = data.file.name == ControlSettings.controlLayout.state,
                             onSelected = { ControlManager.selectControl(data) },
                             onCopy = { onCopy(data) },
                             onDelete = { onDelete(data) }
@@ -914,7 +915,7 @@ private fun CreateNewLayoutDialog(
         versionNameError != null
     }
 
-    Dialog(
+    AppDialog(
         onDismissRequest = onDismissRequest
     ) {
         BoxWithConstraints(

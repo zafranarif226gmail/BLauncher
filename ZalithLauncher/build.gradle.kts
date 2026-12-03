@@ -3,7 +3,13 @@ import com.android.build.api.variant.impl.VariantOutputImpl
 import com.android.build.gradle.tasks.MergeSourceSetFolders
 import groovy.json.JsonOutput
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.net.HttpURLConnection
+import java.net.URL
 import java.security.MessageDigest
+import java.util.*
+import java.util.zip.ZipEntry
+import java.util.zip.ZipFile
+import java.util.zip.ZipOutputStream
 
 plugins {
     alias(libs.plugins.android.application)
@@ -25,6 +31,19 @@ val launcherVersionCode = (project.findProperty("launcher_version_code") as? Str
 val launcherVersionName = project.findProperty("launcher_version_name") as? String ?: error("The \"launcher_version_name\" property is not set in gradle.properties.")
 
 val defaultOAuthClientID = project.findProperty("oauth_client_id") as? String
+// Dropbox app keys are public OAuth client identifiers (not secrets) and may be embedded in the APK.
+val defaultDropboxAppKey = "44mxqfysgkqydff"
+val dropboxAppKey = getKeyFromLocal(
+    "DROPBOX_APP_KEY",
+    ".dropbox_app_key.txt",
+    project.findProperty("dropbox_app_key") as? String ?: defaultDropboxAppKey
+)
+
+if (dropboxAppKey.isNotBlank() && !Regex("[A-Za-z0-9]{10,64}").matches(dropboxAppKey.trim())) {
+    throw GradleException("DROPBOX_APP_KEY must be a Dropbox app key. Never put a Dropbox access token or app secret in Android.")
+}
+val dropboxRedirectKey = dropboxAppKey.trim().ifBlank { "unconfigured" }
+
 val defaultStorePassword = project.findProperty("default_store_password") as? String ?: error("The \"default_store_password\" property is not set in gradle.properties.")
 val defaultKeyPassword = project.findProperty("default_key_password") as? String ?: error("The \"default_key_password\" property is not set in gradle.properties.")
 val defaultCurseForgeApiKey = project.findProperty("curseforge_api_key") as? String
@@ -32,7 +51,7 @@ val defaultCurseForgeApiKey = project.findProperty("curseforge_api_key") as? Str
 val projectArch: String = System.getProperty("arch", "all")
 
 fun getKeyFromLocal(envKey: String, fileName: String? = null, default: String? = null): String {
-    val key = System.getenv(envKey)
+    val key = System.getenv(envKey)?.takeIf { it.isNotBlank() }
     return key ?: fileName?.let {
         val file = File(rootDir, fileName)
         if (file.canRead() && file.isFile) file.readText() else null
@@ -44,6 +63,19 @@ fun getKeyFromLocal(envKey: String, fileName: String? = null, default: String? =
 
 fun File.sha1Hex(): String {
     val digest = MessageDigest.getInstance("SHA-1")
+    inputStream().use { stream ->
+        val buffer = ByteArray(8192)
+        while (true) {
+            val count = stream.read(buffer)
+            if (count < 0) break
+            digest.update(buffer, 0, count)
+        }
+    }
+    return digest.digest().joinToString("") { "%02x".format(it) }
+}
+
+fun File.sha256Hex(): String {
+    val digest = MessageDigest.getInstance("SHA-256")
     inputStream().use { stream ->
         val buffer = ByteArray(8192)
         while (true) {
@@ -105,6 +137,182 @@ fun writeComponentAssetManifests(assetsDir: File) {
     }
 }
 
+
+val legalDocsRepo = project.findProperty("legal_docs_repo") as? String ?: "ZalithLauncher/legal-docs"
+val legalDocsRef = (project.findProperty("legal_docs_ref") as? String)?.takeIf { it.isNotBlank() }
+val legalDocsToken = System.getenv("LEGAL_DOCS_TOKEN")?.takeIf { it.isNotBlank() }
+val legalDocsLocalDir = (project.findProperty("legal_docs_local_dir") as? String)?.takeIf { it.isNotBlank() }
+val legalDocsManifest = file("legal-docs.sha256")
+
+fun downloadLegalDoc(url: URL, target: File, token: String) {
+    val connection = url.openConnection() as HttpURLConnection
+    connection.requestMethod = "GET"
+    connection.connectTimeout = 15000
+    connection.readTimeout = 30000
+    connection.setRequestProperty("Authorization", "Bearer $token")
+    connection.setRequestProperty("User-Agent", "ZalithLauncher2-legal-docs-fetch")
+    if (connection.responseCode !in 200..299) {
+        throw GradleException("Legal doc download failed (HTTP ${connection.responseCode}): $url")
+    }
+    connection.inputStream.use { input ->
+        target.outputStream().use { output -> input.copyTo(output) }
+    }
+}
+
+val fetchLegalDocs by tasks.registering {
+    group = "build"
+    description = "Injects the proprietary legal documents into the APK assets."
+    doLast {
+        // localDir 相对路径以仓库根目录解析
+        val localRoot = legalDocsLocalDir?.let { dir -> File(dir).takeIf(File::isAbsolute) ?: rootProject.file(dir) }
+        val ref = legalDocsRef
+        val token = legalDocsToken
+        val outputDir = layout.buildDirectory.dir("legalAssets/legal").get().asFile
+
+        // 远端来源需要同时具备固定 commit 与密钥；两者缺一则按无协议构建处理
+        if (localRoot == null && (ref == null || token == null)) {
+            outputDir.deleteRecursively()
+            logger.warn("BUILD: legal docs source not configured; APK will not bundle the legal documents.")
+            return@doLast
+        }
+
+        require(legalDocsManifest.isFile) { "Missing legal docs manifest: $legalDocsManifest" }
+        outputDir.deleteRecursively()
+
+        legalDocsManifest.readLines()
+            .map { it.trim() }
+            .filter { it.isNotEmpty() && !it.startsWith("#") }
+            .forEach { line ->
+                val fields = line.split(Regex("\\s+"), limit = 2)
+                val expectedSha256 = fields.getOrNull(0) ?: error("Invalid legal docs manifest line: $line")
+                val path = fields.getOrNull(1) ?: error("Invalid legal docs manifest line: $line")
+
+                val target = File(outputDir, path)
+                target.parentFile.mkdirs()
+                val localDoc = localRoot?.let { root -> File(root, path) }
+                if (localDoc != null) {
+                    require(localDoc.isFile) { "Legal doc not found in local dir: $localDoc" }
+                    localDoc.copyTo(target, overwrite = true)
+                } else {
+                    // 走到此处必然处于远端下载路径，ref 与 token 已在入口判空
+                    val remoteToken = token ?: throw GradleException("LEGAL_DOCS_TOKEN is required to fetch legal docs.")
+                    val remoteRef = ref ?: throw GradleException("legal_docs_ref is required to fetch legal docs.")
+                    downloadLegalDoc(
+                        URL("https://raw.githubusercontent.com/$legalDocsRepo/$remoteRef/$path"),
+                        target,
+                        remoteToken
+                    )
+                }
+
+                val actualSha256 = target.sha256Hex()
+                if (!actualSha256.equals(expectedSha256, ignoreCase = true)) {
+                    throw GradleException(
+                        "Legal doc checksum mismatch: $path (expected $expectedSha256, actual $actualSha256)"
+                    )
+                }
+            }
+    }
+}
+
+tasks.named("preBuild") { dependsOn(fetchLegalDocs) }
+
+androidComponents {
+    onVariants { variant ->
+        // 协议文件由 fetchLegalDocs 注入 build/legalAssets（fork/无密钥构建时该目录为空）
+        variant.sources.assets?.addStaticSourceDirectory(
+            layout.buildDirectory.dir("legalAssets").get().asFile.absolutePath
+        )
+    }
+}
+
+
+// The root build pins Compose for all modules. Keep the remaining app-specific AndroidX APIs
+// on versions that preserve the API 21 install floor.
+configurations.configureEach {
+    resolutionStrategy.eachDependency {
+        if (requested.group == "androidx.window") {
+            useVersion(libs.versions.windowManager.get())
+        }
+        if (requested.group == "androidx.activity") {
+            useVersion(libs.versions.activityCompose.get())
+        }
+        if (requested.group == "androidx.lifecycle") {
+            when {
+                requested.name.startsWith("lifecycle-runtime-compose") ->
+                    useVersion(libs.versions.lifecycleRuntimeCompose.get())
+                requested.name.startsWith("lifecycle-viewmodel-navigation3") ->
+                    useVersion(libs.versions.navigation3Lifecycle.get())
+                else -> useVersion(libs.versions.lifecycleRuntimeKtx.get())
+            }
+        }
+        if (requested.group == "androidx.savedstate") {
+            useVersion(libs.versions.savedState.get())
+        }
+        if (requested.group == "androidx.graphics" &&
+            requested.name.startsWith("graphics-shapes")
+        ) {
+            useVersion(libs.versions.graphicsShapes.get())
+        }
+        if (requested.group == "androidx.core" &&
+            (requested.name == "core" || requested.name == "core-ktx")
+        ) {
+            useVersion(libs.versions.coreKtx.get())
+        }
+    }
+}
+
+// These AARs contain only LWJGL native assets, but both upstream manifests use the same
+// package name. Give each a distinct manifest namespace in build output to satisfy AGP 9.
+val lwjglNativeAarPreparations = fileTree("libs") {
+    include("lwjgl-*-natives-release.aar")
+}.files.sortedBy { it.name }.map { aar ->
+    val version = Regex("lwjgl-(\\d+\\.\\d+\\.\\d+)-natives-release\\.aar")
+        .matchEntire(aar.name)?.groupValues?.get(1)
+        ?: error("Unrecognized LWJGL native AAR name: ${aar.name}")
+    val namespace = "org.angelauramc.lwjgl3x.v${version.replace(".", "")}"
+    val outputAar = layout.buildDirectory.file("intermediates/patched-lwjgl-aars/${aar.name}")
+
+    tasks.register("prepareLwjgl${version.replace(".", "")}NativesAar") {
+        inputs.file(aar)
+        outputs.file(outputAar)
+        doLast {
+            val target = outputAar.get().asFile
+            target.parentFile.mkdirs()
+            ZipFile(aar).use { source ->
+                ZipOutputStream(target.outputStream().buffered()).use { destination ->
+                    val entries = source.entries()
+                    while (entries.hasMoreElements()) {
+                        val entry = entries.nextElement()
+                        val targetEntry = ZipEntry(entry.name)
+                        if (entry.time >= 0L) targetEntry.time = entry.time
+                        destination.putNextEntry(targetEntry)
+                        if (!entry.isDirectory) {
+                            source.getInputStream(entry).use { input ->
+                                if (entry.name == "AndroidManifest.xml") {
+                                    val originalManifest = input.bufferedReader().use { it.readText() }
+                                    val originalPackage = "package=\"org.angelauramc.lwjgl3x\""
+                                    check(originalManifest.contains(originalPackage)) {
+                                        "Unexpected LWJGL manifest package in ${aar.name}"
+                                    }
+                                    destination.write(
+                                        originalManifest.replace(
+                                            originalPackage,
+                                            "package=\"$namespace\""
+                                        ).toByteArray(Charsets.UTF_8)
+                                    )
+                                } else {
+                                    input.copyTo(destination)
+                                }
+                            }
+                        }
+                        destination.closeEntry()
+                    }
+                }
+            }
+        }
+    }
+}
+
 android {
     namespace = zalithPackageName
     compileSdk {
@@ -131,11 +339,15 @@ android {
     defaultConfig {
         applicationId = zalithPackageName
         applicationIdSuffix = ".v2"
-        minSdk = 26
+        minSdk = 21
         targetSdk = 34
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         versionCode = launcherVersionCode
         versionName = launcherVersionName
         manifestPlaceholders["launcher_name"] = launcherAPPName
+        manifestPlaceholders["dropbox_redirect_scheme"] = "db-$dropboxRedirectKey"
+        buildConfigField("String", "DROPBOX_APP_KEY", JsonOutput.toJson(dropboxAppKey.trim()))
+        buildConfigField("String", "DROPBOX_REDIRECT_URI", JsonOutput.toJson("db-$dropboxRedirectKey://2/token"))
     }
 
     buildTypes {
@@ -158,6 +370,10 @@ android {
 
     lint {
         checkReleaseBuilds = false
+        // The repository has unrelated legacy lint debt; this CI mode isolates API-floor checks.
+        if (project.findProperty("api21LintOnly") == "true") {
+            checkOnly += setOf("NewApi", "InlinedApi")
+        }
     }
 
     splits {
@@ -290,6 +506,7 @@ kotlin {
         jvmTarget.set(JvmTarget.JVM_17)
         optIn.addAll(
             "androidx.compose.material3.ExperimentalMaterial3Api",
+            "androidx.compose.material3.ExperimentalMaterial3ExpressiveApi",
         )
     }
 }
@@ -324,7 +541,6 @@ dependencies {
     implementation(libs.androidx.media3.exoplayer)
     implementation(libs.androidx.media3.ui)
     implementation(libs.androidx.appcompat)
-    implementation(libs.androidx.webkit)
     implementation(libs.documentfile)
     implementation(libs.coil.compose)
     implementation(libs.coil.gif)
@@ -333,11 +549,18 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.material)
     implementation(libs.material.color.utilities)
-    implementation(libs.materialKolor)
+    implementation(libs.materialKolor) {
+        // AndroidX Compose is already supplied by the app. Avoid MaterialKolor's newer JetBrains
+        // Compose Android artifacts, which raise minSdk to 23 and are unnecessary on Android.
+        exclude(group = "org.jetbrains.compose.material3", module = "material3")
+        exclude(group = "org.jetbrains.compose.foundation", module = "foundation")
+        exclude(group = "org.jetbrains.compose.ui", module = "ui")
+    }
     implementation(libs.reorderable)
-    implementation(libs.richtext.commonmark)
-    implementation(libs.richtext.ui)
-    implementation(libs.richtext.ui.material3)
+    implementation(libs.commonmark)
+    implementation(libs.commonmark.autolink)
+    implementation(libs.commonmark.gfm.strikethrough)
+    implementation(libs.commonmark.gfm.tables)
     implementation(platform(libs.editor.bom))
     implementation(libs.editor)
     implementation(libs.editor.language.textmate)
@@ -350,6 +573,10 @@ dependencies {
     implementation(project(":InputMap"))
     implementation(project(":Guide"))
     implementation(project(":PetLib"))
+    //NoteWeaver
+    implementation(libs.noteweaver.core)
+    implementation(libs.noteweaver.android)
+    implementation(libs.noteweaver.provider.minecraft)
     //Utils
     implementation(libs.bytehook)
     implementation(libs.gson)
@@ -376,7 +603,18 @@ dependencies {
     implementation(libs.fishnet)
     implementation(libs.process.phoenix)
     implementation(libs.lunarcalendar)
-    implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar", "*.aar"))))
+    implementation(
+        fileTree(
+            mapOf(
+                "dir" to "libs",
+                "include" to listOf("*.jar", "*.aar"),
+                "exclude" to listOf("lwjgl-*-natives-release.aar")
+            )
+        )
+    )
+    lwjglNativeAarPreparations.forEach { preparationTask ->
+        implementation(files(preparationTask))
+    }
     //Safe
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)

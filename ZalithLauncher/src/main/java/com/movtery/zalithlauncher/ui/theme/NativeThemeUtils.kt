@@ -20,6 +20,7 @@ package com.movtery.zalithlauncher.ui.theme
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.graphics.drawable.RippleDrawable
@@ -31,12 +32,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.color.utilities.CorePalette
+import com.google.android.material.color.utilities.DynamicColor
 import com.google.android.material.color.utilities.DynamicScheme
 import com.google.android.material.color.utilities.Hct
+import com.google.android.material.color.utilities.MaterialDynamicColors
 import com.google.android.material.color.utilities.Variant
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.movtery.zalithlauncher.setting.AllSettings
+import com.movtery.zalithlauncher.setting.LauncherSettings
 import com.movtery.zalithlauncher.setting.enums.DarkMode
+import com.movtery.zalithlauncher.ui.base.FullScreenAppCompatActivity
 
 data class NativeColorScheme(
     val primary: Color,
@@ -79,7 +83,7 @@ data class NativeColorScheme(
  * 判断当前是否为暗色主题
  */
 fun isDarkTheme(context: Context): Boolean {
-    return when (AllSettings.launcherDarkMode.state) {
+    return when (LauncherSettings.launcherDarkMode.flow.value) {
         DarkMode.Enable -> true
         DarkMode.Disable -> false
         DarkMode.FollowSystem -> {
@@ -101,7 +105,6 @@ fun getColorScheme(context: Context): NativeColorScheme {
 @SuppressLint("RestrictedApi")
 private fun buildColorScheme(seedColor: Int, darkTheme: Boolean): NativeColorScheme {
     val palettes = CorePalette.of(seedColor)
-
     val scheme = DynamicScheme(
         Hct.fromInt(seedColor),
         Variant.TONAL_SPOT,
@@ -113,8 +116,10 @@ private fun buildColorScheme(seedColor: Int, darkTheme: Boolean): NativeColorSch
         palettes.n1,
         palettes.n2
     )
+    val dynamicColors = MaterialDynamicColors()
+    fun resolve(role: DynamicColor) = Color(role.getArgb(scheme))
 
-    val hctNeutral = Hct.fromInt(scheme.surface)
+    val hctNeutral = Hct.fromInt(dynamicColors.surface().getArgb(scheme))
     val surfaceDim: Int
     val surfaceBright: Int
     val surfaceContainerLowest: Int
@@ -142,33 +147,33 @@ private fun buildColorScheme(seedColor: Int, darkTheme: Boolean): NativeColorSch
     }
 
     return NativeColorScheme(
-        primary = Color(scheme.primary),
-        onPrimary = Color(scheme.onPrimary),
-        primaryContainer = Color(scheme.primaryContainer),
-        onPrimaryContainer = Color(scheme.onPrimaryContainer),
-        secondary = Color(scheme.secondary),
-        onSecondary = Color(scheme.onSecondary),
-        secondaryContainer = Color(scheme.secondaryContainer),
-        onSecondaryContainer = Color(scheme.onSecondaryContainer),
-        tertiary = Color(scheme.tertiary),
-        onTertiary = Color(scheme.onTertiary),
-        tertiaryContainer = Color(scheme.tertiaryContainer),
-        onTertiaryContainer = Color(scheme.onTertiaryContainer),
-        error = Color(scheme.error),
-        onError = Color(scheme.onError),
-        errorContainer = Color(scheme.errorContainer),
-        onErrorContainer = Color(scheme.onErrorContainer),
-        background = Color(scheme.background),
-        onBackground = Color(scheme.onBackground),
-        surface = Color(scheme.surface),
-        onSurface = Color(scheme.onSurface),
-        surfaceVariant = Color(scheme.surfaceVariant),
-        onSurfaceVariant = Color(scheme.onSurfaceVariant),
-        outline = Color(scheme.outline),
-        outlineVariant = Color(scheme.outlineVariant),
-        inverseSurface = Color(scheme.inverseSurface),
-        inverseOnSurface = Color(scheme.inverseOnSurface),
-        inversePrimary = Color(scheme.inversePrimary),
+        primary = resolve(dynamicColors.primary()),
+        onPrimary = resolve(dynamicColors.onPrimary()),
+        primaryContainer = resolve(dynamicColors.primaryContainer()),
+        onPrimaryContainer = resolve(dynamicColors.onPrimaryContainer()),
+        secondary = resolve(dynamicColors.secondary()),
+        onSecondary = resolve(dynamicColors.onSecondary()),
+        secondaryContainer = resolve(dynamicColors.secondaryContainer()),
+        onSecondaryContainer = resolve(dynamicColors.onSecondaryContainer()),
+        tertiary = resolve(dynamicColors.tertiary()),
+        onTertiary = resolve(dynamicColors.onTertiary()),
+        tertiaryContainer = resolve(dynamicColors.tertiaryContainer()),
+        onTertiaryContainer = resolve(dynamicColors.onTertiaryContainer()),
+        error = resolve(dynamicColors.error()),
+        onError = resolve(dynamicColors.onError()),
+        errorContainer = resolve(dynamicColors.errorContainer()),
+        onErrorContainer = resolve(dynamicColors.onErrorContainer()),
+        background = resolve(dynamicColors.background()),
+        onBackground = resolve(dynamicColors.onBackground()),
+        surface = resolve(dynamicColors.surface()),
+        onSurface = resolve(dynamicColors.onSurface()),
+        surfaceVariant = resolve(dynamicColors.surfaceVariant()),
+        onSurfaceVariant = resolve(dynamicColors.onSurfaceVariant()),
+        outline = resolve(dynamicColors.outline()),
+        outlineVariant = resolve(dynamicColors.outlineVariant()),
+        inverseSurface = resolve(dynamicColors.inverseSurface()),
+        inverseOnSurface = resolve(dynamicColors.inverseOnSurface()),
+        inversePrimary = resolve(dynamicColors.inversePrimary()),
         surfaceDim = Color(surfaceDim),
         surfaceBright = Color(surfaceBright),
         surfaceContainerLowest = Color(surfaceContainerLowest),
@@ -180,7 +185,7 @@ private fun buildColorScheme(seedColor: Int, darkTheme: Boolean): NativeColorSch
 }
 
 private fun getSeedColor(context: Context, darkTheme: Boolean): Int {
-    return when (AllSettings.launcherColorTheme.state) {
+    return when (LauncherSettings.launcherColorTheme.flow.value) {
         ColorThemeType.DYNAMIC -> {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
@@ -196,8 +201,8 @@ private fun getSeedColor(context: Context, darkTheme: Boolean): Int {
                 getPredefinedSeedColor(ColorThemeType.EMBERMIRE, darkTheme)
             }
         }
-        ColorThemeType.CUSTOM -> AllSettings.launcherCustomColor.state
-        else -> getPredefinedSeedColor(AllSettings.launcherColorTheme.state, darkTheme)
+        ColorThemeType.CUSTOM -> LauncherSettings.launcherCustomColor.flow.value
+        else -> getPredefinedSeedColor(LauncherSettings.launcherColorTheme.flow.value, darkTheme)
     }
 }
 
@@ -233,6 +238,11 @@ fun MaterialAlertDialogBuilder.createThemed(): AlertDialog {
     }
 
     return create().apply {
+        context.findFullScreenActivity()?.let { activity ->
+            val dialogWindow = window ?: return@apply
+            val detach = activity.attachDialogWindow(dialogWindow)
+            setOnDismissListener { detach() }
+        }
         setOnShowListener {
             findViewById<TextView>(androidx.appcompat.R.id.alertTitle)?.setTextColor(colors.onSurface.toArgb())
             findViewById<TextView>(android.R.id.message)?.setTextColor(colors.onSurfaceVariant.toArgb())
@@ -241,6 +251,12 @@ fun MaterialAlertDialogBuilder.createThemed(): AlertDialog {
             getButton(AlertDialog.BUTTON_NEUTRAL)?.applyThemeColors(colors)
         }
     }
+}
+
+private tailrec fun Context.findFullScreenActivity(): FullScreenAppCompatActivity? = when (this) {
+    is FullScreenAppCompatActivity -> this
+    is ContextWrapper -> baseContext.findFullScreenActivity()
+    else -> null
 }
 
 fun MaterialAlertDialogBuilder.showThemed(): AlertDialog {

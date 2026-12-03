@@ -59,6 +59,8 @@ object NotificationManager {
     }
 
     fun createNotificationChannel(context: Context, channelData: NotificationChannelData) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+
         val manager = context.getSystemService(NOTIFICATION_SERVICE) as NotificationManager
         val channel = NotificationChannel(channelData.channelId, channelData.channelName(context), channelData.level).apply {
             channelData.channelDescription?.invoke(context)?.let { desc ->
@@ -75,9 +77,14 @@ object NotificationManager {
     fun openNotificationSettings(context: Context) {
         try {
             val intent = Intent()
-            intent.action = Settings.ACTION_APP_NOTIFICATION_SETTINGS
-            intent.putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
-            intent.putExtra(Settings.EXTRA_CHANNEL_ID, context.applicationInfo.uid)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                intent.action = Settings.ACTION_APP_NOTIFICATION_SETTINGS
+                intent.putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+                intent.putExtra(Settings.EXTRA_CHANNEL_ID, context.applicationInfo.uid)
+            } else {
+                intent.action = Settings.ACTION_APPLICATION_DETAILS_SETTINGS
+                intent.data = Uri.fromParts("package", context.packageName, null)
+            }
             context.startActivity(intent)
         } catch (e: Exception) {
             //如果出现异常，跳转到应用的详细设置页面

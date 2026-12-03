@@ -39,7 +39,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -79,11 +78,12 @@ import com.movtery.zalithlauncher.game.download.addon.platform.PlatformClasses
 import com.movtery.zalithlauncher.game.download.addon.platform.PlatformDisplayLabel
 import com.movtery.zalithlauncher.game.download.addon.platform.curseforge.models.curseForgeModLoaderFilters
 import com.movtery.zalithlauncher.game.download.addon.platform.modrinth.models.modrinthModLoaderFilters
-import com.movtery.zalithlauncher.setting.AllSettings
+import com.movtery.zalithlauncher.setting.LauncherSettings
 import com.movtery.zalithlauncher.ui.base.BaseScreen
 import com.movtery.zalithlauncher.ui.components.AnimatedDirection
 import com.movtery.zalithlauncher.ui.components.EdgeDirection
 import com.movtery.zalithlauncher.ui.components.OwnOutlinedTextField
+import com.movtery.zalithlauncher.ui.components.PullToRefreshLayout
 import com.movtery.zalithlauncher.ui.components.TextRailItem
 import com.movtery.zalithlauncher.ui.components.animated
 import com.movtery.zalithlauncher.ui.components.fadeEdge
@@ -182,6 +182,7 @@ private fun rememberFavoritesScreenViewModel(): FavoritesScreenViewModel = viewM
 
 /**
  * @param swapToDownload 跳转到资源类型对应的下载分类屏幕详情页
+ * @param onQuickDownload 快捷下载，null 时不展示快捷下载入口
  */
 @Composable
 fun FavoritesScreen(
@@ -190,7 +191,8 @@ fun FavoritesScreen(
     parentCurrentKey: TitledNavKey?,
     screenKey: TitledNavKey,
     currentKey: TitledNavKey?,
-    swapToDownload: (Platform, PlatformClasses, projectId: String, iconUrl: String?) -> Unit
+    swapToDownload: (Platform, PlatformClasses, projectId: String, iconUrl: String?) -> Unit,
+    onQuickDownload: ((FavoriteEntry) -> Unit)? = null
 ) {
     val viewModel = rememberFavoritesScreenViewModel()
 
@@ -214,7 +216,8 @@ fun FavoritesScreen(
                     .weight(7f)
                     .animated(ctx),
                 viewModel = viewModel,
-                swapToDownload = swapToDownload
+                swapToDownload = swapToDownload,
+                onQuickDownload = onQuickDownload
             )
 
             val ctxX = rememberAnimatedContext(isVisible = isVisible)
@@ -233,12 +236,13 @@ fun FavoritesScreen(
 private fun FavoritesContent(
     modifier: Modifier = Modifier,
     viewModel: FavoritesScreenViewModel,
-    swapToDownload: (Platform, PlatformClasses, projectId: String, iconUrl: String?) -> Unit
+    swapToDownload: (Platform, PlatformClasses, projectId: String, iconUrl: String?) -> Unit,
+    onQuickDownload: ((FavoriteEntry) -> Unit)? = null
 ) {
     val repositoryLoaded = FavoriteProjectsRepository.initialized
     val repositoryEmpty = FavoriteProjectsRepository.projects.isEmpty()
 
-    PullToRefreshBox(
+    PullToRefreshLayout(
         modifier = modifier,
         isRefreshing = false,
         onRefresh = viewModel::reload,
@@ -354,7 +358,10 @@ private fun FavoritesContent(
                         },
                         onUnfavorite = {
                             FavoriteProjectsRepository.unfavorite(entry.platform, entry.project.projectId)
-                        }
+                        },
+                        onQuickDownload = if (onQuickDownload != null) {
+                            { onQuickDownload(entry) }
+                        } else null
                     )
                 }
             }
@@ -370,7 +377,7 @@ private fun FavoritesContent(
                     }
                     .offset { IntOffset(x = 0, y = topAppBarState.heightOffset.roundToInt()) }
             ) {
-                val blur = AllSettings.backgroundBlur.state
+                val blur = LauncherSettings.backgroundBlur.state
                 val barColor = cardColor()
                 Surface(
                     modifier = Modifier

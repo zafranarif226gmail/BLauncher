@@ -9,6 +9,7 @@ package org.libsdl.app;
 import static org.lwjgl.glfw.CallbackBridge.windowHeight;
 import static org.lwjgl.glfw.CallbackBridge.windowWidth;
 
+import android.annotation.TargetApi;
 import android.content.Context;
 import android.content.pm.ActivityInfo;
 import android.graphics.Insets;
@@ -438,6 +439,7 @@ public class SDLSurface extends SurfaceView implements SurfaceHolder.Callback,
     }
 
     // Captured pointer events for API 26.
+    @TargetApi(Build.VERSION_CODES.O)
     @Override
     public boolean onCapturedPointerEvent(MotionEvent event)
     {

@@ -18,7 +18,6 @@
 
 package com.movtery.zalithlauncher.ui.screens.content
 
-import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -35,7 +34,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationRailItem
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -43,10 +41,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.navigation3.runtime.entry
 import androidx.navigation3.runtime.entryProvider
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.ui.base.BaseScreen
 import com.movtery.zalithlauncher.ui.components.AnimatedDirection
+import com.movtery.zalithlauncher.ui.components.MarqueeText
 import com.movtery.zalithlauncher.ui.components.animated
 import com.movtery.zalithlauncher.ui.components.fadeEdge
 import com.movtery.zalithlauncher.ui.components.rememberAnimatedContext
@@ -58,6 +58,7 @@ import com.movtery.zalithlauncher.ui.screens.content.elements.CategoryIcon
 import com.movtery.zalithlauncher.ui.screens.content.elements.CategoryItem
 import com.movtery.zalithlauncher.ui.screens.content.settings.AboutInfoScreen
 import com.movtery.zalithlauncher.ui.screens.content.settings.ControlManageScreen
+import com.movtery.zalithlauncher.ui.screens.content.settings.CloudSyncSettingsScreen
 import com.movtery.zalithlauncher.ui.screens.content.settings.ControlSettingsScreen
 import com.movtery.zalithlauncher.ui.screens.content.settings.GameSettingsScreen
 import com.movtery.zalithlauncher.ui.screens.content.settings.GamepadSettingsScreen
@@ -75,7 +76,9 @@ import com.movtery.zalithlauncher.viewmodel.ScreenBackStackViewModel
 fun SettingsScreen(
     key: NestedNavKey.Settings,
     backStackViewModel: ScreenBackStackViewModel,
+    replayLauncherGuide: () -> Unit,
     openLicenseScreen: (raw: Int) -> Unit,
+    openCurrentVersionFpsBoost: () -> Unit,
     eventViewModel: EventViewModel,
     submitError: (ErrorViewModel.ThrowableMessage) -> Unit
 ) {
@@ -101,6 +104,8 @@ fun SettingsScreen(
                     backStackViewModel.settingsScreen.currentKey = newKey
                 },
                 openLicenseScreen = openLicenseScreen,
+                replayLauncherGuide = replayLauncherGuide,
+                openCurrentVersionFpsBoost = openCurrentVersionFpsBoost,
                 eventViewModel = eventViewModel,
                 submitError = submitError,
                 modifier = Modifier.fillMaxHeight()
@@ -115,6 +120,7 @@ private val settingItems = listOf(
     CategoryItem(NormalNavKey.Settings.Control, { CategoryIcon(R.drawable.ic_videogame_asset_outlined, R.string.settings_tab_control) }, R.string.settings_tab_control),
     CategoryItem(NormalNavKey.Settings.Gamepad, { CategoryIcon(R.drawable.ic_sports_esports_outlined, R.string.settings_tab_gamepad) }, R.string.settings_tab_gamepad),
     CategoryItem(NormalNavKey.Settings.Launcher, { CategoryIcon(R.drawable.ic_setting_launcher, R.string.settings_tab_launcher) }, R.string.settings_tab_launcher),
+    CategoryItem(NormalNavKey.Settings.CloudSync, { CategoryIcon(R.drawable.ic_cloud_sync, R.string.settings_tab_cloud_sync) }, R.string.settings_tab_cloud_sync, division = true),
     CategoryItem(NormalNavKey.Settings.JavaManager, { CategoryIcon(R.drawable.ic_java, R.string.settings_tab_java_manage) }, R.string.settings_tab_java_manage, division = true),
     CategoryItem(NormalNavKey.Settings.ControlManager, { CategoryIcon(R.drawable.ic_videogame_asset_outlined, R.string.settings_tab_control_manage) }, R.string.settings_tab_control_manage),
     CategoryItem(NormalNavKey.Settings.AboutInfo, { CategoryIcon(R.drawable.ic_info_outlined, R.string.settings_tab_info_about) }, R.string.settings_tab_info_about, division = true)
@@ -160,10 +166,8 @@ private fun TabMenu(
                     item.icon()
                 },
                 label = {
-                    Text(
-                        modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
+                    MarqueeText(
                         text = stringResource(item.textRes),
-                        maxLines = 1,
                         style = MaterialTheme.typography.labelMedium
                     )
                 }
@@ -181,6 +185,8 @@ private fun NavigationUI(
     settingsScreenKey: TitledNavKey?,
     onCurrentKeyChange: (TitledNavKey?) -> Unit,
     openLicenseScreen: (raw: Int) -> Unit,
+    replayLauncherGuide: () -> Unit,
+    openCurrentVersionFpsBoost: () -> Unit,
     eventViewModel: EventViewModel,
     submitError: (ErrorViewModel.ThrowableMessage) -> Unit,
     modifier: Modifier = Modifier
@@ -214,12 +220,22 @@ private fun NavigationUI(
                 entry<NormalNavKey.Settings.Gamepad> {
                     GamepadSettingsScreen(key, settingsScreenKey, mainScreenKey, eventViewModel)
                 }
+                entry<NormalNavKey.Settings.CloudSync> {
+                    CloudSyncSettingsScreen(
+                        key = key,
+                        settingsScreenKey = settingsScreenKey,
+                        mainScreenKey = mainScreenKey
+                    )
+                }
                 entry<NormalNavKey.Settings.Launcher> {
                     LauncherSettingsScreen(
                         key = key,
                         settingsScreenKey = settingsScreenKey,
                         mainScreenKey = mainScreenKey,
                         submitError = submitError,
+                        replayLauncherGuide = replayLauncherGuide,
+                        eventViewModel = eventViewModel,
+                        openCurrentVersionFpsBoost = openCurrentVersionFpsBoost,
                     )
                 }
                 entry<NormalNavKey.Settings.JavaManager> {

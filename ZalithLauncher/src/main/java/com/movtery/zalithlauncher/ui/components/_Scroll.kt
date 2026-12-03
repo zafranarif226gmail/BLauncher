@@ -19,18 +19,22 @@
 package com.movtery.zalithlauncher.ui.components
 
 import android.view.ViewConfiguration
+import androidx.core.view.ViewConfigurationCompat
 import androidx.compose.foundation.OverscrollEffect
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.gestures.FlingBehavior
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TopAppBarState
-import androidx.compose.material3.nonInteractiveScrollbar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -254,15 +258,12 @@ fun Modifier.verticalScrollWithBar(
     enabled: Boolean = true,
     flingBehavior: FlingBehavior? = null,
     reverseScrolling: Boolean = false
-): Modifier = this.nonInteractiveScrollbar(
-    state = state.scrollIndicatorState!!,
-    orientation = Orientation.Vertical
-).verticalScroll(
+): Modifier = this.verticalScroll(
     state = state,
     enabled = enabled,
     flingBehavior = flingBehavior,
     reverseScrolling = reverseScrolling,
-)
+).nonInteractiveScrollbar(state = state, orientation = Orientation.Vertical)
 
 @Composable
 fun Modifier.verticalScrollWithBar(
@@ -271,25 +272,112 @@ fun Modifier.verticalScrollWithBar(
     enabled: Boolean = true,
     flingBehavior: FlingBehavior? = null,
     reverseScrolling: Boolean = false
-): Modifier = this.nonInteractiveScrollbar(
-    state = state.scrollIndicatorState!!,
-    orientation = Orientation.Vertical
-).verticalScroll(
+): Modifier = this.verticalScroll(
     state = state,
     overscrollEffect = overscrollEffect,
     enabled = enabled,
     flingBehavior = flingBehavior,
     reverseScrolling = reverseScrolling,
-)
+).nonInteractiveScrollbar(state = state, orientation = Orientation.Vertical)
+
+@Composable
+fun Modifier.nonInteractiveScrollbar(
+    state: ScrollState,
+    orientation: Orientation
+): Modifier {
+    val scrollbarColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+    return drawWithContent {
+        drawContent()
+        val scrollRange = state.maxValue.toFloat()
+        val viewportExtent = if (orientation == Orientation.Vertical) size.height else size.width
+        if (scrollRange > 0f && viewportExtent > 0f) {
+            drawScrollIndicator(
+                color = scrollbarColor,
+                orientation = orientation,
+                viewportExtent = viewportExtent,
+                contentExtent = viewportExtent + scrollRange,
+                scrollFraction = state.value.toFloat() / scrollRange,
+            )
+        }
+    }
+}
+
+@Composable
+fun Modifier.nonInteractiveScrollbar(
+    state: LazyListState,
+    orientation: Orientation
+): Modifier {
+    val scrollbarColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+    return drawWithContent {
+        drawContent()
+        drawLazyListScrollIndicator(state, orientation, scrollbarColor)
+    }
+}
 
 @Composable
 fun Modifier.lazyScrollWithBar(
     state: LazyListState,
     orientation: Orientation = Orientation.Vertical
-): Modifier = this.nonInteractiveScrollbar(
-    state = state.scrollIndicatorState!!,
-    orientation = orientation
-)
+): Modifier = nonInteractiveScrollbar(state = state, orientation = orientation)
+
+private fun DrawScope.drawLazyListScrollIndicator(
+    state: LazyListState,
+    orientation: Orientation,
+    color: Color,
+) {
+    val layoutInfo = state.layoutInfo
+    val visibleItems = layoutInfo.visibleItemsInfo
+    val totalItems = layoutInfo.totalItemsCount
+    if (visibleItems.isEmpty() || totalItems <= visibleItems.size) return
+
+    val viewportExtent = if (orientation == Orientation.Vertical) size.height else size.width
+    val averageItemExtent = visibleItems.sumOf { it.size.toLong() }.toFloat() / visibleItems.size
+    if (averageItemExtent <= 0f || viewportExtent <= 0f) return
+
+    val contentExtent = averageItemExtent * totalItems
+    val firstVisibleItem = visibleItems.minByOrNull { it.index } ?: return
+    val scrollOffset = state.firstVisibleItemIndex.toFloat() * averageItemExtent - firstVisibleItem.offset.toFloat()
+    val maxScrollOffset = (contentExtent - viewportExtent).coerceAtLeast(1f)
+    drawScrollIndicator(
+        color = color,
+        orientation = orientation,
+        viewportExtent = viewportExtent,
+        contentExtent = contentExtent,
+        scrollFraction = scrollOffset / maxScrollOffset,
+    )
+}
+
+private fun DrawScope.drawScrollIndicator(
+    color: Color,
+    orientation: Orientation,
+    viewportExtent: Float,
+    contentExtent: Float,
+    scrollFraction: Float,
+) {
+    if (viewportExtent <= 0f || contentExtent <= viewportExtent) return
+
+    val isVertical = orientation == Orientation.Vertical
+    val crossAxisExtent = if (isVertical) size.width else size.height
+    val thickness = 2.dp.toPx().coerceAtMost(crossAxisExtent)
+    if (thickness <= 0f) return
+    val inset = 2.dp.toPx().coerceAtMost((crossAxisExtent - thickness).coerceAtLeast(0f))
+    val thumbExtent = (viewportExtent * viewportExtent / contentExtent)
+        .coerceAtLeast(24.dp.toPx().coerceAtMost(viewportExtent))
+        .coerceAtMost(viewportExtent)
+    val thumbOffset = (viewportExtent - thumbExtent) * scrollFraction.coerceIn(0f, 1f)
+    val topLeft = if (isVertical) {
+        Offset(size.width - thickness - inset, thumbOffset)
+    } else {
+        Offset(thumbOffset, size.height - thickness - inset)
+    }
+    val thumbSize = if (isVertical) Size(thickness, thumbExtent) else Size(thumbExtent, thickness)
+    drawRoundRect(
+        color = color,
+        topLeft = topLeft,
+        size = thumbSize,
+        cornerRadius = CornerRadius(thickness / 2f),
+    )
+}
 
 /**
  * 鼠标滚轮兜底：列表因自身无法滚动而对滚轮事件置之不理时，
@@ -300,7 +388,11 @@ fun Modifier.lazyScrollWithBar(
 fun Modifier.topBarWheelFallback(state: TopAppBarState): Modifier {
     //滚轮的原始增量以刻度为单位（每格 ±1），需按系统滚动系数换算为像素，
     //与系统列表路径 foundation AndroidConfig.calculateMouseWheelScroll 的换算保持一致
-    val scrollFactor = ViewConfiguration.get(LocalView.current.context).scaledVerticalScrollFactor
+    val context = LocalView.current.context
+    val scrollFactor = ViewConfigurationCompat.getScaledVerticalScrollFactor(
+        ViewConfiguration.get(context),
+        context
+    )
     return pointerInput(state, scrollFactor) {
         awaitPointerEventScope {
             while (true) {

@@ -23,6 +23,7 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.database.ContentObserver
 import android.hardware.display.DisplayManager
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
@@ -40,7 +41,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.movtery.zalithlauncher.setting.AllSettings
+import com.movtery.zalithlauncher.setting.LauncherSettings
 import com.movtery.zalithlauncher.setting.enums.isLauncherInDarkTheme
 import com.movtery.zalithlauncher.utils.festival.Festival
 
@@ -49,7 +50,7 @@ fun FestivalEffects(
     festivals: List<Festival>,
     modifier: Modifier = Modifier,
 ) {
-    val enableEffects = AllSettings.launcherFestivalEffects.state
+    val enableEffects = LauncherSettings.launcherFestivalEffects.state
     val effectTypes = remember(festivals) { FestivalEffectType.of(festivals) }
     if (!enableEffects || effectTypes.isEmpty()) return
 
@@ -100,10 +101,15 @@ fun FestivalEffects(
     val context = LocalContext.current
     DisposableEffect(inForeground) {
         if (inForeground) {
-            val display = context.getSystemService(DisplayManager::class.java)
+            val display = (context.getSystemService(Context.DISPLAY_SERVICE) as? DisplayManager)
                 ?.getDisplay(Display.DEFAULT_DISPLAY)
 
-            val rate = display?.mode?.refreshRate ?: 0f
+            @Suppress("DEPRECATION")
+            val rate = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                display?.mode?.refreshRate ?: 0f
+            } else {
+                display?.refreshRate ?: 0f
+            }
             val window = context.findActivityWindow()
             if (window != null && rate > 0f) {
                 window.attributes = window.attributes.apply {

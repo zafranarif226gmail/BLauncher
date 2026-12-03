@@ -33,6 +33,8 @@ import android.os.Build;
 import android.os.ParcelFileDescriptor;
 import android.util.Log;
 
+import androidx.core.app.NotificationCompat;
+
 import com.movtery.zalithlauncher.R;
 import com.movtery.zalithlauncher.notification.NotificationChannelData;
 
@@ -194,8 +196,8 @@ public class TerracottaVPNService extends VpnService {
             contentText = String.format(getString(R.string.terracotta_notification_desc), modeText, stateString);
         }
 
-        Notification.Builder builder;
-        builder = new Notification.Builder(this, NotificationChannelData.TERRACOTTA_VPN_CHANNEL.getChannelId());
+        NotificationCompat.Builder builder;
+        builder = new NotificationCompat.Builder(this, NotificationChannelData.TERRACOTTA_VPN_CHANNEL.getChannelId());
 
         Intent deleteIntent = new Intent(this, TerracottaVPNService.class)
                 .setAction(ACTION_REPOST)

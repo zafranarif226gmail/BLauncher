@@ -60,7 +60,7 @@
     <!-- Title of the persistent notification shown while the multiplayer VPN is running -->
     <string name="terracotta_notification_title">Terracotta | Multiplayer Running</string>
     <!-- Content of the multiplayer VPN notification; first %s is the role (host/guest), second %s is the state -->
-    <string name="terracotta_notification_desc">Identity: %s, State: %s</string>
+    <string name="terracotta_notification_desc">Identity: %1$s, State: %2$s</string>
     <!-- Content of the multiplayer VPN notification while the connection is being prepared -->
     <string name="terracotta_notification_state_preparing">Preparing connection…</string>
     <!-- Card in the multiplayer menu for choosing to host a game session -->

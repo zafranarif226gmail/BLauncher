@@ -35,9 +35,8 @@ import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberBottomSheetState
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
@@ -65,9 +64,8 @@ fun FmBulkActionsDialog(
     onDelete: () -> Unit,
     onCompress: () -> Unit
 ) {
-    val sheetState = rememberBottomSheetState(
-        initialValue = SheetValue.Hidden,
-        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)
+    val sheetState = rememberModalBottomSheetState(
+        skipPartiallyExpanded = true
     )
 
     ModalBottomSheet(
@@ -105,8 +103,8 @@ fun FmBulkActionsDialog(
                 text = stringResource(R.string.generic_delete),
                 icon = painterResource(R.drawable.ic_delete_filled),
                 colors = ListItemDefaults.colors(
-                    contentColor = MaterialTheme.colorScheme.error,
-                    leadingContentColor = MaterialTheme.colorScheme.error
+                    headlineColor = MaterialTheme.colorScheme.error,
+                    leadingIconColor = MaterialTheme.colorScheme.error
                 ),
                 onClick = {
                     onDismiss()
@@ -149,10 +147,9 @@ private fun FmBulkActionItem(
                 painter = icon,
                 contentDescription = null
             )
-        }
-    ) {
-        Text(text = text)
-    }
+        },
+        headlineContent = { Text(text = text) }
+    )
 }
 
 /**

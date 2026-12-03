@@ -13,10 +13,18 @@ LOCAL_PATH := $(HERE_PATH)
 
 
 include $(CLEAR_VARS)
+LOCAL_MODULE := openal_atfork_compat
+LOCAL_SRC_FILES := openal_atfork_compat.c
+LOCAL_LDFLAGS := -Wl,--version-script=$(LOCAL_PATH)/openal_atfork_compat.map
+include $(BUILD_SHARED_LIBRARY)
+
+
+include $(CLEAR_VARS)
 LOCAL_LDLIBS := -ldl -llog -landroid
 LOCAL_MODULE := pojavexec
-LOCAL_SHARED_LIBRARIES := driver_helper
+LOCAL_SHARED_LIBRARIES := driver_helper openal_atfork_compat
 LOCAL_CFLAGS += -rdynamic
+LOCAL_C_INCLUDES := $(LOCAL_PATH)
 LOCAL_SRC_FILES := \
     bigcoreaffinity.c \
     egl_bridge.c \
@@ -28,6 +36,8 @@ LOCAL_SRC_FILES := \
     ctxbridges/swap_interval_no_egl.c \
     ctxbridges/virgl_bridge.c \
     environ/environ.c \
+    glfw/event_wait.c \
+    glfw/glfw_event_wait.c \
     logger/logger.c \
     input_bridge_v3.c \
     jre_launcher.c \
@@ -111,7 +121,7 @@ include $(BUILD_SHARED_LIBRARY)
 
 
 # delete fake libs after linked
-$(info $(shell (rm $(HERE_PATH)/../jniLibs/*/libawt_headless.so)))
+$(info $(shell (rm -f $(HERE_PATH)/../jniLibs/*/libawt_headless.so)))
 
 
 # 模块：jsound - OpenJDK libjsound 核心 + OpenAL 平台后端

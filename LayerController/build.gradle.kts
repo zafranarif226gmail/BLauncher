@@ -8,10 +8,14 @@ plugins {
 
 android {
     namespace = "com.movtery.layer_controller"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
-        minSdk = 26
+        minSdk = 21
     }
 
     buildTypes {

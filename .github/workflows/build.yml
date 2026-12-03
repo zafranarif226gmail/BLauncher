@@ -16,6 +16,8 @@ on:
         required: false
       CURSEFORGE_API_KEY:
         required: false
+      LEGAL_DOCS_TOKEN:
+        required: false
 
 jobs:
   build:
@@ -31,6 +33,8 @@ jobs:
       STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
       OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
       CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+      LEGAL_DOCS_TOKEN: ${{ secrets.LEGAL_DOCS_TOKEN }}
+      DROPBOX_APP_KEY: ${{ vars.DROPBOX_APP_KEY }}
 
     steps:
       - name: Checkout
@@ -66,9 +70,15 @@ jobs:
 
       - name: Install cargo-ndk
         run: |
+          set -euo pipefail
           version="4.1.2"
-          curl -sL "https://github.com/bbqsrc/cargo-ndk/releases/download/v${version}/cargo-ndk-x86_64-unknown-linux-gnu-v${version}.tgz" |
-            tar xz -C "$HOME/.cargo/bin" --strip-components=1
+          archive="$RUNNER_TEMP/cargo-ndk-v${version}.tgz"
+          url="https://github.com/bbqsrc/cargo-ndk/releases/download/v${version}/cargo-ndk-x86_64-unknown-linux-gnu-v${version}.tgz"
+          mkdir -p "$HOME/.cargo/bin"
+          curl --fail --show-error --location --retry 5 --retry-all-errors --retry-delay 2 \
+            "$url" --output "$archive"
+          tar -tzf "$archive" >/dev/null
+          tar -xzf "$archive" -C "$HOME/.cargo/bin" --strip-components=1
           chmod +x "$HOME/.cargo/bin"/cargo-ndk*
           cargo ndk --version
 
@@ -83,10 +93,198 @@ jobs:
           test -f "$ndk/source.properties"
           echo "ANDROID_NDK_HOME=$ndk" >> "$GITHUB_ENV"
 
-      - name: Build APK for ${{ matrix.arch }}
+      - name: Report resolved API-sensitive Compose artifacts
+        if: inputs.variant == 'Debug' && matrix.arch == 'all'
+        continue-on-error: true
         run: |
           chmod +x gradlew
-          ./gradlew ZalithLauncher:assemble${{ inputs.variant }} -Darch=${{ matrix.arch }}
+          ./gradlew :Guide:dependencies --configuration debugCompileClasspath --no-daemon --max-workers=2 > guide-dependency-report.txt
+          ./gradlew :ZalithLauncher:dependencies --configuration debugRuntimeClasspath --no-daemon --max-workers=2 > dependency-report.txt
+          python3 - <<'PY'
+          from pathlib import Path
+
+          artifacts = (
+              "androidx.compose.animation:",
+              "androidx.compose.foundation:",
+              "androidx.compose.material:",
+              "androidx.compose.runtime:",
+              "androidx.compose.ui:",
+              "org.jetbrains.compose.runtime:",
+              "androidx.compose.material3:material3",
+              "androidx.lifecycle:lifecycle-runtime-compose",
+              "androidx.lifecycle:lifecycle-viewmodel-navigation3",
+              "androidx.navigation3:navigation3-runtime",
+              "androidx.navigation3:navigation3-ui",
+          )
+          reports = {
+              "Guide compile classpath": Path("guide-dependency-report.txt"),
+              "APK runtime classpath": Path("dependency-report.txt"),
+          }
+          for label, path in reports.items():
+              lines = path.read_text(errors="replace").splitlines()
+              resolved = sorted({
+                  line.strip() for line in lines
+                  if any(artifact in line for artifact in artifacts)
+              })
+              if not resolved:
+                  raise SystemExit(f"No API-sensitive Compose artifacts appeared in {label}")
+              print(f"::warning title={label} Compose artifacts::{' | '.join(resolved)}")
+          PY
+
+      - name: Check Android 5 API compatibility
+        if: inputs.variant == 'Debug' && matrix.arch == 'all'
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew :ZalithLauncher:externalNativeBuildDebug --stacktrace --no-daemon --max-workers=2 \
+            2>&1 | tee api21-native-build.log
+          python3 .github/scripts/check_api21_native_symbols.py "$ANDROID_NDK_HOME" \
+            --app-native-dir ZalithLauncher/build/intermediates/cxx/Debug
+          ./gradlew :ZalithLauncher:lintDebug -Papi21LintOnly=true --stacktrace --no-daemon --max-workers=2 2>&1 | tee api21-lint.log
+
+      - name: Test launcher regressions, offline backup, and CurseForge routing
+        if: inputs.variant == 'Debug' && matrix.arch == 'all'
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew :ZalithLauncher:testDebugUnitTest \
+            --tests 'com.movtery.zalithlauncher.game.launch.FpsBoostPresetTest' \
+            --tests 'com.movtery.zalithlauncher.game.launch.GameFrameRateLimitTest' \
+            --tests 'com.movtery.zalithlauncher.game.version.mod.PcModCompatibilityCheckerTest' \
+            --tests 'com.movtery.zalithlauncher.game.download.addon.platform.CurseForgeSourceOrderTest' \
+            --tests 'com.movtery.zalithlauncher.cloud.OfflineBackupArchiveWriterTest' \
+            --stacktrace --no-daemon --max-workers=2 2>&1 | tee gradle-regression-tests.log
+
+      - name: Build APK for ${{ matrix.arch }}
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew ZalithLauncher:assemble${{ inputs.variant }} -Darch=${{ matrix.arch }} --stacktrace --no-daemon --max-workers=2 2>&1 | tee "gradle-${{ matrix.arch }}.log"
+
+      - name: Report Gradle failure excerpt
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          import re
+
+          lint_report = Path("ZalithLauncher/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt")
+          if lint_report.is_file():
+              api_findings = [
+                  line.strip() for line in lint_report.read_text(errors="replace").splitlines()
+                  if re.search(r"\[(?:NewApi|InlinedApi)\]\s*$", line)
+              ]
+              if api_findings:
+                  for start in range(0, len(api_findings), 16):
+                      end = min(start + 16, len(api_findings))
+                      batch = " | ".join(api_findings[start:end]).replace("%", "%25")
+                      print(f"::error title=Android 5 API findings {start + 1}-{end}::{batch}")
+                  with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                      summary.write(f"### Android 5 API lint findings ({len(api_findings)})\n\n```text\n")
+                      summary.write("\n".join(api_findings))
+                      summary.write("\n```\n")
+
+          logs = [Path(f"gradle-${{ matrix.arch }}.log"), Path("gradle-regression-tests.log"), Path("api21-lint.log"), Path("api21-native-build.log")]
+          logs = [log for log in logs if log.is_file()]
+          if not logs:
+              raise SystemExit(0)
+          markers = (
+              "what went wrong", "exception", "execution failed for task", "could not resolve",
+              "could not find", "no matching variant", "manifest merger failed", "duplicate class",
+              "aar metadata", "minSdkVersion", "min sdk version", "requires min sdk", "minSdk",
+              "caused by:", "e: file://", "error", "fatal", "unresolved reference", "type mismatch",
+              "cannot access", "none of the following candidates is applicable",
+              "build failed", "failed", "assertionerror", "ninja:", "make:", "undefined reference",
+              "no rule to make target", "cannot remove",
+          )
+          for log in logs:
+              lines = log.read_text(errors="replace").splitlines()
+              access_indexes = [
+                  index for index, line in enumerate(lines)
+                  if "cannot access 'annotation class experimentalmaterial3expressiveapi" in line.lower()
+              ]
+              for access_index in access_indexes[:1]:
+                  context = " | ".join(
+                      line.strip() for line in lines[max(0, access_index - 80):min(len(lines), access_index + 12)]
+                  )
+                  context = context.replace("%", "%25")
+                  print(f"::error title=Material3 visibility diagnostic::{context}")
+              candidate_indexes = [
+                  index for index, line in enumerate(lines)
+                  if "none of the following candidates is applicable" in line.lower()
+              ]
+              for candidate_index in candidate_indexes[:3]:
+                  context = " | ".join(
+                      line.strip() for line in lines[max(0, candidate_index - 4):min(len(lines), candidate_index + 32)]
+                  )
+                  context = context.replace("%", "%25")
+                  print(f"::error title=Kotlin overload diagnostic::{context}")
+              aar_header = next((
+                  index for index, line in enumerate(lines)
+                  if "issues were found when checking aar metadata" in line.lower()
+              ), None)
+              if aar_header is not None:
+                  # Bundle the actionable AAR details into one annotation; GitHub caps annotations per check.
+                  context = " | ".join(
+                      line.strip() for line in lines[max(0, aar_header - 2):min(len(lines), aar_header + 24)]
+                  )
+                  context = context.replace("%", "%25").replace("\r", "").replace("\n", " ")
+                  print(f"::error title=Gradle AAR metadata diagnostics::{context}")
+                  indexes = ()
+              else:
+                  selected = set()
+                  for index, line in enumerate(lines):
+                      if any(marker in line.lower() for marker in markers):
+                          selected.update(range(max(0, index - 2), min(len(lines), index + 12)))
+                  tail = set(range(max(0, len(lines) - 25), len(lines)))
+                  indexes = dict.fromkeys(sorted(selected - tail)[-20:] + sorted(tail))
+              for index in indexes:
+                  line = lines[index].replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+                  print(f"::error title=Gradle diagnostic {log.name} line {index + 1}::{line}")
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                  summary.write(f"### {log.name} diagnostic tail\n\n```text\n")
+                  summary.write("\n".join(lines[-100:]))
+                  summary.write("\n```\n")
+          PY
+
+      - name: Verify Debug APK contains required Navigation3 and Lifecycle classes
+        if: inputs.variant == 'Debug' && (matrix.arch == 'all' || matrix.arch == 'arm64')
+        run: |
+          set -e
+          APK=$(find ZalithLauncher/build/outputs/apk/debug -maxdepth 1 -name "*.apk" -print -quit)
+          test -n "$APK"
+          unzip -t "$APK"
+          AAPT=$(find "$ANDROID_HOME/build-tools" -maxdepth 2 -type f -name aapt -print | sort -V | tail -n 1)
+          test -n "$AAPT"
+          echo "::notice title=APK compatibility verification::Checking $APK"
+          badging=$("$AAPT" dump badging "$APK")
+          if ! grep -Fq "sdkVersion:'21'" <<<"$badging"; then
+            echo "::error title=APK compatibility verification::Expected minSdk 21; aapt reported: $badging"
+            exit 1
+          fi
+          case "${{ matrix.arch }}" in
+            all) abis=(armeabi-v7a arm64-v8a x86 x86_64) ;;
+            arm64) abis=(arm64-v8a) ;;
+          esac
+          entries=$(unzip -Z1 "$APK")
+          for abi in "${abis[@]}"; do
+            if ! grep -Fxq "lib/$abi/libopenal_atfork_compat.so" <<<"$entries"; then
+              echo "::error title=APK compatibility verification::Missing lib/$abi/libopenal_atfork_compat.so in $APK"
+              exit 1
+            fi
+          done
+          python3 .github/scripts/verify_apk_lifecycle_class.py "$APK"
+
+      - name: Name all-architecture Debug APK
+        if: inputs.variant == 'Debug' && matrix.arch == 'all'
+        run: |
+          set -e
+          APK=$(find ZalithLauncher/build/outputs/apk/debug -maxdepth 1 -name "*.apk" -print -quit)
+          test -n "$APK"
+          APK_DIR=$(dirname "$APK")
+          mv "$APK" "$APK_DIR/BlauncherBeta.apk"
+          test -s "$APK_DIR/BlauncherBeta.apk"
 
       - name: Upload Release APK for ${{ matrix.arch }}
         if: inputs.variant == 'Release'

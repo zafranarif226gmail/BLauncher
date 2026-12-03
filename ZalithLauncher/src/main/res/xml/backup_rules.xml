@@ -1,13 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?><!--
-   Sample backup rules file; uncomment and customize as necessary.
-   See https://developer.android.com/guide/topics/data/autobackup
-   for details.
-   Note: This file is ignored for devices older that API 31
-   See https://developer.android.com/about/versions/12/backup-restore
--->
+<?xml version="1.0" encoding="utf-8"?>
 <full-backup-content>
-    <!--
-   <include domain="sharedpref" path="."/>
-   <exclude domain="sharedpref" path="device.xml"/>
--->
+    <!-- The database contains Minecraft/Microsoft tokens and third-party auth-server passwords. -->
+    <exclude domain="database" path="." />
+    <!-- Cloud refresh credentials are app-encrypted but device-bound; do not migrate stale ciphertext. -->
+    <exclude domain="sharedpref" path="cloud_sync_auth.xml" />
+    <!-- Dropbox tokens are encrypted with an app/device-bound Android Keystore key. -->
+    <exclude domain="sharedpref" path="dropbox_sync_auth.xml" />
+    <!-- Game folders are backed up only by the user's explicit cloud-backup action. -->
+    <exclude domain="external" path="." />
 </full-backup-content>

@@ -5,9 +5,24 @@ on:
     branches:
       - '**'
   workflow_dispatch:
+    inputs:
+      publish_beta:
+        description: Publish the verified all-architecture APK to the BLauncher 2.9 Beta 1 release
+        required: true
+        type: boolean
+        default: false
+      build_run_id:
+        description: Successful Build CI run ID containing the APK to publish (required when publishing)
+        required: false
+        type: string
+      diagnose_run_id:
+        description: Successful Build CI run ID whose arm64 APK should be checked for unresolved Compose DEX symbols
+        required: false
+        type: string
 
 jobs:
   Build:
+    if: github.event_name != 'workflow_dispatch' || (inputs.publish_beta != true && inputs.diagnose_run_id == '')
     uses: ./.github/workflows/build.yml
     with:
       variant: Debug
@@ -16,3 +31,41 @@ jobs:
       STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
       OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
       CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+      LEGAL_DOCS_TOKEN: ${{ secrets.LEGAL_DOCS_TOKEN }}
+
+  Publish-Beta:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_beta == true
+    permissions:
+      actions: read
+      contents: write
+    uses: ./.github/workflows/publish-beta.yml
+    with:
+      build_run_id: ${{ inputs.build_run_id }}
+
+  Diagnose-APK:
+    if: github.event_name == 'workflow_dispatch' && inputs.diagnose_run_id != ''
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Check out the DEX verifier
+        uses: actions/checkout@v6
+
+      - name: Download the arm64 Debug APK from the selected build
+        uses: actions/download-artifact@v8
+        with:
+          name: debug apk (arm64)
+          path: ./diagnostic/arm64
+          run-id: ${{ inputs.diagnose_run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Report unresolved Compose and Navigation3 DEX symbols
+        run: |
+          set -euo pipefail
+          mapfile -t APKS < <(find diagnostic/arm64 -type f -name "*.apk" -print)
+          if [ "${#APKS[@]}" -ne 1 ]; then
+            echo "Expected exactly one arm64 Debug APK; found ${#APKS[@]}" >&2
+            exit 1
+          fi
+          python3 .github/scripts/verify_apk_lifecycle_class.py --diagnose-linkage "${APKS[0]}"

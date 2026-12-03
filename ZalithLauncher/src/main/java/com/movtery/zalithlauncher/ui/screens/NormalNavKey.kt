@@ -54,7 +54,8 @@ sealed interface NormalNavKey : TitledNavKey {
         val startPath: String,
         val selectFile: Boolean,
         val saveKey: TitledNavKey,
-        val onSelected: (path: String) -> Unit
+        val onSelected: (path: String) -> Unit,
+        val canSelect: ((path: String) -> Boolean)? = null
     ) : NormalNavKey {
         @Contextual override val title: AndroidStringText = androidText(R.string.page_title_select_files)
     }
@@ -91,6 +92,10 @@ sealed interface NormalNavKey : TitledNavKey {
         /** 启动器设置屏幕 */
         @Serializable data object Launcher : Settings {
             @Contextual override val title: AndroidStringText = androidText(R.string.settings_tab_launcher)
+        }
+        /** Dropbox sign-in and private cloud-backup management screen */
+        @Serializable data object CloudSync : Settings {
+            @Contextual override val title: AndroidStringText = androidText(R.string.settings_tab_cloud_sync)
         }
         /** Java管理屏幕 */
         @Serializable data object JavaManager : Settings {

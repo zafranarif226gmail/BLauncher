@@ -1,19 +1,20 @@
-<?xml version="1.0" encoding="utf-8"?><!--
-   Sample data extraction rules file; uncomment and customize as necessary.
-   See https://developer.android.com/about/versions/12/backup-restore#xml-changes
-   for details.
--->
+<?xml version="1.0" encoding="utf-8"?>
 <data-extraction-rules>
     <cloud-backup>
-        <!-- TODO: Use <include> and <exclude> to control what is backed up.
-        <include .../>
-        <exclude .../>
-        -->
+        <!-- The database contains Minecraft/Microsoft tokens and third-party auth-server passwords. -->
+        <exclude domain="database" path="." />
+        <!-- Cloud refresh credentials are app-encrypted but device-bound; do not back them up. -->
+        <exclude domain="sharedpref" path="cloud_sync_auth.xml" />
+        <exclude domain="sharedpref" path="dropbox_sync_auth.xml" />
+        <!-- Game folders are backed up only by the user's explicit cloud-backup action. -->
+        <exclude domain="external" path="." />
     </cloud-backup>
-    <!--
     <device-transfer>
-        <include .../>
-        <exclude .../>
+        <!-- Keep Minecraft credentials and auth-server passwords local during device migration. -->
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="cloud_sync_auth.xml" />
+        <exclude domain="sharedpref" path="dropbox_sync_auth.xml" />
+        <!-- Game folders are transferred only by the user's explicit cloud-backup action. -->
+        <exclude domain="external" path="." />
     </device-transfer>
-    -->
 </data-extraction-rules>

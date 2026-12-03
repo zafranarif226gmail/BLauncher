@@ -36,6 +36,8 @@ import com.kyant.fishnet.Fishnet
 import com.movtery.zalithlauncher.context.GlobalContext
 import com.movtery.zalithlauncher.context.refreshContext
 import com.movtery.zalithlauncher.coroutine.TaskSystem
+import com.movtery.zalithlauncher.cloud.CloudAuthManager
+import com.movtery.zalithlauncher.cloud.CloudPendingRestore
 import com.movtery.zalithlauncher.game.account.AccountsManager
 import com.movtery.zalithlauncher.game.path.GamePathManager
 import com.movtery.zalithlauncher.keepalive.TaskKeepAlive
@@ -62,6 +64,7 @@ class ZLApplication : Application(), SingletonImageLoader.Factory {
 
     override fun onCreate() {
         GlobalContext = this
+        CloudAuthManager.initialize(this)
         TLSSecurity.install()
         refreshContext(this)
         //初始化任务保活控制器，需在任何任务开始前完成初始化
@@ -88,6 +91,8 @@ class ZLApplication : Application(), SingletonImageLoader.Factory {
         }
 
         super.onCreate()
+        runCatching { CloudPendingRestore.applyOnStartup(this) }
+            .onFailure { Log.w("CloudBackup", "Could not apply staged settings restore; it will be retried on next launch", it) }
         runCatching {
             Fishnet.init(this, PathManager.DIR_NATIVE_LOGS.absolutePath)
 

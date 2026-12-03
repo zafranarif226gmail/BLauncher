@@ -18,7 +18,7 @@
 
 package com.movtery.zalithlauncher.game.addons.mirror
 
-import com.movtery.zalithlauncher.setting.AllSettings
+import com.movtery.zalithlauncher.setting.LauncherSettings
 import com.movtery.zalithlauncher.utils.isChinaMainland
 
 private const val ROOT = "https://bmclapi2.bangbang93.com"
@@ -65,7 +65,7 @@ fun String.mapBMCLMirrorUrls(): List<String> {
     return mapBMCLMirrorUrls(
         mainland = mainland,
         priority = resolveMirrorPriority(
-            source = AllSettings.gameDownloadSource.getValue(),
+            source = LauncherSettings.gameDownloadSource.getValue(),
             mainland = mainland
         )
     )
@@ -85,6 +85,14 @@ fun String.mapBMCLMirrorUrls(
         this.startsWith(origin)
     }?.let { (origin, mirror) ->
         replaceFirst(origin, mirror)
+    }
+
+    //assets 在镜像策略下仍以官方源优先，连不通再回退镜像
+    if (priority == MirrorPriority.MIRROR_FIRST &&
+        mirrorUrl != null && mirrorUrl != this &&
+        mirrorUrl.startsWith(BMCLAPI.ASSETS.url)
+    ) {
+        return listOf(this, mirrorUrl) + listOfNotNull(neoForgeCDNUrl)
     }
 
     return orderCandidates(

@@ -18,24 +18,22 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.home
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.movtery.cardgrid.model.CardLimits
 import com.movtery.cardgrid.model.CardType
-import com.movtery.zalithlauncher.BuildConfig
-import com.movtery.zalithlauncher.BuildKeys
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.ui.components.BackgroundCard
 import com.movtery.zalithlauncher.ui.screens.content.home.server.ServerCardContent
@@ -95,41 +93,38 @@ object HomeCards {
     /** 用户卡片类型注册表 */
     val userCardTypes: List<CardType> = listOf(versionCardType, serverCardType)
 
-    /** 系统卡片（不可变更） */
-    fun systemCards(): List<SystemCard> = buildList {
-        if (BuildConfig.DEBUG) {
-            add(debugWarningCard())
-        }
-    }
+    /** System-provided, non-removable home cards. */
+    fun systemCards(): List<SystemCard> = listOf(developerCreditCard())
 
-    /**
-     * debug版本关不掉的警告，防止有人把测试版当正式版用 XD
-     */
-    private fun debugWarningCard() = SystemCard(id = "system_debug_warning") {
+    /** Shows the requested BLauncher developer credit on the launcher home screen. */
+    private fun developerCreditCard() = SystemCard(id = "system_developer_credit") {
+        val credit = stringResource(R.string.home_developer_credit)
+        val emphasizedName = "Arif the gamer"
+        val nameStart = credit.indexOf(emphasizedName)
+        val styledCredit = buildAnnotatedString {
+            append(credit)
+            if (nameStart >= 0) {
+                addStyle(
+                    style = SpanStyle(
+                        fontStyle = FontStyle.Italic,
+                        fontWeight = FontWeight.SemiBold
+                    ),
+                    start = nameStart,
+                    end = nameStart + emphasizedName.length
+                )
+            }
+        }
+
         BackgroundCard(
             modifier = Modifier.fillMaxWidth(),
             shape = MaterialTheme.shapes.extraLarge
         ) {
-            Column(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Text(
-                    text = stringResource(R.string.generic_warning),
-                    style = MaterialTheme.typography.titleMedium
-                )
-                Text(
-                    text = stringResource(R.string.launcher_version_debug_warning, BuildKeys.LAUNCHER_NAME),
-                    style = MaterialTheme.typography.bodyMedium
-                )
-                Text(
-                    modifier = Modifier
-                        .alpha(0.8f)
-                        .align(Alignment.End),
-                    text = stringResource(R.string.launcher_version_debug_warning_cant_close),
-                    style = MaterialTheme.typography.bodySmall
-                )
-            }
+            Text(
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                text = styledCredit,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }

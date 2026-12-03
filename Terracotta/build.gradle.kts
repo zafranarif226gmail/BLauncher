@@ -5,11 +5,13 @@ plugins {
 android {
     namespace = "net.burningtnt.terracotta"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 2
+        }
     }
 
     defaultConfig {
-        minSdk = 26
+        minSdk = 21
     }
 
     lint {

@@ -12,6 +12,7 @@ import android.graphics.Paint.ANTI_ALIAS_FLAG
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
 import android.graphics.Rect
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.view.PixelCopy
@@ -46,16 +47,23 @@ private fun captureView(view: View, window: Window, bitmapCallback: (Bitmap)->Un
     val bitmap = createBitmap(view.width, view.height)
     val location = IntArray(2)
     view.getLocationInWindow(location)
-    PixelCopy.request(window,
-        Rect(location[0], location[1], location[0] + view.width, location[1] + view.height),
-        bitmap,
-        {
-            if (it == PixelCopy.SUCCESS) {
-                bitmapCallback.invoke(bitmap)
-            }
-        },
-        Handler(Looper.getMainLooper())
-    )
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        PixelCopy.request(window,
+            Rect(location[0], location[1], location[0] + view.width, location[1] + view.height),
+            bitmap,
+            {
+                if (it == PixelCopy.SUCCESS) {
+                    bitmapCallback.invoke(bitmap)
+                }
+            },
+            Handler(Looper.getMainLooper())
+        )
+    } else {
+        // PixelCopy is not available before Android 8; keep the transition usable
+        // with a software view snapshot, which is sufficient for API 21-25.
+        view.draw(Canvas(bitmap))
+        bitmapCallback.invoke(bitmap)
+    }
 }
 
 @SuppressLint("ViewConstructor")

@@ -21,9 +21,7 @@ package com.movtery.zalithlauncher.ui.screens
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.navigation3.runtime.NavBackStack
 import com.movtery.zalithlauncher.ui.AndroidStringText
-import kotlinx.serialization.Contextual
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
 import kotlin.reflect.KClass
@@ -35,7 +33,6 @@ abstract class BackStackNavKey<E: TitledNavKey>(
     override var title by mutableStateOf(initTitle)
 
     /** 当前屏幕正在使用的堆栈 */
-    @Contextual
     val backStack: NavBackStack<E> = NavBackStack()
     /** 当前屏幕的Key */
     var currentKey by mutableStateOf<E?>(null)

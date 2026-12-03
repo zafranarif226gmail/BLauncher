@@ -18,7 +18,6 @@
 
 package com.movtery.zalithlauncher.utils.network
 
-import android.net.ConnectivityManager
 import com.movtery.zalithlauncher.context.GlobalContext
 
 /**
@@ -26,9 +25,8 @@ import com.movtery.zalithlauncher.context.GlobalContext
  */
 fun getSystemDnsServerAddresses(): List<String>? {
     return runCatching {
-        val connectivityManager = GlobalContext.applicationContext
-            .getSystemService(ConnectivityManager::class.java) ?: return null
-        val network = connectivityManager.activeNetwork ?: return null
+        val connectivityManager = GlobalContext.applicationContext.connectivityManagerCompat() ?: return null
+        val network = connectivityManager.activeNetworkCompat() ?: return null
         val linkProperties = connectivityManager.getLinkProperties(network) ?: return null
 
         linkProperties.dnsServers
