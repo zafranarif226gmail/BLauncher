@@ -1,0 +1,7 @@
+node_modules
+.git
+tests
+package-lock.json
+package.json
+README.md
+verification-local.json

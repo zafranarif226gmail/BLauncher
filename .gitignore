@@ -36,3 +36,7 @@ LWJGL/*/build/
 # Python build-verification helpers
 __pycache__/
 *.pyc
+
+# Website tooling and downloadable build artifacts
+node_modules/
+artifacts/
