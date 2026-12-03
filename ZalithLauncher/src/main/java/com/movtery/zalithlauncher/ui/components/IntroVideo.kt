@@ -1,6 +1,5 @@
 package com.movtery.zalithlauncher.ui.components
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -83,23 +82,11 @@ fun IntroVideo(asset: String, onFinished: () -> Unit) {
     }
 }
 
-/** No BLauncher video exists in the supplied repository: use an honest branded intro. */
+/** Owner-supplied offline startup clip; Skip, Back, errors and timeout always dismiss it. */
 @Composable
 fun StartupIntro() {
     var finished by rememberSaveable { mutableStateOf(false) }
     if (AllSettings.startupIntro.state && !finished) {
-        LaunchedEffect(Unit) { delay(1800); finished = true }
-        Dialog(onDismissRequest = { finished = true }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-            Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-                Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("BLauncher", style = MaterialTheme.typography.displayLarge)
-                    Spacer(Modifier.height(20.dp))
-                    LinearProgressIndicator()
-                }
-                TextButton(onClick = { finished = true }, modifier = Modifier.align(Alignment.TopEnd).padding(20.dp)) {
-                    Text(stringResource(R.string.intro_skip))
-                }
-            }
-        }
+        IntroVideo("blauncher.mp4") { finished = true }
     }
 }

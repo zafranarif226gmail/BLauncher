@@ -84,7 +84,7 @@ jobs:
                   assert apk.testzip() is None
                   for abi in ('arm64-v8a','armeabi-v7a','x86','x86_64'):
                       assert f'lib/{abi}/libpetlib.so' in apk.namelist(), abi
-                  for video in ('curseforge.mp4','modrinth.mp4'):
+                  for video in ('curseforge.mp4','modrinth.mp4','blauncher.mp4'):
                       assert f'assets/intro/{video}' in apk.namelist(), video
           PY
       - name: Verify navigation linkage and APK signature
@@ -128,4 +128,4 @@ jobs:
           tag="fix-preview-${GITHUB_SHA:0:8}"
           gh release create "$tag" BLauncher-fix-preview-universal-debug.apk SHA256SUMS.txt \
             --target "$GITHUB_SHA" --prerelease --title 'BLauncher fixes and features — test preview' \
-            --notes 'Universal debug-signed test APK, Android 8+. Includes offline CurseForge/Modrinth intro videos, skippable startup animation, Other settings, FPS limit controls, wallpaper/colour settings, and storage/battery-temperature/thermal checks. Device protection is advisory and cannot guarantee hardware safety or 900 FPS. Button-crash resolution still needs confirmation on the affected phone. This preview uses a separate debug application ID; it is not a production-signed update. Build and automated policy/path tests passed; physical-device playback, navigation, and game performance require testing.'
+            --notes 'Universal debug-signed test APK, Android 8+. Includes offline CurseForge/Modrinth intro videos, skippable BLauncher startup video, Other settings, FPS limit controls, wallpaper/colour settings, and storage/battery-temperature/thermal checks. Device protection is advisory and cannot guarantee hardware safety or 900 FPS. Button-crash resolution still needs confirmation on the affected phone. This preview uses a separate debug application ID; it is not a production-signed update. Build and automated policy/path tests passed; physical-device playback, navigation, and game performance require testing.'

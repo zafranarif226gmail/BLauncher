@@ -2,7 +2,7 @@
 <resources>
     <string name="settings_other">Other settings</string>
     <string name="intro_skip">Skip</string>
-    <string name="intro_startup">Startup intro animation</string>
+    <string name="intro_startup">BLauncher startup video</string>
     <string name="intro_providers">CurseForge and Modrinth intro videos</string>
     <string name="protection_title">Phone protection</string>
     <string name="protection_enabled">Enable phone protection</string>
