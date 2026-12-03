@@ -40,12 +40,17 @@ COMPOSE_UI_APPLY_ON_DEACTIVATED_NODE_ASSERTION = (
 # decorator—the class-not-found crash this check is intended to catch.
 LEGACY_DECORATOR_FACADE = b"Landroidx/navigation3/runtime/NavEntryDecoratorKt;"
 
-ABI_PACKAGE_PREFIXES = (
-    b"Landroidx/compose/",
-    b"Lorg/jetbrains/compose/",
-    b"Landroidx/navigation3/",
-    b"Landroidx/lifecycle/viewmodel/navigation3/",
-    b"Landroidx/navigationevent/",
+ABI_PACKAGE_GROUPS = {
+    "Compose": (
+        b"Landroidx/compose/",
+        b"Lorg/jetbrains/compose/",
+    ),
+    "Navigation3": (b"Landroidx/navigation3/",),
+    "Lifecycle Navigation3": (b"Landroidx/lifecycle/viewmodel/navigation3/",),
+    "NavigationEvent": (b"Landroidx/navigationevent/",),
+}
+ABI_PACKAGE_PREFIXES = tuple(
+    prefix for prefixes in ABI_PACKAGE_GROUPS.values() for prefix in prefixes
 )
 
 # DEX invoke opcodes whose second code unit is a method_id. Quickened invoke opcodes
@@ -389,46 +394,62 @@ def verify_apk(apk_path: str) -> None:
 
     # The DEX type/method tables also contain inherited methods and unused optional types.
     # Diagnose only symbols present in actual invoke instructions; this avoids reporting every
-    # declaration from the large Compose dependency graph as a false positive.
-    unresolved_compose_types = sorted(
+    # declaration from the large AndroidX dependency graph as a false positive.
+    unresolved_abi_types = sorted(
         {owner for owner, _, _ in invoked_methods
          if owner.startswith(ABI_PACKAGE_PREFIXES) and owner not in found_classes}
     )
-    unresolved_compose_methods = sorted(
+    unresolved_abi_methods = sorted(
         method
         for method in invoked_methods
         if method[0].startswith(ABI_PACKAGE_PREFIXES) and method not in found_methods
     )
-    if unresolved_compose_types or unresolved_compose_methods:
-        details = [
-            f"missing class {descriptor.decode('utf-8', errors='replace')}"
-            for descriptor in unresolved_compose_types
-        ]
-        high_risk_count = len(unresolved_compose_types)
-        for method in unresolved_compose_methods:
+    if unresolved_abi_types or unresolved_abi_methods:
+        suspect_methods = []
+        for method in unresolved_abi_methods:
             owner, name, signature = method
             kinds = invoked_methods[method]
             high_risk = owner not in found_classes or bool(
                 kinds & {"static", "static/range", "direct", "direct/range", "object-init/range"}
             )
             if high_risk:
-                high_risk_count += 1
-            details.append(
-                f"{'suspect' if high_risk else 'inherited?'} invoke[{','.join(sorted(kinds))}] "
-                f"{owner.decode('utf-8', errors='replace')}->{name.decode('utf-8', errors='replace')}"
-                f"{signature.decode('utf-8', errors='replace')}"
+                suspect_methods.append(
+                    f"invoke[{','.join(sorted(kinds))}] "
+                    f"{owner.decode('utf-8', errors='replace')}->{name.decode('utf-8', errors='replace')}"
+                    f"{signature.decode('utf-8', errors='replace')}"
+                )
+
+        groups = []
+        for label, prefixes in ABI_PACKAGE_GROUPS.items():
+            missing_classes = [
+                owner for owner in unresolved_abi_types if owner.startswith(prefixes)
+            ]
+            missing_methods = [
+                method for method in unresolved_abi_methods if method[0].startswith(prefixes)
+            ]
+            suspect_count = sum(
+                method[0] not in found_classes
+                or bool(invoked_methods[method] & {
+                    "static", "static/range", "direct", "direct/range", "object-init/range"
+                })
+                for method in missing_methods
             )
-        count = len(details)
+            groups.append(
+                f"{label}: {len(missing_classes)} invoked missing classes, "
+                f"{len(missing_methods)} invoked methods without exact definitions, "
+                f"{suspect_count} missing-owner/static/direct suspects"
+            )
         print(
-            f"::warning title=AndroidX DEX linkage diagnostics::Found {count} invoked Compose/Navigation3 symbols without exact local definitions; "
-            f"{high_risk_count} are missing-owner or static/direct-call suspects; virtual calls may be inherited."
+            "::warning title=AndroidX DEX linkage diagnostics::" + "; ".join(groups)
+            + ". Virtual/interface methods without exact local declarations may be inherited."
         )
-        # Surface the full list through check-run annotations (the hosted log endpoint is not
-        # consistently downloadable in restricted environments). Keep below GitHub's 50-annotation cap.
-        for start in range(0, min(len(details), 900), 20):
-            chunk = " | ".join(details[start:start + 20])
-            annotation = chunk.replace("%", "%25").replace("\r", "").replace("\n", " ")
-            print(f"::warning title=AndroidX DEX missing symbols {start + 1}-{min(start + 20, len(details))}::{annotation}")
+        if unresolved_abi_types or suspect_methods:
+            details = [
+                f"missing invoked class {owner.decode('utf-8', errors='replace')}"
+                for owner in unresolved_abi_types
+            ] + suspect_methods
+            annotation = " | ".join(details[:100]).replace("%", "%25").replace("\r", "").replace("\n", " ")
+            print(f"::warning title=AndroidX DEX linkage suspects::{annotation}")
     else:
         print("::notice title=AndroidX DEX linkage diagnostics::No unresolved Compose, Navigation3, or NavigationEvent method references are invoked by DEX code.")
 
