@@ -132,6 +132,15 @@ private class FullScreenWindow(
             return dispatch(event)
         }
 
+        // Keep Android 12's original framework MotionEvent intact. The button crash persists
+        // after the optional-observer guards, and there is no device evidence that coordinate
+        // rewriting is needed on API 31/32. Avoid synthesizing events on that platform because
+        // a replacement can disrupt Compose pointer dispatch for every control.
+        if (Build.VERSION.SDK_INT in VERSION_CODES.S..VERSION_CODES.S_V2) {
+            correctTouchCoordinates = false
+            return dispatch(event)
+        }
+
         val action = event.actionMasked
         try {
             if (action == MotionEvent.ACTION_DOWN) {
