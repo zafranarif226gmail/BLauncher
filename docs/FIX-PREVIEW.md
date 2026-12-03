@@ -16,8 +16,9 @@
   remembered provider's intro, and changing to CurseForge/Modrinth plays its clip.
   Clips are non-looping, skippable, paused in the background, released on dismissal,
   and dismissed on playback error or after a 30-second timeout.
-- Show a skippable 1.8-second BLauncher startup animation. The source video repo
-  did not include a BLauncher startup video; no claim is made that it did.
+- Show the owner-supplied 25.4-second BLauncher startup video, bundled offline.
+  The source video repository now includes BLauncher_Intro.mp4. Skip/Back,
+  lifecycle pause/resume, playback errors and a 30-second timeout are handled.
 - Settings → Other settings: independent startup/provider switches, phone protection,
   storage reserve, game FPS target (1–900), existing wallpaper picker, and hex theme colour.
 - FPS controls write Minecraft's `maxFps` option at the next launch when enabled.
