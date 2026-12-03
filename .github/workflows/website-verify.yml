@@ -1,0 +1,57 @@
+name: Verify live BLauncher website and downloads
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/3d10ec35-blauncher]
+    paths:
+      - 'download-site/**'
+      - '.github/workflows/website-verify.yml'
+      - '.github/scripts/verify_website_delivery.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: download-site/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: download-site
+      - name: Check complete real APK, website ZIP and live site source
+        run: |
+          set -o pipefail
+          python3 .github/scripts/verify_website_delivery.py 2>&1 | tee website-delivery.log
+      - name: Browser-check the public website
+        working-directory: download-site
+        env:
+          SITE_URL: https://blauncher-beta-download.vercel.app
+          SCREENSHOT_DIR: ../website-screenshots
+          REPORT_PATH: ../website-browser-report.json
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee ../website-browser.log
+      - name: Report verification failure
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ['website-delivery.log','website-browser.log']:
+              p=Path(name)
+              if p.exists():
+                  msg=p.read_text(errors='replace')[-15000:]
+                  print('::error title=Website verification::'+msg.replace('%','%25').replace('\r','%0D').replace('\n','%0A'))
+          PY
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: verified-website-reports
+          path: |
+            website-*.json
+            website-*.log
+            website-screenshots/
+          if-no-files-found: error

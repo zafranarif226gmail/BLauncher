@@ -22,7 +22,7 @@ const mime = {'.html':'text/html','.css':'text/css','.js':'text/javascript','.js
     catch {res.writeHead(404).end('Not found');}
   });
   await new Promise(resolve=>server.listen(0,'0.0.0.0',resolve));
-  const browser = await playwright.launch({args:chromium.args,executablePath:await chromium.executablePath(),headless:true});
+  const browser = await playwright.launch({args:chromium.args.filter(a=>!a.includes("disable-web-security")&&!a.includes("allow-running-insecure-content")),executablePath:await chromium.executablePath(),headless:true});
   let checks=0;
   try {
     const context=await browser.newContext();
