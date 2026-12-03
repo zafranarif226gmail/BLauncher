@@ -342,7 +342,7 @@ def dex_class_metadata(
     return defined_classes, set(type_descriptors), defined_methods, invoked_methods
 
 
-def verify_apk(apk_path: str) -> None:
+def verify_apk(apk_path: str, diagnose_linkage: bool = False) -> None:
     found_classes: set[bytes] = set()
     referenced_types: set[bytes] = set()
     invoked_methods: dict[
@@ -406,74 +406,75 @@ def verify_apk(apk_path: str) -> None:
             "the same API-21-pinned Compose UI version as the app"
         )
 
-    # The DEX type/method tables also contain inherited methods and unused optional types.
-    # Diagnose only symbols present in actual invoke instructions; this avoids reporting every
-    # declaration from the large AndroidX dependency graph as a false positive.
-    unresolved_abi_types = sorted(
-        {owner for owner, _, _ in invoked_methods
-         if owner.startswith(ABI_PACKAGE_PREFIXES) and owner not in found_classes}
-    )
-    unresolved_abi_methods = sorted(
-        method
-        for method in invoked_methods
-        if method[0].startswith(ABI_PACKAGE_PREFIXES) and method not in found_methods
-    )
-    if unresolved_abi_types or unresolved_abi_methods:
-        suspect_methods = []
-        for method in unresolved_abi_methods:
-            owner, name, signature = method
-            callsites = invoked_methods[method]
-            kinds = {kind for kind, _ in callsites}
-            high_risk = owner not in found_classes or bool(
-                kinds & {"static", "static/range", "direct", "direct/range", "object-init/range"}
-            )
-            if high_risk:
-                callers = sorted({
-                    f"{caller_owner.decode('utf-8', errors='replace')}->{caller_name.decode('utf-8', errors='replace')}"
-                    f"{caller_signature.decode('utf-8', errors='replace')}"
-                    for _, (caller_owner, caller_name, caller_signature) in callsites
-                })
-                suspect_methods.append(
-                    f"invoke[{','.join(sorted(kinds))}] "
-                    f"{owner.decode('utf-8', errors='replace')}->{name.decode('utf-8', errors='replace')}"
-                    f"{signature.decode('utf-8', errors='replace')} "
-                    f"from {', '.join(callers[:3])}"
-                )
-
-        groups = []
-        for label, prefixes in ABI_PACKAGE_GROUPS.items():
-            missing_classes = [
-                owner for owner in unresolved_abi_types if owner.startswith(prefixes)
-            ]
-            missing_methods = [
-                method for method in unresolved_abi_methods if method[0].startswith(prefixes)
-            ]
-            suspect_count = sum(
-                method[0] not in found_classes
-                or bool(
-                    {kind for kind, _ in invoked_methods[method]}
-                    & {"static", "static/range", "direct", "direct/range", "object-init/range"}
-                )
-                for method in missing_methods
-            )
-            groups.append(
-                f"{label}: {len(missing_classes)} invoked missing classes, "
-                f"{len(missing_methods)} invoked methods without exact definitions, "
-                f"{suspect_count} missing-owner/static/direct suspects"
-            )
-        print(
-            "::warning title=AndroidX DEX linkage diagnostics::" + "; ".join(groups)
-            + ". Virtual/interface methods without exact local declarations may be inherited."
+    if diagnose_linkage:
+        # The DEX type/method tables also contain inherited methods and unused optional types.
+        # Diagnose only symbols present in actual invoke instructions; this avoids reporting every
+        # declaration from the large AndroidX dependency graph as a false positive.
+        unresolved_abi_types = sorted(
+            {owner for owner, _, _ in invoked_methods
+             if owner.startswith(ABI_PACKAGE_PREFIXES) and owner not in found_classes}
         )
-        if unresolved_abi_types or suspect_methods:
-            details = [
-                f"missing invoked class {owner.decode('utf-8', errors='replace')}"
-                for owner in unresolved_abi_types
-            ] + suspect_methods
-            annotation = " | ".join(details[:100]).replace("%", "%25").replace("\r", "").replace("\n", " ")
-            print(f"::warning title=AndroidX DEX linkage suspects::{annotation}")
-    else:
-        print("::notice title=AndroidX DEX linkage diagnostics::No unresolved Compose, Navigation3, or NavigationEvent method references are invoked by DEX code.")
+        unresolved_abi_methods = sorted(
+            method
+            for method in invoked_methods
+            if method[0].startswith(ABI_PACKAGE_PREFIXES) and method not in found_methods
+        )
+        if unresolved_abi_types or unresolved_abi_methods:
+            suspect_methods = []
+            for method in unresolved_abi_methods:
+                owner, name, signature = method
+                callsites = invoked_methods[method]
+                kinds = {kind for kind, _ in callsites}
+                high_risk = owner not in found_classes or bool(
+                    kinds & {"static", "static/range", "direct", "direct/range", "object-init/range"}
+                )
+                if high_risk:
+                    callers = sorted({
+                        f"{caller_owner.decode('utf-8', errors='replace')}->{caller_name.decode('utf-8', errors='replace')}"
+                        f"{caller_signature.decode('utf-8', errors='replace')}"
+                        for _, (caller_owner, caller_name, caller_signature) in callsites
+                    })
+                    suspect_methods.append(
+                        f"invoke[{','.join(sorted(kinds))}] "
+                        f"{owner.decode('utf-8', errors='replace')}->{name.decode('utf-8', errors='replace')}"
+                        f"{signature.decode('utf-8', errors='replace')} "
+                        f"from {', '.join(callers[:3])}"
+                    )
+
+            groups = []
+            for label, prefixes in ABI_PACKAGE_GROUPS.items():
+                missing_classes = [
+                    owner for owner in unresolved_abi_types if owner.startswith(prefixes)
+                ]
+                missing_methods = [
+                    method for method in unresolved_abi_methods if method[0].startswith(prefixes)
+                ]
+                suspect_count = sum(
+                    method[0] not in found_classes
+                    or bool(
+                        {kind for kind, _ in invoked_methods[method]}
+                        & {"static", "static/range", "direct", "direct/range", "object-init/range"}
+                    )
+                    for method in missing_methods
+                )
+                groups.append(
+                    f"{label}: {len(missing_classes)} invoked missing classes, "
+                    f"{len(missing_methods)} invoked methods without exact definitions, "
+                    f"{suspect_count} missing-owner/static/direct suspects"
+                )
+            print(
+                "::warning title=AndroidX DEX linkage diagnostics::" + "; ".join(groups)
+                + ". Virtual/interface methods without exact local declarations may be inherited."
+            )
+            if unresolved_abi_types or suspect_methods:
+                details = [
+                    f"missing invoked class {owner.decode('utf-8', errors='replace')}"
+                    for owner in unresolved_abi_types
+                ] + suspect_methods
+                annotation = " | ".join(details[:100]).replace("%", "%25").replace("\r", "").replace("\n", " ")
+                print(f"::warning title=AndroidX DEX linkage suspects::{annotation}")
+        else:
+            print("::notice title=AndroidX DEX linkage diagnostics::No unresolved Compose, Navigation3, or NavigationEvent method references are invoked by DEX code.")
 
     if failures:
         message = "APK verification failed: " + "; ".join(failures)
@@ -489,6 +490,12 @@ def verify_apk(apk_path: str) -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit(f"Usage: {sys.argv[0]} <apk>")
-    verify_apk(sys.argv[1])
+    arguments = sys.argv[1:]
+    diagnose_linkage = bool(arguments and arguments[0] == "--diagnose-linkage")
+    if diagnose_linkage:
+        arguments = arguments[1:]
+    if len(arguments) != 1:
+        raise SystemExit(
+            f"Usage: {sys.argv[0]} [--diagnose-linkage] <apk>"
+        )
+    verify_apk(arguments[0], diagnose_linkage=diagnose_linkage)

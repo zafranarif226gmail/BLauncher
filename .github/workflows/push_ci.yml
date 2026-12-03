@@ -68,4 +68,4 @@ jobs:
             echo "Expected exactly one arm64 Debug APK; found ${#APKS[@]}" >&2
             exit 1
           fi
-          python3 .github/scripts/verify_apk_lifecycle_class.py "${APKS[0]}"
+          python3 .github/scripts/verify_apk_lifecycle_class.py --diagnose-linkage "${APKS[0]}"
