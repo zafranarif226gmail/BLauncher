@@ -20,6 +20,11 @@ package com.movtery.zalithlauncher.ui.screens.content.download.addon.search
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.movtery.zalithlauncher.ui.components.IntroVideo
 import com.movtery.zalithlauncher.game.download.addon.platform.Platform
 import com.movtery.zalithlauncher.game.download.addon.platform.PlatformClasses
 import com.movtery.zalithlauncher.game.download.addon.platform.curseforge.models.CurseForgeModCategory
@@ -45,6 +50,14 @@ fun SearchModScreen(
     val initialPlatform = remember {
         AllSettings.searchModPlatform.getValue()
     }
+    var introAsset by rememberSaveable { mutableStateOf<String?>(
+        if (AllSettings.providerIntros.getValue()) {
+            if (initialPlatform == Platform.CURSEFORGE) "curseforge.mp4" else "modrinth.mp4"
+        } else null
+    ) }
+    if (AllSettings.providerIntros.state) introAsset?.let { asset ->
+        IntroVideo(asset) { introAsset = null }
+    }
     SearchAddonScreen(
         mainScreenKey = mainScreenKey,
         parentScreenKey = downloadModScreenKey,
@@ -56,6 +69,9 @@ fun SearchModScreen(
         onPlatformChange = {
             AllSettings.searchModPlatform.save(it)
             onPlatformChange(it)
+            if (AllSettings.providerIntros.state) {
+                introAsset = if (it == Platform.CURSEFORGE) "curseforge.mp4" else "modrinth.mp4"
+            }
         },
         getCategories = { platform ->
             when (platform) {

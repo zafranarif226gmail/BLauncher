@@ -1,0 +1,66 @@
+name: BLauncher Fix APK
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
+      - name: Install cargo-ndk and NDK
+        run: |
+          cargo install cargo-ndk --version 4.1.2 --locked
+          sdkmanager 'ndk;27.2.12479018'
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+      - name: Test and assemble universal APK
+        env:
+          OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+        run: |
+          set -o pipefail
+          ./gradlew :ZalithLauncher:testDebugUnitTest --tests '*ProtectionPolicyTest' :ZalithLauncher:assembleDebug --stacktrace --no-daemon --max-workers=2 2>&1 | tee build-log.txt
+      - name: Summarize build failure
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('build-log.txt')
+          if p.exists():
+              lines=p.read_text(errors='replace').splitlines()
+              for line in lines:
+                  if any(t in line for t in ('e: ', 'error:', 'What went wrong', 'Could not', 'Execution failed', 'Unresolved', 'FAILURE:')):
+                      print('::error::' + line[:1500])
+          PY
+      - name: Verify packaged videos and all native ABIs
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile
+          files=list(Path('ZalithLauncher/build/outputs/apk/debug').glob('*.apk'))
+          assert files, 'No APK produced'
+          for file in files:
+              with zipfile.ZipFile(file) as apk:
+                  assert apk.testzip() is None
+                  for abi in ('arm64-v8a','armeabi-v7a','x86','x86_64'):
+                      assert f'lib/{abi}/libpetlib.so' in apk.namelist(), abi
+                  for video in ('curseforge.mp4','modrinth.mp4'):
+                      assert f'assets/intro/{video}' in apk.namelist(), video
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: BLauncher-fix-build-results
+          path: |
+            ZalithLauncher/build/outputs/apk/debug/*.apk
+            ZalithLauncher/build/reports/tests/
+            build-log.txt
+          if-no-files-found: error

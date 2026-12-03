@@ -48,6 +48,13 @@ import com.movtery.zalithlauncher.ui.theme.ColorThemeType
 
 
 object AllSettings : SettingsRegistry() {
+    val startupIntro = boolSetting("startupIntro", true)
+    val providerIntros = boolSetting("providerIntros", true)
+    val phoneProtection = boolSetting("phoneProtection", true)
+    val storageReserveMb = intSetting("storageReserveMb", 512, 256..4096)
+    val applyFpsLimit = boolSetting("applyFpsLimit", false)
+    val gameFpsLimit = intSetting("gameFpsLimit", 60, 1..900)
+
     //Renderer
     /**
      * 全局渲染器

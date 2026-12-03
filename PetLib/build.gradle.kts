@@ -64,7 +64,7 @@ val petlibJniLibs = layout.buildDirectory.dir("petlib-jniLibs")
 
 val cargoBuild = tasks.register("cargoBuild") {
     group = "build"
-    description = "Builds PetLib Rust core for ARM64 Android via cargo-ndk."
+    description = "Builds PetLib Rust core for every supported Android ABI via cargo-ndk."
     inputs.dir("rust/src")
     inputs.file("rust/Cargo.toml")
     inputs.file("rust/Cargo.lock")
@@ -75,9 +75,9 @@ val cargoBuild = tasks.register("cargoBuild") {
         val output = petlibJniLibs.get().asFile
 
         val command = listOf(
-            "cargo", "ndk", "-t", "arm64-v8a", "build",
-            "--release", "-j", "1",
-            "-o", output.absolutePath
+            "cargo", "ndk", "--platform", "26", "-o", output.absolutePath,
+            "-t", "arm64-v8a", "-t", "armeabi-v7a", "-t", "x86", "-t", "x86_64",
+            "build", "--release", "--locked", "-j", "2"
         )
 
         val process = ProcessBuilder(command)

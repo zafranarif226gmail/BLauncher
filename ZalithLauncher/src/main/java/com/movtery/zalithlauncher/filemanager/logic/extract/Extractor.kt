@@ -264,7 +264,7 @@ object Extractor {
             }
             withContext(Dispatchers.IO) {
                 for (header in z.fileHeaders) {
-                    checkCancel()
+                    if (checkCancel()) throw CancellationException("Extraction cancelled")
                     val name = header.fileName
                     val relative = safeRelative(name) ?: continue
                     val target = outputDir.resolve(relative)
@@ -344,7 +344,7 @@ object Extractor {
         sevenZ.use { sz ->
             withContext(Dispatchers.IO) {
                 while (true) {
-                    checkCancel()
+                    if (checkCancel()) throw CancellationException("Extraction cancelled")
                     val entry = try {
                         sz.getNextEntry() ?: break
                     } catch (e: Exception) {
@@ -428,7 +428,7 @@ object Extractor {
             openTarInput(archive).use { input ->
                 TarArchiveInputStream(input).use { tar ->
                     while (true) {
-                        checkCancel()
+                        if (checkCancel()) throw CancellationException("Extraction cancelled")
                         val entry = tar.nextEntry ?: break
                         val relative = safeRelative(entry.name) ?: continue
                         val target = outputDir.resolve(relative)
@@ -533,7 +533,7 @@ object Extractor {
     ) {
         val buf = ByteArray(BUFFER_SIZE)
         while (true) {
-            checkCancel()
+            if (checkCancel()) throw CancellationException("Extraction cancelled")
             val n = input.read(buf)
             if (n < 0) break
             output.write(buf, 0, n)

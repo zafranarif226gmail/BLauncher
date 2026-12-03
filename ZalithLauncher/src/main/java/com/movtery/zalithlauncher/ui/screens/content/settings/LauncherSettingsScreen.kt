@@ -707,7 +707,7 @@ private sealed interface BackgroundOperation {
 }
 
 @Composable
-private fun CustomBackground(
+internal fun CustomBackground(
     backgroundViewModel: BackgroundViewModel,
     submitError: (ErrorViewModel.ThrowableMessage) -> Unit,
     modifier: Modifier = Modifier

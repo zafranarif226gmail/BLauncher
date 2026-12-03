@@ -162,6 +162,13 @@ class GameLaunchFlow(scope: CoroutineScope) {
 
         return buildPhase {
             var launchManifest: GameManifest? = null
+            addTask(
+                icon = R.drawable.ic_setting_launcher,
+                title = androidText("Phone protection"),
+                dispatcher = Dispatchers.IO
+            ) {
+                com.movtery.zalithlauncher.protection.DeviceProtection.requireSafeWrite(version.getGameDir())
+            }
 
             if (hasNetwork && !skipAccountRefresh && AccountsManager.isLaunchCheckNeeded(account)) {
                 //账号管理页正在刷新该账号时，直接使用现有凭据启动

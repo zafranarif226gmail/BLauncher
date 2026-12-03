@@ -49,7 +49,10 @@ class FileSink(
     var broken = false
         private set
 
+    private var bytesUntilCheck = 0L
+
     init {
+        com.movtery.zalithlauncher.protection.DeviceProtection.requireSafeWrite(targetFile)
         val parent = target.toAbsolutePath().parent
         Files.createDirectories(parent)
         temp = Files.createTempFile(parent, null, null)
@@ -63,6 +66,11 @@ class FileSink(
 
     fun write(buffer: ByteArray, offset: Int, length: Int) {
         try {
+            bytesUntilCheck -= length
+            if (bytesUntilCheck <= 0) {
+                com.movtery.zalithlauncher.protection.DeviceProtection.requireSafeWrite(target.toFile(), 1024L * 1024)
+                bytesUntilCheck = 1024L * 1024
+            }
             digest?.update(buffer, offset, length)
             val wrapped = ByteBuffer.wrap(buffer, offset, length)
             while (wrapped.hasRemaining()) {

@@ -1,0 +1,84 @@
+package com.movtery.zalithlauncher.ui.screens.content.settings
+
+import android.os.BatteryManager
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.movtery.zalithlauncher.R
+import com.movtery.zalithlauncher.protection.DeviceProtection
+import com.movtery.zalithlauncher.protection.ProtectionPolicy
+import com.movtery.zalithlauncher.setting.AllSettings
+import com.movtery.zalithlauncher.ui.base.BaseScreen
+import com.movtery.zalithlauncher.ui.screens.NestedNavKey
+import com.movtery.zalithlauncher.ui.screens.NormalNavKey
+import com.movtery.zalithlauncher.ui.screens.TitledNavKey
+import com.movtery.zalithlauncher.ui.screens.content.settings.layouts.*
+import com.movtery.zalithlauncher.ui.theme.ColorThemeType
+import com.movtery.zalithlauncher.viewmodel.ErrorViewModel
+import com.movtery.zalithlauncher.viewmodel.LocalBackgroundViewModel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+
+@Composable
+fun OtherSettingsScreen(
+    key: NestedNavKey.Settings,
+    settingsScreenKey: TitledNavKey?,
+    mainScreenKey: TitledNavKey?,
+    submitError: (ErrorViewModel.ThrowableMessage) -> Unit
+) {
+    BaseScreen(
+        Triple(key, mainScreenKey, false),
+        Triple(NormalNavKey.Settings.Other, settingsScreenKey, false)
+    ) { visible ->
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.settings_other), style = MaterialTheme.typography.headlineSmall)
+            SwitchSettingsCard(unit = AllSettings.startupIntro, title = stringResource(R.string.intro_startup), position = CardPosition.Top)
+            SwitchSettingsCard(unit = AllSettings.providerIntros, title = stringResource(R.string.intro_providers), position = CardPosition.Bottom)
+            Text(stringResource(R.string.protection_title), style = MaterialTheme.typography.titleLarge)
+            SwitchSettingsCard(unit = AllSettings.phoneProtection, title = stringResource(R.string.protection_enabled), summary = stringResource(R.string.protection_summary), position = CardPosition.Top)
+            IntSliderSettingsCard(unit = AllSettings.storageReserveMb, title = stringResource(R.string.storage_reserve), valueRange = 256f..4096f, suffix = "MiB", position = CardPosition.Bottom, fineTuningControl = true)
+            var status by remember { mutableStateOf(DeviceProtection.status()) }
+            LaunchedEffect(visible) {
+                if (visible) while (isActive) { status = DeviceProtection.status(); delay(5000) }
+            }
+            val unknown = stringResource(R.string.protection_unknown)
+            status?.let { info ->
+                val health = when (info.batteryHealth) {
+                    BatteryManager.BATTERY_HEALTH_GOOD -> "Good (Android report)"
+                    BatteryManager.BATTERY_HEALTH_OVERHEAT -> "Overheating"
+                    BatteryManager.BATTERY_HEALTH_COLD -> "Cold"
+                    BatteryManager.BATTERY_HEALTH_DEAD -> "Dead"
+                    BatteryManager.BATTERY_HEALTH_OVER_VOLTAGE -> "Over-voltage"
+                    BatteryManager.BATTERY_HEALTH_UNSPECIFIED_FAILURE -> "Failure"
+                    else -> unknown
+                }
+                Text("Battery: ${info.batteryPercent?.let { "$it%" } ?: unknown} · ${if (info.plugged) "Plugged in" else "Unplugged"}\nBattery temperature: ${info.temperatureC?.let { "$it°C" } ?: unknown}\nBattery health: $health\nAndroid thermal status: ${info.thermalStatus?.toString() ?: unknown}")
+                ProtectionPolicy.workloadWarning(info.batteryPercent, info.plugged, info.temperatureC, info.thermalStatus)?.let {
+                    Text(it, color = MaterialTheme.colorScheme.error)
+                }
+            }
+            Text(stringResource(R.string.protection_limits), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.fps_title), style = MaterialTheme.typography.titleLarge)
+            SwitchSettingsCard(unit = AllSettings.applyFpsLimit, title = stringResource(R.string.fps_apply), position = CardPosition.Top)
+            IntSliderSettingsCard(unit = AllSettings.gameFpsLimit, title = stringResource(R.string.fps_target), summary = stringResource(R.string.fps_explanation), valueRange = 1f..900f, suffix = "FPS", position = CardPosition.Bottom, fineTuningControl = true)
+            Text(stringResource(R.string.wallpaper_theme), style = MaterialTheme.typography.titleLarge)
+            LocalBackgroundViewModel.current?.let { background ->
+                CustomBackground(backgroundViewModel = background, submitError = submitError)
+            }
+            Text(stringResource(R.string.theme_colour), style = MaterialTheme.typography.titleLarge)
+            var hex by rememberSaveable { mutableStateOf("#%06X".format(AllSettings.launcherCustomColor.state and 0xffffff)) }
+            val valid = Regex("#[0-9a-fA-F]{6}").matches(hex)
+            OutlinedTextField(value = hex, onValueChange = { hex = it.take(7) }, label = { Text("Colour (#RRGGBB)") }, singleLine = true, isError = !valid)
+            Button(enabled = valid, onClick = {
+                AllSettings.launcherCustomColor.save(android.graphics.Color.parseColor(hex))
+                AllSettings.launcherColorTheme.save(ColorThemeType.CUSTOM)
+            }) { Text(stringResource(R.string.theme_apply_colour)) }
+        }
+    }
+}

@@ -373,6 +373,7 @@ private suspend fun <T : ZipEntryBase> extractZipEntries(
                 parent.mkdirs()
             }
 
+            com.movtery.zalithlauncher.protection.DeviceProtection.requireSafeWrite(targetFile)
             inputStreamProvider(entry).source().use { source ->
                 targetFile.sink().buffer().use { sink ->
                     sink.writeAll(source)
@@ -482,10 +483,12 @@ suspend fun copyDirectoryContents(
         val targetFile = File(normalizedTo, file.relativeTo(normalizedFrom).path)
         try {
             targetFile.ensureParentDirectory()
+            com.movtery.zalithlauncher.protection.DeviceProtection.requireSafeWrite(targetFile, file.length())
             file.copyTo(targetFile, overwrite = true)
             Logger.info(TAG, "copied: ${file.path} -> ${targetFile.path}")
         } catch (e: IOException) {
             Logger.error(TAG, "Failed to copy: ${file.path} -> ${targetFile.path}", e)
+            throw e
         }
         onProgress?.invoke((index + 1).toFloat() / fileCount)
     }

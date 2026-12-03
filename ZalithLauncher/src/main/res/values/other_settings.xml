@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_other">Other settings</string>
+    <string name="intro_skip">Skip</string>
+    <string name="intro_startup">Startup intro animation</string>
+    <string name="intro_providers">CurseForge and Modrinth intro videos</string>
+    <string name="protection_title">Phone protection</string>
+    <string name="protection_enabled">Enable phone protection</string>
+    <string name="protection_summary">Stop launcher downloads and block new game launches during high temperatures, severe Android thermal pressure, or unplugged battery at 10% or below. Reserve free storage for protected file operations.</string>
+    <string name="storage_reserve">Minimum free storage reserve</string>
+    <string name="protection_unknown">Unavailable</string>
+    <string name="protection_limits">Readings come from Android and may be unavailable. Battery temperature is not CPU temperature. Health is a system report, not a capacity measurement. No app can guarantee battery health, cool the hardware, or prevent other apps filling storage. Protection does not terminate an already running game. Thermal status: 0 none, 1 light, 2 moderate, 3 severe, 4 critical, 5 emergency, 6 shutdown.</string>
+    <string name="fps_title">FPS controls (1–900)</string>
+    <string name="fps_apply">Apply FPS target on next game launch</string>
+    <string name="fps_target">Game FPS limit</string>
+    <string name="fps_explanation">Writes Minecraft’s maxFps option at launch. This is a limit, not a guaranteed FPS boost. Hardware, VSync and mods may impose lower limits. Higher limits can increase heat and battery use. Disabling leaves the last game option unchanged.</string>
+    <string name="wallpaper_theme">Wallpaper theme</string>
+    <string name="theme_colour">Theme colour</string>
+    <string name="theme_apply_colour">Apply colour</string>
+</resources>

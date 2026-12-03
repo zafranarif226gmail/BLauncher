@@ -358,6 +358,8 @@ class MainActivity : BaseAppCompatActivity() {
                         }
                     )
 
+                    com.movtery.zalithlauncher.ui.components.StartupIntro()
+
                     //节日彩蛋效果层
                     FestivalEffects(
                         modifier = Modifier.fillMaxSize(),
