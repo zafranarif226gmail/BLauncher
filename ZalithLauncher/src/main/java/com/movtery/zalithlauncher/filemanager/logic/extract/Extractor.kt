@@ -80,7 +80,7 @@ object Extractor {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                if (e is ArchivePasswordException) throw e
+                if (e is ArchivePasswordException || e is com.movtery.zalithlauncher.protection.ProtectionBlockedException) throw e
                 if (isPasswordError(e)) throw passwordException(options, e)
                 FmLog.warn(TAG, "Extract failed as $type, trying next format", e)
             }

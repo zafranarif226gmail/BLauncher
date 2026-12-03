@@ -297,6 +297,9 @@ object Fetcher {
                     retryLimit++
                 } catch (e: CancellationException) {
                     throw e
+                } catch (e: com.movtery.zalithlauncher.protection.ProtectionBlockedException) {
+                    // Device safety is not a network failure. Do not retry other mirrors.
+                    throw e
                 } catch (e: HttpResultException) {
                     Logger.warning(TAG, "Download failed: $url", e)
                     if (e.code in 400..499) throw DownloadException(url.toString(), e)

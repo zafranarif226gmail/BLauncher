@@ -45,7 +45,6 @@ object BLauncherModSite {
     fun urlFor(classes: PlatformClasses): String = when (classes) {
         PlatformClasses.MOD -> URL_HOME + HASH_MODRINTH_CATALOGUE
         PlatformClasses.RESOURCE_PACK -> URL_HOME + HASH_RESOURCE_PACKS_JAVA
-        PlatformClasses.DATA_PACK -> URL_HOME + HASH_DATA_PACKS_JAVA
         PlatformClasses.SAVES -> URL_HOME + HASH_MAPS_JAVA
         PlatformClasses.SHADERS -> URL_HOME + HASH_SHADERS_JAVA
         else -> URL_HOME

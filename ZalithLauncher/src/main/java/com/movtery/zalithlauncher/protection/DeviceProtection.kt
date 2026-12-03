@@ -46,7 +46,7 @@ object DeviceProtection {
         while (!parent.exists()) parent = parent.parentFile ?: throw IOException("Storage path is unavailable")
         val reserve = AllSettings.storageReserveMb.getValue()
         if (ProtectionPolicy.storageBlocked(parent.usableSpace, incoming, reserve)) {
-            throw IOException("Storage protection stopped this operation. Keep at least $reserve MiB free on ${parent.path}.")
+            throw ProtectionBlockedException("Storage protection stopped this operation. Keep at least $reserve MiB free on ${parent.path}.")
         }
         requireSafeWorkload()
     }
@@ -55,7 +55,7 @@ object DeviceProtection {
         if (context == null || !AllSettings.phoneProtection.getValue()) return
         status()?.let {
             ProtectionPolicy.workloadWarning(it.batteryPercent, it.plugged, it.temperatureC, it.thermalStatus)?.let { warning ->
-                throw IOException(warning)
+                throw ProtectionBlockedException(warning)
             }
         }
     }
@@ -65,3 +65,5 @@ data class DeviceStatus(
     val batteryPercent: Int?, val plugged: Boolean, val temperatureC: Float?,
     val thermalStatus: Int?, val batteryHealth: Int?
 )
+
+class ProtectionBlockedException(message: String) : IOException(message)
