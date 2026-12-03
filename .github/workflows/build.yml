@@ -276,6 +276,47 @@ jobs:
           done
           python3 .github/scripts/verify_apk_lifecycle_class.py "$APK"
 
+      - name: Verify Release APK is signed and compatible
+        if: inputs.variant == 'Release' && (matrix.arch == 'all' || matrix.arch == 'arm64')
+        run: |
+          set -euo pipefail
+          APK=$(find ZalithLauncher/build/outputs/apk/release -maxdepth 1 -name "*.apk" -print -quit)
+          test -n "$APK"
+          test -s "$APK"
+          unzip -t "$APK"
+          BUILD_TOOLS=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)
+          AAPT="$BUILD_TOOLS/aapt"
+          APKSIGNER="$BUILD_TOOLS/apksigner"
+          test -x "$AAPT"
+          test -x "$APKSIGNER"
+          "$APKSIGNER" verify --verbose "$APK"
+          badging=$("$AAPT" dump badging "$APK")
+          if ! grep -Fq "sdkVersion:'21'" <<<"$badging"; then
+            echo "::error title=Release APK compatibility verification::Expected minSdk 21; aapt reported: $badging"
+            exit 1
+          fi
+          package_name=$(awk -F"'" '/^package: name=/ { print $2; exit }' <<<"$badging")
+          if [[ -z "$package_name" || "$package_name" == *.debug ]]; then
+            echo "::error title=Release APK verification::Expected a non-debug application package; found '$package_name'"
+            exit 1
+          fi
+          if grep -Fq "application-debuggable" <<<"$badging"; then
+            echo "::error title=Release APK verification::Release APK is marked debuggable"
+            exit 1
+          fi
+          case "${{ matrix.arch }}" in
+            all) abis=(armeabi-v7a arm64-v8a x86 x86_64) ;;
+            arm64) abis=(arm64-v8a) ;;
+          esac
+          entries=$(unzip -Z1 "$APK")
+          for abi in "${abis[@]}"; do
+            if ! grep -Fxq "lib/$abi/libopenal_atfork_compat.so" <<<"$entries"; then
+              echo "::error title=Release APK compatibility verification::Missing lib/$abi/libopenal_atfork_compat.so in $APK"
+              exit 1
+            fi
+          done
+          echo "::notice title=Release APK verification::Verified signed non-debug $package_name (${{ matrix.arch }})"
+
       - name: Name all-architecture Debug APK
         if: inputs.variant == 'Debug' && matrix.arch == 'all'
         run: |

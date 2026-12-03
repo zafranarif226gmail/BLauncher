@@ -11,6 +11,14 @@ on:
         required: true
         type: boolean
         default: false
+      variant:
+        description: APK variant to build when running Build CI manually
+        required: true
+        type: choice
+        options:
+          - Debug
+          - Release
+        default: Debug
       build_run_id:
         description: Successful Build CI run ID containing the APK to publish (required when publishing)
         required: false
@@ -25,7 +33,7 @@ jobs:
     if: github.event_name != 'workflow_dispatch' || (inputs.publish_beta != true && inputs.diagnose_run_id == '')
     uses: ./.github/workflows/build.yml
     with:
-      variant: Debug
+      variant: ${{ inputs.variant || 'Debug' }}
     secrets:
       KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
       STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
