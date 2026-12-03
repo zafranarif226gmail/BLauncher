@@ -131,10 +131,11 @@ jobs:
           - Updates the launcher core to upstream ZalithLauncher 2.9 while retaining BLauncher branding, the configurable native game frame-rate cap, and launch-time PC-mod compatibility preflight.
           - Aligns Compose UI, animation, foundation, and runtime across the app and local Guide library on the API-21-compatible versions. This targets the reported missing ComposeUiNode getter at startup; the APK verifier rejects an unresolved reference to that method.
           - Keeps the Compose Runtime ABI alignment for Navigation3's rememberSaveable(stateSaver = ...) API.
+          - Makes fullscreen touch-coordinate normalization and optional global touch observers fail open: if an observer or coordinate conversion fails, the error is logged and the original input continues to the UI.
           - Build CI run ${BUILD_RUN_ID} passed all five architecture builds, Android 5.0+ compatibility checks, regression tests, and the Navigation3/Lifecycle/Compose DEX checks. The all-ABI and arm64 APKs also passed Android package metadata and signature verification.
           - Includes offline ZIP backup under Settings → Cloud backup; it does not require Dropbox or internet access.
 
-          This is a debug startup-fix beta, not a Play Store release. The build and DEX checks pass, but startup still needs confirmation on the reported CPH2483 / Android 15 device. Renderer, FPS, and in-game compatibility also remain subject to device testing.
+          This is a debug beta, not a Play Store release. The build and DEX checks pass, but the startup candidate still needs confirmation on the reported CPH2483 / Android 15 device, and the input-path mitigation is not yet confirmed to fix the reported button crashes on a physical device. Renderer, FPS, and in-game compatibility also remain subject to device testing.
 
           Downloads include BlauncherBeta.apk (all ABIs), BlauncherBeta-arm64.apk (64-bit ARM devices), and BlauncherBeta.zip (all-ABI APK plus its SHA-256 checksum). Separate SHA-256 files are included.
           EOF
