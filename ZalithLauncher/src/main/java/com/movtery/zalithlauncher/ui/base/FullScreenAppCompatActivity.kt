@@ -31,7 +31,10 @@ import androidx.activity.compose.LocalActivity
 import androidx.annotation.CallSuper
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import com.movtery.zalithlauncher.utils.logging.Logger
 import kotlin.math.abs
+
+private const val TOUCH_EVENT_TAG = "FullScreenWindow"
 
 abstract class FullScreenAppCompatActivity : AbstractAppCompatActivity() {
     private val windowController by lazy { newWindowController(window) }
@@ -122,6 +125,7 @@ private class FullScreenWindow(
 ) {
     /** 当前手势的 raw 坐标与局部坐标是否分属不同坐标系，需要重建事件 */
     private var correctTouchCoordinates = false
+    private var hasReportedNormalizationFailure = false
 
     fun dispatchTouchEvent(event: MotionEvent): Boolean {
         if (!event.isFromSource(InputDevice.SOURCE_TOUCHSCREEN)) {
@@ -129,16 +133,36 @@ private class FullScreenWindow(
         }
 
         val action = event.actionMasked
-        if (action == MotionEvent.ACTION_DOWN) {
-            correctTouchCoordinates = hasCoordinateSpaceMismatch(event)
-        } else if (!correctTouchCoordinates &&
-            action == MotionEvent.ACTION_POINTER_DOWN && hasCoordinateSpaceMismatch(event)) {
-            // 窗口位置可能在首指按下后才稳定，此时再次判断。
-            correctTouchCoordinates = true
+        try {
+            if (action == MotionEvent.ACTION_DOWN) {
+                correctTouchCoordinates = hasCoordinateSpaceMismatch(event)
+            } else if (!correctTouchCoordinates &&
+                action == MotionEvent.ACTION_POINTER_DOWN && hasCoordinateSpaceMismatch(event)) {
+                // 窗口位置可能在首指按下后才稳定，此时再次判断。
+                correctTouchCoordinates = true
+            }
+        } catch (failure: RuntimeException) {
+            correctTouchCoordinates = false
+            reportNormalizationFailure(failure)
+            return dispatch(event)
+        } catch (failure: LinkageError) {
+            correctTouchCoordinates = false
+            reportNormalizationFailure(failure)
+            return dispatch(event)
         }
 
         val handled = if (correctTouchCoordinates) {
-            val corrected = event.copyWithConsistentCoordinates()
+            val corrected = try {
+                event.copyWithConsistentCoordinates()
+            } catch (failure: RuntimeException) {
+                correctTouchCoordinates = false
+                reportNormalizationFailure(failure)
+                return dispatch(event)
+            } catch (failure: LinkageError) {
+                correctTouchCoordinates = false
+                reportNormalizationFailure(failure)
+                return dispatch(event)
+            }
             try {
                 dispatch(corrected)
             } finally {
@@ -152,6 +176,17 @@ private class FullScreenWindow(
             correctTouchCoordinates = false
         }
         return handled
+    }
+
+    private fun reportNormalizationFailure(failure: Throwable) {
+        if (!hasReportedNormalizationFailure) {
+            hasReportedNormalizationFailure = true
+            Logger.warning(
+                TOUCH_EVENT_TAG,
+                "Failed to normalize touch coordinates; forwarding the original event",
+                failure
+            )
+        }
     }
 
     /**

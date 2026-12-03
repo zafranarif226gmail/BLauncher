@@ -129,9 +129,29 @@ class MainActivity : BaseAppCompatActivity() {
     override fun isIgnoreNotch(): Boolean = LauncherSettings.launcherFullScreen.getValue()
 
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
-        FestivalTapObserver.observe(event)
-        PetGazeRouter.onTouchEvent(event)
+        observeTouchSafely("festival taps") {
+            FestivalTapObserver.observe(event)
+        }
+        observeTouchSafely("pet gaze") {
+            PetGazeRouter.onTouchEvent(event)
+        }
         return super.dispatchTouchEvent(event)
+    }
+
+    private inline fun observeTouchSafely(name: String, observe: () -> Unit) {
+        try {
+            observe()
+        } catch (failure: RuntimeException) {
+            logTouchObserverFailure(name, failure)
+        } catch (failure: LinkageError) {
+            logTouchObserverFailure(name, failure)
+        }
+    }
+
+    private fun logTouchObserverFailure(name: String, failure: Throwable) {
+        if (failedTouchObservers.add(name)) {
+            Logger.error(TAG, "Optional $name touch observer failed; continuing touch dispatch", failure)
+        }
     }
 
     override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean {
@@ -203,6 +223,7 @@ class MainActivity : BaseAppCompatActivity() {
      * 是否开启捕获按键模式
      */
     private var isCaptureKey = false
+    private val failedTouchObservers = mutableSetOf<String>()
 
     /**
      * 文件管理器事件监听
