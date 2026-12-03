@@ -352,7 +352,7 @@ private suspend fun <T : ZipEntryBase> extractZipEntries(
                 throw SecurityException("Illegal path traversal detected: $name")
             }
 
-            val targetFile = File(outputDir, relative)
+            val targetFile = safeDestination(outputDir, relative)
             val targetPath = targetFile.toPath().normalize()
 
             if (!targetPath.startsWith(rootPath)) {
@@ -374,9 +374,15 @@ private suspend fun <T : ZipEntryBase> extractZipEntries(
             }
 
             com.movtery.zalithlauncher.protection.DeviceProtection.requireSafeWrite(targetFile)
-            inputStreamProvider(entry).source().use { source ->
-                targetFile.sink().buffer().use { sink ->
-                    sink.writeAll(source)
+            inputStreamProvider(entry).use { input ->
+                com.movtery.zalithlauncher.protection.ProtectedOutputStream(targetFile.outputStream(), targetFile).use { output ->
+                    val buffer = ByteArray(8192)
+                    while (true) {
+                        ensureActive()
+                        val count = input.read(buffer)
+                        if (count < 0) break
+                        output.write(buffer, 0, count)
+                    }
                 }
             }
         }

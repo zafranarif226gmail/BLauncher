@@ -54,7 +54,7 @@ class ModrinthPack(
             //客户端不支持
             if (manifestFile.env?.client == "unsupported") return@mapNotNull null
             ModFile(
-                outputFile = File(targetFolder, manifestFile.path),
+                outputFile = com.movtery.zalithlauncher.utils.file.safeDestination(targetFolder, manifestFile.path),
                 downloadUrls = manifestFile.downloads.mapMCIMMirrorUrls(),
                 sha1 = manifestFile.hashes.sha1
             )

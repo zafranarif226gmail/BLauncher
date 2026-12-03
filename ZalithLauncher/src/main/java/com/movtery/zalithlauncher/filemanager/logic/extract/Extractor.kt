@@ -267,7 +267,7 @@ object Extractor {
                     if (checkCancel()) throw CancellationException("Extraction cancelled")
                     val name = header.fileName
                     val relative = safeRelative(name) ?: continue
-                    val target = outputDir.resolve(relative)
+                    val target = com.movtery.zalithlauncher.utils.file.safeDestination(outputDir.toFile(), relative.toString()).toPath()
                     if (header.isDirectory) {
                         Files.createDirectories(target)
                         FilePermissions.apply(target)
@@ -283,7 +283,7 @@ object Extractor {
                         continue
                     }
                     input.use { ins ->
-                        BufferedOutputStream(Files.newOutputStream(target)).use { out ->
+                        BufferedOutputStream(com.movtery.zalithlauncher.protection.ProtectedOutputStream(Files.newOutputStream(target), target.toFile())).use { out ->
                             copyBuffer(ins, out, checkCancel, onBytesN)
                         }
                     }
@@ -376,7 +376,7 @@ object Extractor {
         onBytesN: (Int) -> Unit
     ) {
         val relative = safeRelative(entry.name) ?: return
-        val target = outputDir.resolve(relative)
+        val target = com.movtery.zalithlauncher.utils.file.safeDestination(outputDir.toFile(), relative.toString()).toPath()
 
         if (entry.isDirectory) {
             withContext(Dispatchers.IO) {
@@ -390,7 +390,7 @@ object Extractor {
             Files.createDirectories(target.parent)
             val input = sevenZ.getInputStream(entry)
             input.use { ins ->
-                BufferedOutputStream(Files.newOutputStream(target)).use { out ->
+                BufferedOutputStream(com.movtery.zalithlauncher.protection.ProtectedOutputStream(Files.newOutputStream(target), target.toFile())).use { out ->
                     copyBuffer(ins, out, checkCancel, onBytesN)
                 }
             }
@@ -431,14 +431,14 @@ object Extractor {
                         if (checkCancel()) throw CancellationException("Extraction cancelled")
                         val entry = tar.nextEntry ?: break
                         val relative = safeRelative(entry.name) ?: continue
-                        val target = outputDir.resolve(relative)
+                        val target = com.movtery.zalithlauncher.utils.file.safeDestination(outputDir.toFile(), relative.toString()).toPath()
                         if (entry.isDirectory) {
                             Files.createDirectories(target)
                             FilePermissions.apply(target)
                             continue
                         }
                         Files.createDirectories(target.parent)
-                        BufferedOutputStream(Files.newOutputStream(target)).use { out ->
+                        BufferedOutputStream(com.movtery.zalithlauncher.protection.ProtectedOutputStream(Files.newOutputStream(target), target.toFile())).use { out ->
                             copyBuffer(tar, out, checkCancel, onBytesN)
                         }
                         FilePermissions.apply(target)

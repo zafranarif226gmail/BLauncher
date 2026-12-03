@@ -3,9 +3,16 @@ on:
   push:
     branches: ['**']
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish a public debug-signed test preview after validation
+        type: boolean
+        default: false
 permissions:
-  contents: read
+  contents: write
 jobs:
   Build:
     uses: ./.github/workflows/apk-fix.yml
+    with:
+      publish: ${{ inputs.publish || false }}
     secrets: inherit
