@@ -1,3 +1,49 @@
+# Current update — 2.10.7 and top/bottom credits
+
+## Website and APK
+
+https://blauncher-beta-download.vercel.app/
+
+Existing Vercel project retained; deployment `dpl_3o7XA2eHGj6tvKZA4inSVJ2HRfaC`.
+Both the top credit strip and footer now say exactly:
+**Made by Arif the gamer and other developer**.
+Both names are red, underlined and linked to
+https://youtube.com/@arif90narif?si=nHzeFV8OpzM5A22G .
+
+Download is pinned to **2.10.7-curseforge-browser-preview**, code 200063.
+Source: `b8b5f3e876f79672fe1d0d2a25916492b23c8a59`.
+Android build: https://github.com/zafranarif226gmail/BLauncher/actions/runs/47340432145 **SUCCESS**.
+APK size: 458,855,894 bytes.
+APK SHA-256: `3236ccca9c59d3cc37bc8c83601e654201e7120a706e87171832c7e1fc5900c0`.
+
+Native CurseForge API search is **not fixed**: the build has no authorized key.
+The APK adds an explicit manual official-website browser fallback. The site states
+this limitation rather than claiming repaired in-app search. See CURSEFORGE-ACCESS.md.
+
+## Website ZIP
+
+https://www.dropbox.com/scl/fi/5kvb9rvzfxthszt1y6gpu/BLauncher-website-2.10.7.zip?rlkey=d7nq8qshj72i2ypplowrpcacf&dl=1
+
+- 35,418 bytes; public, no password or expiry configured.
+- SHA-256: `b62747c3be02efb245740911f86fb539d5ceb8f0a805e788756edce1c0a5d02c`.
+- Dropbox content hash: `7c6cfd21ee89b9c92da3cd1067b482e7045a33e554aba602ec7473cbc4809048`.
+- Contains static source/artwork/configuration/license/docs/tests, no dependencies
+  or APK binary. Previous archives were not overwritten.
+
+## Verification
+
+Local Chromium: **48 checks passed** across 360/390/768/1440 px, including exact
+credit text, both YouTube link targets and red computed styles, no horizontal
+overflow or serious/critical axe findings. Mobile/desktop screenshots inspected.
+Live deployment/download checks are recorded here after publication.
+APK click routing is intercepted in browser tests; the separate hosted delivery
+workflow downloads/verifies the full real APK and public ZIP and compares all eight
+live runtime files against this checkout. No physical-phone validation is claimed.
+
+---
+
+# Historical 2.10.6 delivery (superseded)
+
 # BLauncher website delivery — current 2.10.6 update
 
 ## Website

@@ -1,10 +1,10 @@
 window.BLAUNCHER_RELEASE = {
-  "version": "2.10.6-no-google-preview",
-  "apkUrl": "https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-08c786f0/BLauncher-fix-preview-universal-debug.apk",
-  "size": 458851610,
-  "sha256": "6fff8f6a67cc596ecdb55f363f507b9efd48f04964eb09e6b0cda9705e4c62be",
-  "publishedAt": "2026-12-04T12:04:44Z",
-  "commit": "08c786f0cbd098bf4d8f11dea9eccb15a3c34131",
+  "version": "2.10.7-curseforge-browser-preview",
+  "apkUrl": "https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-b8b5f3e8/BLauncher-fix-preview-universal-debug.apk",
+  "size": 458855894,
+  "sha256": "3236ccca9c59d3cc37bc8c83601e654201e7120a706e87171832c7e1fc5900c0",
+  "publishedAt": "2026-12-04T13:13:03Z",
+  "commit": "b8b5f3e876f79672fe1d0d2a25916492b23c8a59",
   "checksPassed": true,
-  "buildUrl": "https://github.com/zafranarif226gmail/BLauncher/actions/runs/47329832356"
+  "buildUrl": "https://github.com/zafranarif226gmail/BLauncher/actions/runs/47340432145"
 };

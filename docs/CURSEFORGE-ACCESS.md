@@ -28,6 +28,16 @@ The hosted CI credential probe reports access independently of build success.
 
 ---
 
+## Current build and publication
+
+- Source: `b8b5f3e876f79672fe1d0d2a25916492b23c8a59`.
+- Hosted CI: https://github.com/zafranarif226gmail/BLauncher/actions/runs/47340432145 **SUCCESS**.
+- Version 2.10.7-curseforge-browser-preview / code 200063.
+- APK: https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-b8b5f3e8/BLauncher-fix-preview-universal-debug.apk
+- API probe: **missing-key**. Native CurseForge API access is not fixed.
+- Regression tests, APK assembly, video/ABI packaging, signature and targeted
+  linkage checks passed. No physical-phone or live browser-fallback verification.
+
 ## Historical 2.9.3 implementation and verification
 
 # CurseForge 403 search error

@@ -40,7 +40,13 @@ const mime = {'.html':'text/html','.css':'text/css','.js':'text/javascript','.js
     assert.equal(await page.locator('[data-full-version]').textContent(),release.version);checks++;
     assert.match(await page.locator('#features').textContent(),/Offline mode turns on automatically/);checks++;
     assert.match(await page.locator('#features').textContent(),/Settings → Other/);checks++;
-    assert.equal(await page.locator('.creator-link').getAttribute('href'),'https://youtube.com/@arif90narif?si=nHzeFV8OpzM5A22G');checks++;
+    assert.equal(await page.locator('.creator-link').count(),2);checks++;
+    for (const area of ['.creator-credit-top','footer .creator-credit']) {
+      const credit=page.locator(area);
+      assert.equal(await credit.textContent(),'Made by Arif the gamer and other developer');checks++;
+      assert.equal(await credit.locator('a').getAttribute('href'),'https://youtube.com/@arif90narif?si=nHzeFV8OpzM5A22G');checks++;
+      assert.equal(await credit.locator('a').evaluate(el=>getComputedStyle(el).color),'rgb(255, 130, 130)');checks++;
+    }
     assert.match(await page.locator('details').filter({hasText:'Do I need Google login?'}).textContent(),/Google sign-in has been removed/);checks++;
     for(const link of await page.getByRole('link',{name:/View source/}).all()) {
       assert.equal(await link.getAttribute('href'),'https://github.com/zafranarif226gmail/BLauncher');checks++;
