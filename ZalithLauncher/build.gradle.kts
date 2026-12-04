@@ -32,12 +32,12 @@ val defaultCurseForgeApiKey = project.findProperty("curseforge_api_key") as? Str
 val projectArch: String = System.getProperty("arch", "all")
 
 fun getKeyFromLocal(envKey: String, fileName: String? = null, default: String? = null): String {
-    val key = System.getenv(envKey)
+    val key = System.getenv(envKey)?.trim()?.takeIf { it.isNotEmpty() }
     return key ?: fileName?.let {
         val file = File(rootDir, fileName)
-        if (file.canRead() && file.isFile) file.readText() else null
-    } ?: default ?: run {
-        logger.warn("BUILD: $envKey not set; related features may throw exceptions.")
+        if (file.canRead() && file.isFile) file.readText().trim().takeIf { it.isNotEmpty() } else null
+    } ?: default?.trim()?.takeIf { it.isNotEmpty() } ?: run {
+        logger.warn("BUILD: $envKey not set; related features may be unavailable.")
         ""
     }
 }

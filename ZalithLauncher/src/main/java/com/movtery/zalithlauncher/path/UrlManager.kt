@@ -27,7 +27,6 @@ import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.defaultRequest
-import io.ktor.client.request.HttpRequestPipeline
 import io.ktor.client.request.header
 import io.ktor.http.HttpHeaders
 import io.ktor.serialization.kotlinx.json.json
@@ -65,29 +64,20 @@ const val URL_CLOUD_RENDERER_PLUGINS = "https://www.123865.com/s/YLIUVv-hae0v"
 const val URL_CLOUD_DRIVE_DRIVER_PLUGINS = "https://www.123865.com/s/YLIUVv-3ae0v"
 const val URL_CLOUD_NATIVE_LIB_PLUGINS = "https://www.123865.com/s/YLIUVv-Hae0v"
 
-private fun isCurseForgeHost(host: String): Boolean =
-    host == HOST_CURSEFORGE_API ||
-            host == CURSEFORGE_CDN_SUFFIX ||
-            host.endsWith(".$CURSEFORGE_CDN_SUFFIX")
-
-/**
- * An [Interceptor] for CurseForge API requests.
- *
- * It automatically injects the `x-api-key` header when the request targets a
- * CurseForge host, provided the API key is not blank.
- */
+/** Network-level interceptor rechecks the destination on each redirect. */
 private val CURSEFORGE_INTERCEPTOR = Interceptor { chain ->
     val request = chain.request()
-    if (isCurseForgeHost(request.url.host)) {
-        val apiKey = BuildKeys.CURSEFORGE_API
-        if (apiKey.isNotBlank()) {
-            val newRequest = request.newBuilder()
-                .header("x-api-key", apiKey)
-                .build()
-            return@Interceptor chain.proceed(newRequest)
-        }
+    val builder = request.newBuilder().removeHeader("x-api-key")
+    val official = com.movtery.zalithlauncher.utils.network.CurseForgeAccess.isOfficialApi(request.url.toString())
+    if (official && BuildKeys.CURSEFORGE_API.isNotBlank()) {
+        builder.header("x-api-key", BuildKeys.CURSEFORGE_API.trim())
     }
-    chain.proceed(request)
+    val response = chain.proceed(builder.build())
+    if (com.movtery.zalithlauncher.utils.network.CurseForgeAccess.authorizationFailure(request.url.toString(), response.code)) {
+        response.close()
+        throw com.movtery.zalithlauncher.utils.network.CurseForgeAuthorizationException()
+    }
+    response
 }
 
 /**
@@ -141,15 +131,6 @@ val GLOBAL_CLIENT = HttpClient(OkHttp) {
         // 使用内置的 OkHttp 客户端
         preconfigured = createOkHttpClientBuilder().build()
     }
-}.apply {
-    requestPipeline.intercept(HttpRequestPipeline.State) {
-        if (isCurseForgeHost(context.url.host)) {
-            val apiKey = BuildKeys.CURSEFORGE_API
-            if (apiKey.isNotBlank()) {
-                context.header("x-api-key", apiKey)
-            }
-        }
-    }
 }
 
 fun createRequestBuilder(url: String): Request.Builder {
@@ -171,7 +152,7 @@ fun createOkHttpClientBuilder(action: (OkHttpClient.Builder) -> Unit = { }): OkH
         .sslSocketFactory(TLSSecurity.sslSocketFactory, TLSSecurity.trustManager)
         .protocols(listOf(Protocol.HTTP_1_1))
         .callTimeout(TIME_OUT, TimeUnit.MILLISECONDS)
-        .addInterceptor(CURSEFORGE_INTERCEPTOR)
+        .addNetworkInterceptor(CURSEFORGE_INTERCEPTOR)
         .addInterceptor(USER_AGENT_INTERCEPTOR)
         .apply(action)
 }
@@ -202,7 +183,7 @@ private fun buildDownloadClient(
         .readTimeout(readTimeoutMillis, TimeUnit.MILLISECONDS)
         .writeTimeout(30, TimeUnit.SECONDS)
         .retryOnConnectionFailure(true)
-        .addInterceptor(CURSEFORGE_INTERCEPTOR)
+        .addNetworkInterceptor(CURSEFORGE_INTERCEPTOR)
         .addInterceptor(USER_AGENT_INTERCEPTOR)
         .build()
         // 注意：不设置 callTimeout，因为文件大小差异极大

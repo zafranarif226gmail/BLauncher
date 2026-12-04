@@ -304,6 +304,13 @@ fun SearchAddonScreen(
                     .animated(resultCtx),
                 classes = platformClasses,
                 searchState = viewModel.searchResult,
+                onUseModrinth = if (enablePlatform && viewModel.searchPlatform == Platform.CURSEFORGE) ({
+                    viewModel.searchPlatform = Platform.MODRINTH
+                    viewModel.researchWithFilter(
+                        viewModel.searchFilter.copy(categories = emptyList(), modloader = null, index = 0)
+                    )
+                    onPlatformChange(Platform.MODRINTH)
+                }) else null,
                 onReload = {
                     viewModel.search()
                 },

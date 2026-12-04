@@ -179,6 +179,9 @@ private fun downloadSingleFile(
 
 fun mapExceptionToMessage(e: Throwable): AndroidStringText {
     return when (e) {
+        is com.movtery.zalithlauncher.utils.network.CurseForgeAuthorizationException -> androidText(
+            if (e.missingKey) R.string.curseforge_key_missing else R.string.curseforge_access_rejected
+        )
         is HttpRequestTimeoutException -> androidText(R.string.error_timeout)
         is UnknownHostException, is UnresolvedAddressException -> androidText(R.string.error_network_unreachable)
         is ConnectException -> androidText(R.string.error_connection_failed)

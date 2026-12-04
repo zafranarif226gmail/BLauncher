@@ -49,13 +49,17 @@ jobs:
           fi
           test -f "$ndk/source.properties"
           echo "ANDROID_NDK_HOME=$ndk" >> "$GITHUB_ENV"
+      - name: Diagnose official CurseForge API access without exposing credentials
+        env:
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+        run: python3 .github/scripts/check_curseforge_access.py
       - name: Test and assemble universal APK
         env:
           OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: |
           set -o pipefail
-          ./gradlew :ZalithLauncher:testDebugUnitTest --tests '*ProtectionPolicyTest' --tests '*SafeDestinationTest' :ZalithLauncher:assembleDebug --stacktrace --no-daemon --max-workers=2 2>&1 | tee build-log.txt
+          ./gradlew :ZalithLauncher:testDebugUnitTest --tests '*ProtectionPolicyTest' --tests '*SafeDestinationTest' --tests '*CurseForgeAccessTest' :ZalithLauncher:assembleDebug --stacktrace --no-daemon --max-workers=2 2>&1 | tee build-log.txt
       - name: Summarize build failure
         if: failure()
         run: |
@@ -102,6 +106,7 @@ jobs:
             ZalithLauncher/build/outputs/apk/debug/*.apk
             ZalithLauncher/build/reports/tests/
             build-log.txt
+            curseforge-access-report.json
           if-no-files-found: error
 
   publish:

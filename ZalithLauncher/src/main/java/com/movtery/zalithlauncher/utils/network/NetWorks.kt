@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.utils.network
 
+import com.movtery.zalithlauncher.BuildKeys
 import com.movtery.zalithlauncher.path.GLOBAL_CLIENT
 import com.movtery.zalithlauncher.path.GLOBAL_JSON
 import com.movtery.zalithlauncher.utils.logging.Logger
@@ -84,6 +85,7 @@ suspend inline fun <reified T> httpPostJson(
     body: Any,
     context: CoroutineContext = Dispatchers.IO
 ): T = withContext(context) {
+    CurseForgeAccess.requireKey(url, BuildKeys.CURSEFORGE_API)
     GLOBAL_CLIENT.post(url) {
         contentType(ContentType.Application.Json)
         headers?.takeIf { it.isNotEmpty() }?.forEach { (k, v) -> header(k, v) }
@@ -97,6 +99,7 @@ suspend inline fun <reified T> httpGetJson(
     parameters: Parameters? = null,
     context: CoroutineContext = Dispatchers.IO
 ): T = withContext(context) {
+    CurseForgeAccess.requireKey(url, BuildKeys.CURSEFORGE_API)
     GLOBAL_CLIENT.get(url) {
         headers?.takeIf { it.isNotEmpty() }?.forEach { (k, v) -> header(k, v) }
         parameters?.let { value ->

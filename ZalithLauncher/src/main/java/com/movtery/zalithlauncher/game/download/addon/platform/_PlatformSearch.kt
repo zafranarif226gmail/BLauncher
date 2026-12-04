@@ -198,7 +198,10 @@ suspend fun searchAddons(
     }.onFailure { e ->
         if (e !is CancellationException) {
             Logger.error(TAG, "An exception occurred while searching for addons.", e)
-            val state = SearchAddonState.Error(mapExceptionToMessage(e))
+            val state = SearchAddonState.Error(
+                mapExceptionToMessage(e),
+                curseForgeAuthorization = e is com.movtery.zalithlauncher.utils.network.CurseForgeAuthorizationException
+            )
             onError(state)
         } else {
             Logger.debug(TAG, "The search task has been cancelled.")

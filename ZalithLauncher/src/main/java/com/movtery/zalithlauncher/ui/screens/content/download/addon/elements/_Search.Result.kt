@@ -48,6 +48,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -103,7 +104,7 @@ import org.jackhuang.hmcl.addon.AddonProjectInfo
 sealed interface SearchAddonState {
     data object Searching: SearchAddonState
     data class Success(val page: AddonPage): SearchAddonState
-    data class Error(val message: AndroidStringText): SearchAddonState
+    data class Error(val message: AndroidStringText, val curseForgeAuthorization: Boolean = false): SearchAddonState
 }
 
 /**
@@ -121,6 +122,7 @@ fun ResultListLayout(
     controllerMinScale: Float = 0.9f,
     controllerMinAlpha: Float = 0.8f,
     onReload: () -> Unit = {},
+    onUseModrinth: (() -> Unit)? = null,
     onPreviousPage: (pageNumber: Int) -> Unit,
     onNextPage: (pageNumber: Int, isLastPage: Boolean) -> Unit,
     onNavigatePage: (Int) -> Unit,
@@ -214,7 +216,23 @@ fun ResultListLayout(
                         .fillMaxSize()
                         .padding(all = 12.dp)
                 ) {
-                    ScalingLabel(
+                    if (searchState.curseForgeAuthorization) {
+                        Column(
+                            modifier = Modifier.align(Alignment.Center),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Text(com.movtery.zalithlauncher.ui.resolveAndroidString(searchState.message))
+                            if (onUseModrinth != null) {
+                                TextButton(onClick = onUseModrinth) {
+                                    Text(stringResource(R.string.curseforge_use_modrinth))
+                                }
+                            }
+                            TextButton(onClick = onReload) {
+                                Text(stringResource(R.string.curseforge_retry_access))
+                            }
+                        }
+                    } else ScalingLabel(
                         modifier = Modifier.align(Alignment.Center),
                         text = {
                             AndroidStringText(
