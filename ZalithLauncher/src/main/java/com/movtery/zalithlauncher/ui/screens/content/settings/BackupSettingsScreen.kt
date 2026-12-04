@@ -36,6 +36,7 @@ import java.util.UUID
 @Composable
 fun BackupSettingsScreen(key: NestedNavKey.Settings, settingsScreenKey: TitledNavKey?, mainScreenKey: TitledNavKey?) {
     val context = LocalContext.current
+    val authFailure by BackupAuthFeedback.failure.collectAsStateWithLifecycle()
     val online by com.movtery.zalithlauncher.utils.network.ConnectivityStatus.online.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     var password by remember { mutableStateOf("") }
@@ -160,6 +161,7 @@ fun BackupSettingsScreen(key: NestedNavKey.Settings, settingsScreenKey: TitledNa
             if (!online) Text("Offline mode: local ZIP backup and restore work without internet. Google sign-in and cloud transfers become available when internet returns.")
             Text("Google account and private cloud backup", style = MaterialTheme.typography.titleLarge)
             Text("Hosted storage is limited to 256 MiB per user per provider. Larger backups can be exported locally or saved to your own Dropbox app.", style = MaterialTheme.typography.bodySmall)
+            authFailure?.let { Text("${it.explanation}\nDiagnostic: ${it.name}", color = MaterialTheme.colorScheme.error) }
             Text(email?.let { "Signed in as $it" } ?: "Not signed in. Google sign-in is for backups, not Minecraft entitlement.")
             Text("Cloud sign-in requires the publisher to enable Google in Supabase with a rotated client secret. Local ZIP backup does not need Google.", style = MaterialTheme.typography.bodySmall)
             Button(enabled = !working && online, onClick = { runAction { BackupCloud.signIn(context) } }) { Text("Sign in with Google") }

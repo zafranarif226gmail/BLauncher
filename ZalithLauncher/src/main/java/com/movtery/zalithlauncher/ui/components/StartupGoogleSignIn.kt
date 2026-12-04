@@ -35,6 +35,7 @@ import kotlinx.coroutines.withContext
 fun StartupGoogleSignIn() {
     val context = LocalContext.current
     val online by ConnectivityStatus.online.collectAsStateWithLifecycle()
+    val authFailure by com.movtery.zalithlauncher.backup.BackupAuthFeedback.failure.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     val introEnabled = rememberSaveable { AllSettings.startupIntro.state }
     var introFinished by rememberSaveable { mutableStateOf(false) }
@@ -105,6 +106,10 @@ fun StartupGoogleSignIn() {
                         ) { Text(stringResource(R.string.startup_google_continue)) }
                         TextButton(onClick = { skip() }, modifier = Modifier.fillMaxWidth()) {
                             Text(stringResource(R.string.startup_google_not_now))
+                        }
+                        authFailure?.let { failure ->
+                            Text("${failure.explanation}\nDiagnostic: ${failure.name}", textAlign = TextAlign.Center,
+                                color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
                         }
                         message?.let { Text(it, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium) }
                         Text(stringResource(R.string.startup_google_privacy), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)

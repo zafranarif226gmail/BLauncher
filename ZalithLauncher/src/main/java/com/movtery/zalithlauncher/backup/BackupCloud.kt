@@ -28,6 +28,7 @@ object BackupCloud {
     private const val PART = 8 * 1024 * 1024
     private val client = OkHttpClient.Builder().addInterceptor(com.movtery.zalithlauncher.utils.network.OfflineModeInterceptor()).callTimeout(120, TimeUnit.SECONDS).followRedirects(false).build()
     private val mutex = Mutex()
+    private val authMutex = Mutex()
     data class Session(val userId: String, val email: String, val accessToken: String, val refreshToken: String, val expiresAt: Long)
     data class RemoteBackup(val id: String, val createdAt: String, val size: Long, val sha256: String, val parts: Int, val provider: String, val status: String = "ready")
     private val gson = com.google.gson.Gson()
@@ -37,6 +38,7 @@ object BackupCloud {
     }
 
     suspend fun signIn(context: Context) = withContext(Dispatchers.IO) {
+        BackupAuthFeedback.failure.value = null
         val settings = request("/auth/v1/settings")
         val enabled = JsonParser.parseString(settings).asJsonObject.getAsJsonObject("external")?.get("google")?.asBoolean == true
         check(enabled) { "Google sign-in is not enabled by the publisher yet. Local encrypted ZIP backup works without signing in." }
@@ -51,25 +53,37 @@ object BackupCloud {
     }
 
     suspend fun completeSignIn(context: Context, uri: Uri) = withContext(Dispatchers.IO) {
-        require(uri.scheme == "blauncher-backup" && uri.host == "oauth" && uri.path == "/callback")
-        val vault = BackupSessionVault(context)
-        val pending = vault.read("pending_oauth") ?: error("No pending Google sign-in; try signing in again")
-        val p = JsonParser.parseString(pending).asJsonObject
-        require(System.currentTimeMillis() - p.get("created").asLong in 0..600_000) { "Sign-in expired; try again" }
-        val code = uri.getQueryParameter("code") ?: error("Sign-in was cancelled or denied")
-        val body = JsonObject().apply { addProperty("auth_code", code); addProperty("code_verifier", p.get("verifier").asString) }
-        val response = request("/auth/v1/token?grant_type=pkce", "POST", body.toString())
-        saveSession(vault, response)
-        vault.delete("pending_oauth")
+        authMutex.withLock {
+            if (uri.scheme != "blauncher-backup" || uri.host != "oauth" || uri.path != "/callback")
+                throw BackupOAuth.LoginException(BackupOAuth.Failure.INVALID_CALLBACK)
+            // Supabase provider failures can arrive in the fragment, not just the query.
+            // Inspect those before blaming the local request age or asking for credentials.
+            val code = BackupOAuth.callbackCode(uri.encodedQuery, uri.encodedFragment)
+            val vault = BackupSessionVault(context)
+            val pending = vault.read("pending_oauth")
+                ?: throw BackupOAuth.LoginException(BackupOAuth.Failure.NO_PENDING_REQUEST)
+            val p = runCatching { JsonParser.parseString(pending).asJsonObject }.getOrNull()
+                ?: throw BackupOAuth.LoginException(BackupOAuth.Failure.NO_PENDING_REQUEST)
+            val created = runCatching { p.get("created").asLong }.getOrDefault(0)
+            if (!BackupOAuth.requestIsFresh(created, System.currentTimeMillis()))
+                throw BackupOAuth.LoginException(BackupOAuth.Failure.REQUEST_EXPIRED)
+            val verifier = runCatching { p.get("verifier").asString }.getOrNull()
+                ?: throw BackupOAuth.LoginException(BackupOAuth.Failure.NO_PENDING_REQUEST)
+            val body = JsonObject().apply { addProperty("auth_code", code); addProperty("code_verifier", verifier) }
+            val response = request("/auth/v1/token?grant_type=pkce", "POST", body.toString())
+            saveSession(vault, response)
+            vault.delete("pending_oauth")
+        }
     }
 
     private fun saveSession(vault: BackupSessionVault, response: String): Session {
         val obj = JsonParser.parseString(response).asJsonObject
         val user = obj.getAsJsonObject("user")
-        val session = Session(user.get("id").asString, user.get("email")?.asString ?: "Google account", obj.get("access_token").asString,
+        val session = Session(user.get("id").asString, user.get("email")?.takeUnless { it.isJsonNull }?.asString ?: "Google account", obj.get("access_token").asString,
             obj.get("refresh_token").asString, System.currentTimeMillis() + obj.get("expires_in").asLong * 1000)
         require(session.userId.matches(Regex("[0-9a-fA-F-]{36}")))
-        vault.write("session", gson.toJson(session))
+        try { vault.write("session", gson.toJson(session)) }
+        catch (_: Exception) { throw BackupOAuth.LoginException(BackupOAuth.Failure.SESSION_STORAGE) }
         return session
     }
 
@@ -189,6 +203,11 @@ object BackupCloud {
                 val buffer = ByteArray(4096)
                 val n = response.body.byteStream().read(buffer)
                 val detail = if (n > 0) String(buffer, 0, n, Charsets.UTF_8) else ""
+                if (path.startsWith("/auth/v1/token?grant_type=pkce")) {
+                    val error = runCatching { JsonParser.parseString(detail).asJsonObject }.getOrNull()
+                    fun field(name: String) = runCatching { error?.get(name)?.asString.orEmpty() }.getOrDefault("")
+                    throw BackupOAuth.LoginException(BackupOAuth.serverFailure(field("error_code").ifEmpty { field("error") }, field("msg").ifEmpty { field("error_description") }))
+                }
                 val quota = response.code in listOf(402, 413, 507) || detail.contains("quota", true) || detail.contains("insufficient_space", true)
                 throw CloudFailure(quota, if (quota) "Cloud storage quota reached. Export the completed local ZIP or choose another destination."
                     else if (response.code in listOf(401,403)) "Cloud authorization failed. Sign in again."
