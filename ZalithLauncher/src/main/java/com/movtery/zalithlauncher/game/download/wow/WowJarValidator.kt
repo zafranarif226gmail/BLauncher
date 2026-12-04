@@ -1,6 +1,6 @@
 package com.movtery.zalithlauncher.game.download.wow
 
-import com.moandjiezana.toml.Toml
+import org.tomlj.Toml
 import java.io.File
 import java.io.InputStream
 import java.io.ByteArrayOutputStream
@@ -52,18 +52,23 @@ object WowJarValidator {
                 }
             }
             text("META-INF/mods.toml")?.let { raw ->
-                val toml = Toml().read(raw)
+                val toml = Toml.parse(raw)
+                check(!toml.hasErrors()) { "Invalid Forge metadata in ${file.name}: ${toml.errors().firstOrNull()}" }
                 fun resolve(version: String): String = version.replace("\${file.jarVersion}", implementationVersion.orEmpty()).also {
                     check(it.isNotBlank() && !it.contains('$')) { "Unresolved bundled mod version in ${file.name}" }
                 }
-                val mods = toml.getTables("mods").orEmpty()
-                for (mod in mods) {
+                val mods = toml.getArray("mods")
+                for (index in 0 until (mods?.size() ?: 0)) {
+                    val mod = mods!!.getTable(index)
                     val id = mod.getString("modId") ?: error("Missing Forge mod ID")
                     val number = resolve(mod.getString("version") ?: error("Missing Forge mod version"))
                     add(Metadata(mapOf(id to number), emptyList()))
-                    val deps = toml.getTable("dependencies")?.getTables(id).orEmpty()
-                    for (dep in deps) if (dep.getBoolean("mandatory", false) && dep.getString("side") != "SERVER") {
+                    val deps = toml.getTable("dependencies")?.getArray(id)
+                    for (dependencyIndex in 0 until (deps?.size() ?: 0)) {
+                        val dep = deps!!.getTable(dependencyIndex)
+                        if (dep.getBoolean("mandatory") == true && dep.getString("side") != "SERVER") {
                         requirements += Requirement(id, dep.getString("modId") ?: error("Missing dependency ID"), dep.getString("versionRange") ?: error("Missing dependency range"))
+                        }
                     }
                 }
                 val loader = toml.getString("modLoader")

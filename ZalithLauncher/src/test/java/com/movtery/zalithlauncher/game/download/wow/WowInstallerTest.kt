@@ -90,6 +90,8 @@ class WowInstallerTest {
                 mandatory=true
                 versionRange="$range"
                 side="BOTH"
+                ["lithium:options"]
+                mixin.ai.poi = false
             """.trimIndent().toByteArray())
             zip.closeEntry()
         }

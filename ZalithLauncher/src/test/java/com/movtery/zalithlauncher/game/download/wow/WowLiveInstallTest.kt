@@ -55,6 +55,8 @@ class WowLiveInstallTest {
                         }
                     } }
                 } finally { conn.disconnect() }
+                val metadata = WowJarValidator.inspect(target)
+                report.appendText("\n${spec.filename} provides ${metadata.versions}\n" + metadata.requirements.joinToString("\n") { "${it.owner} requires ${it.id} ${it.range}" } + "\n")
             })
             assertTrue(File(dir, "mods/.blauncher-wow.txt").isFile)
             assertEquals(plan.versions.size, File(dir, "mods").listFiles()!!.count { it.extension == "jar" })

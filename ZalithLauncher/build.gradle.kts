@@ -376,6 +376,7 @@ dependencies {
     implementation(libs.ktor.serialization.kotlinx.json)
     implementation(libs.minidns.hla)
     implementation(libs.toml4j)
+    implementation("org.tomlj:tomlj:1.1.1") // TOML 1.0 dotted keys in modern Forge manifests
     implementation(libs.maven.artifact)
     implementation(libs.mmkv)
     implementation(libs.fishnet)

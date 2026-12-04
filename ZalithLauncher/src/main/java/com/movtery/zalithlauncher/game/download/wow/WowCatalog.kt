@@ -42,7 +42,8 @@ object WowPolicy {
             val version = Regex("(?<![0-9])2\\.[0-9]+\\.[0-9]+(?:[^0-9].*)?$").find(it)?.value
             version != null && DefaultArtifactVersion(version) >= DefaultArtifactVersion("2.4.11")
         },
-        WowRoot("kotlin-for-forge", "kotlinforforge") { hasVersion(it, "4.11.0") },
+        WowRoot("ordsPcFz", "kotlinforforge") { hasVersion(it, "4.11.0") },
+        WowRoot("architectury-api", "architectury") { DefaultArtifactVersion(it) >= DefaultArtifactVersion("9.1.12") },
         WowRoot("84USeAvk", "vs_clockwork") { true }
     )
 
