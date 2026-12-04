@@ -35,7 +35,12 @@ https://www.dropbox.com/scl/fi/5kvb9rvzfxthszt1y6gpu/BLauncher-website-2.10.7.zi
 Local Chromium: **48 checks passed** across 360/390/768/1440 px, including exact
 credit text, both YouTube link targets and red computed styles, no horizontal
 overflow or serious/critical axe findings. Mobile/desktop screenshots inspected.
-Live deployment/download checks are recorded here after publication.
+Live verification **passed**:
+https://github.com/zafranarif226gmail/BLauncher/actions/runs/47341976891
+
+The hosted workflow passed the live browser suite and confirmed anonymous matching
+of all eight runtime files, ZIP SHA/CRC/runtime files, and the complete 458,855,894-byte
+APK SHA/CRC and all three video hashes. Reports/screenshots are attached to that run.
 APK click routing is intercepted in browser tests; the separate hosted delivery
 workflow downloads/verifies the full real APK and public ZIP and compares all eight
 live runtime files against this checkout. No physical-phone validation is claimed.
