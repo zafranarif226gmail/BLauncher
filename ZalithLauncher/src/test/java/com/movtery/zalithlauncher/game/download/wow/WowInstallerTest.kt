@@ -70,6 +70,7 @@ class WowInstallerTest {
         rejects { WowResolver(Catalog(mapOf("a" to listOf(version("a", deps = listOf(WowDependency("required"))))))).resolve(listOf(WowRoot("a", "a") { true })) }
     }
     @Test fun forgeVersionRangesAreActuallyChecked() {
+        assertTrue(WowPolicy.satisfies("47.4.2", "*"))
         assertTrue(WowPolicy.satisfies("6.0.8", "[6.0.7,)"))
         assertFalse(WowPolicy.satisfies("6.0.8", "[0.5.1,0.6)"))
         assertTrue(WowPolicy.satisfies("1.20.1", "1.20.1"))

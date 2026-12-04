@@ -64,6 +64,7 @@ object WowPolicy {
     }
     fun satisfies(version: String, range: String): Boolean {
         require(!range.contains('$') && range.isNotBlank()) { "Unresolved Forge dependency version: $range" }
+        if (range.trim() == "*") return true // Forge language-loader wildcard, used by bundled libraries.
         return if (range.startsWith('[') || range.startsWith('(')) {
             VersionRange.createFromVersionSpec(range).containsVersion(DefaultArtifactVersion(version))
         } else DefaultArtifactVersion(version) == DefaultArtifactVersion(range)

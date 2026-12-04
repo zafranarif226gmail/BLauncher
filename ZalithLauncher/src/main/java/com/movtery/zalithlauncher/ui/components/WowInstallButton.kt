@@ -34,26 +34,30 @@ fun WowInstallButton(version: Version?, enabled: Boolean) {
     var show by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf("") }
     var job by remember { mutableStateOf<Job?>(null) }
+    var starting by remember { mutableStateOf(false) }
+    val active = busy || starting
     var completed by remember { mutableStateOf(false) }
-    Button(onClick = { message = ""; completed = false; show = true }, enabled = enabled && version != null && !busy) {
+    Button(onClick = { message = ""; completed = false; show = true }, enabled = enabled && version != null && !active) {
         Text("wow!")
     }
     if (show) {
         AlertDialog(
-            onDismissRequest = { if (!busy) show = false },
+            onDismissRequest = { if (!active) show = false },
             title = { Text(stringResource(R.string.wow_title)) },
             text = {
                 Column(Modifier.heightIn(max = 340.dp).verticalScroll(rememberScrollState())) {
                     Text(stringResource(R.string.wow_description))
                     Text("\n${version?.getVersionName().orEmpty()}\n", style = MaterialTheme.typography.titleSmall)
                     Text(stringResource(R.string.wow_warning), color = MaterialTheme.colorScheme.error)
-                    if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+                    if (active) LinearProgressIndicator(Modifier.fillMaxWidth())
                     if (message.isNotBlank()) Text("\n$message")
                 }
             },
             confirmButton = {
-                if (!completed) TextButton(enabled = !busy && version != null, onClick = {
+                if (!completed) TextButton(enabled = !active && version != null, onClick = {
+                    if (starting || busy) return@TextButton
                     val target = version ?: return@TextButton
+                    starting = true
                     job = scope.launch {
                         try {
                             message = "Checking Android, Java and selected game…"
@@ -64,13 +68,13 @@ fun WowInstallButton(version: Version?, enabled: Boolean) {
                             throw cancelled
                         } catch (failure: Exception) {
                             message = failure.message ?: "Installation failed. Existing mods were not overwritten."
-                        }
+                        } finally { starting = false }
                     }
                 }) { Text(stringResource(R.string.wow_install)) }
             },
             dismissButton = {
-                TextButton(onClick = { if (busy) job?.cancel() else show = false }) {
-                    Text(if (busy) stringResource(R.string.generic_cancel) else stringResource(R.string.wow_close))
+                TextButton(onClick = { if (active) job?.cancel() else show = false }) {
+                    Text(if (active) stringResource(R.string.generic_cancel) else stringResource(R.string.wow_close))
                 }
             }
         )

@@ -67,7 +67,7 @@ object WowJarValidator {
                     for (dependencyIndex in 0 until (deps?.size() ?: 0)) {
                         val dep = deps!!.getTable(dependencyIndex)
                         if (dep.getBoolean("mandatory") == true && dep.getString("side") != "SERVER") {
-                        requirements += Requirement(id, dep.getString("modId") ?: error("Missing dependency ID"), dep.getString("versionRange") ?: error("Missing dependency range"))
+                            requirements += Requirement(id, dep.getString("modId") ?: error("Missing dependency ID"), dep.getString("versionRange") ?: error("Missing dependency range"))
                         }
                     }
                 }

@@ -13,7 +13,7 @@ errors and a verified-install result are shown in the dialog.
 - Installed compatible **Java 17 64-bit**, selected by the instance or the normal
   global/autopick algorithm. The installer does not silently change Java settings.
 - Create **6.0.8**, Valkyrien Skies **2.4.11 or newer**, Kotlin for Forge **4.11.0**,
-  and a current Forge 1.20.1 Clockwork release, plus required dependencies.
+  Architectury (>=9.1.12), and a current Forge 1.20.1 Clockwork release, plus required dependencies.
 - This main-stack preset reflects the latest supplied list. It does **not**
   silently include Trackwork or Eureka; those need compatible versions selected
   separately. Flywheel is not blindly added as a separate old Create dependency.
@@ -40,10 +40,11 @@ Required dependencies absent from Modrinth stop the install; it does not scrape
 or redistribute files from elsewhere.
 
 All downloads go into a unique same-filesystem staging directory. SHA-512 and
-exact file sizes are checked independently of the download engine. The production
+exact file sizes are checked independently of the download engine. The TOML 1.0-capable production
 JAR validator reads Forge `mods.toml`, manifest-resolved versions and bounded
 `META-INF/jarjar/*.jar` metadata to check mandatory client/BOTH dependency ranges.
-Minecraft, Forge, Java and Kotlin language-provider versions are included.
+Minecraft, Forge, Java and Kotlin language-provider versions are included. Forge
+language-loader wildcard ranges (`*`) are honored for embedded libraries.
 Missing/unresolved/incompatible requirements abort before the mods directory is
 changed. No mod code is loaded or executed by verification.
 
