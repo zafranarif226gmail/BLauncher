@@ -20,6 +20,44 @@ class WowLiveInstallTest {
         instanceFollowRedirects = false
         setRequestProperty("User-Agent", "BLauncher-Wow-Verification/1.0 (github.com/zafranarif226gmail/BLauncher)")
     }
+    @Test fun verifiesOfficialForge4742Installer() {
+        assumeTrue(System.getenv("BLAUNCHER_WOW_LIVE") == "1")
+        val base = "https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.2/forge-1.20.1-47.4.2-installer.jar"
+        val file = File.createTempFile("wow-forge-", ".jar")
+        try {
+            val sumConnection = connection("$base.sha1")
+            val expected = try {
+                check(sumConnection.responseCode == 200)
+                sumConnection.inputStream.bufferedReader().use { it.readText().trim().split(Regex("\\s+")).first() }
+            } finally { sumConnection.disconnect() }
+            check(expected.matches(Regex("[a-fA-F0-9]{40}")))
+            val conn = connection(base)
+            try {
+                check(conn.responseCode == 200)
+                conn.inputStream.use { input -> file.outputStream().use { output ->
+                    val buffer = ByteArray(65536)
+                    var bytes = 0L
+                    while (true) {
+                        val count = input.read(buffer)
+                        if (count < 0) break
+                        bytes += count
+                        check(bytes <= 64L * 1024 * 1024)
+                        output.write(buffer, 0, count)
+                    }
+                } }
+            } finally { conn.disconnect() }
+            val actual = java.security.MessageDigest.getInstance("SHA-1").digest(file.readBytes()).joinToString("") { "%02x".format(it) }
+            assertEquals(expected.lowercase(), actual)
+            java.util.zip.ZipFile(file).use { zip ->
+                val profile = zip.getInputStream(zip.getEntry("install_profile.json")).bufferedReader().use { it.readText() }
+                assertTrue(profile.contains("1.20.1"))
+                assertTrue(profile.contains("47.4.2"))
+                assertNotNull(zip.getEntry("version.json"))
+            }
+            File("build/reports/wow-forge-installer.txt").apply { parentFile.mkdirs(); writeText("PASS: Official Minecraft 1.20.1 / Forge 47.4.2 installer downloaded and SHA-1 verified: $actual, ${file.length()} bytes. Profile and version JSON present. This does NOT execute Android Forge processors or launch Minecraft.\n") }
+        } finally { file.delete() }
+    }
+
     @Test fun installsRequestedMainStackFromOfficialMetadata() = runBlocking {
         assumeTrue("Live verification runs only when explicitly enabled", System.getenv("BLAUNCHER_WOW_LIVE") == "1")
         val json = Json { ignoreUnknownKeys = true }
@@ -60,7 +98,10 @@ class WowLiveInstallTest {
             })
             assertTrue(File(dir, "mods/.blauncher-wow.txt").isFile)
             assertEquals(plan.versions.size, File(dir, "mods").listFiles()!!.count { it.extension == "jar" })
-            report.appendText("\nPASS: $result\nNOT a phone gameplay/native-physics/FPS test.\n")
+            val natives = WowNativeCompatibility.inspect(plan.versions.map { File(dir, "mods/${it.file().filename}") }, 183, physicsRequired = true)
+            report.appendText("\nHOST FILE-INSTALL PASS: $result\n\nARM64 Android native preflight:\n${natives.text()}\n")
+            assertFalse("Current desktop physics payload must not be silently labeled Android-supported", natives.canActivate)
+            report.appendText("PASS: Android activation correctly blocked for this payload. NOT a phone gameplay/native-physics/FPS test.\n")
         } catch (failure: Throwable) {
             report.appendText("\nFAILED: ${failure.message}\nNo native gameplay support claim is made.\n")
             throw failure

@@ -58,6 +58,8 @@ jobs:
           cargo clippy --manifest-path BLauncherCore/rust/Cargo.toml --locked --all-targets -- -D warnings
       - name: Verify staged Rust integration and preserved app features
         run: python3 .github/scripts/verify_rust_migration.py
+      - name: Verify wow setup placement and actual install wiring
+        run: python3 .github/scripts/verify_wow_setup.py
       - name: Diagnose official CurseForge API access without exposing credentials
         env:
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
@@ -79,7 +81,7 @@ jobs:
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: |
           set -o pipefail
-          ./gradlew :ZalithLauncher:testDebugUnitTest --tests '*ProtectionPolicyTest' --tests '*SafeDestinationTest' --tests '*CurseForgeAccessTest' --tests '*GameFpsOptionsTest' --tests '*MeasuredFpsHistoryTest' --tests '*RustLauncherCoreTest' --tests '*HeavyModpackOptionsTest' --tests '*WowInstallerTest' --tests '*WowLiveInstallTest' --tests '*CredentialCipherTest' --tests '*CreatorCreditTest' --tests '*BackupArchiveTest' --tests '*BackupDirectoryTransactionTest' --tests '*OfflinePolicyTest' --tests '*OfflineModeInterceptorTest' :ZalithLauncher:assembleDebug --stacktrace --no-daemon --max-workers=2 2>&1 | tee build-log.txt
+          ./gradlew :ZalithLauncher:testDebugUnitTest --tests '*ProtectionPolicyTest' --tests '*SafeDestinationTest' --tests '*CurseForgeAccessTest' --tests '*GameFpsOptionsTest' --tests '*MeasuredFpsHistoryTest' --tests '*RustLauncherCoreTest' --tests '*HeavyModpackOptionsTest' --tests '*WowInstallerTest' --tests '*WowSetupTest' --tests '*WowLiveInstallTest' --tests '*CredentialCipherTest' --tests '*CreatorCreditTest' --tests '*BackupArchiveTest' --tests '*BackupDirectoryTransactionTest' --tests '*OfflinePolicyTest' --tests '*OfflineModeInterceptorTest' :ZalithLauncher:assembleDebug --stacktrace --no-daemon --max-workers=2 2>&1 | tee build-log.txt
       - name: Report wow installer test results
         if: always()
         run: |
@@ -94,9 +96,10 @@ jobs:
               for case in suite.findall('testcase'):
                   for failure in case.findall('failure'):
                       annotation('error', case.get('name','wow test'), failure.text or failure.get('message','Test failed'))
-          report=Path('ZalithLauncher/build/reports/wow-live-install.txt')
-          if report.exists():
-              annotation('notice', 'wow live installation report', report.read_text())
+          for name in ('wow-live-install.txt', 'wow-forge-installer.txt'):
+              report=Path('ZalithLauncher/build/reports')/name
+              if report.exists():
+                  annotation('notice', name, report.read_text())
           PYREPORT
       - name: Summarize build failure
         if: failure()
@@ -148,6 +151,7 @@ jobs:
             ZalithLauncher/build/outputs/apk/debug/*.apk
             ZalithLauncher/build/reports/tests/
             ZalithLauncher/build/reports/wow-live-install.txt
+            ZalithLauncher/build/reports/wow-forge-installer.txt
             build-log.txt
             curseforge-access-report.json
             backup-backend-report.json

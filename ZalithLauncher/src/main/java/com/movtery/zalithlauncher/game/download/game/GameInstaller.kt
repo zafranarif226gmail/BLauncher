@@ -90,7 +90,8 @@ class GameInstaller(
     private val info: GameDownloadInfo,
     private val scope: CoroutineScope,
     private val logOutputHolder: MutableStateFlow<TaskLogOutput?> = MutableStateFlow(null),
-    private val targetGameFolder: File = File(getGameHome())
+    private val targetGameFolder: File = File(getGameHome()),
+    private val workDirectory: File = PathManager.DIR_CACHE_GAME_DOWNLOADER
 ) {
     private val taskExecutor = TaskFlowExecutor(scope)
     val tasksFlow: StateFlow<List<TitledTask>> = taskExecutor.tasksFlow
@@ -213,7 +214,7 @@ class GameInstaller(
             throw GameAlreadyInstalledException()
         }
 
-        val tempGameDir = PathManager.DIR_CACHE_GAME_DOWNLOADER
+        val tempGameDir = workDirectory
         val tempMinecraftDir = File(tempGameDir, ".minecraft")
         val tempGameVersionsDir = File(tempMinecraftDir, "versions")
         val tempClientDir = File(tempGameVersionsDir, info.gameVersion)
@@ -345,7 +346,7 @@ class GameInstaller(
      */
     private suspend fun getModifyTaskPhase(): List<TaskFlowExecutor.TaskPhase> = withContext(Dispatchers.IO) {
         val pathConfig = createPathConfig(checkVersionExists = false)
-        val tempOutputDir = File(PathManager.DIR_CACHE_GAME_DOWNLOADER, "modified/${info.customVersionName}")
+        val tempOutputDir = File(workDirectory, "modified/${info.customVersionName}")
 
         listOf(
             buildPhase {
@@ -581,7 +582,7 @@ class GameInstaller(
      * 清除临时游戏目录
      */
     private suspend fun clearTempGameDir() = withContext(Dispatchers.IO) {
-        PathManager.DIR_CACHE_GAME_DOWNLOADER.takeIf { it.exists() }?.let { folder ->
+        workDirectory.takeIf { it.exists() }?.let { folder ->
             FileUtils.deleteQuietly(folder)
             Logger.info(TAG, "Temporary game directory cleared.")
         }

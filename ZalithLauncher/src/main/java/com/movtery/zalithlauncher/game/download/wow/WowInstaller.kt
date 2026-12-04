@@ -4,11 +4,7 @@ import android.app.ActivityManager
 import android.content.Context
 import android.os.Build
 import android.os.Process
-import com.movtery.zalithlauncher.game.addons.modloader.ModLoader
-import com.movtery.zalithlauncher.game.multirt.RuntimesManager
-import com.movtery.zalithlauncher.game.version.installed.Version
 import com.movtery.zalithlauncher.protection.DeviceProtection
-import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.utils.device.Architecture
 import com.movtery.zalithlauncher.utils.network.downloadFile
 import com.movtery.zalithlauncher.utils.network.httpGetJson
@@ -19,6 +15,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.withContext
+import java.io.File
 
 private class OfficialWowCatalog : WowCatalog {
     override suspend fun versions(project: String): List<WowVersion> = httpGetJson(
@@ -44,32 +41,51 @@ object WowInstaller {
         }
     }
 
-    suspend fun install(context: Context, version: Version, progress: suspend (String) -> Unit): String = withContext(Dispatchers.IO) {
+    private fun requireDeviceNatives(context: Context, gameDir: File, files: List<Pair<WowVersion, File>>) {
+        val targetMachine = when (Architecture.getDeviceArchitecture()) {
+            Architecture.ARCH_ARM64 -> 183
+            Architecture.ARCH_X86_64 -> 62
+            else -> error("Unsupported Android CPU for the wow! physics preset")
+        }
+        val report = File(gameDir, "wow-android-compatibility.txt")
+        try {
+            WowNativeCompatibility.requireCompatible(files.map { it.second }, targetMachine, physicsRequired = true, reportFile = report)
+        } finally {
+            if (report.isFile) {
+                val memory = ActivityManager.MemoryInfo().also {
+                    (context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).getMemoryInfo(it)
+                }
+                report.appendText("\nLocal device: ${Build.MANUFACTURER} ${Build.MODEL}; Android ${Build.VERSION.RELEASE}; ABIs ${Build.SUPPORTED_ABIS.joinToString()}; RAM ${memory.totalMem / (1024 * 1024)} MiB.\n")
+            }
+        }
+    }
+
+    suspend fun install(context: Context, progress: suspend (String) -> Unit): String = withContext(Dispatchers.IO) {
         check(mutex.tryLock()) { "Another wow! installation is already running" }
         _busy.value = true
         try {
-            val info = version.getVersionInfo()
-            var runtimeName = version.getJavaRuntime().ifBlank { AllSettings.javaRuntime.getValue() }
-            if (version.getJavaRuntime().isBlank() && AllSettings.autoPickJavaRuntime.getValue() && RuntimesManager.loadRuntime(runtimeName).javaVersion < 17) {
-                runtimeName = RuntimesManager.getNearestJreName(17) ?: runtimeName
-            }
-            val runtime = RuntimesManager.forceReload(runtimeName)
-            val java64 = runtime.isCompatible() && Architecture.archAsInt(runtime.arch) in listOf(Architecture.ARCH_ARM64, Architecture.ARCH_X86_64)
-            WowPolicy.requireEnvironment(Build.VERSION.SDK_INT, Process.is64Bit(), info?.minecraftVersion, info?.getLoader(ModLoader.FORGE)?.version, runtime.javaVersion, java64)
-            check(version.isIsolation()) { "Enable version isolation in this version's settings first. wow! will not change a shared game folder." }
+            WowPolicy.requireDevice(Build.VERSION.SDK_INT, Process.is64Bit())
             requireClosedGame(context)
-            check(isNetworkAvailable(context)) { "wow! needs internet to download mods. Your existing offline launcher features still work." }
-            progress("Finding the requested Forge releases and required dependencies…")
-            val plan = WowResolver(OfficialWowCatalog()).resolve(WowPolicy.roots)
-            DeviceProtection.requireSafeWrite(version.getGameDir(), plan.versions.sumOf { it.file().size } * 2)
-            WowTransaction.install(
-                gameDir = version.getGameDir(), plan = plan, roots = WowPolicy.roots,
-                download = { spec, target ->
-                    DeviceProtection.requireSafeWrite(target, spec.size)
-                    downloadFile(spec.url, target, spec.hashes["sha1"])
-                },
-                beforeCommit = { requireClosedGame(context); DeviceProtection.requireSafeWorkload() },
-                progress = progress
+            check(isNetworkAvailable(context)) { "wow! needs internet for Minecraft, Forge and mod downloads. Existing offline launcher features still work." }
+            WowSetupSequence.run(
+                installGame = { WowGameSetup.install(context, progress) },
+                installMods = { version ->
+                    progress("Finding the requested Forge releases and required dependencies…")
+                    val plan = WowResolver(OfficialWowCatalog()).resolve(WowPolicy.roots)
+                    DeviceProtection.requireSafeWrite(version.getGameDir(), plan.versions.sumOf { it.file().size } * 2)
+                    WowTransaction.install(
+                        gameDir = version.getGameDir(), plan = plan, roots = WowPolicy.roots,
+                        download = { spec, target ->
+                            DeviceProtection.requireSafeWrite(target, spec.size)
+                            downloadFile(spec.url, target, spec.hashes["sha1"])
+                        },
+                        platformCheck = { files ->
+                            requireDeviceNatives(context, version.getGameDir(), files)
+                        },
+                        beforeCommit = { requireClosedGame(context); DeviceProtection.requireSafeWorkload() },
+                        progress = progress
+                    )
+                }
             )
         } finally {
             _busy.value = false

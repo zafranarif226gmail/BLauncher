@@ -18,16 +18,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.game.download.wow.WowInstaller
-import com.movtery.zalithlauncher.game.version.installed.Version
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** Kept directly above the version selector; no browser redirects or API-key setup. */
+/** Below the home creator credit; creates its own isolated game, no selection required. */
 @Composable
-fun WowInstallButton(version: Version?, enabled: Boolean) {
+fun WowInstallButton(enabled: Boolean = true) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val busy by WowInstaller.busy.collectAsState()
@@ -37,7 +36,7 @@ fun WowInstallButton(version: Version?, enabled: Boolean) {
     var starting by remember { mutableStateOf(false) }
     val active = busy || starting
     var completed by remember { mutableStateOf(false) }
-    Button(onClick = { message = ""; completed = false; show = true }, enabled = enabled && version != null && !active) {
+    Button(onClick = { message = ""; completed = false; show = true }, enabled = enabled && !active) {
         Text("wow!")
     }
     if (show) {
@@ -47,21 +46,19 @@ fun WowInstallButton(version: Version?, enabled: Boolean) {
             text = {
                 Column(Modifier.heightIn(max = 340.dp).verticalScroll(rememberScrollState())) {
                     Text(stringResource(R.string.wow_description))
-                    Text("\n${version?.getVersionName().orEmpty()}\n", style = MaterialTheme.typography.titleSmall)
                     Text(stringResource(R.string.wow_warning), color = MaterialTheme.colorScheme.error)
                     if (active) LinearProgressIndicator(Modifier.fillMaxWidth())
                     if (message.isNotBlank()) Text("\n$message")
                 }
             },
             confirmButton = {
-                if (!completed) TextButton(enabled = !active && version != null, onClick = {
+                if (!completed) TextButton(enabled = !active, onClick = {
                     if (starting || busy) return@TextButton
-                    val target = version ?: return@TextButton
                     starting = true
                     job = scope.launch {
                         try {
-                            message = "Checking Android, Java and selected game…"
-                            message = WowInstaller.install(context, target) { update -> withContext(Dispatchers.Main) { message = update } }
+                            message = "Checking this Android device, then installing Minecraft and Forge…"
+                            message = WowInstaller.install(context) { update -> withContext(Dispatchers.Main) { message = update } }
                             completed = true
                         } catch (cancelled: CancellationException) {
                             message = "Cancelled. Reopen wow! to check the installation. Existing mods were not overwritten."

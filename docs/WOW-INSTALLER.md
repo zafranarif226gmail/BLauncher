@@ -1,3 +1,73 @@
+# wow! automatic game setup — 2.11.3 experimental
+
+The button is now **directly below the creator credit on the home screen**, not
+above the version selector. The credit → Backup placement in Other is unchanged.
+No version selection or manual Forge installation is needed for this flow.
+
+## New ordered Android setup
+
+1. Require Android 11+, 64-bit process, closed game and internet access.
+2. Prepare the APK's Android-specific `Internal-17` runtime, unpacking it when
+   needed. Check Java major version, matching CPU and 64-bit architecture; no
+   desktop Java fallback, no changes to the global Java preference.
+3. Reserve a uniquely named, isolated managed `BLauncher-wow-1.20.1-Forge-47.4.2-*`
+   instance, or reuse an owned, completed one whose parsed version still matches.
+   Never overwrite an unowned or partial instance. Partial instances are preserved.
+4. Fetch the exact Forge 47.4.2 installer metadata. Await the production
+   `GameInstaller.getTaskPhase()` pipeline: Minecraft 1.20.1 download, Forge
+   processor execution through the existing Android JVM service, merged files
+   and isolation configuration. Progress shows the real current task. A private
+   work directory prevents clearing the ordinary installer's shared temp cache.
+5. Verify the installed version and configure only its instance to Android Java
+   17. Mark the managed game install ready and refresh/select it.
+6. Resolve/download/check the main mod stack, then run a **device-native gate
+   before activation**. This also runs on identical-pack retries.
+
+A Minecraft/Forge failure or cancellation never advances to mods. A later mod
+failure leaves the completed game installation in place. A retry can reuse it.
+This is structured coroutine execution, not an asynchronous callback that starts
+mods before the base installation has finished.
+
+## Android compatibility is a gate, not a conversion claim
+
+The new scanner reads bounded nested JARs and native payloads, ELF class/machine,
+Android note/linker markers and desktop glibc indicators. Platform variants are
+grouped by library name; every discovered native library needs a matching 64-bit
+Android candidate for the current CPU. Unknown, desktop-only, wrong-CPU and
+missing physics support stop activation. It does not assume that a Linux ARM64
+binary supports Android/Bionic.
+
+`wow-android-compatibility.txt` in the managed instance records static findings
+and local device model, Android, ABI and RAM. That device data is **not uploaded**.
+The app does not fake an Android port by renaming a PC library, delete mod payloads,
+swap unrelated libraries, disable thermal protection or promise mod/FPS support.
+Matching markers are not execution proof: even a static pass needs a phone test.
+
+**The existing desktop physics mod pack is expected to be blocked on ARM64
+Android until actual compatible upstream native physics binaries are available.**
+The base Minecraft/Forge instance is kept, but unsupported mods are not activated.
+No claim that every PC component has been replaced is made. The bundled Android
+Java/LWJGL/renderer bridges are existing launcher adaptations, not a port of every
+third-party mod dependency.
+
+## Validation limits
+
+Tests cover ordered setup, failure/cancellation, ownership/retry/data preservation,
+ELF Android/desktop/wrong-CPU/nested cases, and platform rejection before atomic
+commit. A hosted live check downloads the official Forge installer, verifies its
+SHA-1 and install metadata, and analyzes the real mod pack for ARM64 Android
+blockers. **That is not execution of the full Android Forge install pipeline or
+Minecraft on a phone.** The full auto-setup UI, Android JVM processors, actual
+renderer/native linking and gameplay still need physical-device validation.
+
+The older 2.11.2 verification below proves mod file installation only. It does not
+supersede the new native gate or certify Android gameplay. Trackwork/Eureka remain
+outside this main-stack preset. The public website/ZIP are not updated here.
+
+---
+
+# Historical 2.11.2 file-install verification and implementation details
+
 # wow! automatic main-stack mod installer — experimental
 
 Button placement: immediately above the selected version selector/name on the

@@ -118,6 +118,24 @@ class WowInstallerTest {
             assertEquals(1, calls)
         } finally { dir.deleteRecursively() }
     }
+    @Test fun rejectedPlatformDoesNotActivateModsOrRemoveInstalledGame() = runBlocking {
+        val dir = Files.createTempDirectory("wow-platform").toFile()
+        try {
+            val source = File(dir, "source.jar").also { jar(it) }
+            val game = File(dir, "game").apply { mkdir() }
+            val gameJson = File(game, "game.json").apply { writeText("installed Forge") }
+            val v = localVersion(source)
+            rejects {
+                WowTransaction.install(game, WowPlan(listOf(v), mapOf("create" to v)),
+                    listOf(WowRoot("create", "create") { true }),
+                    download = { _, target -> source.copyTo(target) },
+                    platformCheck = { error("Desktop-only native physics") })
+            }
+            assertFalse(File(game, "mods").exists())
+            assertEquals("installed Forge", gameJson.readText())
+        } finally { dir.deleteRecursively() }
+    }
+
     @Test fun failedHashesCancellationOrRangesNeverCommit() = runBlocking {
         val dir = Files.createTempDirectory("wow-fail").toFile()
         try {

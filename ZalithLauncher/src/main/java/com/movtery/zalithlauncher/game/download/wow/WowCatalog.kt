@@ -47,9 +47,12 @@ object WowPolicy {
         WowRoot("84USeAvk", "vs_clockwork") { true }
     )
 
-    fun requireEnvironment(sdk: Int, process64: Boolean, minecraft: String?, forge: String?, java: Int, java64: Boolean) {
+    fun requireDevice(sdk: Int, process64: Boolean) {
         require(sdk >= 30) { "wow! requires Android 11 or newer. Other launcher features still work on older supported Android versions." }
         require(process64) { "wow! requires a 64-bit BLauncher process." }
+    }
+    fun requireEnvironment(sdk: Int, process64: Boolean, minecraft: String?, forge: String?, java: Int, java64: Boolean) {
+        requireDevice(sdk, process64)
         require(minecraft == "1.20.1" && forge == "47.4.2") { "Select Minecraft 1.20.1 with Forge 47.4.2 first. wow! does not replace your game or loader." }
         require(java == 17 && java64) { "Select an installed, compatible 64-bit Java 17 runtime in this version's settings first." }
     }

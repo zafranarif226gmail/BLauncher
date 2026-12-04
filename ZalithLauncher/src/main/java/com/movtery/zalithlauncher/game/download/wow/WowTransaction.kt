@@ -37,6 +37,7 @@ object WowTransaction {
         roots: List<WowRoot>,
         download: suspend (WowFile, File) -> Unit,
         beforeCommit: () -> Unit = {},
+        platformCheck: (List<Pair<WowVersion, File>>) -> Unit = {},
         progress: suspend (String) -> Unit = {}
     ): String {
         check(gameDir.isDirectory) { "Game directory does not exist" }
@@ -51,7 +52,10 @@ object WowTransaction {
                 if (existing == expected.map { it.filename }.toSet() + ".blauncher-wow.txt" && expected.all {
                     val file = File(mods, it.filename)
                     !Files.isSymbolicLink(file.toPath()) && file.isFile && file.length() == it.size && sha512(file).equals(it.hashes["sha512"], true)
-                }) return "The requested pack is already installed and its files pass SHA-512 verification. Gameplay compatibility is still unverified."
+                }) {
+                    platformCheck(plan.versions.map { it to File(mods, it.file().filename) })
+                    return "The requested pack is already installed and its files pass SHA-512 verification. Gameplay compatibility is still unverified."
+                }
                 requireEmpty(mods)
                 val total = expected.sumOf { it.size }
                 check(total <= 512L * 1024 * 1024) { "Modpack download exceeds the safety limit" }
@@ -73,6 +77,7 @@ object WowTransaction {
                     }
                     progress("Checking Forge dependency ranges and bundled libraries…")
                     WowJarValidator.validate(files, roots, plan.rootVersions)
+                    platformCheck(files)
                     File(stagedMods, ".blauncher-wow.txt").writeText(
                         "BLauncher wow! experimental preset v1\nMinecraft 1.20.1 / Forge 47.4.2 / Java 17 64-bit / Android 11+\n" +
                         "Installation verified, not Android physics/gameplay certified.\n" +
