@@ -86,3 +86,19 @@ library with `-Xcheck:jni`, actual temporary-file backup/restore, independent ga
 directories, null/error recovery and independent FPS/VSync backups. Hosted Android
 build/package checks must pass before an APK is described as build-verified.
 These automated checks do not certify any of the requested mods on a phone.
+
+## Published build verification
+
+Source: `df047a1a5ad841f3fc5c09884895acf23430dd0a`.
+[Hosted run 47440955601](https://github.com/zafranarif226gmail/BLauncher/actions/runs/47440955601)
+**SUCCESS**: Rust tests/clippy, real host-JNI JVM regressions (including
+`HeavyModpackOptionsTest`), preservation/native FPS checks, Android assembly,
+four ABI Rust libraries/new heavy-profile JNI exports, videos, linkage and signature.
+
+[Experimental APK](https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-df047a1a/BLauncher-fix-preview-universal-debug.apk)
+— 459,761,803 bytes; GitHub asset SHA-256
+`bf9bc7ba00378e43c52020b04d924cd0784b72595e66097ee8d5d9307428a3d0`.
+Version: `2.11.1-rust-stage1-heavy-preview`, code `200066`.
+This build is distributed directly through the release; the existing download
+website/ZIP still describe the previous 2.11.0 stage-1 preview and were not changed.
+No modpack/phone gameplay or before/after performance result is implied by CI.
