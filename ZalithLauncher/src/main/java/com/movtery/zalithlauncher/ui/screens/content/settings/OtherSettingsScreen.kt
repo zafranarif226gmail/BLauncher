@@ -18,6 +18,7 @@ import com.movtery.zalithlauncher.ui.base.BaseScreen
 import com.movtery.zalithlauncher.ui.screens.NestedNavKey
 import com.movtery.zalithlauncher.ui.screens.NormalNavKey
 import com.movtery.zalithlauncher.ui.screens.TitledNavKey
+import com.movtery.zalithlauncher.ui.screens.navigateTo
 import com.movtery.zalithlauncher.ui.screens.content.settings.layouts.*
 import com.movtery.zalithlauncher.viewmodel.ErrorViewModel
 import com.movtery.zalithlauncher.viewmodel.LocalBackgroundViewModel
@@ -63,6 +64,13 @@ fun OtherSettingsScreen(
                 }
             }
             DeveloperCredit()
+            SettingsCard(
+                modifier = Modifier.fillMaxWidth(),
+                position = CardPosition.Single,
+                title = stringResource(R.string.settings_backup),
+                summary = stringResource(R.string.settings_backup_summary),
+                onClick = { key.backStack.navigateTo(NormalNavKey.Settings.Backup) }
+            )
             Text(stringResource(R.string.fps_title), style = MaterialTheme.typography.titleLarge)
             SwitchSettingsCard(unit = AllSettings.applyFpsLimit, title = stringResource(R.string.fps_apply), position = CardPosition.Top)
             IntSliderSettingsCard(unit = AllSettings.gameFpsLimit, title = stringResource(R.string.fps_target), summary = stringResource(R.string.fps_explanation), valueRange = 1f..900f, suffix = "FPS", position = CardPosition.Bottom, fineTuningControl = true)

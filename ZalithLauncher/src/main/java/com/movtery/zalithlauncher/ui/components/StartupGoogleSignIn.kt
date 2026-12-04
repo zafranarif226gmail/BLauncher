@@ -63,7 +63,7 @@ fun StartupGoogleSignIn() {
     }
 
     // Once startup has continued offline, reconnection must not interrupt the user
-    // with an unexpected login screen. Settings → Backup remains available.
+    // with an unexpected login screen. Settings → Other → Backup remains available.
     LaunchedEffect(online, introFinished) {
         if (!online && (!introEnabled || introFinished)) skip()
     }

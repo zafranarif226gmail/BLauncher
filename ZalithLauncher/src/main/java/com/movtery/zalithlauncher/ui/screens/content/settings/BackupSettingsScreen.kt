@@ -26,6 +26,7 @@ import com.movtery.zalithlauncher.ui.base.BaseScreen
 import com.movtery.zalithlauncher.ui.screens.NestedNavKey
 import com.movtery.zalithlauncher.ui.screens.NormalNavKey
 import com.movtery.zalithlauncher.ui.screens.TitledNavKey
+import com.movtery.zalithlauncher.ui.screens.navigateOnce
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -117,6 +118,10 @@ fun BackupSettingsScreen(key: NestedNavKey.Settings, settingsScreenKey: TitledNa
     BackHandler(working) { }
     BaseScreen(Triple(key, mainScreenKey, false), Triple(NormalNavKey.Settings.Backup, settingsScreenKey, false)) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            TextButton(enabled = !working, onClick = {
+                if (key.backStack.size > 1) key.backStack.removeLastOrNull()
+                else key.backStack.navigateOnce(NormalNavKey.Settings.Other)
+            }) { Text(androidx.compose.ui.res.stringResource(com.movtery.zalithlauncher.R.string.settings_backup_back)) }
             Text("Backup", style = MaterialTheme.typography.headlineSmall)
             Text("Encrypted full ZIP: accessible worlds, players, mods, modpacks, launcher settings and account records. Close the game and finish downloads first. Keep the password: it cannot be recovered. Expired accounts may need sign-in again.")
             OutlinedTextField(password, { password = it }, enabled = !working, label = { Text("Backup password (at least 12 characters)") },

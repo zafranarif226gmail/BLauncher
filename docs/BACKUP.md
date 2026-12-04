@@ -19,10 +19,17 @@ Automated `StartupSignInPolicyTest` covers ordering, disabled/skipped video, sav
 sessions, OAuth completion, failure/retry and offline dismissal. Real-device browser
 handoff, return navigation and video/sign-in UI still need device testing.
 
+## Backup setting location (2.10.4 preview)
+
+Open **Settings → Other**. The **Backup** card sits immediately below the linked
+creator credit. It opens the existing full Backup screen; Backup is no longer a
+separate sidebar category. Other stays selected while viewing Backup, and Back
+returns to Other. Existing saved backups and account settings are unchanged.
+
 ## User flow
 
 1. Close Minecraft and finish launcher downloads/tasks.
-2. Open **Settings → Backup**, enter and confirm a password of at least 12 characters, then **Create full encrypted backup**.
+2. Open **Settings → Other → Backup**, enter and confirm a password of at least 12 characters, then **Create full encrypted backup**.
 3. **Download backup (.zip)** exports through Android's document provider. **Save to my Dropbox / share ZIP** opens an installed Dropbox app or the Android chooser. Finish saving in that app and check its synchronization status. BLauncher does not claim to verify another app's upload.
 4. Keep the ZIP and password somewhere safe. The password cannot be recovered. Completed local copies survive cloud errors but are removed by Android if the app is uninstalled or its data is cleared.
 5. To restore, enter the original password, choose **Download from backup (.zip)** and confirm replacement. ZArchiver is preferred only if installed and able to handle ZIP selection; otherwise the standard Android picker opens. Nothing installs ZArchiver silently.

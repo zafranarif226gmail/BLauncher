@@ -55,6 +55,8 @@ jobs:
         run: python3 .github/scripts/check_curseforge_access.py
       - name: Verify private backup backend denies unauthenticated access
         run: python3 .github/scripts/verify_backup_backend.py
+      - name: Verify Backup is under Other below creator credit
+        run: python3 .github/scripts/verify_backup_settings_placement.py
       - name: Test real native FPS measurement
         run: |
           cc -std=c11 -Wall -Wextra -Werror ZalithLauncher/src/test/native/fps_counter_test.c -o "$RUNNER_TEMP/fps-test"

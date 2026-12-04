@@ -20,7 +20,7 @@ BLauncher now uses Android's default-network capabilities to select online/offli
 
 ## When internet returns
 
-Android network callbacks update the state and remove the banner without restarting the launcher. Online controls become available again. An offline startup already dismissed does **not** suddenly reopen Google sign-in; use Settings → Backup to sign in. Reconnection does not automatically retry interrupted downloads/uploads or start backup uploads. Offline account launch flags are recomputed for the next game launch, so online launches do not remain stuck in the offline-account path.
+Android network callbacks update the state and remove the banner without restarting the launcher. Online controls become available again. An offline startup already dismissed does **not** suddenly reopen Google sign-in; use Settings → Other → Backup to sign in. Reconnection does not automatically retry interrupted downloads/uploads or start backup uploads. Offline account launch flags are recomputed for the next game launch, so online launches do not remain stuck in the offline-account path.
 
 This is launcher behavior, not a network firewall for Minecraft, mods, external browsers, file-provider apps or plugins. Requests already in flight at connection loss may still take their normal cancellation/timeout path. Android validation can also be unavailable on restricted/custom networks even if a particular site is reachable. A failed individual server request on an otherwise validated connection does not falsely mark the whole device offline.
 

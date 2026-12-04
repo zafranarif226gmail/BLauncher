@@ -47,8 +47,10 @@
     <string name="startup_google_not_now">Not now — use offline</string>
     <string name="startup_google_browser_hint">Finish signing in in your browser. You can retry or continue offline if you cancelled.</string>
     <string name="startup_google_failed">Could not start Google sign-in. Check your connection and try again, or continue offline. Google must be enabled on the backup server.</string>
-    <string name="startup_google_privacy">Google is for backups only, not Minecraft login or ownership. Signing in does not upload any files; you choose when to create and upload an encrypted backup in Settings → Backup.</string>
+    <string name="startup_google_privacy">Google is for backups only, not Minecraft login or ownership. Signing in does not upload any files; you choose when to create and upload an encrypted backup in Settings → Other → Backup.</string>
     <string name="backup_google_success">Google backup sign-in completed. You can return to BLauncher.</string>
     <string name="backup_google_failed">Sign-in failed or expired. Return to BLauncher and try again.</string>
     <string name="offline_mode_banner">Offline mode — no internet detected. Use installed games, settings and local ZIP backups. Online features return automatically when connected.</string>
+    <string name="settings_backup_summary">Create or restore an encrypted ZIP backup, or manage Google cloud backups.</string>
+    <string name="settings_backup_back">Back to Other settings</string>
 </resources>
