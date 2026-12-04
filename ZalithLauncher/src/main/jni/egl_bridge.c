@@ -28,6 +28,8 @@
 #include <environ/environ.h>
 #include <android/dlext.h>
 #include <time.h>
+#include <pthread.h>
+#include "fps_counter.h"
 #include "utils.h"
 #include "ctxbridges/bridge_tbl.h"
 #include "ctxbridges/osm_bridge.h"
@@ -264,7 +266,6 @@ EXTERNAL_API void pojavSetWindowHint(int hint, int value) {
 }
 
 EXTERNAL_API void pojavSwapBuffers() {
-    calculateFPS();
 
     if (pojav_environ->config_renderer == RENDERER_VK_ZINK
      || pojav_environ->config_renderer == RENDERER_GL4ES)
@@ -276,7 +277,7 @@ EXTERNAL_API void pojavSwapBuffers() {
     {
         virglSwapBuffers();
     }
-
+    calculateFPS();
 }
 
 EXTERNAL_API void pojavMakeCurrent(void* window) {
@@ -311,19 +312,19 @@ void* maybe_load_vulkan() {
     return (void*) strtoul(getenv("VULKAN_PTR"), NULL, 0x10);
 }
 
-static int frameCount = 0;
-static int fps = 0;
-static time_t lastTime = 0;
+static BLauncherFpsCounter fpsCounter = {0};
+static pthread_mutex_t fpsMutex = PTHREAD_MUTEX_INITIALIZER;
+
+static int64_t fpsMonotonicNanos(void) {
+    struct timespec now;
+    if (clock_gettime(CLOCK_MONOTONIC, &now) != 0) return 0;
+    return (int64_t)now.tv_sec * INT64_C(1000000000) + now.tv_nsec;
+}
 
 void calculateFPS() {
-    frameCount++;
-    time_t currentTime = time(NULL);
-
-    if (currentTime != lastTime) {
-        lastTime = currentTime;
-        fps = frameCount;
-        frameCount = 0;
-    }
+    pthread_mutex_lock(&fpsMutex);
+    bl_fps_frame(&fpsCounter, fpsMonotonicNanos());
+    pthread_mutex_unlock(&fpsMutex);
 
     if (!pojav_environ->hasGraphicOutput && pojav_environ->dalvikJavaVMPtr && pojav_environ->bridgeClazz && pojav_environ->method_onGraphicOutput) {
         pojav_environ->hasGraphicOutput = true;
@@ -349,7 +350,10 @@ Java_org_lwjgl_vulkan_VK_updateFps(ABI_COMPAT JNIEnv *env, ABI_COMPAT jclass thi
 
 EXTERNAL_API JNIEXPORT jint JNICALL
 Java_org_lwjgl_glfw_CallbackBridge_getCurrentFps(JNIEnv *env, jclass clazz) {
-    return fps;
+    pthread_mutex_lock(&fpsMutex);
+    int result = bl_fps_read(&fpsCounter, fpsMonotonicNanos());
+    pthread_mutex_unlock(&fpsMutex);
+    return result;
 }
 
 EXTERNAL_API JNIEXPORT jlong JNICALL

@@ -33,7 +33,7 @@ private const val LWJGL_LIB_NAME_ARG = "-Dorg.lwjgl.opengl.libname="
 fun loadAllSettings(context: Context, reloadAll: Boolean = false) {
     if (reloadAll) AllSettings.reloadAll()
     listOf(AllSettings.startupIntro, AllSettings.providerIntros, AllSettings.phoneProtection,
-        AllSettings.storageReserveMb, AllSettings.applyFpsLimit, AllSettings.gameFpsLimit).forEach { it.init() }
+        AllSettings.storageReserveMb, AllSettings.disableVsyncForFps, AllSettings.applyFpsLimit, AllSettings.gameFpsLimit).forEach { it.init() }
     if (AllSettings.ramAllocation.getValue() == null) {
         val ram = findBestRAMAllocation(context)
         AllSettings.ramAllocation.save(ram)

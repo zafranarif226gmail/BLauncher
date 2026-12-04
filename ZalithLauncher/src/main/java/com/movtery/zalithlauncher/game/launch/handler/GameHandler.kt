@@ -95,10 +95,12 @@ class GameHandler(
 
         MCOptions.setup(activity, version)
 
+        MCOptions.applyFpsSettings(
+            com.movtery.zalithlauncher.setting.AllSettings.applyFpsLimit.getValue(),
+            com.movtery.zalithlauncher.setting.AllSettings.gameFpsLimit.getValue(),
+            com.movtery.zalithlauncher.setting.AllSettings.disableVsyncForFps.getValue()
+        )
         MCOptions.apply {
-            if (com.movtery.zalithlauncher.setting.AllSettings.applyFpsLimit.getValue()) {
-                set("maxFps", com.movtery.zalithlauncher.setting.AllSettings.gameFpsLimit.getValue().coerceIn(1, 900).toString())
-            }
             set("fullscreen", "false")
             set("touchscreen", "false")
 

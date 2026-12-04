@@ -85,7 +85,7 @@ suspend inline fun <reified T> httpPostJson(
     body: Any,
     context: CoroutineContext = Dispatchers.IO
 ): T = withContext(context) {
-    CurseForgeAccess.requireKey(url, BuildKeys.CURSEFORGE_API)
+    CurseForgeAccess.requireKey(url, com.movtery.zalithlauncher.utils.network.CurseForgeCredentials.currentKey())
     GLOBAL_CLIENT.post(url) {
         contentType(ContentType.Application.Json)
         headers?.takeIf { it.isNotEmpty() }?.forEach { (k, v) -> header(k, v) }
@@ -99,7 +99,7 @@ suspend inline fun <reified T> httpGetJson(
     parameters: Parameters? = null,
     context: CoroutineContext = Dispatchers.IO
 ): T = withContext(context) {
-    CurseForgeAccess.requireKey(url, BuildKeys.CURSEFORGE_API)
+    CurseForgeAccess.requireKey(url, com.movtery.zalithlauncher.utils.network.CurseForgeCredentials.currentKey())
     GLOBAL_CLIENT.get(url) {
         headers?.takeIf { it.isNotEmpty() }?.forEach { (k, v) -> header(k, v) }
         parameters?.let { value ->

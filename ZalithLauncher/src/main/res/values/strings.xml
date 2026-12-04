@@ -3052,8 +3052,8 @@
     <string name="guide_tip_blank">Tap any blank area to continue to the next step</string>
     <!-- Next-step hint shown near a screen corner during the final guide step; tapping any blank area finishes the whole guide -->
     <string name="guide_tip_finish">Tap any blank area to finish the guide</string>
-    <string name="curseforge_key_missing">CurseForge is unavailable because this build has no API key. The app publisher must configure authorized CurseForge access. You can search Modrinth instead; its catalogue is different.</string>
-    <string name="curseforge_access_rejected">CurseForge rejected API access (401/403). Retrying cannot repair an invalid or revoked key. The app publisher must check its CurseForge credentials and permissions. You can search Modrinth instead.</string>
+    <string name="curseforge_key_missing">CurseForge needs an authorized API key. Add one in Settings → Other settings → CurseForge API access, or ask the publisher to configure it. Modrinth is available as a separate catalogue.</string>
+    <string name="curseforge_access_rejected">CurseForge rejected API access (401/403). Check or replace the authorized key in Settings → Other settings → CurseForge API access. Modrinth is available as a separate catalogue.</string>
     <string name="curseforge_use_modrinth">Search on Modrinth instead</string>
     <string name="curseforge_retry_access">Check access again</string>
 </resources>

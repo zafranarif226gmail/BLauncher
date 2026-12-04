@@ -52,6 +52,7 @@ object AllSettings : SettingsRegistry() {
     val providerIntros = boolSetting("providerIntros", true)
     val phoneProtection = boolSetting("phoneProtection", true)
     val storageReserveMb = intSetting("storageReserveMb", 512, 256..4096)
+    val disableVsyncForFps = boolSetting("disableVsyncForFps", false)
     val applyFpsLimit = boolSetting("applyFpsLimit", false)
     val gameFpsLimit = intSetting("gameFpsLimit", 60, 1..900)
 

@@ -94,6 +94,7 @@ class ZLApplication : Application(), SingletonImageLoader.Factory {
             MMKV.initialize(this)
             loadAllSettings(this)
             com.movtery.zalithlauncher.protection.DeviceProtection.initialize(this)
+            com.movtery.zalithlauncher.utils.network.CurseForgeCredentials.initialize(this)
 
             Logger.initialize(this)
 

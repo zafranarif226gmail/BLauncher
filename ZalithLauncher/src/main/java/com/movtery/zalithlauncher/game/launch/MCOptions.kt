@@ -94,6 +94,16 @@ object MCOptions {
         }
     }
 
+    fun applyFpsSettings(enabled: Boolean, target: Int, disableVsync: Boolean) {
+        synchronized(lock) {
+            fileObserver?.stopWatching()
+            try {
+                GameFpsOptions.apply(getOptionsFile(), enabled, target, disableVsync)
+                loadInternal()
+            } finally { fileObserver?.startWatching() }
+        }
+    }
+
     fun set(key: String, value: String) = parameterMap.put(key, value)
 
     fun set(key: String, value: List<String>) {

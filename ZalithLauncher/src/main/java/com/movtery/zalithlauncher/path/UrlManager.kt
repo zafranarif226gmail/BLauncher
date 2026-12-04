@@ -69,8 +69,8 @@ private val CURSEFORGE_INTERCEPTOR = Interceptor { chain ->
     val request = chain.request()
     val builder = request.newBuilder().removeHeader("x-api-key")
     val official = com.movtery.zalithlauncher.utils.network.CurseForgeAccess.isOfficialApi(request.url.toString())
-    if (official && BuildKeys.CURSEFORGE_API.isNotBlank()) {
-        builder.header("x-api-key", BuildKeys.CURSEFORGE_API.trim())
+    if (official && com.movtery.zalithlauncher.utils.network.CurseForgeCredentials.currentKey().isNotBlank()) {
+        builder.header("x-api-key", com.movtery.zalithlauncher.utils.network.CurseForgeCredentials.currentKey().trim())
     }
     val response = chain.proceed(builder.build())
     if (com.movtery.zalithlauncher.utils.network.CurseForgeAccess.authorizationFailure(request.url.toString(), response.code)) {
