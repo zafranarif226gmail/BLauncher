@@ -1,0 +1,55 @@
+Resolved public Forge 1.20.1 candidates:
+LNytGWDc 8amzvn9x mc1.20.1-6.0.8 create-1.20.1-6.0.8.jar
+V5ujR2yw pOkdwuUh 1.20.1-forge-2.4.11 valkyrienskies-120-2.4.11.jar
+ordsPcFz hmeyC41q 4.11.0 kotlinforforge-4.11.0-all.jar
+lhGA9TYQ 1MKTLiiG 9.2.14+forge architectury-9.2.14-forge.jar
+84USeAvk 59xsEihl 1.20.1-forge-0.5.7.2 clockwork-0.5.7.2.jar
+dJYaD0al ksuir4gC 1.20.1-0.5.2-forge kelvin-1.20.1-0.5.2.jar
+
+create-1.20.1-6.0.8.jar provides {create=6.0.8, ponder=1.0.91, flywheel=1.0.5, mixinextras=0.4.1}
+create requires forge [47.1.3,)
+create requires minecraft [1.20.1]
+create requires flywheel [1.0.0,2.0)
+create requires ponder [0.8,)
+create-1.20.1-6.0.8.jar requires forge [47,)
+ponder requires forge [47,)
+ponder requires minecraft [1.20.1, 1.21)
+ponder requires flywheel [1.0.0,2.0)
+wow-inspect-8957000295079649731.jar requires forge [47,)
+flywheel requires minecraft [1.20.1,1.20.2)
+flywheel requires forge [47.0.0,)
+wow-inspect-13681784093837960981.jar requires forge [0,)
+wow-inspect-13494185207780222475.jar requires forge *
+
+valkyrienskies-120-2.4.11.jar provides {valkyrienskies=2.4.11}
+valkyrienskies requires forge [47.2.0,),[47.1.21,47.1.47]
+valkyrienskies requires minecraft [1.20.1]
+valkyrienskies-120-2.4.11.jar requires forge [40,)
+
+kotlinforforge-4.11.0-all.jar provides {kotlinforforge=4.11.0}
+kotlinforforge requires minecraft [1.19.3,1.21)
+wow-inspect-7177283388176657878.jar requires kotlinforforge [4,)
+
+architectury-9.2.14-forge.jar provides {architectury=9.2.14}
+architectury requires minecraft [1.20,)
+architectury requires forge [46,)
+architectury-9.2.14-forge.jar requires forge [46,)
+
+clockwork-0.5.7.2.jar provides {vs_clockwork=0.5.7.2}
+vs_clockwork requires forge [47,)
+vs_clockwork requires minecraft 1.20.1
+vs_clockwork requires valkyrienskies [2.4.8,)
+vs_clockwork requires kelvin [0.5.2,)
+vs_clockwork requires create [6.0.7,)
+vs_clockwork requires architectury [9.1.12,)
+clockwork-0.5.7.2.jar requires forge [47,)
+
+kelvin-1.20.1-0.5.2.jar provides {kelvin=1.20.1-0.5.2}
+kelvin requires forge [20.1-47.2.0,)
+kelvin requires minecraft [1.20.1,)
+kelvin requires architectury [9.1.12,)
+kelvin-1.20.1-0.5.2.jar requires kotlinforforge [4.11.0,)
+
+PASS: Installed 6 verified JARs. Native physics and gameplay on Android are NOT certified. Back up worlds and test a new world first.
+NOT a phone gameplay/native-physics/FPS test.
+

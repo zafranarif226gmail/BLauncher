@@ -88,3 +88,35 @@ existing files, integrity/range failures, cancellation and concurrent additions.
 validator and transaction against real official Modrinth metadata and downloads.
 Its report is `ZalithLauncher/build/reports/wow-live-install.txt`; the APK CI runs
 and archives it. A passing test certifies installation checks only, never gameplay.
+
+## Verified published preview
+
+Source `8e61296a259ab4daf07b70c433bdb4a371f00d39`, version
+`2.11.2-rust-stage1-wow-preview` / code `200067`.
+[Hosted run 47446510386](https://github.com/zafranarif226gmail/BLauncher/actions/runs/47446510386)
+**SUCCESS**: actual public metadata/six JAR downloads, SHA-512 and exact sizes,
+actual Forge/bundled dependency ranges and atomic install, plus fixture tests,
+Rust/JNI/native FPS/preservation checks, Android assembly/four ABIs/videos/linkage/signature.
+The full hosted live report is [WOW-LIVE-VERIFICATION.txt](WOW-LIVE-VERIFICATION.txt).
+
+| Project | Version tested | Modrinth project / version IDs |
+| --- | --- | --- |
+| Create | 6.0.8 | LNytGWDc / 8amzvn9x |
+| Valkyrien Skies | 2.4.11 | V5ujR2yw / pOkdwuUh |
+| Kotlin for Forge | 4.11.0 | ordsPcFz / hmeyC41q |
+| Architectury | 9.2.14 | lhGA9TYQ / 1MKTLiiG |
+| Clockwork | 0.5.7.2 | 84USeAvk / 59xsEihl |
+| Kelvin | 0.5.2 | dJYaD0al / ksuir4gC |
+
+The released Clockwork JAR actually requires VS >=2.4.8, Create >=6.0.7,
+Architectury >=9.1.12 and Kelvin >=0.5.2; do not confuse its published
+requirements with the development branch requirements above. Create's actual JAR
+bundles Flywheel 1.0.5, Ponder 1.0.91 and MixinExtras 0.4.1. Future API candidates
+can change: the app revalidates before installation and fails closed on conflict.
+
+[Published APK](https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-8e61296a/BLauncher-fix-preview-universal-debug.apk)
+— **460,061,587 bytes**; GitHub asset SHA-256
+`d79dbb40e5268a50558d7ea543966dfbd59ab94e0173fb7b8db3dc64fca9e799`.
+
+No phone gameplay/native physics/FPS result is implied. The existing public
+website and ZIP were not redeployed; they still describe the old 2.11.0 preview.
