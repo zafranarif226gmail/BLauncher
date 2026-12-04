@@ -49,4 +49,33 @@ class GameFpsOptionsTest {
         assertTrue(first.readLines().contains("maxFps:30"))
         assertTrue(second.readLines().contains("maxFps:900"))
     }
+    @Test fun rustAdapterRestoresExistingJavaPropertiesBackup() {
+        val file = options("maxFps:900\nenableVsync:false\nfov:0.5\n")
+        val backup = File(file.parentFile, ".blauncher-fps.properties")
+        val legacy = java.util.Properties().apply {
+            setProperty("format", "1")
+            setProperty("maxFps", "144")
+            setProperty("enableVsync", "true")
+        }
+        backup.outputStream().use { legacy.store(it, "Prior Kotlin build") }
+        GameFpsOptions.apply(file, false, 900, true)
+        assertEquals(listOf("fov:0.5", "maxFps:144", "enableVsync:true"), file.readLines())
+        assertFalse(backup.exists())
+    }
+    @Test fun badLegacyBackupDoesNotOverwriteGameOptions() {
+        val file = options("maxFps:900\nfov:0.5\n")
+        val before = file.readText()
+        val backup = File(file.parentFile, ".blauncher-fps.properties")
+        val bad = java.util.Properties().apply {
+            setProperty("format", "1")
+            setProperty("maxFps", "60\nfov:1")
+        }
+        backup.outputStream().use { bad.store(it, "Invalid baseline") }
+        try {
+            GameFpsOptions.apply(file, false, 60, false)
+            fail("Unsafe baseline must fail before writing options")
+        } catch (_: IllegalStateException) { }
+        assertEquals(before, file.readText())
+        assertTrue(backup.exists())
+    }
 }

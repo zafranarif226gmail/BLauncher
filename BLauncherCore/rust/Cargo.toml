@@ -1,0 +1,21 @@
+[package]
+name = "blauncher_core"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "GPL-3.0-only"
+description = "Experimental shared Rust domain core for BLauncher's staged migration"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+jni = "=0.21.1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = "debuginfo"
+# JNI boundaries catch Rust panics instead of unwinding across the VM boundary.
+panic = "unwind"

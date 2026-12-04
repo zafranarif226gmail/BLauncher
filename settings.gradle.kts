@@ -40,3 +40,5 @@ include(":Terracotta")
 include(":InputMap")
 include(":Guide")
 include(":PetLib")
+
+include(":BLauncherCore")

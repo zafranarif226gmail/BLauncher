@@ -354,6 +354,7 @@ dependencies {
     implementation(project(":InputMap"))
     implementation(project(":Guide"))
     implementation(project(":PetLib"))
+    implementation(project(":BLauncherCore"))
     //Utils
     implementation(libs.bytehook)
     implementation(libs.gson)
@@ -399,4 +400,12 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.ui.test.junit4)
+}
+
+// JVM regressions execute the same Rust JNI implementation used by Android.
+// Do not replace this with a fake Kotlin implementation just to make tests pass.
+tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
+    dependsOn(":BLauncherCore:cargoHostBuild")
+    jvmArgs("-Xcheck:jni")
+    systemProperty("java.library.path", rootProject.file("BLauncherCore/rust/target/release").absolutePath)
 }
