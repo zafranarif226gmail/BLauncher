@@ -1,0 +1,71 @@
+PASS: Official Minecraft 1.20.1 / Forge 47.4.2 installer downloaded and SHA-1 verified: 6a26062acb56e513e609379867b930a1feda3760, 6068667 bytes. Profile and version JSON present. This does NOT execute Android Forge processors or launch Minecraft.
+
+Resolved public Forge 1.20.1 candidates:
+LNytGWDc 8amzvn9x mc1.20.1-6.0.8 create-1.20.1-6.0.8.jar
+V5ujR2yw pOkdwuUh 1.20.1-forge-2.4.11 valkyrienskies-120-2.4.11.jar
+ordsPcFz hmeyC41q 4.11.0 kotlinforforge-4.11.0-all.jar
+lhGA9TYQ 1MKTLiiG 9.2.14+forge architectury-9.2.14-forge.jar
+84USeAvk 59xsEihl 1.20.1-forge-0.5.7.2 clockwork-0.5.7.2.jar
+dJYaD0al ksuir4gC 1.20.1-0.5.2-forge kelvin-1.20.1-0.5.2.jar
+
+create-1.20.1-6.0.8.jar provides {create=6.0.8, ponder=1.0.91, flywheel=1.0.5, mixinextras=0.4.1}
+create requires forge [47.1.3,)
+create requires minecraft [1.20.1]
+create requires flywheel [1.0.0,2.0)
+create requires ponder [0.8,)
+create-1.20.1-6.0.8.jar requires forge [47,)
+ponder requires forge [47,)
+ponder requires minecraft [1.20.1, 1.21)
+ponder requires flywheel [1.0.0,2.0)
+wow-inspect-11091609313783659272.jar requires forge [47,)
+flywheel requires minecraft [1.20.1,1.20.2)
+flywheel requires forge [47.0.0,)
+wow-inspect-13925702181329620342.jar requires forge [0,)
+wow-inspect-17853604396096067812.jar requires forge *
+
+valkyrienskies-120-2.4.11.jar provides {valkyrienskies=2.4.11}
+valkyrienskies requires forge [47.2.0,),[47.1.21,47.1.47]
+valkyrienskies requires minecraft [1.20.1]
+valkyrienskies-120-2.4.11.jar requires forge [40,)
+
+kotlinforforge-4.11.0-all.jar provides {kotlinforforge=4.11.0}
+kotlinforforge requires minecraft [1.19.3,1.21)
+wow-inspect-15938630750640354984.jar requires kotlinforforge [4,)
+
+architectury-9.2.14-forge.jar provides {architectury=9.2.14}
+architectury requires minecraft [1.20,)
+architectury requires forge [46,)
+architectury-9.2.14-forge.jar requires forge [46,)
+
+clockwork-0.5.7.2.jar provides {vs_clockwork=0.5.7.2}
+vs_clockwork requires forge [47,)
+vs_clockwork requires minecraft 1.20.1
+vs_clockwork requires valkyrienskies [2.4.8,)
+vs_clockwork requires kelvin [0.5.2,)
+vs_clockwork requires create [6.0.7,)
+vs_clockwork requires architectury [9.1.12,)
+clockwork-0.5.7.2.jar requires forge [47,)
+
+kelvin-1.20.1-0.5.2.jar provides {kelvin=1.20.1-0.5.2}
+kelvin requires forge [20.1-47.2.0,)
+kelvin requires minecraft [1.20.1,)
+kelvin requires architectury [9.1.12,)
+kelvin-1.20.1-0.5.2.jar requires kotlinforforge [4.11.0,)
+
+HOST FILE-INSTALL PASS: Installed 6 verified JARs. Native physics and gameplay on Android are NOT certified. Back up worlds and test a new world first.
+
+ARM64 Android native preflight:
+BLauncher wow! native preflight — target ELF machine 183 (64-bit)
+This is static inspection, NOT an Android gameplay/renderer/FPS certification.
+valkyrienskies-120-2.4.11.jar!/KrunchJni64.dll: ELF=null/null, Android marker=false, desktop glibc=false
+valkyrienskies-120-2.4.11.jar!/libKrunchJni64.dylib: ELF=null/null, Android marker=false, desktop glibc=false
+valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so: ELF=62/64, Android marker=false, desktop glibc=true
+valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.dylib: ELF=null/null, Android marker=false, desktop glibc=false
+valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so: ELF=183/64, Android marker=false, desktop glibc=true
+BLOCKED: KrunchJni64 has no positively identified Android 64-bit binary for this CPU; desktop-only or unknown variants cannot be activated safely.
+BLOCKED: KrunchJniarm64 has no positively identified Android 64-bit binary for this CPU; desktop-only or unknown variants cannot be activated safely.
+BLOCKED: Android-native physics support for Valkyrien Skies/Clockwork could not be verified in this pack. A compatible upstream Android physics port is required; more RAM or Forge installation cannot replace it.
+Mods were not activated. Do not rename desktop libraries or replace them with unrelated Android binaries; matching source/JNI Android ports are required.
+
+PASS: Android activation correctly blocked for this payload. NOT a phone gameplay/native-physics/FPS test.
+

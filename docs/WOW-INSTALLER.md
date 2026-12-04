@@ -190,3 +190,31 @@ can change: the app revalidates before installation and fails closed on conflict
 
 No phone gameplay/native physics/FPS result is implied. The existing public
 website and ZIP were not redeployed; they still describe the old 2.11.0 preview.
+
+
+## 2.11.3 published verification
+
+Source `3856d7c6648fc6ddc908ea0afaaa08c3db99dcc9`;
+[run 47449341189](https://github.com/zafranarif226gmail/BLauncher/actions/runs/47449341189)
+**SUCCESS**, including setup/native/ownership fixtures, official Forge installer
+actual transfer/hash/metadata, actual mod downloads and **correct Android native
+activation rejection**, plus APK assembly, four ABIs/videos/linkage/signature and
+Rust/JNI/native FPS/preserved-feature tests.
+
+Concrete payload: VS 2.4.11 has `libKrunchJni64.so` (ELF x86_64) and
+`libKrunchJniarm64.so` (ELF ARM64), both showing desktop glibc indicators, with no
+identified Android marker. Windows/macOS Krunch variants are also present.
+The static preflight blocks activating this physics pack on ARM64 Android. This
+is not an Android port or a successful phone gameplay result. The expected
+negative native test is an explicit acceptance criterion, not a suppressed error.
+[Full new hosted report](WOW-ANDROID-VERIFICATION.txt).
+
+The real official Forge installer transferred was 6,068,667 bytes with SHA-1
+`6a26062acb56e513e609379867b930a1feda3760`. Android processor execution through this
+new auto-setup UI still requires a phone test; hosted tests do not demonstrate it.
+
+[2.11.3 APK](https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-3856d7c6/BLauncher-fix-preview-universal-debug.apk)
+— 460,082,407 bytes; GitHub asset SHA-256
+`adc06eaed44f749ca0f66ba2d4eb148b096a23b9dd2fb780f86c7c41c0a6f2c1`.
+Version code `200068`. Separate debug-signed experimental package. Website/ZIP
+remain at their older published version; use this direct release for this feature.
