@@ -1,3 +1,44 @@
+# Current update — 2.10.8 measured FPS
+
+https://blauncher-beta-download.vercel.app/
+
+Existing Vercel production deployment: `dpl_4ar4FLVhh4SpB1cA8KCyWeQY4tPX`.
+Pinned APK: **2.10.8-measured-fps-preview**, version code 200064, Android 8+,
+universal debug-signed preview (not a production-signed update).
+
+- Source: `9fb0d6806826881b9aea0b9276211db9ca56291d`.
+- APK build/regression tests: https://github.com/zafranarif226gmail/BLauncher/actions/runs/47343489205 **SUCCESS**.
+- APK size: 458,860,226 bytes.
+- APK SHA-256: `9d4c2af3a786d12fd1dea0a1268d78e82cd6515ad710749878eb18b303adae45`.
+
+The site distinguishes measured successful submissions per actual elapsed sample
+from the requested limit, physical screen scanout and promised performance.
+Unverifiable renderer values show FPS: —; a stalled full sampling window reads
+zero. Native Vulkan/VirGL measurement limitations are explicit. See MEASURED-FPS.md.
+Top and bottom exact linked creator credits, intro/offline/backup guidance,
+no-Google-login explanation and CurseForge authorization warning are retained.
+
+## Website ZIP
+
+https://www.dropbox.com/scl/fi/zbxobhfogfvm7jzt6l0wg/BLauncher-website-2.10.8.zip?rlkey=cb35ii688gwurxrieysxfur0w&dl=1
+
+- Size: 35,869 bytes; public, no password or expiry configured.
+- SHA-256: `9c3128f068cb9b8abd11c034328a00660f8bb4f6787b0755b9dfbf17a1a0d945`.
+- Dropbox content hash: `619b9bd7260cd1eb096182eb2f3402fbbb51405bb26f88671cb18f04c1589c68`.
+- Static runtime source, artwork, configuration, license, docs and browser tests;
+  no APK or node_modules. Previous archives are not overwritten.
+
+Local Chromium: **50 checks passed**, including four responsive widths, both
+exact creator credits/red links, measured-FPS explanation, metadata/download
+routing, clipboard, FAQ, reduced motion and serious/critical axe checks.
+Live delivery verification will be recorded after publication. Browser download
+clicks are intercepted; only the separate full-transfer check establishes actual
+APK/ZIP delivery. No physical-phone benchmark or validation is claimed.
+
+---
+
+# Historical 2.10.7 delivery (superseded)
+
 # Current update — 2.10.7 and top/bottom credits
 
 ## Website and APK

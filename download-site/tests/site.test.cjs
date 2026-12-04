@@ -40,6 +40,8 @@ const mime = {'.html':'text/html','.css':'text/css','.js':'text/javascript','.js
     assert.equal(await page.locator('[data-full-version]').textContent(),release.version);checks++;
     assert.match(await page.locator('#features').textContent(),/Offline mode turns on automatically/);checks++;
     assert.match(await page.locator('#features').textContent(),/Settings → Other/);checks++;
+    assert.match(await page.locator('#features').textContent(),/successful buffer submissions over actual elapsed time/);checks++;
+    assert.match(await page.locator('details').filter({hasText:'Does “900 FPS”'}).textContent(),/not the target or physical screen scanout/);checks++;
     assert.equal(await page.locator('.creator-link').count(),2);checks++;
     for (const area of ['.creator-credit-top','footer .creator-credit']) {
       const credit=page.locator(area);

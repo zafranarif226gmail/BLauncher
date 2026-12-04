@@ -57,3 +57,14 @@ alongside existing options-file and preservation regressions and compiles all AB
 Physical-device rendering, pause/resume and comparison against an independent
 trace/Minecraft F3 remain required. Synthetic counter tests are not a phone
 benchmark or proof that every driver presents correctly.
+
+## Published preview
+
+- Version: 2.10.8-measured-fps-preview, code 200064; universal debug-signed, Android 8+.
+- Source: `9fb0d6806826881b9aea0b9276211db9ca56291d`.
+- Hosted build/regression checks: https://github.com/zafranarif226gmail/BLauncher/actions/runs/47343489205 **SUCCESS**.
+- APK: https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-9fb0d680/BLauncher-fix-preview-universal-debug.apk
+- Size: 458,860,226 bytes.
+- SHA-256: `9d4c2af3a786d12fd1dea0a1268d78e82cd6515ad710749878eb18b303adae45`.
+- All ABI compilation, packaged videos, signature and targeted DEX linkage passed.
+- Not a production-signed update; keep a backup before changing installations.

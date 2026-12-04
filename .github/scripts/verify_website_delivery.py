@@ -10,8 +10,8 @@ import zipfile
 import io
 
 SITE = 'https://blauncher-beta-download.vercel.app'
-ARCHIVE = 'https://www.dropbox.com/scl/fi/5kvb9rvzfxthszt1y6gpu/BLauncher-website-2.10.7.zip?rlkey=d7nq8qshj72i2ypplowrpcacf&dl=1'
-ARCHIVE_SHA256 = 'b62747c3be02efb245740911f86fb539d5ceb8f0a805e788756edce1c0a5d02c'
+ARCHIVE = 'https://www.dropbox.com/scl/fi/zbxobhfogfvm7jzt6l0wg/BLauncher-website-2.10.8.zip?rlkey=cb35ii688gwurxrieysxfur0w&dl=1'
+ARCHIVE_SHA256 = '9c3128f068cb9b8abd11c034328a00660f8bb4f6787b0755b9dfbf17a1a0d945'
 root = Path('download-site')
 release = json.loads((root / 'release.json').read_text())
 files = ['index.html', 'styles.css', 'app.js', 'release.js', 'release.json', 'robots.txt', 'assets/logo.svg', 'assets/world.svg']

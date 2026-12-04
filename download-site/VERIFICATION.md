@@ -1,20 +1,26 @@
-# Verification record — website update for BLauncher 2.10.7
+# Verification record — website update for BLauncher 2.10.8
 
 ## Pinned release
 
-- Version: 2.10.7-curseforge-browser-preview; Android 8+, universal debug-signed preview.
-- Source commit: b8b5f3e876f79672fe1d0d2a25916492b23c8a59.
-- Successful Android build: https://github.com/zafranarif226gmail/BLauncher/actions/runs/47340432145.
-- APK size: 458,855,894 bytes.
-- APK SHA-256 (GitHub published asset digest): 3236ccca9c59d3cc37bc8c83601e654201e7120a706e87171832c7e1fc5900c0.
+- Version: 2.10.8-measured-fps-preview; Android 8+, universal debug-signed preview.
+- Source commit: 9fb0d6806826881b9aea0b9276211db9ca56291d.
+- Successful Android build: https://github.com/zafranarif226gmail/BLauncher/actions/runs/47343489205.
+- APK size: 458,860,226 bytes.
+- APK SHA-256 (GitHub published asset digest): 9d4c2af3a786d12fd1dea0a1268d78e82cd6515ad710749878eb18b303adae45.
 - Includes bundled intros, encrypted ZIP backups, automatic offline mode and no Google login.
 - Backup is under Settings → Other directly below the creator credit.
 - Native CurseForge search still requires an authorized API key; one is not bundled.
 - The APK offers an explicit official-website browser fallback, not native API results.
 
+- Measured FPS counts successful submissions over real capture intervals. It is not
+  the configured target, physical screen scanout or a guaranteed speed increase.
+- Failed swaps are excluded; full stalled windows are zero; unverifiable renderer
+  data (including direct Vulkan and VirGL) displays FPS: —.
+- Native sampling and Kotlin history tests passed in the hosted APK build.
+
 ## Website checks
 
-Local Chromium: **48 checks passed**, including four responsive widths (360, 390,
+Local Chromium: **50 checks passed**, including four responsive widths (360, 390,
 768 and 1440 px) and no serious/critical axe findings. Desktop and mobile
 screenshots were generated for review.
 
