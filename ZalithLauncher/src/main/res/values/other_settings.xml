@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_backup">Backup</string>
     <string name="settings_other">Other settings</string>
     <string name="intro_skip">Skip</string>
     <string name="intro_startup">BLauncher startup video</string>

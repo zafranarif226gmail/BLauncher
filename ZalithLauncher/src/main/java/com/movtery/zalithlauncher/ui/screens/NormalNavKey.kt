@@ -92,6 +92,9 @@ sealed interface NormalNavKey : TitledNavKey {
         @Serializable data object Launcher : Settings {
             @Contextual override val title: AndroidStringText = androidText(R.string.settings_tab_launcher)
         }
+        @Serializable data object Backup : Settings {
+            @Contextual override val title: AndroidStringText = androidText(R.string.settings_backup)
+        }
         @Serializable data object Other : Settings {
             @Contextual override val title: AndroidStringText = androidText(R.string.settings_other)
         }

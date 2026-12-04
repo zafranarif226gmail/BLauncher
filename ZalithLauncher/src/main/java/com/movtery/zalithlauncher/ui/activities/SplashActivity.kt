@@ -131,6 +131,11 @@ class SplashActivity : BaseAppCompatActivity() {
         installSplashScreen()
         super.onCreate(savedInstanceState)
 
+        if (com.movtery.zalithlauncher.backup.BackupManager.hasPendingRestore(this)) {
+            startActivity(Intent(this, com.movtery.zalithlauncher.backup.BackupRestoreActivity::class.java))
+            finish()
+            return
+        }
         initUnpackItems()
 
         setContent {

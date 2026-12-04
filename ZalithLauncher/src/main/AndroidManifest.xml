@@ -44,6 +44,15 @@
         android:allowNativeHeapPointerTagging="false"
         tools:targetApi="33"
         tools:ignore="DiscouragedApi">
+        <activity android:name=".backup.BackupRestoreActivity" android:exported="false" android:screenOrientation="sensorLandscape" />
+        <activity android:name=".backup.BackupAuthActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="blauncher-backup" android:host="oauth" android:path="/callback" />
+            </intent-filter>
+        </activity>
         <activity
             android:name=".ui.activities.SplashActivity"
             android:launchMode="singleTop"
@@ -223,6 +232,8 @@
         </provider>
     </application>
     <queries>
+        <package android:name="ru.zdevs.zarchiver" />
+        <package android:name="com.dropbox.android" />
         <package android:name="net.kdt.pojavlaunch.ffmpeg"/>
         <intent>
             <action android:name="android.intent.action.MAIN" />
