@@ -15,5 +15,8 @@ public final class RustLauncherCore {
     public static native String readFpsOption(String text, String key);
     public static native String transformFpsOptions(String text, String originalMaxFps,
         String originalVsync, boolean enabled, int target, boolean disableVsync);
+    /** Returns [initialHeapMiB, maximumHeapMiB]; never increases the selected maximum. */
+    public static native int[] planHeavyHeap(int requestedMiB, int totalMiB, int availableMiB, boolean is64Bit);
+    public static native String transformHeavyOptions(String text, String baseline, boolean enabled);
     public static native int[] appendMeasuredFps(int[] history, int sample, int capacity);
 }

@@ -135,3 +135,43 @@ pub extern "system" fn Java_com_blauncher_core_RustLauncherCore_appendMeasuredFp
         Ok(array.into_raw())
     })
 }
+
+#[no_mangle]
+pub extern "system" fn Java_com_blauncher_core_RustLauncherCore_planHeavyHeap(
+    mut env: JNIEnv<'_>,
+    _class: JClass<'_>,
+    requested: jint,
+    total: jint,
+    available: jint,
+    is_64_bit: jboolean,
+) -> jintArray {
+    guard(&mut env, ptr::null_mut(), |env| {
+        let plan = crate::heavy::heap_plan(requested, total, available, is_64_bit != 0)
+            .map_err(str::to_owned)?;
+        let array = env
+            .new_int_array(2)
+            .map_err(|_| "Could not allocate heap plan")?;
+        env.set_int_array_region(&array, 0, &plan)
+            .map_err(|_| "Could not return heap plan")?;
+        Ok(array.into_raw())
+    })
+}
+
+#[no_mangle]
+pub extern "system" fn Java_com_blauncher_core_RustLauncherCore_transformHeavyOptions(
+    mut env: JNIEnv<'_>,
+    _class: JClass<'_>,
+    text: JString<'_>,
+    baseline: JString<'_>,
+    enabled: jboolean,
+) -> jstring {
+    guard(&mut env, ptr::null_mut(), |env| {
+        let text = string(env, &text)?;
+        let baseline = string(env, &baseline)?;
+        let result = crate::heavy::transform_options(&text, &baseline, enabled != 0)
+            .map_err(str::to_owned)?;
+        env.new_string(result)
+            .map(|s| s.into_raw())
+            .map_err(|_| "Could not return heavy options".to_owned())
+    })
+}

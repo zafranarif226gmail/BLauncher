@@ -51,6 +51,8 @@ import com.movtery.zalithlauncher.ui.screens.game.elements.mutableStateOfLog
 import com.movtery.zalithlauncher.viewmodel.ErrorViewModel
 import com.movtery.zalithlauncher.viewmodel.EventViewModel
 import com.movtery.zalithlauncher.viewmodel.GamepadViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -95,6 +97,9 @@ class GameHandler(
 
         MCOptions.setup(activity, version)
 
+        withContext(Dispatchers.IO) {
+            MCOptions.applyHeavyModpackSettings(AllSettings.heavyModpackProfile.getValue())
+        }
         MCOptions.applyFpsSettings(
             com.movtery.zalithlauncher.setting.AllSettings.applyFpsLimit.getValue(),
             com.movtery.zalithlauncher.setting.AllSettings.gameFpsLimit.getValue(),

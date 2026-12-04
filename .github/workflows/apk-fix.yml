@@ -78,7 +78,7 @@ jobs:
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: |
           set -o pipefail
-          ./gradlew :ZalithLauncher:testDebugUnitTest --tests '*ProtectionPolicyTest' --tests '*SafeDestinationTest' --tests '*CurseForgeAccessTest' --tests '*GameFpsOptionsTest' --tests '*MeasuredFpsHistoryTest' --tests '*RustLauncherCoreTest' --tests '*CredentialCipherTest' --tests '*CreatorCreditTest' --tests '*BackupArchiveTest' --tests '*BackupDirectoryTransactionTest' --tests '*OfflinePolicyTest' --tests '*OfflineModeInterceptorTest' :ZalithLauncher:assembleDebug --stacktrace --no-daemon --max-workers=2 2>&1 | tee build-log.txt
+          ./gradlew :ZalithLauncher:testDebugUnitTest --tests '*ProtectionPolicyTest' --tests '*SafeDestinationTest' --tests '*CurseForgeAccessTest' --tests '*GameFpsOptionsTest' --tests '*MeasuredFpsHistoryTest' --tests '*RustLauncherCoreTest' --tests '*HeavyModpackOptionsTest' --tests '*CredentialCipherTest' --tests '*CreatorCreditTest' --tests '*BackupArchiveTest' --tests '*BackupDirectoryTransactionTest' --tests '*OfflinePolicyTest' --tests '*OfflineModeInterceptorTest' :ZalithLauncher:assembleDebug --stacktrace --no-daemon --max-workers=2 2>&1 | tee build-log.txt
       - name: Summarize build failure
         if: failure()
         run: |
@@ -108,6 +108,9 @@ jobs:
                   for abi in ('arm64-v8a','armeabi-v7a','x86','x86_64'):
                       assert f'lib/{abi}/libpetlib.so' in apk.namelist(), abi
                       assert f'lib/{abi}/libblauncher_core.so' in apk.namelist(), abi
+                      core = apk.read(f'lib/{abi}/libblauncher_core.so')
+                      for symbol in ('planHeavyHeap', 'transformHeavyOptions'):
+                          assert f'Java_com_blauncher_core_RustLauncherCore_{symbol}'.encode() in core, (abi, symbol)
                   for video in ('curseforge.mp4','modrinth.mp4','blauncher.mp4'):
                       assert f'assets/intro/{video}' in apk.namelist(), video
           PY

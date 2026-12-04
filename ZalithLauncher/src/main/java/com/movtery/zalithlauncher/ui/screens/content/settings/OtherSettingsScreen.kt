@@ -84,6 +84,13 @@ fun OtherSettingsScreen(
                 title = stringResource(R.string.fps_measured_overlay),
                 summary = stringResource(R.string.fps_measured_summary), position = CardPosition.Bottom
             )
+            SwitchSettingsCard(
+                unit = AllSettings.heavyModpackProfile,
+                title = stringResource(R.string.heavy_profile_title),
+                summary = stringResource(R.string.heavy_profile_summary),
+                position = CardPosition.Single
+            )
+            Text(stringResource(R.string.heavy_profile_warning), style = MaterialTheme.typography.bodyMedium)
             Text(stringResource(R.string.wallpaper_theme), style = MaterialTheme.typography.titleLarge)
             LocalBackgroundViewModel.current?.let { background ->
                 CustomBackground(backgroundViewModel = background, submitError = submitError)

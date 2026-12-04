@@ -104,6 +104,16 @@ object MCOptions {
         }
     }
 
+    fun applyHeavyModpackSettings(enabled: Boolean) {
+        synchronized(lock) {
+            fileObserver?.stopWatching()
+            try {
+                HeavyModpackOptions.apply(getOptionsFile(), enabled)
+                loadInternal()
+            } finally { fileObserver?.startWatching() }
+        }
+    }
+
     fun set(key: String, value: String) = parameterMap.put(key, value)
 
     fun set(key: String, value: List<String>) {

@@ -19,11 +19,14 @@
 package com.movtery.zalithlauncher.game.launch
 
 import android.app.Activity
+import android.app.ActivityManager
+import android.content.Context
 import android.os.Build
 import android.os.Parcelable
 import android.widget.Toast
 import androidx.annotation.Keep
 import androidx.compose.ui.unit.IntSize
+import com.blauncher.core.RustLauncherCore
 import com.movtery.zalithlauncher.BuildConfig
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.ZLApplication
@@ -228,7 +231,22 @@ class GameLauncher(
     }
 
     override fun progressFinalUserArgs(args: MutableList<String>, ramAllocation: Int) {
-        super.progressFinalUserArgs(args, version.getRamAllocation(activity))
+        val selected = version.getRamAllocation(activity)
+        if (AllSettings.heavyModpackProfile.getValue()) {
+            val info = ActivityManager.MemoryInfo().also {
+                (activity.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).getMemoryInfo(it)
+            }
+            val totalMiB = (info.totalMem / (1024 * 1024)).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+            val availableMiB = (info.availMem / (1024 * 1024)).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+            val plan = RustLauncherCore.planHeavyHeap(selected, totalMiB, availableMiB, android.os.Process.is64Bit())
+            super.progressFinalUserArgs(args, plan[1])
+            args.purgeArg("-Xms")
+            args.add("-Xms${plan[0]}M")
+            appendInfo("Heavy profile: selected=${selected}MiB, available=${availableMiB}MiB, total=${totalMiB}MiB, Xms=${plan[0]}M, Xmx=${plan[1]}M, process64=${android.os.Process.is64Bit()}")
+            appendInfo("Heavy profile does not provide Android-native physics support or guarantee compatibility/FPS. Other applications and native allocations can still exhaust memory.")
+        } else {
+            super.progressFinalUserArgs(args, selected)
+        }
         if (Renderers.isCurrentRendererValid()) {
             args.add("-Dorg.lwjgl.opengl.libname=${getGameRendererLibrary(version, configuredRenderer)}")
         }
