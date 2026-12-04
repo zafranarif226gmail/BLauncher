@@ -5,7 +5,7 @@
 https://blauncher-beta-download.vercel.app/
 
 The existing Vercel project is retained. Update deployment:
-`dpl_AXKZfFeSXXKYnBBwHBXnXhix4XRQ` (production archive-fetch deployment).
+`dpl_AXKZfFeSXXKYnBBwHBXnXhix4XRQ` (production, READY/PROMOTED).
 The new archive is deliberately pinned; the previous 2.9.2 ZIP is not overwritten.
 No domain or DNS changes were requested or made. Use the vercel.app hostname.
 
@@ -47,8 +47,14 @@ eight FAQ disclosures, download routing, clipboard, reduced motion, metadata
 failure handling, no horizontal overflow and no serious/critical axe findings.
 Mobile/desktop full-page screenshots were inspected.
 
-Hosted verification is recorded below after deployment. The delivery workflow
-checks anonymous HTTPS byte matches for eight runtime files, the public ZIP
+Hosted verification **passed**:
+https://github.com/zafranarif226gmail/BLauncher/actions/runs/47338347567
+
+The hosted job completed successfully, including the live browser suite. Its
+annotations confirm all eight runtime byte matches, anonymous public ZIP
+SHA/CRC/runtime matches, and complete 458,851,610-byte APK transfer with matching
+SHA-256, ZIP CRC and all three video hashes. Reports/screenshots are attached as
+the `verified-website-reports` workflow artifact. The delivery workflow checks anonymous HTTPS byte matches for eight runtime files, the public ZIP
 SHA/CRC/runtime files, complete APK byte count/SHA/CRC and bundled intro hashes,
 and repeats browser tests on the live site. Browser tests intercept the APK click;
 only the separate transfer check proves actual APK transport.
