@@ -69,7 +69,7 @@ jobs:
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: |
           set -o pipefail
-          ./gradlew :ZalithLauncher:testDebugUnitTest --tests '*ProtectionPolicyTest' --tests '*SafeDestinationTest' --tests '*CurseForgeAccessTest' --tests '*GameFpsOptionsTest' --tests '*CredentialCipherTest' --tests '*CreatorCreditTest' --tests '*BackupArchiveTest' --tests '*BackupDirectoryTransactionTest' --tests '*OfflinePolicyTest' --tests '*OfflineModeInterceptorTest' :ZalithLauncher:assembleDebug --stacktrace --no-daemon --max-workers=2 2>&1 | tee build-log.txt
+          ./gradlew :ZalithLauncher:testDebugUnitTest --tests '*ProtectionPolicyTest' --tests '*SafeDestinationTest' --tests '*CurseForgeAccessTest' --tests '*GameFpsOptionsTest' --tests '*MeasuredFpsHistoryTest' --tests '*CredentialCipherTest' --tests '*CreatorCreditTest' --tests '*BackupArchiveTest' --tests '*BackupDirectoryTransactionTest' --tests '*OfflinePolicyTest' --tests '*OfflineModeInterceptorTest' :ZalithLauncher:assembleDebug --stacktrace --no-daemon --max-workers=2 2>&1 | tee build-log.txt
       - name: Summarize build failure
         if: failure()
         run: |

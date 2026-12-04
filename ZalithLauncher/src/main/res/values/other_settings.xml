@@ -20,7 +20,7 @@
     <string name="theme_apply_colour">Apply colour</string>
     <string name="fps_disable_vsync">Disable game VSync while FPS override is enabled</string>
     <string name="fps_measured_overlay">Show measured game FPS</string>
-    <string name="fps_measured_summary">Counts frames from the game renderer in the floating game menu. This is separate from the requested FPS limit.</string>
+    <string name="fps_measured_summary">Successful renderer buffer submissions divided by the actual sampling time (about 1 second), shown in the floating game menu. Failed swaps are not frames. A stall produces zero in the next full sampling window. The chart shows the last 15 measured windows. Warm-up or an unverifiable renderer shows FPS: —. Direct Vulkan and VirGL lack a verified success signal. This is not physical screen scanout or the requested FPS limit.</string>
     <string name="colour_red">Red</string>
     <string name="colour_orange">Orange</string>
     <string name="colour_yellow">Yellow</string>
@@ -44,4 +44,6 @@
     <string name="offline_mode_banner">Offline mode — no internet detected. Use installed games, settings and local ZIP backups. Online features return automatically when connected.</string>
     <string name="settings_backup_summary">Create or restore an encrypted ZIP backup, or export it to your Dropbox app.</string>
     <string name="settings_backup_back">Back to Other settings</string>
+    <string name="fps_unavailable">FPS: —</string>
+    <string name="fps_measured_value">FPS: %1$d (measured)</string>
 </resources>

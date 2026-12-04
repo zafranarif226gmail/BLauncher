@@ -30,6 +30,7 @@
 #include <time.h>
 #include <pthread.h>
 #include "fps_counter.h"
+#include "fps_present.h"
 #include "utils.h"
 #include "ctxbridges/bridge_tbl.h"
 #include "ctxbridges/osm_bridge.h"
@@ -52,11 +53,13 @@ static int lastSwapInterval = -1;
 
 void* loadTurnipVulkan(const char* driver_path, const char* native_dir, const char* cache_dir);
 void calculateFPS();
+static void resetMeasuredFps(void);
 
 extern void updateMonitorSize(int width, int height);
 extern jboolean ensureGlfwNativeBridgeInitialized(JNIEnv *env);
 
 EXTERNAL_API void pojavTerminate() {
+    resetMeasuredFps();
     printf("EGLBridge: Terminating\n");
 
     switch (pojav_environ->config_renderer) {
@@ -86,6 +89,7 @@ EXTERNAL_API void pojavTerminate() {
 JNIEXPORT void JNICALL Java_com_movtery_zalithlauncher_bridge_ZLBridge_setupBridgeWindow(JNIEnv* env, ABI_COMPAT jclass clazz, jobject surface) {
     // 首个窗口由 pojavInit 应用交换间隔；此处处理窗口重建（旋转、分屏等）：
     // 生产者状态会随新窗口重置，若不重新应用，MC 不会再次发起交换间隔调用，帧率会退回锁定在屏幕刷新率
+    resetMeasuredFps();
     bool windowRecreated = pojav_environ->pojavWindow != NULL;
     pojav_environ->pojavWindow = ANativeWindow_fromSurface(env, surface);
     if (windowRecreated && pojav_environ->config_renderer != RENDERER_VULKAN) {
@@ -97,6 +101,7 @@ JNIEXPORT void JNICALL Java_com_movtery_zalithlauncher_bridge_ZLBridge_setupBrid
 
 JNIEXPORT void JNICALL
 Java_com_movtery_zalithlauncher_bridge_ZLBridge_releaseBridgeWindow(ABI_COMPAT JNIEnv *env, ABI_COMPAT jclass clazz) {
+    resetMeasuredFps();
     ANativeWindow_release(pojav_environ->pojavWindow);
 }
 
@@ -217,6 +222,7 @@ static JNIEnv *get_attached_env_for_renderer(JavaVM *jvm) {
 }
 
 EXTERNAL_API int pojavInit() {
+    resetMeasuredFps();
     pojav_environ->glfwThreadVmEnv = get_attached_env_for_renderer(pojav_environ->runtimeJavaVMPtr);
     if (pojav_environ->glfwThreadVmEnv == NULL) {
         printf("Failed to attach Java-side JNIEnv to GLFW thread\n");
@@ -242,6 +248,7 @@ EXTERNAL_API int pojavInit() {
 
 EXTERNAL_API void pojavSetWindowHint(int hint, int value) {
     if (hint != GLFW_CLIENT_API) return;
+    resetMeasuredFps();
     switch (value) {
         case GLFW_NO_API:
             pojav_environ->config_renderer = RENDERER_VULKAN;
@@ -266,18 +273,18 @@ EXTERNAL_API void pojavSetWindowHint(int hint, int value) {
 }
 
 EXTERNAL_API void pojavSwapBuffers() {
-
-    if (pojav_environ->config_renderer == RENDERER_VK_ZINK
-     || pojav_environ->config_renderer == RENDERER_GL4ES)
-    {
-        br_swap_buffers();
-    }
-
-    if (pojav_environ->config_renderer == RENDERER_VIRGL)
-    {
+    if ((pojav_environ->config_renderer == RENDERER_VK_ZINK
+      || pojav_environ->config_renderer == RENDERER_GL4ES) && br_swap_buffers != NULL) {
+        fpsBeginPresent();
+        bool presented = br_swap_buffers();
+        fpsEndPresent(presented);
+        if (presented) calculateFPS();
+    } else if (pojav_environ->config_renderer == RENDERER_VIRGL) {
         virglSwapBuffers();
+        // The third-party void VirGL callback does not report presentation success.
+        // Keep startup notification, but do not manufacture a measured FPS value.
+        calculateFPS();
     }
-    calculateFPS();
 }
 
 EXTERNAL_API void pojavMakeCurrent(void* window) {
@@ -317,15 +324,24 @@ static pthread_mutex_t fpsMutex = PTHREAD_MUTEX_INITIALIZER;
 
 static int64_t fpsMonotonicNanos(void) {
     struct timespec now;
-    if (clock_gettime(CLOCK_MONOTONIC, &now) != 0) return 0;
+    if (clock_gettime(CLOCK_MONOTONIC, &now) != 0) return -1;
     return (int64_t)now.tv_sec * INT64_C(1000000000) + now.tv_nsec;
 }
 
-void calculateFPS() {
-    pthread_mutex_lock(&fpsMutex);
-    bl_fps_frame(&fpsCounter, fpsMonotonicNanos());
-    pthread_mutex_unlock(&fpsMutex);
+static __thread unsigned fpsPresentDepth;
 
+void fpsBeginPresent(void) { fpsPresentDepth++; }
+
+void fpsEndPresent(bool success) {
+    if (!bl_fps_leave_present(&fpsPresentDepth)) return;
+    pthread_mutex_lock(&fpsMutex);
+    bl_fps_present(&fpsCounter, fpsMonotonicNanos(), success);
+    pthread_mutex_unlock(&fpsMutex);
+}
+
+// Legacy entry point: graphics-ready notification only. Vulkan's legacy callback
+// supplies no VkResult/swapchain, so calling it is NOT proof of a presented frame.
+void calculateFPS() {
     if (!pojav_environ->hasGraphicOutput && pojav_environ->dalvikJavaVMPtr && pojav_environ->bridgeClazz && pojav_environ->method_onGraphicOutput) {
         pojav_environ->hasGraphicOutput = true;
 
@@ -346,6 +362,17 @@ void calculateFPS() {
 EXTERNAL_API JNIEXPORT void JNICALL
 Java_org_lwjgl_vulkan_VK_updateFps(ABI_COMPAT JNIEnv *env, ABI_COMPAT jclass thiz) {
     calculateFPS();
+}
+
+static void resetMeasuredFps(void) {
+    pthread_mutex_lock(&fpsMutex);
+    bl_fps_reset(&fpsCounter, fpsMonotonicNanos());
+    pthread_mutex_unlock(&fpsMutex);
+}
+
+EXTERNAL_API JNIEXPORT void JNICALL
+Java_org_lwjgl_glfw_CallbackBridge_resetFpsCounter(JNIEnv *env, jclass clazz) {
+    resetMeasuredFps();
 }
 
 EXTERNAL_API JNIEXPORT jint JNICALL

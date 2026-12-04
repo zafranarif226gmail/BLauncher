@@ -48,6 +48,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.movtery.zalithlauncher.R
@@ -162,7 +163,7 @@ private fun GameBallContent(
             CustomAnimatedVisibility(
                 visible = showFps
             ) {
-                if (fpsDisplayMode == FpsDisplayMode.CHART) {
+                if (fpsDisplayMode == FpsDisplayMode.CHART && fps != null && fps >= 0) {
                     //帧率图表
                     FpsChart(
                         modifier = Modifier.padding(end = 4.dp),
@@ -173,7 +174,8 @@ private fun GameBallContent(
                 } else {
                     Text(
                         modifier = Modifier.padding(end = 4.dp),
-                        text = "FPS: ${fps ?: 0}",
+                        text = if (fps == null || fps < 0) stringResource(R.string.fps_unavailable)
+                            else stringResource(R.string.fps_measured_value, fps),
                         style = MaterialTheme.typography.labelMedium
                     )
                 }

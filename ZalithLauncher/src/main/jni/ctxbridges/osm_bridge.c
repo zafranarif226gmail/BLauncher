@@ -116,7 +116,8 @@ void osm_make_current(osm_render_window_t* bundle) {
     OSMesaPixelStore_p(OSMESA_Y_UP,0);
 }
 
-void osm_swap_buffers() {
+bool osm_swap_buffers() {
+    if (currentBundle == NULL) return false;
     if(currentBundle->state == STATE_RENDERER_NEW_WINDOW) {
         osm_swap_surfaces(currentBundle);
         currentBundle->state = STATE_RENDERER_ALIVE;
@@ -129,9 +130,14 @@ void osm_swap_buffers() {
     osm_apply_current_ll();
     glFinish_p(); // this will force osmesa to write the last rendered image into the buffer
 
-    if(currentBundle->nativeSurface != NULL && !currentBundle->disable_rendering)
-        if(ANativeWindow_unlockAndPost(currentBundle->nativeSurface) != 0)
+    if(currentBundle->nativeSurface != NULL && !currentBundle->disable_rendering) {
+        if(ANativeWindow_unlockAndPost(currentBundle->nativeSurface) != 0) {
             osm_release_window();
+            return false;
+        }
+        return (basic_render_window_t*)currentBundle == pojav_environ->mainWindowBundle;
+    }
+    return false;
 }
 
 void osm_setup_window() {

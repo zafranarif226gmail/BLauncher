@@ -22,7 +22,7 @@ bool osm_init();
 osm_render_window_t* osm_get_current();
 osm_render_window_t* osm_init_context(osm_render_window_t* share);
 void osm_make_current(osm_render_window_t* bundle);
-void osm_swap_buffers();
+bool osm_swap_buffers();
 void osm_setup_window();
 void osm_swap_interval(int swapInterval);
 void setNativeWindowSwapInterval(struct ANativeWindow* nativeWindow, int swapInterval);

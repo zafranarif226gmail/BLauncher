@@ -1,5 +1,6 @@
 // Reference AAMC: https://github.com/AngelAuraMC/Amethyst-Android/blob/360d708262ff703d9b52782d20cd348410a33df5/app_pojavlauncher/src/main/jni/native_hooks/sdl_hook.c
 
+#include "fps_present.h"
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -67,6 +68,7 @@ typedef void *(*eglCreateContext_t)(EGLDisplay dpy, EGLConfig config, void *shar
 typedef EGLBoolean (*eglSwapBuffers_t)(EGLDisplay dpy, void *surface);
 
 // EGL 常量（EGL/egl.h），避免引入完整 EGL 头
+#define EGL_TRUE              1
 #define EGL_NONE              0x3038
 #define EGL_RENDERABLE_TYPE   0x3040
 #define EGL_OPENGL_BIT        0x0008
@@ -256,8 +258,11 @@ static EGLBoolean proxyEglSwapBuffers(EGLDisplay dpy, void *surface) {
         LOG_TO_E("SDL_Hook: eglSwapBuffers was not resolved");
         return 0;
     }
-    calculateFPS();
-    return sOrigEglSwapBuffers(dpy, surface);
+    fpsBeginPresent();
+    EGLBoolean result = sOrigEglSwapBuffers(dpy, surface);
+    fpsEndPresent(result == EGL_TRUE);
+    if (result == EGL_TRUE) calculateFPS();
+    return result;
 }
 
 // EGL 函数解析出口统一注入代理（bytehook 层与 dlsym 代理层共用）

@@ -549,7 +549,9 @@ public class CallbackBridge {
     @Keep @CriticalNative private static native void nativeSendScreenSize(int width, int height);
     @Keep public static native void nativeSetWindowAttrib(int attrib, int value);
     @Keep public static native void nativeSetGrabbing(boolean grab);
+    /** -1 until a full real interval is measured, or when presentation is unverifiable. */
     @Keep public static native int getCurrentFps();
+    @Keep public static native void resetFpsCounter();
 
     private static native ByteBuffer nativeCreateGamepadButtonBuffer();
     private static native ByteBuffer nativeCreateGamepadAxisBuffer();

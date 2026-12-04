@@ -225,7 +225,8 @@ void gl_make_current(gl_render_window_t* bundle) {
 
 }
 
-void gl_swap_buffers() {
+bool gl_swap_buffers() {
+    if (currentBundle == NULL) return false;
     if (currentBundle->state == STATE_RENDERER_NEW_WINDOW)
     {
         bridge_eglMakeCurrent(g_EglDisplay, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
@@ -234,19 +235,23 @@ void gl_swap_buffers() {
         currentBundle->state = STATE_RENDERER_ALIVE;
     }
 
-    if (currentBundle->surface != NULL)
-        if (!bridge_eglSwapBuffers(g_EglDisplay, currentBundle->surface) && eglGetError_p() == EGL_BAD_SURFACE)
-        {
-            bridge_eglMakeCurrent(g_EglDisplay, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
-            currentBundle->newNativeSurface = NULL;
-            gl_swap_surface(currentBundle);
-            bridge_eglMakeCurrent(g_EglDisplay, currentBundle->surface, currentBundle->surface, currentBundle->context);
-            // 清理过期状态，避免下一帧重复进入 gl_swap_surface 导致回退到 1×1 pbuffer
-            if (currentBundle->nativeSurface != NULL && currentBundle->state == STATE_RENDERER_NEW_WINDOW) {
-                currentBundle->state = STATE_RENDERER_ALIVE;
-            }
-            __android_log_print(ANDROID_LOG_INFO, g_LogTag, "The window has died, awaiting window change");
-        }
+    if (currentBundle->surface == EGL_NO_SURFACE) return false;
+    EGLBoolean swapped = bridge_eglSwapBuffers(g_EglDisplay, currentBundle->surface);
+    if (swapped == EGL_TRUE) {
+        // Shared/offscreen/pbuffer swaps are not frames submitted to the game window.
+        return currentBundle->nativeSurface != NULL &&
+            (basic_render_window_t*)currentBundle == pojav_environ->mainWindowBundle;
+    }
+    if (eglGetError_p() == EGL_BAD_SURFACE) {
+        bridge_eglMakeCurrent(g_EglDisplay, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
+        currentBundle->newNativeSurface = NULL;
+        gl_swap_surface(currentBundle);
+        bridge_eglMakeCurrent(g_EglDisplay, currentBundle->surface, currentBundle->surface, currentBundle->context);
+        if (currentBundle->nativeSurface != NULL && currentBundle->state == STATE_RENDERER_NEW_WINDOW)
+            currentBundle->state = STATE_RENDERER_ALIVE;
+        __android_log_print(ANDROID_LOG_INFO, g_LogTag, "The window has died, awaiting window change");
+    }
+    return false; // No successful presentation; surface recovery is not a frame.
 
 }
 
