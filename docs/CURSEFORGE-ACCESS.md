@@ -1,3 +1,35 @@
+# Current status — 2.10.7 browser fallback
+
+Native CurseForge API search is **still blocked by missing authorized credentials**.
+An APK rebuild, browser button or passing unit tests cannot grant API access.
+No external key was copied, no proxy added and no authorization bypass attempted.
+
+The authorization-error screen now offers **Open CurseForge website** explicitly.
+It opens HTTPS www.curseforge.com in an external browser, preserves the search
+query safely through URL encoding, and selects mods/modpacks/resource packs/worlds/
+shaders as appropriate. No key is sent. Browser-launch failure is shown without a
+crash. This is manual website browsing, not repaired in-app API search or automatic
+mod installation. No downloaded page is parsed or treated as an API response.
+The user chooses a compatible Java Edition game version/loader file. Existing
+modpack ZIP import and local mod management remain available. Author download
+permissions, website challenges and browser availability still apply.
+
+The existing Modrinth alternative and authorized-key settings are retained. The
+native search retry remains available for users who configure a legitimate key.
+Two new URL regression tests join the existing official-host/auth classification
+tests. Physical-phone/browser interactions remain unverified.
+
+The GitHub connection can build/publish but cannot list/manage Actions secrets
+(403 Resource not accessible by integration). To enable native CurseForge search,
+the publisher must obtain an approved key through CurseForge and configure it in
+repository Actions secret CURSEFORGE_API_KEY, or use the existing encrypted local
+key field in Settings → Other → CurseForge API access. Never paste keys in chat.
+The hosted CI credential probe reports access independently of build success.
+
+---
+
+## Historical 2.9.3 implementation and verification
+
 # CurseForge 403 search error
 
 The affected-phone screenshot shows the official CurseForge search rejecting a

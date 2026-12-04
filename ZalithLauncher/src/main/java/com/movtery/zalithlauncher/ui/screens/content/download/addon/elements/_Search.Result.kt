@@ -73,6 +73,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -125,6 +126,7 @@ fun ResultListLayout(
     controllerMinAlpha: Float = 0.8f,
     onReload: () -> Unit = {},
     onUseModrinth: (() -> Unit)? = null,
+    searchName: String = "",
     onPreviousPage: (pageNumber: Int) -> Unit,
     onNextPage: (pageNumber: Int, isLastPage: Boolean) -> Unit,
     onNavigatePage: (Int) -> Unit,
@@ -219,12 +221,23 @@ fun ResultListLayout(
                         .padding(all = 12.dp)
                 ) {
                     if (searchState.curseForgeAuthorization) {
+                        val uriHandler = LocalUriHandler.current
+                        var browserFailed by remember { mutableStateOf(false) }
                         Column(
                             modifier = Modifier.align(Alignment.Center).verticalScroll(rememberScrollState()),
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
                             Text(com.movtery.zalithlauncher.ui.resolveAndroidString(searchState.message))
+                            Text(stringResource(R.string.curseforge_browser_summary))
+                            TextButton(onClick = {
+                                browserFailed = runCatching {
+                                    uriHandler.openUri(com.movtery.zalithlauncher.utils.network.CurseForgeAccess.websiteSearchUrl(classes.name, searchName))
+                                }.isFailure
+                            }) {
+                                Text(stringResource(R.string.curseforge_open_website))
+                            }
+                            if (browserFailed) Text(stringResource(R.string.curseforge_browser_failed))
                             if (onUseModrinth != null) {
                                 TextButton(onClick = onUseModrinth) {
                                     Text(stringResource(R.string.curseforge_use_modrinth))

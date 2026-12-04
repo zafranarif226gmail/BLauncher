@@ -42,4 +42,29 @@ class CurseForgeAccessTest {
     @Test fun rejectedAccessIsDistinctFromMissingKey() {
         assertFalse(CurseForgeAuthorizationException().missingKey)
     }
+    @Test fun browserSearchKeepsCategoryAndEncodesQuery() {
+        val categories = mapOf("MOD" to "mc-mods", "MOD_PACK" to "modpacks",
+            "RESOURCE_PACK" to "texture-packs", "SAVES" to "worlds", "SHADERS" to "shaders")
+        categories.forEach { (category, section) ->
+            val uri = java.net.URI(CurseForgeAccess.websiteSearchUrl(category, "  sodium & iris #?/中文  "))
+            assertEquals("https", uri.scheme)
+            assertEquals("www.curseforge.com", uri.host)
+            assertEquals("/minecraft/search", uri.path)
+            assertEquals("class=$section&search=sodium+%26+iris+%23%3F%2F%E4%B8%AD%E6%96%87", uri.rawQuery)
+            assertNull(uri.fragment)
+            assertNull(uri.userInfo)
+            assertFalse(CurseForgeAccess.isOfficialApi(uri.toString()))
+        }
+    }
+    @Test fun browserSearchRejectsUnknownCategoriesAndCannotChangeDestination() {
+        try {
+            CurseForgeAccess.websiteSearchUrl("https://evil.example", "test")
+            fail("Unknown category must not become a URL")
+        } catch (_: IllegalArgumentException) { }
+        val uri = java.net.URI(CurseForgeAccess.websiteSearchUrl("MOD", "https://evil.example/?key=x&class=worlds"))
+        assertEquals("www.curseforge.com", uri.host)
+        assertTrue(uri.rawQuery.startsWith("class=mc-mods&search="))
+        assertFalse(uri.rawQuery.contains("&class=worlds"))
+        assertEquals("class=worlds&search=", java.net.URI(CurseForgeAccess.websiteSearchUrl("SAVES", " ")).rawQuery)
+    }
 }
