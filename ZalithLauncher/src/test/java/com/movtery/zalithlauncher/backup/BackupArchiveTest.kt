@@ -76,6 +76,13 @@ class BackupArchiveTest {
         try { BackupArchive.create(listOf(BackupArchive.Source("app", root)), out, password); fail("Symlink accepted") }
         catch (_: IllegalArgumentException) { assertFalse(out.exists()); assertFalse(File(out.path + ".incomplete").exists()) }
     }
+    @Test fun executablePermissionIsRestoredForRuntimeBinaries() {
+        val root = fixture(); val binary = File(root, "java").apply { writeText("test runtime binary"); setExecutable(true, true) }
+        assertTrue(binary.canExecute())
+        val stage = File(temp.newFolder(), "stage")
+        BackupArchive.extractVerified(make(root), password, stage)
+        assertTrue(File(stage, "game/java").canExecute())
+    }
     @Test fun weakPasswordIsNotAcceptedForExport() {
         val out = File(temp.newFolder(), "bad.zip")
         try { BackupArchive.create(listOf(BackupArchive.Source("app", fixture())), out, "short".toCharArray()); fail("Weak password accepted") }

@@ -155,6 +155,7 @@ fun BackupSettingsScreen(key: NestedNavKey.Settings, settingsScreenKey: TitledNa
             }
             HorizontalDivider()
             Text("Google account and private cloud backup", style = MaterialTheme.typography.titleLarge)
+            Text("Hosted storage is limited to 256 MiB per user per provider. Larger backups can be exported locally or saved to your own Dropbox app.", style = MaterialTheme.typography.bodySmall)
             Text(email?.let { "Signed in as $it" } ?: "Not signed in. Google sign-in is for backups, not Minecraft entitlement.")
             Text("Cloud sign-in requires the publisher to enable Google in Supabase with a rotated client secret. Local ZIP backup does not need Google.", style = MaterialTheme.typography.bodySmall)
             Button(enabled = !working, onClick = { runAction { BackupCloud.signIn(context) } }) { Text("Sign in with Google") }

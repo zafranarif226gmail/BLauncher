@@ -48,9 +48,10 @@ values ('launcher-backups','launcher-backups',false,8388608,array['application/o
 create policy backup_chunk_read on storage.objects for select to authenticated
 using (bucket_id='launcher-backups' and (storage.foldername(name))[1]=(select auth.uid())::text);
 create policy backup_chunk_insert on storage.objects for insert to authenticated
-with check (bucket_id='launcher-backups' and (storage.foldername(name))[1]=(select auth.uid())::text
+with check (bucket_id='launcher-backups' and (storage.foldername(name))[1]=(select auth.uid())::text and array_length(storage.foldername(name),1)=2
 and exists (select 1 from public.launcher_backups b where b.user_id=(select auth.uid()) and b.id::text=(storage.foldername(name))[2] and b.provider='supabase' and b.status='uploading'
 and storage.filename(name) ~ '^[0-9]{1,5}\.part$'
-and split_part(storage.filename(name),'.',1)::integer < b.parts));
+and split_part(storage.filename(name),'.',1)::integer < b.parts
+and storage.filename(name)=split_part(storage.filename(name),'.',1)::integer::text||'.part'));
 create policy backup_chunk_delete on storage.objects for delete to authenticated
 using (bucket_id='launcher-backups' and (storage.foldername(name))[1]=(select auth.uid())::text);

@@ -24,7 +24,7 @@ object BackupArchive {
     private val random = SecureRandom()
     private val gson = Gson()
     data class Header(val format: String = "blauncher-encrypted-v1", val iterations: Int = ITERATIONS, val salt: String)
-    data class Item(val path: String, val entry: String, val size: Long, val sha256: String)
+    data class Item(val path: String, val entry: String, val size: Long, val sha256: String, val executable: Boolean = false)
     data class Manifest(val version: Int = 1, val createdAt: Long, val roots: List<String>, val files: List<Item>)
     data class Source(val root: String, val directory: File, val excluded: Set<String> = emptySet())
 
@@ -54,7 +54,7 @@ object BackupArchive {
                     root.walkTopDown().onEnter { directory ->
                         require(!Files.isSymbolicLink(directory.toPath())) { "Symbolic links are not supported in backups" }
                         directory == root || directory.relativeTo(root).invariantSeparatorsPath !in source.excluded
-                    }.forEach { file ->
+                    }.onFail { _, error -> throw error }.forEach { file ->
                         val relative = file.relativeTo(root).invariantSeparatorsPath
                         if (relative.isEmpty() || relative in source.excluded || file.isDirectory) return@forEach
                         require(!Files.isSymbolicLink(file.toPath()) && file.isFile) { "Unsupported backup file" }
@@ -68,6 +68,7 @@ object BackupArchive {
                         var size = 0L
                         file.inputStream().buffered().use { input ->
                             encrypt(input, zip, key, entry) { bytes, count ->
+                                check(temp.parentFile!!.usableSpace > count + 512L * 1024 * 1024) { "Not enough free space to complete the backup safely" }
                                 digest.update(bytes, 0, count); size += count
                                 require(size <= beforeSize) { "A file changed during backup; retry with the game closed" }
                             }
@@ -77,7 +78,7 @@ object BackupArchive {
                             "A file changed during backup; retry with the game closed"
                         }
                         total += size
-                        items.add(Item("${source.root}/$relative", entry, size, digest.digest().hex()))
+                        items.add(Item("${source.root}/$relative", entry, size, digest.digest().hex(), file.canExecute()))
                         if (items.size % 50 == 0) progress(items.size)
                     }
                 }
@@ -124,6 +125,7 @@ object BackupArchive {
                             }
                         }
                         require(written == item.size && digest.digest().hex() == item.sha256) { "Backup checksum verification failed" }
+                        if (item.executable) require(target.setExecutable(true, true)) { "Could not restore executable permission" }
                         if (index % 50 == 0 || index == manifest.files.lastIndex) progress(index + 1)
                     }
                     manifest

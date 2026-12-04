@@ -53,6 +53,8 @@ jobs:
         env:
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: python3 .github/scripts/check_curseforge_access.py
+      - name: Verify private backup backend denies unauthenticated access
+        run: python3 .github/scripts/verify_backup_backend.py
       - name: Test real native FPS measurement
         run: |
           cc -std=c11 -Wall -Wextra -Werror ZalithLauncher/src/test/native/fps_counter_test.c -o "$RUNNER_TEMP/fps-test"
@@ -111,6 +113,7 @@ jobs:
             ZalithLauncher/build/reports/tests/
             build-log.txt
             curseforge-access-report.json
+            backup-backend-report.json
           if-no-files-found: error
 
   publish:

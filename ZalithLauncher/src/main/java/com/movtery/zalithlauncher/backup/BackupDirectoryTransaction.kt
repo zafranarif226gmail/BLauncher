@@ -43,6 +43,9 @@ object BackupDirectoryTransaction {
             val source = File(staged, alias)
             check(target.parentFile!!.usableSpace > source.walkTopDown().filter { it.isFile }.sumOf { it.length() } + 512L * 1024 * 1024) { "Not enough space to apply restore safely" }
             check(source.copyRecursively(prepared(alias))) { "Could not prepare restore files" }
+            source.walkTopDown().filter { it.isFile && it.canExecute() }.forEach { file ->
+                check(File(prepared(alias), file.relativeTo(source).path).setExecutable(true, true)) { "Could not preserve executable permission" }
+            }
         }
         write(Journal("installing", existed))
         try {

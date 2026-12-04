@@ -12,6 +12,7 @@ import javax.crypto.SecretKey
 
 /** Google/Supabase tokens and OAuth verifiers are device-bound and never exported. */
 class BackupSessionVault(private val context: Context) {
+    private companion object { val lock = Any() }
     private fun file(name: String): AtomicFile {
         require(name.matches(Regex("[a-z_]+")))
         return AtomicFile(File(context.noBackupFilesDir, "backup-$name.enc"))
@@ -23,15 +24,15 @@ class BackupSessionVault(private val context: Context) {
                 .setBlockModes(KeyProperties.BLOCK_MODE_GCM).setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE).build())
         }.generateKey()
     }
-    @Synchronized fun read(name: String): String? = runCatching {
+    fun read(name: String): String? = synchronized(lock) { runCatching {
         val f = file(name)
         if (f.baseFile.exists()) CredentialCipher.decrypt(f.readFully(), key(), "BLauncher/Backup/$name") else null
-    }.getOrNull()
-    @Synchronized fun write(name: String, text: String) {
+    }.getOrNull() }
+    fun write(name: String, text: String) = synchronized(lock) {
         val bytes = CredentialCipher.encrypt(text, key(), "BLauncher/Backup/$name")
         val f = file(name)
         val stream = f.startWrite()
         try { stream.write(bytes); f.finishWrite(stream) } catch (error: Exception) { f.failWrite(stream); throw error }
     }
-    @Synchronized fun delete(name: String) = file(name).delete()
+    fun delete(name: String) = synchronized(lock) { file(name).delete() }
 }

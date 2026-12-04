@@ -28,6 +28,11 @@ object BackupManager {
     fun backupFolder(context: Context) = File(context.noBackupFilesDir, "completed-backups").apply { mkdirs() }
     fun latest(context: Context): File? = backupFolder(context).listFiles()?.filter { it.extension == "zip" }?.maxByOrNull { it.lastModified() }
     fun hasPendingRestore(context: Context) = File(pending(context), "READY").exists()
+    fun canCancelRestore(context: Context) = !File(pending(context), "journal.json").exists()
+    fun cancelPendingRestore(context: Context) {
+        check(canCancelRestore(context)) { "An interrupted restore must be recovered before it can be cancelled" }
+        check(pending(context).deleteRecursively())
+    }
     private fun pending(context: Context) = File(context.noBackupFilesDir, "pending-backup-restore")
 
     private fun ensureIdle(context: Context) {
@@ -96,6 +101,7 @@ object BackupManager {
             require(data.roots.keys.all { it in setOf("app", "private", "external", "sharedprefs") || it.matches(Regex("game_[0-9]{3}")) })
             require("app" in data.roots && File(stage, "settings").isDirectory)
             File(stage, "settings").copyRecursively(File(stage, "app/mmkv"), overwrite = false)
+            File(stage, "restore-id").writeText(UUID.randomUUID().toString())
             File(stage, "READY").writeText("verified-v1")
             manifest
         } catch (error: Throwable) {
@@ -143,22 +149,23 @@ object BackupManager {
         if (processName != context.packageName) return
         val stage = pending(context)
         if (!File(stage, "READY").exists()) return
+        ensureIdle(context)
         val data = readRecords(File(stage, "records/launcher.json"))
+        val restoreId = File(stage, "restore-id").readText()
+        require(restoreId.matches(Regex("[0-9a-f-]{36}"))) { "Invalid restore identifier" }
         val external = context.getExternalFilesDir(null) ?: File(context.filesDir, "data_files")
         val destinations = linkedMapOf("app" to context.filesDir, "private" to context.getDir("files", 0),
             "external" to external, "sharedprefs" to File(context.applicationInfo.dataDir, "shared_prefs"))
-        data.roots.keys.filter { it.startsWith("game_") }.forEach { alias -> destinations[alias] = File(external, "recovered-games/$alias") }
+        data.roots.keys.filter { it.startsWith("game_") }.forEach { alias -> destinations[alias] = File(if ("external" in data.roots) external else context.filesDir, "recovered-games/$restoreId/$alias") }
         val journalFile = File(stage, "journal.json")
         val targets = data.roots.keys.filter { !it.startsWith("game_") }.associateWith { destinations.getValue(it) }.toMutableMap()
         // Custom paths are restored under app-owned external storage, never to arbitrary paths from a ZIP.
         data.roots.keys.filter { it.startsWith("game_") }.forEach { alias ->
-            val container = if ("external" in targets) File(stage, "external") else {
-                val relative = external.canonicalFile.relativeTo(context.filesDir.canonicalFile)
-                File(stage, "app/${relative.invariantSeparatorsPath}")
-            }
-            val recovered = File(container, "recovered-games/$alias")
+            val container = File(stage, if ("external" in targets) "external" else "app")
+            val recovered = File(container, "recovered-games/$restoreId/$alias")
             if (!journalFile.exists() && File(stage, alias).exists()) {
-                File(stage, alias).copyRecursively(recovered, overwrite = false)
+                check(!recovered.exists() && (recovered.parentFile!!.mkdirs() || recovered.parentFile!!.isDirectory))
+                check(File(stage, alias).renameTo(recovered)) { "Could not prepare recovered game directory" }
             }
         }
         if (!journalFile.exists()) {
