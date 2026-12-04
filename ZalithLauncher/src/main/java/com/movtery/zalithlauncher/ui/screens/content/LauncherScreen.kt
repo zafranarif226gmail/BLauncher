@@ -392,6 +392,7 @@ private fun VersionsContent(
     var showList by remember { mutableStateOf(false) }
     var versionManagerRow by remember { mutableStateOf<LayoutCoordinates?>(null) }
     Column(modifier = modifier) {
+        com.movtery.zalithlauncher.ui.components.WowInstallButton(version, enabled = !isRefreshing)
         Box(
             modifier = Modifier.fillMaxWidth(),
         ) {

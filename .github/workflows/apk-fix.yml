@@ -74,11 +74,12 @@ jobs:
           "$RUNNER_TEMP/fps-test"
       - name: Test and assemble universal APK
         env:
+          BLAUNCHER_WOW_LIVE: "1"
           OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: |
           set -o pipefail
-          ./gradlew :ZalithLauncher:testDebugUnitTest --tests '*ProtectionPolicyTest' --tests '*SafeDestinationTest' --tests '*CurseForgeAccessTest' --tests '*GameFpsOptionsTest' --tests '*MeasuredFpsHistoryTest' --tests '*RustLauncherCoreTest' --tests '*HeavyModpackOptionsTest' --tests '*CredentialCipherTest' --tests '*CreatorCreditTest' --tests '*BackupArchiveTest' --tests '*BackupDirectoryTransactionTest' --tests '*OfflinePolicyTest' --tests '*OfflineModeInterceptorTest' :ZalithLauncher:assembleDebug --stacktrace --no-daemon --max-workers=2 2>&1 | tee build-log.txt
+          ./gradlew :ZalithLauncher:testDebugUnitTest --tests '*ProtectionPolicyTest' --tests '*SafeDestinationTest' --tests '*CurseForgeAccessTest' --tests '*GameFpsOptionsTest' --tests '*MeasuredFpsHistoryTest' --tests '*RustLauncherCoreTest' --tests '*HeavyModpackOptionsTest' --tests '*WowInstallerTest' --tests '*WowLiveInstallTest' --tests '*CredentialCipherTest' --tests '*CreatorCreditTest' --tests '*BackupArchiveTest' --tests '*BackupDirectoryTransactionTest' --tests '*OfflinePolicyTest' --tests '*OfflineModeInterceptorTest' :ZalithLauncher:assembleDebug --stacktrace --no-daemon --max-workers=2 2>&1 | tee build-log.txt
       - name: Summarize build failure
         if: failure()
         run: |
@@ -128,6 +129,7 @@ jobs:
           path: |
             ZalithLauncher/build/outputs/apk/debug/*.apk
             ZalithLauncher/build/reports/tests/
+            ZalithLauncher/build/reports/wow-live-install.txt
             build-log.txt
             curseforge-access-report.json
             backup-backend-report.json

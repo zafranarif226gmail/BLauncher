@@ -92,6 +92,13 @@ class GameLaunchFlow(scope: CoroutineScope) {
         onComplete: () -> Unit,
         onError: (ErrorViewModel.ThrowableMessage) -> Unit,
     ) {
+        if (com.movtery.zalithlauncher.game.download.wow.WowInstaller.busy.value) {
+            onError(ErrorViewModel.ThrowableMessage(
+                title = androidText("wow! installation in progress"),
+                message = androidText("Wait for mod installation to finish or cancel it before launching Minecraft.")
+            ))
+            return
+        }
         if (taskExecutor.isRunning()) {
             //正在启动中，阻止这次启动请求
             isRunning()
@@ -236,6 +243,9 @@ class GameLaunchFlow(scope: CoroutineScope) {
                 icon = R.drawable.ic_rocket_launch_filled,
                 title = androidText(R.string.main_launch_game)
             ) { _ ->
+                check(!com.movtery.zalithlauncher.game.download.wow.WowInstaller.busy.value) {
+                    "Wait for wow! mod installation to finish before launching Minecraft."
+                }
                 launchManifest?.let { manifest ->
                     version.launchManifest = GSON.toJson(
                         VersionInfoParser(version)
