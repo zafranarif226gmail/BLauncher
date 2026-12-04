@@ -27,3 +27,25 @@ No Google client secret, Supabase provider setting or account was changed to hid
 `BackupOAuthTest` covers query-code parsing, query/fragment provider errors, denial vs expiry, errors taking precedence over a code, duplicate/malformed/oversized inputs, safe handling of unknown server errors, token-exchange error classification and the exact local request-age boundary. The existing backup, offline, security and startup tests remain in CI.
 
 Still required on a phone: complete an actual Google login; test a provider error callback, browser cancellation, expired/old browser tab, process death, screen rotation during token exchange, offline return and encrypted-session restoration. Report only the visible diagnostic name if it still fails; never request the user's callback URL or client secret.
+
+
+## Mirrored callback fix (2.10.5)
+
+A subsequent phone screenshot reported `INVALID_CALLBACK`. Inspection of Supabase
+Auth's `internal/api/external.go` → `redirectErrors` showed that it intentionally
+copies `error`, `error_code` and `error_description` into both the query and fragment
+(and adds an empty `sb` fragment marker). Our 2.10.3/2.10.4 parser incorrectly merged
+the sections and rejected this supported wire format as duplicate fields.
+
+The parser now processes the two sections separately. It accepts identical decoded
+error metadata mirrored between query and fragment, but still rejects duplicate
+fields inside either section, conflicting mirrored fields, and duplicate authorization
+codes (even identical ones). Provider errors still fail sign-in; they are never treated
+as successful authentication. A normal PKCE code with the empty `sb` marker is accepted.
+No raw callback URL or provider error text is exposed. This repairs the proven parser
+bug, not any underlying Google/provider configuration error that the bug was masking.
+
+Seven additional regression tests cover the exact mirrored Supabase error format,
+encoded-space equivalence, mirrored denial/expiry, conflicting metadata, repeated
+codes, successful code plus marker, and prevention of code acceptance/secret leakage
+when an error is present. Full phone Google sign-in is still unverified.

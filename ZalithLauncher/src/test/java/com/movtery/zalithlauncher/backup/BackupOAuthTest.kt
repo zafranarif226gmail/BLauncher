@@ -56,4 +56,41 @@ class BackupOAuthTest {
         assertFalse(BackupOAuth.requestIsFresh(now - 600_001, now))
         assertFalse(BackupOAuth.requestIsFresh(now + 1, now))
     }
+    @Test fun supabaseMirroredQueryAndFragmentErrorsAreNotInvalidCallbacks() {
+        // This is Supabase Auth redirectErrors' real wire shape. The fragment
+        // repeats the query's error fields and adds an empty sb marker.
+        val query = "error=server_error&error_code=unexpected_failure&error_description=Unable+to+exchange+external+code%3A+test"
+        val fragment = "$query&sb="
+        assertEquals(BackupOAuth.Failure.PROVIDER_CONFIGURATION, failure(query, fragment))
+    }
+    @Test fun mirroredErrorComparisonUsesDecodedValues() {
+        val query = "error=server_error&error_description=Unable+to+exchange+external+code"
+        val fragment = "sb=&error_description=Unable%20to%20exchange%20external%20code&error=server_error"
+        assertEquals(BackupOAuth.Failure.PROVIDER_CONFIGURATION, failure(query, fragment))
+    }
+    @Test fun mirroredDenialAndExpiredErrorsKeepTheirRealDiagnostic() {
+        assertEquals(BackupOAuth.Failure.CANCELLED, failure("error=access_denied", "error=access_denied&sb="))
+        assertEquals(BackupOAuth.Failure.REQUEST_EXPIRED, failure("error_code=flow_state_expired", "error_code=flow_state_expired&sb="))
+    }
+    @Test fun conflictingQueryAndFragmentErrorMetadataIsRejected() {
+        assertEquals(BackupOAuth.Failure.INVALID_CALLBACK, failure("error=server_error", "error=access_denied"))
+        assertEquals(BackupOAuth.Failure.INVALID_CALLBACK, failure("error=server_error&error_code=a", "error=server_error&error_code=b"))
+        assertEquals(BackupOAuth.Failure.INVALID_CALLBACK, failure("error=server_error&error_description=a", "error=server_error&error_description=b"))
+    }
+    @Test fun identicalDuplicateCodesAreStillRejected() {
+        assertEquals(BackupOAuth.Failure.INVALID_CALLBACK, failure("code=same", "code=same"))
+        assertEquals(BackupOAuth.Failure.INVALID_CALLBACK, failure("code=same&code=same"))
+        assertEquals(BackupOAuth.Failure.INVALID_CALLBACK, failure("error=server_error&error=server_error"))
+    }
+    @Test fun successCodeWithEmptySupabaseFragmentRemainsValid() {
+        assertEquals("test-auth-code", BackupOAuth.callbackCode("code=test-auth-code", "sb="))
+        assertEquals("test-auth-code", BackupOAuth.callbackCode("code=test-auth-code", ""))
+    }
+    @Test fun mirroredErrorCannotBeUsedToAcceptAnAuthorizationCodeOrLeakSecrets() {
+        val secret = "do-not-display-token-or-provider-details"
+        val fields = "error=server_error&error_description=$secret"
+        val result = failure("code=do-not-accept&$fields", "$fields&sb=")
+        assertEquals(BackupOAuth.Failure.SERVER_CALLBACK, result)
+        assertFalse(result.explanation.contains(secret))
+    }
 }

@@ -21,21 +21,36 @@ object BackupOAuth {
 
     fun callbackCode(query: String?, fragment: String?): String {
         try {
-            val fields = listOfNotNull(query, fragment).flatMap { section ->
+            fun parse(section: String?): List<Pair<String, String>> {
+                if (section == null) return emptyList()
                 require(section.length <= 16_384)
-                section.split('&').map { part ->
+                return section.split('&').filter { it.isNotEmpty() }.map { part ->
                     val split = part.split('=', limit = 2)
                     URLDecoder.decode(split[0], "UTF-8") to URLDecoder.decode(split.getOrElse(1) { "" }, "UTF-8")
                 }
             }
-            require(fields.size <= 64)
-            fun value(name: String) = fields.filter { it.first == name }.let { matches ->
+            val queryFields = parse(query)
+            val fragmentFields = parse(fragment)
+            require(queryFields.size + fragmentFields.size <= 64)
+            fun single(fields: List<Pair<String, String>>, name: String): String? {
+                val matches = fields.filter { it.first == name }
                 require(matches.size <= 1)
-                matches.singleOrNull()?.second
+                return matches.singleOrNull()?.second
             }
-            val error = value("error")
-            val errorCode = value("error_code")
-            if (error != null || errorCode != null) throw LoginException(serverFailure(errorCode ?: error.orEmpty(), value("error_description").orEmpty()))
+            fun value(name: String, allowMirroredError: Boolean = false): String? {
+                val q = single(queryFields, name)
+                val f = single(fragmentFields, name)
+                // Supabase Auth redirectErrors intentionally writes the same error
+                // into BOTH query and fragment for compatibility. This is not a
+                // duplicate authorization code. Only identical error metadata may
+                // be mirrored; conflicting fields and repeated codes stay rejected.
+                if (q != null && f != null) require(allowMirroredError && q == f)
+                return q ?: f
+            }
+            val error = value("error", allowMirroredError = true)
+            val errorCode = value("error_code", allowMirroredError = true)
+            if (error != null || errorCode != null) throw LoginException(serverFailure(errorCode ?: error.orEmpty(),
+                value("error_description", allowMirroredError = true).orEmpty()))
             val code = value("code") ?: throw LoginException(Failure.INVALID_CALLBACK)
             require(code.isNotBlank() && code.length <= 4096 && code.none { it.isISOControl() })
             return code
