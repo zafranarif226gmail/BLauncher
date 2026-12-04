@@ -9,14 +9,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLinkStyles
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.setting.AllSettings
@@ -26,20 +20,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
-
-internal const val ARIF_CHANNEL = "https://youtube.com/@arif90narif?si=nHzeFV8OpzM5A22G"
-
-@Composable
-internal fun DeveloperCredit() {
-    Text(buildAnnotatedString {
-        append("Made by ")
-        withLink(LinkAnnotation.Url(ARIF_CHANNEL,
-            styles = TextLinkStyles(style = SpanStyle(color = Color.Red, fontWeight = FontWeight.Bold)))) {
-            append("Arif the gamer")
-        }
-        append(" and other developer")
-    }, style = MaterialTheme.typography.bodyLarge)
-}
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

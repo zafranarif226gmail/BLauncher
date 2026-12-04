@@ -9,6 +9,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.movtery.zalithlauncher.ui.components.DeveloperCredit
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.protection.DeviceProtection
 import com.movtery.zalithlauncher.protection.ProtectionPolicy
