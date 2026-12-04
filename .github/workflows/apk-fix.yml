@@ -80,6 +80,24 @@ jobs:
         run: |
           set -o pipefail
           ./gradlew :ZalithLauncher:testDebugUnitTest --tests '*ProtectionPolicyTest' --tests '*SafeDestinationTest' --tests '*CurseForgeAccessTest' --tests '*GameFpsOptionsTest' --tests '*MeasuredFpsHistoryTest' --tests '*RustLauncherCoreTest' --tests '*HeavyModpackOptionsTest' --tests '*WowInstallerTest' --tests '*WowLiveInstallTest' --tests '*CredentialCipherTest' --tests '*CreatorCreditTest' --tests '*BackupArchiveTest' --tests '*BackupDirectoryTransactionTest' --tests '*OfflinePolicyTest' --tests '*OfflineModeInterceptorTest' :ZalithLauncher:assembleDebug --stacktrace --no-daemon --max-workers=2 2>&1 | tee build-log.txt
+      - name: Report wow installer test results
+        if: always()
+        run: |
+          python3 - <<'PYREPORT'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          def annotation(kind, title, text):
+              text=text[:20000].replace('%','%25').replace('\r','%0D').replace('\n','%0A')
+              print(f'::{kind} title={title}::{text}')
+          for path in Path('ZalithLauncher/build/test-results/testDebugUnitTest').glob('TEST-*Wow*.xml'):
+              suite=ET.parse(path).getroot()
+              for case in suite.findall('testcase'):
+                  for failure in case.findall('failure'):
+                      annotation('error', case.get('name','wow test'), failure.text or failure.get('message','Test failed'))
+          report=Path('ZalithLauncher/build/reports/wow-live-install.txt')
+          if report.exists():
+              annotation('notice', 'wow live installation report', report.read_text())
+          PYREPORT
       - name: Summarize build failure
         if: failure()
         run: |
