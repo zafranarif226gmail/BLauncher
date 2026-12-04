@@ -1,4 +1,6 @@
-# Google callback diagnostics — 2.10.3 preview
+# Google callback diagnostics — historical previews
+
+**Historical record:** Google login and its callback/diagnostic code were removed from the app at the user's request in 2.10.6. The investigation below describes older releases, not the current startup flow.
 
 - Source: `c58d7640c7d392a641ac314505e37f91ef191719`; version code `200059`.
 - [Successful build/test/release run](https://github.com/zafranarif226gmail/BLauncher/actions/runs/47317402903).

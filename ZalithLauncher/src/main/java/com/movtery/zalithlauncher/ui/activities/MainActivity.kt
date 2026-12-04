@@ -553,8 +553,8 @@ class MainActivity : BaseAppCompatActivity() {
                     }
                 )
 
-                // Above other launcher dialogs: finish/skip the intro before offering login.
-                com.movtery.zalithlauncher.ui.components.StartupGoogleSignIn()
+                // Above other launcher dialogs: finish/skip the intro, then use the launcher.
+                com.movtery.zalithlauncher.ui.components.StartupIntro()
             }
         }
     }

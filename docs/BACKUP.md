@@ -1,23 +1,17 @@
 # Encrypted full backups — preview 2.10.0
 
-## Startup Google sign-in (2.10.1 preview)
+## Google login removed (2.10.6)
 
-On a fresh launcher start, the enabled BLauncher startup clip plays first. Completion,
-Skip, Back, a playback error or the existing timeout advances to an optional Google
-backup sign-in screen. With startup video disabled, the sign-in screen appears directly.
-An already saved Google backup session skips the sign-in prompt after the video.
+At the user's request, the app no longer has Google sign-in, a startup account prompt,
+or a Google callback activity/deep link. The enabled startup video now goes straight
+to the launcher; disabling it opens the launcher without any login screen. No replacement
+login method was added. Microsoft/Minecraft account management is unchanged.
 
-**Continue with Google** opens the existing Supabase PKCE browser flow only after a
-tap. Returning from successful authentication closes the prompt without replaying the
-video. **Not now — use offline** (or Back) continues to the launcher without uploading
-anything. Cancellation, network failure and an unavailable Google provider never lock
-users out. A signed-out user is offered sign-in again on the next fresh startup; rotation
-and browser return preserve the current video/dismissal state. Backup login remains
-separate from Minecraft accounts and does not enable automatic uploads.
-
-Automated `StartupSignInPolicyTest` covers ordering, disabled/skipped video, saved
-sessions, OAuth completion, failure/retry and offline dismissal. Real-device browser
-handoff, return navigation and video/sign-in UI still need device testing.
+Local password-encrypted ZIP creation, export, verified restore, Dropbox app sharing,
+automatic offline mode and the existing Backup location below the creator credit remain.
+Existing saved cloud sessions and their transfer controls are preserved; new cloud
+account sign-in is not available. No backups, provider configurations, cloud projects,
+remote storage or existing local session data were deleted by this change.
 
 ## Backup setting location (2.10.4 preview)
 
@@ -64,7 +58,7 @@ Dedicated project: **BLauncher Backups**, ref `sxutcchwypczpznjlxzd` (Singapore)
 - Quota release is server-side and refuses to release Supabase reservations while stored objects remain. Chunk authorization and release share a database advisory lock. Direct client metadata deletion is revoked. Incomplete Supabase uploads are visible and removable from Backup settings.
 - Client keeps a completed local ZIP on quota, network and authorization failures. Publisher Dropbox copies/fallback require explicit opt-in.
 - `backup-dropbox` Edge Function is deployed. `verify_jwt=false` is intentional for the new publishable-key configuration: the function itself validates each supplied bearer with Supabase Auth before reading metadata or contacting Dropbox. It never sends Dropbox credentials to Android.
-- **Google provider is not yet enabled.** Rotate/revoke the secret previously exposed in chat. Configure a valid Google Web OAuth client ID (complete `.apps.googleusercontent.com` form) and replacement secret in the Supabase dashboard, not in source or chat. Google OAuth authorized redirect: `https://sxutcchwypczpznjlxzd.supabase.co/auth/v1/callback`. Supabase redirect allowlist: `blauncher-backup://oauth/callback`. Test a real sign-in/sign-out/token-refresh after configuration.
+- **New Google sign-in is removed from the app as of 2.10.6.** Existing backend provider configuration was deliberately left untouched. Existing saved cloud sessions can still refresh/use transfers; users without a session use local ZIP or Dropbox app export. No new identity provider was substituted.
 - **Publisher Dropbox is not yet authorized.** Create an appropriate Dropbox app and configure `DROPBOX_APP_KEY`, `DROPBOX_APP_SECRET`, `DROPBOX_REFRESH_TOKEN` in Supabase Edge Function secrets via its dashboard/secure deployment environment. The chat connector's authorization is not a deployable token. No owner token is in the APK.
 - Player-owned Dropbox currently uses Android export/share, **not a linked Dropbox OAuth/API account**. Automated player-Dropbox synchronization is not implemented.
 - Publisher Dropbox reservations deliberately stay reserved after failed-upload cleanup to avoid freeing quota while remote writes may be in flight. Publisher-assisted reconciliation is required to clear those reservations. The app does not offer user deletion of publisher Dropbox reservations.

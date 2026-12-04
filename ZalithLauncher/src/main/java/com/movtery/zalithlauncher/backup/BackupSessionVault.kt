@@ -10,7 +10,7 @@ import java.security.KeyStore
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 
-/** Google/Supabase tokens and OAuth verifiers are device-bound and never exported. */
+/** Existing cloud tokens and legacy sign-in records are device-bound and never exported. */
 class BackupSessionVault(private val context: Context) {
     private companion object { val lock = Any() }
     private fun file(name: String): AtomicFile {

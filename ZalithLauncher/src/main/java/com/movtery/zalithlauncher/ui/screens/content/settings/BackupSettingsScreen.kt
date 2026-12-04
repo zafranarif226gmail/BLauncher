@@ -2,7 +2,6 @@ package com.movtery.zalithlauncher.ui.screens.content.settings
 
 import android.app.Activity
 import android.content.Intent
-import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -31,13 +30,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.security.MessageDigest
 import java.util.UUID
 
 @Composable
 fun BackupSettingsScreen(key: NestedNavKey.Settings, settingsScreenKey: TitledNavKey?, mainScreenKey: TitledNavKey?) {
     val context = LocalContext.current
-    val authFailure by BackupAuthFeedback.failure.collectAsStateWithLifecycle()
     val online by com.movtery.zalithlauncher.utils.network.ConnectivityStatus.online.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     var password by remember { mutableStateOf("") }
@@ -133,7 +130,7 @@ fun BackupSettingsScreen(key: NestedNavKey.Settings, settingsScreenKey: TitledNa
                 runAction {
                     try {
                         latest = BackupManager.create(context, pass) { count -> scope.launch { progress = "Backing up $count files" } }
-                        message = "Encrypted backup completed and preserved locally. Export it or upload it below."
+                        message = "Encrypted backup completed and preserved locally. Export or share your ZIP below."
                     } finally { pass.fill('\u0000') }
                 }
             }) { Text("Create full encrypted backup") }
@@ -163,14 +160,12 @@ fun BackupSettingsScreen(key: NestedNavKey.Settings, settingsScreenKey: TitledNa
                 Text("A verified restore is pending. Close BLauncher completely, then reopen it to apply.")
             }
             HorizontalDivider()
-            if (!online) Text("Offline mode: local ZIP backup and restore work without internet. Google sign-in and cloud transfers become available when internet returns.")
-            Text("Google account and private cloud backup", style = MaterialTheme.typography.titleLarge)
-            Text("Hosted storage is limited to 256 MiB per user per provider. Larger backups can be exported locally or saved to your own Dropbox app.", style = MaterialTheme.typography.bodySmall)
-            authFailure?.let { Text("${it.explanation}\nDiagnostic: ${it.name}", color = MaterialTheme.colorScheme.error) }
-            Text(email?.let { "Signed in as $it" } ?: "Not signed in. Google sign-in is for backups, not Minecraft entitlement.")
-            Text("Cloud sign-in requires the publisher to enable Google in Supabase with a rotated client secret. Local ZIP backup does not need Google.", style = MaterialTheme.typography.bodySmall)
-            Button(enabled = !working && online, onClick = { runAction { BackupCloud.signIn(context) } }) { Text("Sign in with Google") }
+            Text("Cloud backups", style = MaterialTheme.typography.titleLarge)
+            Text("Local ZIP backup, restore and Dropbox export do not need a launcher account. New cloud account sign-in is not available in this version.", style = MaterialTheme.typography.bodySmall)
+            if (!online) Text("Offline mode: local ZIP backup and restore are available. Existing cloud transfers need internet.")
             if (email != null) {
+                Text("Saved cloud account: $email")
+                Text("Hosted storage is limited to 256 MiB per user per provider. Larger backups can be exported locally or saved to your own Dropbox app.", style = MaterialTheme.typography.bodySmall)
                 TextButton(enabled = !working, onClick = { runAction { BackupCloud.signOut(context); email = null; remote = emptyList(); message = "Signed out of cloud backups" } }) { Text("Sign out") }
                 Row {
                     Checkbox(checked = publisherCopy, onCheckedChange = { publisherCopy = it }, enabled = !working)
