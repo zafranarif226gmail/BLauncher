@@ -39,4 +39,26 @@ class BackupDirectoryTransactionTest {
         BackupDirectoryTransaction.apply(mapOf("app" to target),stage,journal,commitRecords={fail("Must not recommit")},rollbackRecords={fail("Must not rollback")})
         assertEquals("new",File(target,"data").readText()); assertFalse(File(parent,".blauncher-old-app").exists())
     }
+    @Test fun overlappingLiveDestinationsAreRejectedBeforeWrites() = runBlocking {
+        val parent = temp.newFolder(); val target = root(parent, "files", "original")
+        val stage = temp.newFolder(); root(stage, "app", "replacement")
+        try {
+            BackupDirectoryTransaction.apply(mapOf("app" to target, "external" to File(target, "external")), stage, File(stage, "journal.json"),
+                commitRecords = { fail("Must not commit") }, rollbackRecords = { fail("Must not rollback") })
+            fail("Overlapping roots accepted")
+        } catch (_: IllegalArgumentException) { }
+        assertEquals("original", File(target, "data").readText())
+    }
+    @Test fun interruptedRollbackCanBeRepeatedWithoutDeletingRecoveredOriginals() = runBlocking {
+        val parent = temp.newFolder(); val target = root(parent, "files", "original-already-recovered")
+        val stage = temp.newFolder()
+        val journal = File(stage, "journal.json").apply { writeText("{\"phase\":\"installing\",\"existed\":{\"app\":true}}") }
+        var attempts = 0
+        repeat(2) {
+            BackupDirectoryTransaction.apply(mapOf("app" to target), stage, journal,
+                commitRecords = { fail("Must not commit") }, rollbackRecords = { attempts++ })
+        }
+        assertEquals(2, attempts)
+        assertEquals("original-already-recovered", File(target, "data").readText())
+    }
 }

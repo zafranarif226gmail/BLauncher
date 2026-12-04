@@ -11,7 +11,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
-import com.tencent.mmkv.MMKV
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -48,7 +47,6 @@ class BackupRestoreActivity : ComponentActivity() {
         }
         lifecycleScope.launch {
             val result = withContext(Dispatchers.IO) { runCatching {
-                MMKV.onExit()
                 BackupManager.finishPendingRestore(this@BackupRestoreActivity)
             } }
             failed = result.isFailure

@@ -137,13 +137,25 @@ object BackupArchive {
     private fun header(zip: ZipFile): Header {
         val entry = zip.getEntry("backup.json") ?: error("Not a BLauncher encrypted backup")
         require(entry.size in 1..4096) { "Invalid backup header" }
-        val h = gson.fromJson(zip.getInputStream(entry).bufferedReader().use { it.readText() }, Header::class.java)
+        val bytes = zip.getInputStream(entry).use { input ->
+            val output = ByteArrayOutputStream()
+            val buffer = ByteArray(4096)
+            while (true) {
+                val n = input.read(buffer)
+                if (n < 0) break
+                require(output.size() + n <= 4096) { "Backup header exceeds limit" }
+                output.write(buffer, 0, n)
+            }
+            output.toByteArray()
+        }
+        val h = gson.fromJson(String(bytes, Charsets.UTF_8), Header::class.java)
         require(h.format == "blauncher-encrypted-v1" && h.iterations == ITERATIONS) { "Unsupported backup format" }
         require(Base64.getDecoder().decode(h.salt).size == 16) { "Invalid backup salt" }
         return h
     }
 
     private fun readManifest(zip: ZipFile, password: CharArray): Manifest {
+        require(zip.size() in 2..MAX_FILES + 2) { "Too many ZIP entries" }
         val h = header(zip)
         val entries = zip.entries().asSequence().toList()
         require(entries.size <= MAX_FILES + 2 && entries.map { it.name }.distinct().size == entries.size) { "Invalid or duplicate ZIP entries" }

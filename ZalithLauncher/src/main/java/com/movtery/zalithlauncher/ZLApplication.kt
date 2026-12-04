@@ -61,7 +61,23 @@ class ZLApplication : Application(), SingletonImageLoader.Factory {
     }
 
     override fun onCreate() {
+        // Recovery owns the files exclusively. Do not initialize MMKV, logging, native
+        // components or account/path consumers in this process while a restore is pending.
         GlobalContext = this
+        val processName = if (android.os.Build.VERSION.SDK_INT >= 28) Application.getProcessName() else
+            getSystemService(android.app.ActivityManager::class.java)?.runningAppProcesses
+                ?.find { it.pid == Process.myPid() }?.processName
+        if (processName == "$packageName:backup_restore") {
+            super.onCreate()
+            return
+        }
+        if (com.movtery.zalithlauncher.backup.BackupManager.hasPendingRestore(this)) {
+            super.onCreate()
+            startActivity(android.content.Intent(this, com.movtery.zalithlauncher.backup.BackupRestoreActivity::class.java)
+                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+            Process.killProcess(Process.myPid())
+            return
+        }
         TLSSecurity.install()
         refreshContext(this)
         //初始化任务保活控制器，需在任何任务开始前完成初始化

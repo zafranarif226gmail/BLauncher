@@ -44,7 +44,7 @@
         android:allowNativeHeapPointerTagging="false"
         tools:targetApi="33"
         tools:ignore="DiscouragedApi">
-        <activity android:name=".backup.BackupRestoreActivity" android:exported="false" android:screenOrientation="sensorLandscape" />
+        <activity android:name=".backup.BackupRestoreActivity" android:process=":backup_restore" android:launchMode="singleTask" android:exported="false" android:screenOrientation="sensorLandscape" />
         <activity android:name=".backup.BackupAuthActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

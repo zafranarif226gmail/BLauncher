@@ -56,7 +56,7 @@ object BackupManager {
             ensureIdle(context)
             check(!pending(context).exists()) { "Finish or cancel the pending restore before creating a backup" }
             work.mkdirs()
-            val base = linkedMapOf("app" to context.filesDir, "private" to context.getDir("files", 0),
+            val base = linkedMapOf("app" to context.filesDir, "private" to context.getDir("files", 0), "runtimemod" to context.getDir("runtime_mod", 0),
                 "external" to (context.getExternalFilesDir(null) ?: File(context.filesDir, "data_files")),
                 "sharedprefs" to File(context.applicationInfo.dataDir, "shared_prefs"))
             val roots = linkedMapOf<String, File>()
@@ -98,7 +98,7 @@ object BackupManager {
             val manifest = BackupArchive.extractVerified(archive, password, stage, progress)
             val data = readRecords(File(stage, "records/launcher.json"))
             require(manifest.roots.toSet() == data.roots.keys + setOf("records", "settings")) { "Invalid backup root manifest" }
-            require(data.roots.keys.all { it in setOf("app", "private", "external", "sharedprefs") || it.matches(Regex("game_[0-9]{3}")) })
+            require(data.roots.keys.all { it in setOf("app", "private", "runtimemod", "external", "sharedprefs") || it.matches(Regex("game_[0-9]{3}")) })
             require("app" in data.roots && File(stage, "settings").isDirectory)
             File(stage, "settings").copyRecursively(File(stage, "app/mmkv"), overwrite = false)
             File(stage, "restore-id").writeText(UUID.randomUUID().toString())
@@ -146,7 +146,18 @@ object BackupManager {
     suspend fun finishPendingRestore(context: Context) {
         val processName = if (Build.VERSION.SDK_INT >= 28) Application.getProcessName() else
             context.getSystemService(ActivityManager::class.java)?.runningAppProcesses?.find { it.pid == Process.myPid() }?.processName
-        if (processName != context.packageName) return
+        check(processName == "${context.packageName}:backup_restore") { "Restore requires the isolated recovery process" }
+        // The original launcher can have open databases, settings, log files and native
+        // components. Stop it before any filesystem swap, and wait for process death.
+        val manager = context.getSystemService(ActivityManager::class.java)!!
+        val consumers = setOf(context.packageName, "${context.packageName}:filemanager")
+        manager.runningAppProcesses.orEmpty().filter { it.uid == android.os.Process.myUid() && it.processName in consumers }
+            .forEach { Process.killProcess(it.pid) }
+        var attempts = 0
+        while (manager.runningAppProcesses.orEmpty().any { it.processName in consumers } && attempts++ < 50) {
+            kotlinx.coroutines.delay(100)
+        }
+        check(manager.runningAppProcesses.orEmpty().none { it.processName in consumers }) { "Close all launcher windows before restoring" }
         val stage = pending(context)
         if (!File(stage, "READY").exists()) return
         ensureIdle(context)
@@ -154,7 +165,7 @@ object BackupManager {
         val restoreId = File(stage, "restore-id").readText()
         require(restoreId.matches(Regex("[0-9a-f-]{36}"))) { "Invalid restore identifier" }
         val external = context.getExternalFilesDir(null) ?: File(context.filesDir, "data_files")
-        val destinations = linkedMapOf("app" to context.filesDir, "private" to context.getDir("files", 0),
+        val destinations = linkedMapOf("app" to context.filesDir, "private" to context.getDir("files", 0), "runtimemod" to context.getDir("runtime_mod", 0),
             "external" to external, "sharedprefs" to File(context.applicationInfo.dataDir, "shared_prefs"))
         data.roots.keys.filter { it.startsWith("game_") }.forEach { alias -> destinations[alias] = File(if ("external" in data.roots) external else context.filesDir, "recovered-games/$restoreId/$alias") }
         val journalFile = File(stage, "journal.json")
@@ -175,6 +186,7 @@ object BackupManager {
         BackupDirectoryTransaction.apply(targets, stage, journalFile,
             commitRecords = { installRecords(context, data, destinations) },
             rollbackRecords = { installRecords(context, readRecords(File(stage, "rollback-records.json")), null) })
-        stage.deleteRecursively()
+        AppDatabase.getInstance(context).close()
+        check(stage.deleteRecursively()) { "Could not remove completed restore staging data" }
     }
 }

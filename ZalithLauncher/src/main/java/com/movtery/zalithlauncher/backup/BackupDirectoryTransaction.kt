@@ -12,10 +12,14 @@ object BackupDirectoryTransaction {
     suspend fun apply(targets: Map<String, File>, staged: File, journalFile: File,
         commitRecords: suspend () -> Unit, rollbackRecords: suspend () -> Unit): Result {
         require(targets.keys.all { it.matches(Regex("[a-z_]+")) })
+        val paths = targets.values.map { it.canonicalPath }
+        require(paths.distinct().size == paths.size && paths.none { parent -> paths.any { it != parent && it.startsWith(parent + File.separator) } }) {
+            "Overlapping restore destinations are not supported on this device"
+        }
         val gson = Gson()
         fun old(alias: String) = File(targets.getValue(alias).parentFile, ".blauncher-old-$alias")
         fun prepared(alias: String) = File(targets.getValue(alias).parentFile, ".blauncher-new-$alias")
-        fun cleanup() { targets.keys.forEach { old(it).deleteRecursively(); prepared(it).deleteRecursively() } }
+        fun cleanup() { targets.keys.forEach { check(old(it).deleteRecursively()); check(prepared(it).deleteRecursively()) } }
         fun write(journal: Journal) {
             val temp = File(journalFile.parentFile, "journal.tmp")
             temp.outputStream().use { stream -> stream.write(gson.toJson(journal).toByteArray()); stream.fd.sync() }
