@@ -50,4 +50,5 @@
     <string name="startup_google_privacy">Google is for backups only, not Minecraft login or ownership. Signing in does not upload any files; you choose when to create and upload an encrypted backup in Settings → Backup.</string>
     <string name="backup_google_success">Google backup sign-in completed. You can return to BLauncher.</string>
     <string name="backup_google_failed">Sign-in failed or expired. Return to BLauncher and try again.</string>
+    <string name="offline_mode_banner">Offline mode — no internet detected. Use installed games, settings and local ZIP backups. Online features return automatically when connected.</string>
 </resources>

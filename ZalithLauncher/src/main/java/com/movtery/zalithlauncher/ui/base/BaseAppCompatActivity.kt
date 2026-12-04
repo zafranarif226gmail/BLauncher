@@ -42,6 +42,7 @@ open class BaseAppCompatActivity : FullScreenAppCompatActivity() {
     @CallSuper
     override fun onResume() {
         super.onResume()
+        com.movtery.zalithlauncher.utils.network.ConnectivityStatus.refresh()
         loadAllSettings(this, true)
         checkStoragePermissions()
         refreshTaskDescription()

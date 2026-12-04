@@ -146,6 +146,7 @@ suspend fun <T> withRetry(
 
 private fun canRetry(e: Exception): Boolean {
     return when (e) {
+        is OfflineModeException -> false
         is ClientRequestException -> e.response.status.value in 500..599 //5xx错误可重试
         is UnresolvedAddressException -> true // DNS解析失败，可能是临时性故障
         is IOException -> true //网络错误

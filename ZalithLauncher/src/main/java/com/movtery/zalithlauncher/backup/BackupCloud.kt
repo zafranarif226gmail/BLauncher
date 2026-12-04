@@ -26,7 +26,7 @@ object BackupCloud {
     private const val PUBLIC_KEY = "sb_publishable_w9AMvqsNjZIK2a2KnxfiIQ_C60U0-qg"
     const val REDIRECT = "blauncher-backup://oauth/callback"
     private const val PART = 8 * 1024 * 1024
-    private val client = OkHttpClient.Builder().callTimeout(120, TimeUnit.SECONDS).followRedirects(false).build()
+    private val client = OkHttpClient.Builder().addInterceptor(com.movtery.zalithlauncher.utils.network.OfflineModeInterceptor()).callTimeout(120, TimeUnit.SECONDS).followRedirects(false).build()
     private val mutex = Mutex()
     data class Session(val userId: String, val email: String, val accessToken: String, val refreshToken: String, val expiresAt: Long)
     data class RemoteBackup(val id: String, val createdAt: String, val size: Long, val sha256: String, val parts: Int, val provider: String, val status: String = "ready")
@@ -178,6 +178,7 @@ object BackupCloud {
         requestBytes(path, method, body?.toByteArray(), token, json = true).toString(Charsets.UTF_8)
 
     private fun requestBytes(path: String, method: String, body: ByteArray?, token: String?, json: Boolean = false): ByteArray {
+        com.movtery.zalithlauncher.utils.network.ConnectivityStatus.requireInternet()
         require(path.startsWith('/') && !path.startsWith("//"))
         val builder = Request.Builder().url(URL + path).header("apikey", PUBLIC_KEY)
         if (token != null) builder.header("Authorization", "Bearer $token")

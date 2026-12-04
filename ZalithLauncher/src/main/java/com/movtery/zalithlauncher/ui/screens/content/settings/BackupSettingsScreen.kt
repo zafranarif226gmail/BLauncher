@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.movtery.zalithlauncher.backup.*
 import com.movtery.zalithlauncher.ui.base.BaseScreen
 import com.movtery.zalithlauncher.ui.screens.NestedNavKey
@@ -35,6 +36,7 @@ import java.util.UUID
 @Composable
 fun BackupSettingsScreen(key: NestedNavKey.Settings, settingsScreenKey: TitledNavKey?, mainScreenKey: TitledNavKey?) {
     val context = LocalContext.current
+    val online by com.movtery.zalithlauncher.utils.network.ConnectivityStatus.online.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     var password by remember { mutableStateOf("") }
     var confirmation by remember { mutableStateOf("") }
@@ -155,18 +157,19 @@ fun BackupSettingsScreen(key: NestedNavKey.Settings, settingsScreenKey: TitledNa
                 Text("A verified restore is pending. Close BLauncher completely, then reopen it to apply.")
             }
             HorizontalDivider()
+            if (!online) Text("Offline mode: local ZIP backup and restore work without internet. Google sign-in and cloud transfers become available when internet returns.")
             Text("Google account and private cloud backup", style = MaterialTheme.typography.titleLarge)
             Text("Hosted storage is limited to 256 MiB per user per provider. Larger backups can be exported locally or saved to your own Dropbox app.", style = MaterialTheme.typography.bodySmall)
             Text(email?.let { "Signed in as $it" } ?: "Not signed in. Google sign-in is for backups, not Minecraft entitlement.")
             Text("Cloud sign-in requires the publisher to enable Google in Supabase with a rotated client secret. Local ZIP backup does not need Google.", style = MaterialTheme.typography.bodySmall)
-            Button(enabled = !working, onClick = { runAction { BackupCloud.signIn(context) } }) { Text("Sign in with Google") }
+            Button(enabled = !working && online, onClick = { runAction { BackupCloud.signIn(context) } }) { Text("Sign in with Google") }
             if (email != null) {
                 TextButton(enabled = !working, onClick = { runAction { BackupCloud.signOut(context); email = null; remote = emptyList(); message = "Signed out of cloud backups" } }) { Text("Sign out") }
                 Row {
                     Checkbox(checked = publisherCopy, onCheckedChange = { publisherCopy = it }, enabled = !working)
                     Text("Also save an encrypted copy to the publisher’s Dropbox, or use it if Supabase is full. The publisher receives only the encrypted ZIP.", Modifier.weight(1f))
                 }
-                Button(enabled = !working && latest != null, onClick = {
+                Button(enabled = !working && online && latest != null, onClick = {
                     val source = latest!!
                     runAction {
                         var primarySaved = false
@@ -186,14 +189,14 @@ fun BackupSettingsScreen(key: NestedNavKey.Settings, settingsScreenKey: TitledNa
                         remote = BackupCloud.list(context)
                     }
                 }) { Text("Upload completed backup") }
-                OutlinedButton(enabled = !working, onClick = { runAction { remote = BackupCloud.list(context); message = "Loaded ${remote.size} cloud backups" } }) { Text("Refresh my cloud backups") }
+                OutlinedButton(enabled = !working && online, onClick = { runAction { remote = BackupCloud.list(context); message = "Loaded ${remote.size} cloud backups" } }) { Text("Refresh my cloud backups") }
                 remote.forEach { backup ->
                     Text("${backup.createdAt} · ${backup.provider} · ${backup.size / 1024 / 1024} MiB · ${backup.status}")
-                    OutlinedButton(enabled = !working && backup.status == "ready", onClick = { runAction {
+                    OutlinedButton(enabled = !working && online && backup.status == "ready", onClick = { runAction {
                         latest = BackupCloud.download(context, backup) { a,b -> scope.launch { progress = "Downloading $a / $b parts" } }
                         message = "Cloud ZIP downloaded and SHA-256 checked. Enter its password and use Download from backup (.zip) to restore."
                     } }) { Text("Download this cloud ZIP") }
-                    if (backup.provider == "supabase") TextButton(enabled = !working, onClick = {
+                    if (backup.provider == "supabase") TextButton(enabled = !working && online, onClick = {
                         cloudToDelete = backup
                     }) { Text("Delete cloud copy / release space") }
                 }

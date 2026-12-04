@@ -5,8 +5,9 @@ object StartupSignInPolicy {
     enum class Stage { INTRO, CHECKING_SESSION, GOOGLE_SIGN_IN, FINISHED }
 
     fun stage(introEnabled: Boolean, introFinished: Boolean, sessionChecked: Boolean,
-              signedIn: Boolean, dismissed: Boolean): Stage = when {
+              signedIn: Boolean, dismissed: Boolean, online: Boolean = true): Stage = when {
         introEnabled && !introFinished -> Stage.INTRO
+        !online -> Stage.FINISHED
         dismissed -> Stage.FINISHED
         !sessionChecked -> Stage.CHECKING_SESSION
         signedIn -> Stage.FINISHED

@@ -225,14 +225,14 @@ class MainActivity : BaseAppCompatActivity() {
         NotificationManager.initManager(this)
 
         //检查更新
-        if (!isImporting && launcherUpgradeViewModel.operation == LauncherUpgradeOperation.None) {
+        if (com.movtery.zalithlauncher.utils.network.isNetworkAvailable(this) && !isImporting && launcherUpgradeViewModel.operation == LauncherUpgradeOperation.None) {
             lifecycleScope.launch {
                 launcherUpgradeViewModel.checkOnAppStart()
             }
         }
 
         //拉取当月赞助者数据
-        lifecycleScope.launch {
+        if (com.movtery.zalithlauncher.utils.network.isNetworkAvailable(this)) lifecycleScope.launch {
             sponsorsViewModel.loadOnStart(
                 showLastMonth = GuideProgress.isPlayed(GuideKeys.Main) && !isImporting
             )

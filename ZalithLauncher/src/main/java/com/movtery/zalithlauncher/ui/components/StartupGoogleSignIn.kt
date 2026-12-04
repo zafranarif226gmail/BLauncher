@@ -17,6 +17,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.movtery.zalithlauncher.utils.network.ConnectivityStatus
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.backup.BackupCloud
@@ -32,6 +34,7 @@ import kotlinx.coroutines.withContext
 @Composable
 fun StartupGoogleSignIn() {
     val context = LocalContext.current
+    val online by ConnectivityStatus.online.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     val introEnabled = rememberSaveable { AllSettings.startupIntro.state }
     var introFinished by rememberSaveable { mutableStateOf(false) }
@@ -58,7 +61,13 @@ fun StartupGoogleSignIn() {
         dismissed = true
     }
 
-    when (StartupSignInPolicy.stage(introEnabled, introFinished, sessionChecked, signedIn, dismissed)) {
+    // Once startup has continued offline, reconnection must not interrupt the user
+    // with an unexpected login screen. Settings → Backup remains available.
+    LaunchedEffect(online, introFinished) {
+        if (!online && (!introEnabled || introFinished)) skip()
+    }
+
+    when (StartupSignInPolicy.stage(introEnabled, introFinished, sessionChecked, signedIn, dismissed, online)) {
         StartupSignInPolicy.Stage.INTRO -> IntroVideo("blauncher.mp4") { introFinished = true }
         StartupSignInPolicy.Stage.FINISHED -> Unit
         else -> Dialog(onDismissRequest = { skip() }, properties = DialogProperties(usePlatformDefaultWidth = false)) {

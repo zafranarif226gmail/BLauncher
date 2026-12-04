@@ -156,9 +156,7 @@ class GameLaunchFlow(scope: CoroutineScope) {
         //检查是否联网，根据这个条件决定是否校验账号
         //以及，没有联网时，让微软账号、外置账号作为离线账号登录
         val hasNetwork = isNetworkAvailable(context)
-        if (!hasNetwork && !account.isLocalAccount()) {
-            version.offlineAccountLogin = true
-        }
+        version.offlineAccountLogin = com.movtery.zalithlauncher.utils.network.OfflinePolicy.offlineAccount(hasNetwork, account.isLocalAccount())
 
         return buildPhase {
             var launchManifest: GameManifest? = null
@@ -210,7 +208,7 @@ class GameLaunchFlow(scope: CoroutineScope) {
                 version.launchManifest = manifestString
 
                 // 如果打了补丁，此处需要重新检索一下依赖库并下载
-                patchedManifest?.let {
+                patchedManifest?.takeIf { hasNetwork }?.let {
                     val libDownloader = GameLibDownloader(
                         downloader = BaseMinecraftDownloader(version.getGameHome()),
                         gameJson = manifestString
@@ -220,7 +218,7 @@ class GameLaunchFlow(scope: CoroutineScope) {
                 }
             }
 
-            if (!version.skipGameIntegrityCheck()) {
+            if (com.movtery.zalithlauncher.utils.network.OfflinePolicy.repairBeforeLaunch(hasNetwork, version.skipGameIntegrityCheck())) {
                 //校验并修复游戏文件
                 addTask(
                     icon = R.drawable.ic_assignment_filled,

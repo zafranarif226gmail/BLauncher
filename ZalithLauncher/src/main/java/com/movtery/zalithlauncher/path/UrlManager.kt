@@ -148,6 +148,7 @@ fun createRequestBuilder(url: String, body: RequestBody?): Request.Builder {
  */
 fun createOkHttpClientBuilder(action: (OkHttpClient.Builder) -> Unit = { }): OkHttpClient.Builder {
     return OkHttpClient.Builder()
+        .addInterceptor(com.movtery.zalithlauncher.utils.network.OfflineModeInterceptor())
         .dns(ResilientDns) //系统 DNS 解析失败时，自动回退到 DoH 解析
         .sslSocketFactory(TLSSecurity.sslSocketFactory, TLSSecurity.trustManager)
         .protocols(listOf(Protocol.HTTP_1_1))
@@ -175,6 +176,7 @@ private fun buildDownloadClient(
     readTimeoutMillis: Long = 15_000L
 ): OkHttpClient {
     return OkHttpClient.Builder()
+        .addInterceptor(com.movtery.zalithlauncher.utils.network.OfflineModeInterceptor())
         .dns(ResilientDns) //系统 DNS 解析失败时，自动回退到 DoH 解析
         .sslSocketFactory(TLSSecurity.sslSocketFactory, TLSSecurity.trustManager)
         .apply { allowedProtocols?.let { protocols(it) } } //不指定时默认协商 h2：单条多路复用连接承载海量小请求

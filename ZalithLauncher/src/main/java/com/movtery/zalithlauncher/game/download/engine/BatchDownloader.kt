@@ -164,6 +164,8 @@ class BatchDownloader(
                 return
             } catch (e: CancellationException) {
                 throw e
+            } catch (e: com.movtery.zalithlauncher.utils.network.OfflineModeException) {
+                throw e
             } catch (e: Exception) {
                 lastError = e
             }

@@ -78,6 +78,7 @@ class ZLApplication : Application(), SingletonImageLoader.Factory {
             Process.killProcess(Process.myPid())
             return
         }
+        com.movtery.zalithlauncher.utils.network.ConnectivityStatus.initialize(this)
         TLSSecurity.install()
         refreshContext(this)
         //初始化任务保活控制器，需在任何任务开始前完成初始化

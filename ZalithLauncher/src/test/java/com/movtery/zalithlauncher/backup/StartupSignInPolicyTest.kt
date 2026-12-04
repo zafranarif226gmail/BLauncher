@@ -38,4 +38,14 @@ class StartupSignInPolicyTest {
         assertEquals(FINISHED, StartupSignInPolicy.stage(true, true, true, false, true))
         assertEquals(GOOGLE_SIGN_IN, StartupSignInPolicy.stage(false, false, true, false, false))
     }
+    @Test fun noInternetSkipsGoogleEvenWhileSessionIsStillBeingChecked() {
+        assertEquals(FINISHED, StartupSignInPolicy.stage(false, false, false, false, false, online = false))
+        assertEquals(FINISHED, StartupSignInPolicy.stage(true, true, false, false, false, online = false))
+    }
+    @Test fun offlineStillPlaysBundledVideoBeforeContinuing() {
+        assertEquals(INTRO, StartupSignInPolicy.stage(true, false, false, false, false, online = false))
+    }
+    @Test fun reconnectDoesNotReopenAnAlreadyDismissedOfflineStartup() {
+        assertEquals(FINISHED, StartupSignInPolicy.stage(true, true, true, false, true, online = true))
+    }
 }

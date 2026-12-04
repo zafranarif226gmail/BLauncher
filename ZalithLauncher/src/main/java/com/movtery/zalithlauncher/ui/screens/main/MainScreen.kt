@@ -174,6 +174,7 @@ fun MainScreen(
             modifier = Modifier
                 .fillMaxSize()
         ) {
+            com.movtery.zalithlauncher.ui.components.OfflineStatusBanner()
             TopBar(
                 modifier = Modifier
                     .fillMaxWidth()
