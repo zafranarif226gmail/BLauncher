@@ -46,6 +46,7 @@ fun BackupSettingsScreen(key: NestedNavKey.Settings, settingsScreenKey: TitledNa
     var publisherCopy by remember { mutableStateOf(false) }
     var email by remember { mutableStateOf<String?>(null) }
     var remote by remember { mutableStateOf<List<BackupCloud.RemoteBackup>>(emptyList()) }
+    var cloudToDelete by remember { mutableStateOf<BackupCloud.RemoteBackup?>(null) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         scope.launch { email = withContext(Dispatchers.IO) { BackupCloud.signedInAs(context) } }
     }
@@ -187,15 +188,27 @@ fun BackupSettingsScreen(key: NestedNavKey.Settings, settingsScreenKey: TitledNa
                 }) { Text("Upload completed backup") }
                 OutlinedButton(enabled = !working, onClick = { runAction { remote = BackupCloud.list(context); message = "Loaded ${remote.size} cloud backups" } }) { Text("Refresh my cloud backups") }
                 remote.forEach { backup ->
-                    Text("${backup.createdAt} · ${backup.provider} · ${backup.size / 1024 / 1024} MiB")
-                    OutlinedButton(enabled = !working, onClick = { runAction {
+                    Text("${backup.createdAt} · ${backup.provider} · ${backup.size / 1024 / 1024} MiB · ${backup.status}")
+                    OutlinedButton(enabled = !working && backup.status == "ready", onClick = { runAction {
                         latest = BackupCloud.download(context, backup) { a,b -> scope.launch { progress = "Downloading $a / $b parts" } }
                         message = "Cloud ZIP downloaded and SHA-256 checked. Enter its password and use Download from backup (.zip) to restore."
                     } }) { Text("Download this cloud ZIP") }
+                    if (backup.provider == "supabase") TextButton(enabled = !working, onClick = {
+                        cloudToDelete = backup
+                    }) { Text("Delete cloud copy / release space") }
                 }
             }
             if (message.isNotEmpty()) Text(message)
         }
+    }
+    cloudToDelete?.let { backup ->
+        AlertDialog(onDismissRequest = { cloudToDelete = null }, title = { Text("Delete this cloud backup?") },
+            text = { Text("Only this Supabase cloud copy will be deleted. Export and check your local ZIP first. This cannot be undone.") },
+            confirmButton = { TextButton(onClick = {
+                cloudToDelete = null
+                runAction { BackupCloud.delete(context, backup); remote = BackupCloud.list(context); message = "Cloud copy removed; local ZIPs were not changed." }
+            }) { Text("Delete cloud copy") } },
+            dismissButton = { TextButton(onClick = { cloudToDelete = null }) { Text("Cancel") } })
     }
     if (confirmRestore) AlertDialog(onDismissRequest = { confirmRestore = false }, title = { Text("Restore all launcher data?") },
         text = { Text("After verification and a fresh launcher start, this replaces the launcher data with the selected backup. Keep a current ZIP before continuing. The password must match the selected backup. ZArchiver will be preferred if it supports ZIP selection; otherwise Android’s file picker opens.") },

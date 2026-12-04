@@ -29,7 +29,7 @@ object BackupCloud {
     private val client = OkHttpClient.Builder().callTimeout(120, TimeUnit.SECONDS).followRedirects(false).build()
     private val mutex = Mutex()
     data class Session(val userId: String, val email: String, val accessToken: String, val refreshToken: String, val expiresAt: Long)
-    data class RemoteBackup(val id: String, val createdAt: String, val size: Long, val sha256: String, val parts: Int, val provider: String)
+    data class RemoteBackup(val id: String, val createdAt: String, val size: Long, val sha256: String, val parts: Int, val provider: String, val status: String = "ready")
     private val gson = com.google.gson.Gson()
 
     fun signedInAs(context: Context): String? = BackupSessionVault(context).read("session")?.let {
@@ -129,9 +129,9 @@ object BackupCloud {
 
     suspend fun list(context: Context): List<RemoteBackup> = withContext(Dispatchers.IO) {
         val s = session(context)
-        JsonParser.parseString(request("/rest/v1/launcher_backups?status=eq.ready&order=created_at.desc&limit=100", token = s.accessToken)).asJsonArray.map {
+        JsonParser.parseString(request("/rest/v1/launcher_backups?order=created_at.desc&limit=100", token = s.accessToken)).asJsonArray.map {
             val o = it.asJsonObject
-            RemoteBackup(o["id"].asString, o["created_at"].asString, o["size_bytes"].asLong, o["sha256"].asString, o["parts"].asInt, o["provider"].asString)
+            RemoteBackup(o["id"].asString, o["created_at"].asString, o["size_bytes"].asLong, o["sha256"].asString, o["parts"].asInt, o["provider"].asString, o["status"].asString)
         }
     }
 
@@ -169,7 +169,8 @@ object BackupCloud {
                 request("/storage/v1/object/launcher-backups", "DELETE", gson.toJson(mapOf("prefixes" to paths)), s.accessToken)
             }
         }
-        request("/rest/v1/launcher_backups?id=eq.${backup.id}", "DELETE", null, s.accessToken)
+        if (backup.provider == "supabase") request("/rest/v1/rpc/release_launcher_backup", "POST",
+            gson.toJson(mapOf("backup_id" to backup.id)), s.accessToken)
     }
 
     class CloudFailure(val capacity: Boolean, message: String): java.io.IOException(message)
