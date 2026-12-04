@@ -41,4 +41,13 @@
     <string name="curseforge_key_rate_limited">CurseForge is rate-limiting requests. Try again later; the saved key was not changed.</string>
     <string name="curseforge_key_unavailable">Could not verify official search. Check your connection or try later; the saved key was not changed.</string>
     <string name="curseforge_key_removed">Local key removed. The publisher key, if included in this build, is used again.</string>
+    <string name="startup_google_title">Welcome to BLauncher</string>
+    <string name="startup_google_summary">Sign in with Google to access your private cloud backups. You can also use BLauncher without signing in.</string>
+    <string name="startup_google_continue">Continue with Google</string>
+    <string name="startup_google_not_now">Not now — use offline</string>
+    <string name="startup_google_browser_hint">Finish signing in in your browser. You can retry or continue offline if you cancelled.</string>
+    <string name="startup_google_failed">Could not start Google sign-in. Check your connection and try again, or continue offline. Google must be enabled on the backup server.</string>
+    <string name="startup_google_privacy">Google is for backups only, not Minecraft login or ownership. Signing in does not upload any files; you choose when to create and upload an encrypted backup in Settings → Backup.</string>
+    <string name="backup_google_success">Google backup sign-in completed. You can return to BLauncher.</string>
+    <string name="backup_google_failed">Sign-in failed or expired. Return to BLauncher and try again.</string>
 </resources>

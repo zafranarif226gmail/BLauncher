@@ -1,5 +1,24 @@
 # Encrypted full backups — preview 2.10.0
 
+## Startup Google sign-in (2.10.1 preview)
+
+On a fresh launcher start, the enabled BLauncher startup clip plays first. Completion,
+Skip, Back, a playback error or the existing timeout advances to an optional Google
+backup sign-in screen. With startup video disabled, the sign-in screen appears directly.
+An already saved Google backup session skips the sign-in prompt after the video.
+
+**Continue with Google** opens the existing Supabase PKCE browser flow only after a
+tap. Returning from successful authentication closes the prompt without replaying the
+video. **Not now — use offline** (or Back) continues to the launcher without uploading
+anything. Cancellation, network failure and an unavailable Google provider never lock
+users out. A signed-out user is offered sign-in again on the next fresh startup; rotation
+and browser return preserve the current video/dismissal state. Backup login remains
+separate from Minecraft accounts and does not enable automatic uploads.
+
+Automated `StartupSignInPolicyTest` covers ordering, disabled/skipped video, saved
+sessions, OAuth completion, failure/retry and offline dismissal. Real-device browser
+handoff, return navigation and video/sign-in UI still need device testing.
+
 ## User flow
 
 1. Close Minecraft and finish launcher downloads/tasks.

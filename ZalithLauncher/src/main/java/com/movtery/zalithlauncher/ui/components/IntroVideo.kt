@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -23,7 +22,6 @@ import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
 import com.movtery.zalithlauncher.R
-import com.movtery.zalithlauncher.setting.AllSettings
 import kotlinx.coroutines.delay
 
 /** Offline, non-looping, skippable. Errors/timeouts never block navigation. */
@@ -79,14 +77,5 @@ fun IntroVideo(asset: String, onFinished: () -> Unit) {
                 Text(stringResource(R.string.intro_skip))
             }
         }
-    }
-}
-
-/** Owner-supplied offline startup clip; Skip, Back, errors and timeout always dismiss it. */
-@Composable
-fun StartupIntro() {
-    var finished by rememberSaveable { mutableStateOf(false) }
-    if (AllSettings.startupIntro.state && !finished) {
-        IntroVideo("blauncher.mp4") { finished = true }
     }
 }
