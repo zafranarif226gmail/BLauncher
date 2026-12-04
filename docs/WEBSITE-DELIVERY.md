@@ -1,3 +1,63 @@
+# BLauncher website delivery — current 2.10.6 update
+
+## Website
+
+https://blauncher-beta-download.vercel.app/
+
+The existing Vercel project is retained. Update deployment:
+`dpl_AXKZfFeSXXKYnBBwHBXnXhix4XRQ` (production archive-fetch deployment).
+The new archive is deliberately pinned; the previous 2.9.2 ZIP is not overwritten.
+No domain or DNS changes were requested or made. Use the vercel.app hostname.
+
+## Updated website ZIP
+
+https://www.dropbox.com/scl/fi/v4m2fpzpn5td1tfhk0x92/BLauncher-website-2.10.6.zip?rlkey=8bzx5h4eh7edhlp3fijtwdk1x&dl=1
+
+- 35,105 bytes; public, no password or expiry configured.
+- SHA-256: `38cdd9e30518a0e51f7cced2bb3fbbd132763c478f3558b07c82bf51f93cecb4`.
+- Dropbox content hash: `63e3caa0cf6642f21c6d90b120f4e8c89628dcde5d33a97a14f443d114ee0672`.
+- Includes static runtime files, artwork, deployment configuration, license,
+  documentation and browser tests; no node_modules or APK binaries.
+
+## Current APK
+
+- Version 2.10.6-no-google-preview, version code 200062, Android 8+.
+- Source: `08c786f0cbd098bf4d8f11dea9eccb15a3c34131`.
+- Build: https://github.com/zafranarif226gmail/BLauncher/actions/runs/47329832356
+- Direct asset: https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-08c786f0/BLauncher-fix-preview-universal-debug.apk
+- Size: 458,851,610 bytes.
+- SHA-256: `6fff8f6a67cc596ecdb55f363f507b9efd48f04964eb09e6b0cda9705e4c62be`.
+- Universal debug-signed test preview, not a production-signed update.
+
+## What changed
+
+- Pinned download, release date/size/hash/build metadata and filename now use 2.10.6.
+- Explains Google login removal, optional startup video → launcher, automatic
+  offline mode and its network/file requirements.
+- Explains encrypted ZIP export/restore, own Dropbox sharing and Backup's location
+  under Other below the creator credit; no claim of newly available cloud sign-in.
+- Clarifies missing CurseForge authorization instead of advertising working search.
+- Red creator link retained on the website; View source still goes to GitHub.
+
+## Verification
+
+Local Chromium: 42 browser checks passed across 360/390/768/1440 px, including
+release-derived filename/version, backup/offline text, creator/source links,
+eight FAQ disclosures, download routing, clipboard, reduced motion, metadata
+failure handling, no horizontal overflow and no serious/critical axe findings.
+Mobile/desktop full-page screenshots were inspected.
+
+Hosted verification is recorded below after deployment. The delivery workflow
+checks anonymous HTTPS byte matches for eight runtime files, the public ZIP
+SHA/CRC/runtime files, complete APK byte count/SHA/CRC and bundled intro hashes,
+and repeats browser tests on the live site. Browser tests intercept the APK click;
+only the separate transfer check proves actual APK transport.
+Physical-device playback/navigation/restore and game performance are not proven.
+
+---
+
+# Historical 2.9.2 delivery (superseded; not the current download)
+
 # BLauncher website and intro-video delivery
 
 ## Public website

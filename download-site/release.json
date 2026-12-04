@@ -1,10 +1,10 @@
 {
-  "version": "2.9.2-intro-preview",
-  "apkUrl": "https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-bd065abe/BLauncher-fix-preview-universal-debug.apk",
-  "size": 458692470,
-  "sha256": "1e3ac2a079336ece63df613d1a4192b3925a8114e1ac0b84754083f7a27703ba",
-  "publishedAt": "2026-12-03T23:02:48Z",
-  "commit": "bd065abea94e89065cfc2ffeb92302a231c8d902",
+  "version": "2.10.6-no-google-preview",
+  "apkUrl": "https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-08c786f0/BLauncher-fix-preview-universal-debug.apk",
+  "size": 458851610,
+  "sha256": "6fff8f6a67cc596ecdb55f363f507b9efd48f04964eb09e6b0cda9705e4c62be",
+  "publishedAt": "2026-12-04T12:04:44Z",
+  "commit": "08c786f0cbd098bf4d8f11dea9eccb15a3c34131",
   "checksPassed": true,
-  "buildUrl": "https://github.com/zafranarif226gmail/BLauncher/actions/runs/47222370136"
+  "buildUrl": "https://github.com/zafranarif226gmail/BLauncher/actions/runs/47329832356"
 }

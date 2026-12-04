@@ -36,6 +36,12 @@ const mime = {'.html':'text/html','.css':'text/css','.js':'text/javascript','.js
     assert.equal(await page.locator('#apk-download').getAttribute('aria-disabled'),null);checks++;
     assert.equal(await page.locator('#checksum').textContent(),release.sha256);checks++;
     assert.equal(await page.locator('#build-link').getAttribute('href'),release.buildUrl);checks++;
+    assert.equal(await page.locator('#apk-download').getAttribute('download'),`BLauncher-${release.version}.apk`);checks++;
+    assert.equal(await page.locator('[data-full-version]').textContent(),release.version);checks++;
+    assert.match(await page.locator('#features').textContent(),/Offline mode turns on automatically/);checks++;
+    assert.match(await page.locator('#features').textContent(),/Settings → Other/);checks++;
+    assert.equal(await page.locator('.creator-link').getAttribute('href'),'https://youtube.com/@arif90narif?si=nHzeFV8OpzM5A22G');checks++;
+    assert.match(await page.locator('details').filter({hasText:'Do I need Google login?'}).textContent(),/Google sign-in has been removed/);checks++;
     for(const link of await page.getByRole('link',{name:/View source/}).all()) {
       assert.equal(await link.getAttribute('href'),'https://github.com/zafranarif226gmail/BLauncher');checks++;
     }
@@ -45,7 +51,7 @@ const mime = {'.html':'text/html','.css':'text/css','.js':'text/javascript','.js
     assert.equal(new URL(page.url()).hash,'#install');checks++;
     await page.getByRole('link',{name:'FAQ',exact:true}).click();
     assert.equal(new URL(page.url()).hash,'#faq');checks++;
-    const questions=page.locator('details');assert.equal(await questions.count(),6);checks++;
+    const questions=page.locator('details');assert.equal(await questions.count(),8);checks++;
     for(const item of await questions.all()) { await item.locator('summary').click();assert.equal(await item.getAttribute('open'),'');checks++; }
     await context.grantPermissions(['clipboard-read','clipboard-write']);
     await page.locator('#copy-checksum').click();

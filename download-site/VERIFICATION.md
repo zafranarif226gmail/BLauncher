@@ -1,38 +1,29 @@
-# Verification record
+# Verification record — website update for BLauncher 2.10.6
 
-## Release pinned by this website
+## Pinned release
 
-- Version: 2.9.2-intro-preview (debug-signed test preview, Android 8+).
-- Source commit: bd065abea94e89065cfc2ffeb92302a231c8d902.
-- Successful build: https://github.com/zafranarif226gmail/BLauncher/actions/runs/47222370136
-- APK size: 458,692,470 bytes.
-- APK SHA-256: 1e3ac2a079336ece63df613d1a4192b3925a8114e1ac0b84754083f7a27703ba.
-- Packaged intro clips: blauncher.mp4, curseforge.mp4, modrinth.mp4.
-- Hosted build passed policy/path tests, packaging/video/all-ABI checks, signature
-  verification and targeted navigation linkage verification.
+- Version: 2.10.6-no-google-preview; Android 8+, universal debug-signed preview.
+- Source commit: 08c786f0cbd098bf4d8f11dea9eccb15a3c34131.
+- Successful Android build: https://github.com/zafranarif226gmail/BLauncher/actions/runs/47329832356.
+- APK size: 458,851,610 bytes.
+- APK SHA-256 (GitHub published asset digest): 6fff8f6a67cc596ecdb55f363f507b9efd48f04964eb09e6b0cda9705e4c62be.
+- Includes bundled intros, encrypted ZIP backups, automatic offline mode and no Google login.
+- Backup is under Settings → Other directly below the creator credit.
+- CurseForge still requires an authorized API key; one is not bundled.
 
-## Website verification
+## Website checks
 
-- 34 automated Chromium browser checks passed against the included files.
-- Viewports: 360, 390, 768 and 1440 px, with no horizontal overflow.
-- Features/install/FAQ navigation, all FAQ disclosures, checksum clipboard copy,
-  release/version/size/checksum rendering and View source targets tested.
-- Download anchor points to the exact pinned release asset, not a GitHub HTML page.
-  The browser test intercepts that request with a test attachment, so it does NOT
-  establish successful transfer of the real 458 MB binary.
-- Invalid release metadata disables download and copying rather than inventing data.
-- Reduced-motion preference disables the decorative float animation.
-- Axe found no serious/critical WCAG A/AA violations at the four tested widths.
-  No claim of full manual accessibility certification is made.
-- Desktop and mobile full-page screenshots were generated and inspected.
-- The HTML, CSS, JS and SVGs work without external fonts, image CDNs or API calls.
+Local Chromium: **42 checks passed**, including four responsive widths (360, 390,
+768 and 1440 px) and no serious/critical axe findings. Desktop and mobile
+screenshots were generated for review.
 
-## What remains a physical-device check
+The included browser suite checks release metadata, version-derived download filename,
+APK request routing, source/creator links, feature text, eight FAQ disclosures,
+clipboard, invalid metadata, reduced motion, four responsive widths and serious/critical
+axe WCAG A/AA findings. The APK click is intercepted in browser tests; it is not proof
+of real binary transfer. The separate hosted delivery workflow checks the complete
+APK size/hash/ZIP CRC/video assets, public ZIP, and eight live runtime files.
 
-The APK was not exercised on the affected user's physical phone. Every-button
-navigation, video decoding/audio, background/resume and actual game performance
-still require physical-device testing. A successful build or linkage check does
-not prove those behaviours, and this website does not claim otherwise.
-
-The live deployment/download transport check is recorded separately after
-publication. A Vercel READY result alone is not an anonymous browser-access test.
+See docs/WEBSITE-DELIVERY.md in the repository for deployment and live verification
+results after this update is published. A READY deployment alone is not a browser test.
+Physical-phone navigation, game performance and backup restore remain unverified.
