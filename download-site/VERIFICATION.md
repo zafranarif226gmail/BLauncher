@@ -1,12 +1,12 @@
-# Verification record — website update for BLauncher 2.10.8
+# Verification record — website update for BLauncher 2.11.0 Rust stage 1
 
 ## Pinned release
 
-- Version: 2.10.8-measured-fps-preview; Android 8+, universal debug-signed preview.
-- Source commit: 9fb0d6806826881b9aea0b9276211db9ca56291d.
-- Successful Android build: https://github.com/zafranarif226gmail/BLauncher/actions/runs/47343489205.
-- APK size: 458,860,226 bytes.
-- APK SHA-256 (GitHub published asset digest): 9d4c2af3a786d12fd1dea0a1268d78e82cd6515ad710749878eb18b303adae45.
+- Version: 2.11.0-rust-stage1-preview; Android 8+, universal debug-signed preview.
+- Source commit: 1499656da834ee5ff9774fa2b06db3170293a5d4.
+- Successful Android build: https://github.com/zafranarif226gmail/BLauncher/actions/runs/47346731374.
+- APK size: 459,627,103 bytes.
+- APK SHA-256 (GitHub published asset digest): 9f8cabd67efdbe4db48da5b21dd2eb229f087a3095af9e8b14f38616fec5e6e8.
 - Includes bundled intros, encrypted ZIP backups, automatic offline mode and no Google login.
 - Backup is under Settings → Other directly below the creator credit.
 - Native CurseForge search still requires an authorized API key; one is not bundled.
@@ -18,15 +18,21 @@
   data (including direct Vulkan and VirGL) displays FPS: —.
 - Native sampling and Kotlin history tests passed in the hosted APK build.
 
+- Rust migration stage 1: FPS options planning and measured history run in the
+  real Rust core. UI, filesystem adapter, rendering hooks and other domains have
+  not yet been rewritten in Rust. No FPS boost is claimed.
+- Rust unit tests, Clippy and host JNI/legacy-backup/history regressions passed;
+  the APK includes libblauncher_core.so for all four ABIs.
+
 ## Website checks
 
-Local Chromium: **50 checks passed**, including four responsive widths (360, 390,
+Local Chromium: **52 checks passed**, including four responsive widths (360, 390,
 768 and 1440 px) and no serious/critical axe findings. Desktop and mobile
 screenshots were generated for review.
 
 The included browser suite checks release metadata, version-derived download filename,
 APK request routing, source links, top/bottom exact creator text and red linked name,
-feature text, eight FAQ disclosures,
+feature text, nine FAQ disclosures,
 clipboard, invalid metadata, reduced motion, four responsive widths and serious/critical
 axe WCAG A/AA findings. The APK click is intercepted in browser tests; it is not proof
 of real binary transfer. The separate hosted delivery workflow checks the complete

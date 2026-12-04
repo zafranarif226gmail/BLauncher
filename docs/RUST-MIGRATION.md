@@ -20,7 +20,7 @@ CurseForge native search still needs an authorized API credential. Rust does not
 remove service authorization. No borrowed key, proxy, scraping or bypass is added.
 The explicit manual browser fallback and Modrinth alternative remain.
 
-## Stage 1 — implemented, validation results recorded after build
+## Stage 1 — implemented and hosted checks passed
 
 `BLauncherCore` is a new Android library packaging an independently testable Rust
 `cdylib`/`rlib`, `blauncher_core`:
@@ -84,3 +84,17 @@ The local sandbox has no Rust/Java toolchain; source/preservation checks run
 locally, and Rust/JNI/Android execution is verified by the hosted APK workflow.
 A passing hosted build does not establish physical-device performance or feature
 parity of the unfinished full rewrite.
+
+## Stage 1 published preview
+
+- Version: 2.11.0-rust-stage1-preview, code 200065, universal debug-signed Android 8+.
+- Source: `1499656da834ee5ff9774fa2b06db3170293a5d4`.
+- CI: https://github.com/zafranarif226gmail/BLauncher/actions/runs/47346731374 **SUCCESS**.
+- Rust unit tests and Clippy with warnings denied passed.
+- JVM tests loaded the host Rust core with -Xcheck:jni, including null/error/ABI,
+  Unicode, actual options-file write/restore, legacy-backup safety and history.
+- All four Android Rust core libraries, prior video assets, APK signature and
+  targeted navigation linkage passed. This is not physical-phone verification.
+- APK: https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-1499656d/BLauncher-fix-preview-universal-debug.apk
+- Size: 459,627,103 bytes; SHA-256 `9f8cabd67efdbe4db48da5b21dd2eb229f087a3095af9e8b14f38616fec5e6e8`.
+- Stages 2–8 above are still outstanding. No measured Minecraft FPS uplift.

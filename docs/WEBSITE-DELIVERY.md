@@ -1,3 +1,42 @@
+# Current update — 2.11.0 experimental Rust migration stage 1
+
+https://blauncher-beta-download.vercel.app/
+
+Existing Vercel production deployment: `dpl_CibSDh5KrDDksoMqXwqPFFtCoczm`.
+Pinned APK: **2.11.0-rust-stage1-preview**, code 200065; universal debug-signed
+Android 8+ test preview, not a production-signed update.
+
+- Source: `1499656da834ee5ff9774fa2b06db3170293a5d4`.
+- Rust/JNI/Android build: https://github.com/zafranarif226gmail/BLauncher/actions/runs/47346731374 **SUCCESS**.
+- Size: 459,627,103 bytes.
+- SHA-256: `9f8cabd67efdbe4db48da5b21dd2eb229f087a3095af9e8b14f38616fec5e6e8`.
+
+The website explicitly says this is **not a completed Rust rewrite or a proven
+FPS boost**. Its ninth FAQ explains that Rust owns FPS-option planning/history
+only; Android UI, filesystem transactions, C presentation hooks and other domains
+remain to migrate. Minecraft Java still runs on the JVM. See RUST-MIGRATION.md.
+Both exact red linked creator credits and all prior download warnings remain.
+CurseForge authorization is still missing; no repaired-native-search claim.
+
+## Website ZIP
+
+https://www.dropbox.com/scl/fi/vwh2ib1t4g9owpigx4dpj/BLauncher-website-2.11.0.zip?rlkey=igh5gbpe00decgxk8ngav24q4&dl=1
+
+- Size: 36,285 bytes; public, no password or expiry configured.
+- SHA-256: `d5c983efd7b52865cb7a9f9244b723f33371da3dd8f36afc3e2a0c7a8ac98acb`.
+- Dropbox content hash: `0e9dcffdb7b383711624aa09b71754ece223033dac8fd2375dc54cfc1dbd7228`.
+- Static source/config/docs/tests/artwork/license only, no APK or dependencies.
+
+Local Chromium: **52 checks passed** at 360/390/768/1440 px, including stage-1
+honesty, nine FAQs, measured-FPS explanation, both creator links/red text, metadata,
+download routing, clipboard, reduced motion and no serious/critical axe findings.
+Live source/APK/ZIP/Rust ELF delivery verification is recorded after publication.
+No physical-device or performance claim is made.
+
+---
+
+# Historical 2.10.8 delivery (superseded)
+
 # Current update — 2.10.8 measured FPS
 
 https://blauncher-beta-download.vercel.app/

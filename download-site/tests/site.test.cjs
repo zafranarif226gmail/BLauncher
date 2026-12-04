@@ -41,6 +41,7 @@ const mime = {'.html':'text/html','.css':'text/css','.js':'text/javascript','.js
     assert.match(await page.locator('#features').textContent(),/Offline mode turns on automatically/);checks++;
     assert.match(await page.locator('#features').textContent(),/Settings → Other/);checks++;
     assert.match(await page.locator('#features').textContent(),/successful buffer submissions over actual elapsed time/);checks++;
+    assert.match(await page.locator('details').filter({hasText:'Is BLauncher entirely Rust now?'}).textContent(),/not a completed Rust rewrite or a proven FPS boost/);checks++;
     assert.match(await page.locator('details').filter({hasText:'Does “900 FPS”'}).textContent(),/not the target or physical screen scanout/);checks++;
     assert.equal(await page.locator('.creator-link').count(),2);checks++;
     for (const area of ['.creator-credit-top','footer .creator-credit']) {
@@ -59,7 +60,7 @@ const mime = {'.html':'text/html','.css':'text/css','.js':'text/javascript','.js
     assert.equal(new URL(page.url()).hash,'#install');checks++;
     await page.getByRole('link',{name:'FAQ',exact:true}).click();
     assert.equal(new URL(page.url()).hash,'#faq');checks++;
-    const questions=page.locator('details');assert.equal(await questions.count(),8);checks++;
+    const questions=page.locator('details');assert.equal(await questions.count(),9);checks++;
     for(const item of await questions.all()) { await item.locator('summary').click();assert.equal(await item.getAttribute('open'),'');checks++; }
     await context.grantPermissions(['clipboard-read','clipboard-write']);
     await page.locator('#copy-checksum').click();

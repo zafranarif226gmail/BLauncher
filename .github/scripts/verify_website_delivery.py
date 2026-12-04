@@ -8,10 +8,11 @@ import tempfile
 import urllib.request
 import zipfile
 import io
+import struct
 
 SITE = 'https://blauncher-beta-download.vercel.app'
-ARCHIVE = 'https://www.dropbox.com/scl/fi/zbxobhfogfvm7jzt6l0wg/BLauncher-website-2.10.8.zip?rlkey=cb35ii688gwurxrieysxfur0w&dl=1'
-ARCHIVE_SHA256 = '9c3128f068cb9b8abd11c034328a00660f8bb4f6787b0755b9dfbf17a1a0d945'
+ARCHIVE = 'https://www.dropbox.com/scl/fi/vwh2ib1t4g9owpigx4dpj/BLauncher-website-2.11.0.zip?rlkey=igh5gbpe00decgxk8ngav24q4&dl=1'
+ARCHIVE_SHA256 = 'd5c983efd7b52865cb7a9f9244b723f33371da3dd8f36afc3e2a0c7a8ac98acb'
 root = Path('download-site')
 release = json.loads((root / 'release.json').read_text())
 files = ['index.html', 'styles.css', 'app.js', 'release.js', 'release.json', 'robots.txt', 'assets/logo.svg', 'assets/world.svg']
@@ -56,10 +57,21 @@ with tempfile.NamedTemporaryFile(suffix='.apk') as temp:
     assert digest.hexdigest() == release['sha256'], 'APK SHA-256 mismatch'
     with zipfile.ZipFile(temp.name) as apk:
         assert apk.testzip() is None, 'APK CRC failure'
+        rust_abis = {'arm64-v8a': (2, 183), 'armeabi-v7a': (1, 40), 'x86': (1, 3), 'x86_64': (2, 62)}
+        for abi, (elf_class, machine) in rust_abis.items():
+            library = apk.read(f'lib/{abi}/libblauncher_core.so')
+            assert library[:4] == b'\x7fELF' and library[4] == elf_class and library[5] == 1, f'Invalid Rust ELF: {abi}'
+            assert struct.unpack_from('<H', library, 18)[0] == machine, f'Wrong Rust architecture: {abi}'
+            for method in ('abiVersion', 'readFpsOption', 'transformFpsOptions', 'appendMeasuredFps'):
+                symbol = f'Java_com_blauncher_core_RustLauncherCore_{method}'.encode() + b'\x00'
+                assert symbol in library, f'Missing Rust JNI entry: {abi}/{method}'
+
         for video in ['blauncher.mp4', 'curseforge.mp4', 'modrinth.mp4']:
             assert hashlib.sha256(apk.read('assets/intro/' + video)).digest() == hashlib.sha256(
                 Path('ZalithLauncher/src/main/assets/intro', video).read_bytes()).digest(), f'Packaged video mismatch: {video}'
+print('::notice title=Real Rust core payload::Four Android ABI ELF architectures and all Rust JNI entry points verified inside the downloaded APK. This does not prove physical-phone JNI execution.')
 report = dict(site=SITE, result='passed', runtimeFilesMatched=len(files), apkSize=size,
+              rustCoreAbisVerified=list(rust_abis),
               apkSha256=digest.hexdigest(), websiteZipSha256=ARCHIVE_SHA256,
               videosMatched=['blauncher.mp4', 'curseforge.mp4', 'modrinth.mp4'],
               limitations='No physical-phone or game-performance verification.')

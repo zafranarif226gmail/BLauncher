@@ -72,12 +72,20 @@ pub fn transform_options(
     set(
         &mut lines,
         "maxFps",
-        if enabled { Some(&requested) } else { original_max_fps },
+        if enabled {
+            Some(&requested)
+        } else {
+            original_max_fps
+        },
     );
     set(
         &mut lines,
         "enableVsync",
-        if enabled && disable_vsync { Some("false") } else { original_vsync },
+        if enabled && disable_vsync {
+            Some("false")
+        } else {
+            original_vsync
+        },
     );
     // Match the existing adapter's normalized trailing-newline convention.
     Ok(lines.join("\n") + "\n")
@@ -85,7 +93,11 @@ pub fn transform_options(
 
 /// The history contains measured windows only; unavailable clears, real zero stays.
 /// No interpolation, cap lookup, delayed extrema or clamp to 900 is involved.
-pub fn append_measured_sample(history: &[i32], sample: i32, capacity: usize) -> Result<Vec<i32>, Error> {
+pub fn append_measured_sample(
+    history: &[i32],
+    sample: i32,
+    capacity: usize,
+) -> Result<Vec<i32>, Error> {
     if capacity == 0 || capacity > MAX_HISTORY_CAPACITY || history.len() > MAX_HISTORY_CAPACITY {
         return Err(Error::HistoryCapacity);
     }
@@ -109,7 +121,10 @@ mod tests {
     #[test]
     fn override_changes_only_owned_keys_and_removes_duplicates() {
         let before = "maxFps:30\nfov:0.5\nmaxFps:60\nenableVsync:true\nserver:host:25565\n";
-        assert_eq!(read_option(before, "maxFps").unwrap().as_deref(), Some("60"));
+        assert_eq!(
+            read_option(before, "maxFps").unwrap().as_deref(),
+            Some("60")
+        );
         assert_eq!(
             transform_options(before, Some("60"), Some("true"), true, 900, true).unwrap(),
             "fov:0.5\nserver:host:25565\nmaxFps:900\nenableVsync:false\n"
@@ -117,15 +132,28 @@ mod tests {
     }
     #[test]
     fn restores_the_original_not_the_last_override() {
-        let first = transform_options("maxFps:144\nenableVsync:true\n", Some("144"), Some("true"), true, 900, true).unwrap();
+        let first = transform_options(
+            "maxFps:144\nenableVsync:true\n",
+            Some("144"),
+            Some("true"),
+            true,
+            900,
+            true,
+        )
+        .unwrap();
         let second = transform_options(&first, Some("144"), Some("true"), true, 120, true).unwrap();
-        let restored = transform_options(&second, Some("144"), Some("true"), false, 120, true).unwrap();
+        let restored =
+            transform_options(&second, Some("144"), Some("true"), false, 120, true).unwrap();
         assert_eq!(restored, "maxFps:144\nenableVsync:true\n");
     }
     #[test]
     fn absent_originals_are_removed_not_invented() {
-        let changed = transform_options("soundCategory_master:0.8\n", None, None, true, 30, true).unwrap();
-        assert_eq!(transform_options(&changed, None, None, false, 30, true).unwrap(), "soundCategory_master:0.8\n");
+        let changed =
+            transform_options("soundCategory_master:0.8\n", None, None, true, 30, true).unwrap();
+        assert_eq!(
+            transform_options(&changed, None, None, false, 30, true).unwrap(),
+            "soundCategory_master:0.8\n"
+        );
     }
     #[test]
     fn target_bounds_and_optional_vsync_override_match_existing_settings() {
@@ -138,14 +166,26 @@ mod tests {
     fn crlf_unicode_blank_lines_and_colons_are_preserved_as_values() {
         let before = "# 玩家\r\n\r\nresourcePacks:[\"file/a:b.zip\"]\r\nmaxFps:60\r\n";
         let after = transform_options(before, Some("60"), None, true, 120, false).unwrap();
-        assert_eq!(after, "# 玩家\n\nresourcePacks:[\"file/a:b.zip\"]\nmaxFps:120\n");
+        assert_eq!(
+            after,
+            "# 玩家\n\nresourcePacks:[\"file/a:b.zip\"]\nmaxFps:120\n"
+        );
     }
     #[test]
     fn unsafe_inputs_fail_before_a_plan_is_returned() {
         assert_eq!(read_option("", "server"), Err(Error::OptionKey));
-        assert_eq!(read_option("maxFps:60\0", "maxFps"), Err(Error::OptionsInput));
-        assert_eq!(read_option(&"x".repeat(MAX_OPTIONS_BYTES + 1), "maxFps"), Err(Error::OptionsInput));
-        assert_eq!(transform_options("", Some("60\nfov:1"), None, false, 60, false), Err(Error::OptionsInput));
+        assert_eq!(
+            read_option("maxFps:60\0", "maxFps"),
+            Err(Error::OptionsInput)
+        );
+        assert_eq!(
+            read_option(&"x".repeat(MAX_OPTIONS_BYTES + 1), "maxFps"),
+            Err(Error::OptionsInput)
+        );
+        assert_eq!(
+            transform_options("", Some("60\nfov:1"), None, false, 60, false),
+            Err(Error::OptionsInput)
+        );
     }
     #[test]
     fn history_has_no_stale_extrema_or_target_clamp() {
@@ -160,7 +200,10 @@ mod tests {
     }
     #[test]
     fn unavailable_and_zero_are_distinct() {
-        assert_eq!(append_measured_sample(&[60], -1, 15).unwrap(), Vec::<i32>::new());
+        assert_eq!(
+            append_measured_sample(&[60], -1, 15).unwrap(),
+            Vec::<i32>::new()
+        );
         assert_eq!(append_measured_sample(&[], 0, 15).unwrap(), [0]);
         assert_eq!(append_measured_sample(&[60, 120], 30, 1).unwrap(), [30]);
     }
@@ -171,8 +214,17 @@ mod tests {
             history = append_measured_sample(&history, sample, 15).unwrap();
         }
         assert_eq!(history, (16..=30).collect::<Vec<_>>());
-        assert_eq!(append_measured_sample(&[], 1, 0), Err(Error::HistoryCapacity));
-        assert_eq!(append_measured_sample(&[], 1, MAX_HISTORY_CAPACITY + 1), Err(Error::HistoryCapacity));
-        assert_eq!(append_measured_sample(&[-1], 1, 15), Err(Error::OptionsInput));
+        assert_eq!(
+            append_measured_sample(&[], 1, 0),
+            Err(Error::HistoryCapacity)
+        );
+        assert_eq!(
+            append_measured_sample(&[], 1, MAX_HISTORY_CAPACITY + 1),
+            Err(Error::HistoryCapacity)
+        );
+        assert_eq!(
+            append_measured_sample(&[-1], 1, 15),
+            Err(Error::OptionsInput)
+        );
     }
 }

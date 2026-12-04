@@ -1,10 +1,10 @@
 {
-  "version": "2.10.8-measured-fps-preview",
-  "apkUrl": "https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-9fb0d680/BLauncher-fix-preview-universal-debug.apk",
-  "size": 458860226,
-  "sha256": "9d4c2af3a786d12fd1dea0a1268d78e82cd6515ad710749878eb18b303adae45",
-  "publishedAt": "2026-12-04T13:30:47Z",
-  "commit": "9fb0d6806826881b9aea0b9276211db9ca56291d",
+  "version": "2.11.0-rust-stage1-preview",
+  "apkUrl": "https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-1499656d/BLauncher-fix-preview-universal-debug.apk",
+  "size": 459627103,
+  "sha256": "9f8cabd67efdbe4db48da5b21dd2eb229f087a3095af9e8b14f38616fec5e6e8",
+  "publishedAt": "2026-12-04T13:53:18Z",
+  "commit": "1499656da834ee5ff9774fa2b06db3170293a5d4",
   "checksPassed": true,
-  "buildUrl": "https://github.com/zafranarif226gmail/BLauncher/actions/runs/47343489205"
+  "buildUrl": "https://github.com/zafranarif226gmail/BLauncher/actions/runs/47346731374"
 }
