@@ -30,7 +30,14 @@ https://www.dropbox.com/scl/fi/vwh2ib1t4g9owpigx4dpj/BLauncher-website-2.11.0.zi
 Local Chromium: **52 checks passed** at 360/390/768/1440 px, including stage-1
 honesty, nine FAQs, measured-FPS explanation, both creator links/red text, metadata,
 download routing, clipboard, reduced motion and no serious/critical axe findings.
-Live source/APK/ZIP/Rust ELF delivery verification is recorded after publication.
+Live verification **passed**:
+https://github.com/zafranarif226gmail/BLauncher/actions/runs/47348546092
+
+The hosted browser suite passed. All eight live runtime files matched source;
+the public ZIP passed SHA/CRC/runtime checks. The complete 459,627,103-byte APK
+passed SHA/CRC/video hashes. All four Rust ELF architectures and all four JNI
+entry-point names were verified inside that downloaded binary. These payload
+checks do not establish phone execution or an FPS increase.
 No physical-device or performance claim is made.
 
 ---

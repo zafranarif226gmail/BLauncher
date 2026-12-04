@@ -98,3 +98,4 @@ parity of the unfinished full rewrite.
 - APK: https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-1499656d/BLauncher-fix-preview-universal-debug.apk
 - Size: 459,627,103 bytes; SHA-256 `9f8cabd67efdbe4db48da5b21dd2eb229f087a3095af9e8b14f38616fec5e6e8`.
 - Stages 2–8 above are still outstanding. No measured Minecraft FPS uplift.
+- Anonymous full APK/ZIP + live website verification: https://github.com/zafranarif226gmail/BLauncher/actions/runs/47348546092 **SUCCESS**. Confirms eight runtime byte matches, four Rust ELF ABIs/JNI symbols, APK SHA/CRC/video hashes and live browser checks; not physical-phone execution.
