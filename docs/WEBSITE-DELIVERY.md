@@ -31,7 +31,13 @@ https://www.dropbox.com/scl/fi/zbxobhfogfvm7jzt6l0wg/BLauncher-website-2.10.8.zi
 Local Chromium: **50 checks passed**, including four responsive widths, both
 exact creator credits/red links, measured-FPS explanation, metadata/download
 routing, clipboard, FAQ, reduced motion and serious/critical axe checks.
-Live delivery verification will be recorded after publication. Browser download
+Live verification **passed**:
+https://github.com/zafranarif226gmail/BLauncher/actions/runs/47344806587
+
+The hosted live browser suite passed; all eight runtime files matched byte-for-byte.
+The public ZIP passed SHA/CRC/runtime matches, and the full 458,860,226-byte APK
+passed SHA/CRC and all three bundled video hashes. Reports/screenshots are attached
+to that run. Browser download
 clicks are intercepted; only the separate full-transfer check establishes actual
 APK/ZIP delivery. No physical-phone benchmark or validation is claimed.
 
