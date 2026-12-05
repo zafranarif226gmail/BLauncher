@@ -1,0 +1,3738 @@
+{
+  "schema": 1,
+  "report_date": "2026-12-03",
+  "target": {
+    "minimum_android_api": 30,
+    "abi": "arm64-v8a",
+    "minecraft": "1.20.1",
+    "forge": "47.4.2",
+    "java": 17
+  },
+  "scope": "Read-only feasibility evidence. No new mod/native build, runtime/phone test, install, release or compatibility bypass performed in this investigation.",
+  "baseline": {
+    "file": "VS-ANDROID-AUDIT.json",
+    "file_sha256": "ff7c0afd254327df6aacd51415d413a3e3aca8d828dbedba565a7d234f871479",
+    "provenance": {
+      "repository": "zafranarif226gmail/BLauncher",
+      "job": 145501640186,
+      "run": 47465648608,
+      "url": "https://github.com/zafranarif226gmail/BLauncher/actions/runs/47465648608/job/145501640186",
+      "driver_commit": "4cbbf3f675df6bd7953ceca5dd5221a6b68069f8",
+      "raw_report_sha256": "0e36d112c5d538a73ec0e9f4e3419297c8bf7ac96358240275d0c5b0ae528b5c",
+      "scope": "Successful AUDIT job, NOT an Android build or release."
+    }
+  },
+  "native_inventory": [
+    {
+      "path": "valkyrienskies-120-2.4.11.jar!/KrunchJni64.dll",
+      "bytes": 7708672,
+      "sha256": "920414766fbbb098cc62bfe6729edbd581b716c9f6988a44b264396e8853d07e",
+      "elf": false
+    },
+    {
+      "path": "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.dylib",
+      "bytes": 7068336,
+      "sha256": "c7115019707c075cb1f1eb3d9c29440a2c6ace76d0d8dd7322c3e64c0e4222d0",
+      "elf": false
+    },
+    {
+      "path": "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so",
+      "bytes": 7954784,
+      "sha256": "41793c0fc48ee1feb0780fb57a7a6c47c43ddae9d39d4006b21703bd5e0a7222",
+      "elf": true,
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2",
+        "libpthread.so.0",
+        "libdl.so.2"
+      ],
+      "jni_exports": [
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchByteBuffer_getDirectBufferAddress",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchCollisionShapeFactory_createBoxShape",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchCollisionShapeFactory_createCapsuleShape",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchCollisionShapeFactory_createSphereShape",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchCollisionShapeFactory_createVoxelShape",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchCollisionShapeFactory_createWheelShape",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchDebug_getVoxelChunkCount",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeBoxShapeReference_deleteBoxShape",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeBoxShapeReference_getLengths",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeBoxShapeReference_setLengths",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCapsuleShapeReference_deleteCapsuleShape",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCapsuleShapeReference_getHalfLength",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCapsuleShapeReference_getRadius",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCapsuleShapeReference_setHalfLength",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCapsuleShapeReference_setRadius",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsThreadPoolReference_createKrunchNativePhysicsThreadPoolReference",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsThreadPoolReference_deletePhysicsThreadPool",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsThreadPoolReference_getMaxThreadCountNative",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsThreadPoolReference_getThreadCountNative",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsThreadPoolReference_setThreadCountNative",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsThreadPoolReference_simulateMultipleWorlds",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldIsland_postStep",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldIsland_preStep",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldIsland_subStep",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_addConstraintAndId",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_addConstraintAndId2",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_createKrunchNativePhysicsWorld",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_createRigidBody",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_deleteKrunchNativePhysicsWorld",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_deleteRigidBody",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_disableCollisionBetweenBodies",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_enableCollisionBetweenBodies",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_getCollisionEvents",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_getConstraints",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_getConstraintsBrokenLastTick",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_getConstraintsRemovedFromDeletedBodiesLastTick",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_postStep",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_preStep",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_rayTrace",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_rayTraceWithVel",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_removeConstraint",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_setGroundBodyId",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_setSettings",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_updateConstraint",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_addInvariantForceAtPosToNextPhysTick",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_addInvariantForceToNextPhysTick",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_addInvariantTorqueToNextPhysTick",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_addRotDependentForceToNextPhysTick",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_addRotDependentTorqueToNextPhysTick",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getAABB",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getBuoyancyFactor",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getCachedRigidBodyIndex",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getCollisionMask",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getCollisionShapeOffset",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getCollisionShapeScaling",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getDoFluidDrag",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getDynamicFrictionCoefficient",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getInertiaData",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getInvariantForcesAtPosNextPhysTick",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getInvariantForcesAtPosNextPhysTickCount",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getIsStatic",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getKinematicTarget",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getLiquidCollisionOverlap",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getPoseVel",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getRestitutionCoefficient",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getStaticFrictionCoefficient",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getTotalInvariantForcesNextPhysTick",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getTotalInvariantTorquesNextPhysTick",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getTotalRotDependentForcesNextPhysTick",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getTotalRotDependentTorquesNextPhysTick",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_isAsleep",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setBuoyancyFactor",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setCollisionMask",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setCollisionShape",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setCollisionShapeOffset",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setCollisionShapeScaling",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setDoFluidDrag",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setDynamicFrictionCoefficient",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setInertiaData",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setKinematicTarget",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setPoseVel",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setRestitutionCoefficient",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setStatic",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setStaticFrictionCoefficient",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_wakeUp",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeSphereShapeReference_deleteSphereShape",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeSphereShapeReference_getRadius",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeSphereShapeReference_setRadius",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_bakeVoxelShape",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_copyVoxel16Chunk",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_deleteChunk",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_deleteVoxelShape",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getIsBaked",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getIsVoxelTerrainFullyLoaded",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getLiquidVoxelState",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getSolidSetVoxels",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getSolidSetVoxelsSize",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getSolidVoxelState",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getVoxel16ChunkPtrUnsafe",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getVoxelChunkCountNative",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getVoxelOffsetNative",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getVoxelShapeAABB",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_insertAirChunk",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_insertChunk",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_setDefinedAABBNative",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_setIsVoxelTerrainFullyLoaded",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_setVoxelOffsetNative",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_voxel16ChunkExists",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_deleteWheelShape",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_getHalfThickness",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_getPointShellSize",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_getWheelRadius",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_setHalfThickness",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_setPointShellSize",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_setWheelRadius",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_allocateNewKrunchLod1BlockRegistry",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_deleteKrunchLod1BlockRegistry",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_getLod1BlockState",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_getLod1LiquidBlockState",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_getLod1SolidBlockState",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_registerLod1BlockState",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_registerLod1LiquidBlockState",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_registerLod1SolidBlockState",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchUnsafeVoxelChunk16Reference_copyVoxel16ChunkUnsafe",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_applyDenseVoxelChunkUpdate",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_applySparseVoxelChunkUpdate",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_bakeVoxel16Chunk",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_createEmptyVoxelChunk16Native",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_deleteChunk",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_getLod1LiquidBlockStateId",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_getLod1SolidBlockStateId"
+      ],
+      "static_blockers": [
+        "Not AArch64",
+        "Desktop glibc/GNU runtime dependency"
+      ],
+      "static_architecture_and_glibc_checks_passed": false,
+      "android_provenance_verified": false,
+      "jni_runtime_verified": false,
+      "scope": "ELF dynamic-symbol/dependency inspection only; no library is executed. A passing static screen is not Android compatibility.",
+      "tool_report": "a76ffd081df0bd59-readelf.txt"
+    },
+    {
+      "path": "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.dylib",
+      "bytes": 5497968,
+      "sha256": "a3aea55296c4624f52a475dd5c14ddd4b6261bd46cbc489dc1e3ef500d2c3dfa",
+      "elf": false
+    },
+    {
+      "path": "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so",
+      "bytes": 5962784,
+      "sha256": "02e49e0e679445803b14d1291c51194438b2a45e04e3c2fcab760186dad2bbbb",
+      "elf": true,
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "libpthread.so.0",
+        "libdl.so.2"
+      ],
+      "jni_exports": [
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchByteBuffer_getDirectBufferAddress",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchCollisionShapeFactory_createBoxShape",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchCollisionShapeFactory_createCapsuleShape",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchCollisionShapeFactory_createSphereShape",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchCollisionShapeFactory_createVoxelShape",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchCollisionShapeFactory_createWheelShape",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchDebug_getVoxelChunkCount",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeBoxShapeReference_deleteBoxShape",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeBoxShapeReference_getLengths",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeBoxShapeReference_setLengths",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCapsuleShapeReference_deleteCapsuleShape",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCapsuleShapeReference_getHalfLength",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCapsuleShapeReference_getRadius",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCapsuleShapeReference_setHalfLength",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCapsuleShapeReference_setRadius",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsThreadPoolReference_createKrunchNativePhysicsThreadPoolReference",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsThreadPoolReference_deletePhysicsThreadPool",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsThreadPoolReference_getMaxThreadCountNative",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsThreadPoolReference_getThreadCountNative",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsThreadPoolReference_setThreadCountNative",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsThreadPoolReference_simulateMultipleWorlds",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldIsland_postStep",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldIsland_preStep",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldIsland_subStep",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_addConstraintAndId",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_addConstraintAndId2",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_createKrunchNativePhysicsWorld",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_createRigidBody",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_deleteKrunchNativePhysicsWorld",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_deleteRigidBody",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_disableCollisionBetweenBodies",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_enableCollisionBetweenBodies",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_getCollisionEvents",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_getConstraints",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_getConstraintsBrokenLastTick",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_getConstraintsRemovedFromDeletedBodiesLastTick",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_postStep",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_preStep",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_rayTrace",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_rayTraceWithVel",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_removeConstraint",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_setGroundBodyId",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_setSettings",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_updateConstraint",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_addInvariantForceAtPosToNextPhysTick",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_addInvariantForceToNextPhysTick",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_addInvariantTorqueToNextPhysTick",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_addRotDependentForceToNextPhysTick",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_addRotDependentTorqueToNextPhysTick",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getAABB",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getBuoyancyFactor",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getCachedRigidBodyIndex",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getCollisionMask",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getCollisionShapeOffset",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getCollisionShapeScaling",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getDoFluidDrag",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getDynamicFrictionCoefficient",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getInertiaData",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getInvariantForcesAtPosNextPhysTick",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getInvariantForcesAtPosNextPhysTickCount",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getIsStatic",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getKinematicTarget",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getLiquidCollisionOverlap",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getPoseVel",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getRestitutionCoefficient",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getStaticFrictionCoefficient",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getTotalInvariantForcesNextPhysTick",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getTotalInvariantTorquesNextPhysTick",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getTotalRotDependentForcesNextPhysTick",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getTotalRotDependentTorquesNextPhysTick",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_isAsleep",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setBuoyancyFactor",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setCollisionMask",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setCollisionShape",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setCollisionShapeOffset",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setCollisionShapeScaling",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setDoFluidDrag",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setDynamicFrictionCoefficient",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setInertiaData",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setKinematicTarget",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setPoseVel",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setRestitutionCoefficient",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setStatic",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setStaticFrictionCoefficient",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_wakeUp",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeSphereShapeReference_deleteSphereShape",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeSphereShapeReference_getRadius",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeSphereShapeReference_setRadius",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_bakeVoxelShape",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_copyVoxel16Chunk",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_deleteChunk",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_deleteVoxelShape",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getIsBaked",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getIsVoxelTerrainFullyLoaded",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getLiquidVoxelState",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getSolidSetVoxels",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getSolidSetVoxelsSize",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getSolidVoxelState",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getVoxel16ChunkPtrUnsafe",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getVoxelChunkCountNative",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getVoxelOffsetNative",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getVoxelShapeAABB",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_insertAirChunk",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_insertChunk",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_setDefinedAABBNative",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_setIsVoxelTerrainFullyLoaded",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_setVoxelOffsetNative",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_voxel16ChunkExists",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_deleteWheelShape",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_getHalfThickness",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_getPointShellSize",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_getWheelRadius",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_setHalfThickness",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_setPointShellSize",
+        "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_setWheelRadius",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_allocateNewKrunchLod1BlockRegistry",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_deleteKrunchLod1BlockRegistry",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_getLod1BlockState",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_getLod1LiquidBlockState",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_getLod1SolidBlockState",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_registerLod1BlockState",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_registerLod1LiquidBlockState",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_registerLod1SolidBlockState",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchUnsafeVoxelChunk16Reference_copyVoxel16ChunkUnsafe",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_applyDenseVoxelChunkUpdate",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_applySparseVoxelChunkUpdate",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_bakeVoxel16Chunk",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_createEmptyVoxelChunk16Native",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_deleteChunk",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_getLod1LiquidBlockStateId",
+        "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_getLod1SolidBlockStateId"
+      ],
+      "static_blockers": [
+        "Desktop glibc/GNU runtime dependency"
+      ],
+      "static_architecture_and_glibc_checks_passed": false,
+      "android_provenance_verified": false,
+      "jni_runtime_verified": false,
+      "scope": "ELF dynamic-symbol/dependency inspection only; no library is executed. A passing static screen is not Android compatibility.",
+      "tool_report": "9daa76211ed38837-readelf.txt"
+    }
+  ],
+  "addon_source_scan": {
+    "clockwork": {
+      "repository": "ValkyrienSkies/Clockwork",
+      "commit": "cae8bb20678c29d383dc2952c28d39c4dd837fba",
+      "url": "https://codeload.github.com/ValkyrienSkies/Clockwork/tar.gz/cae8bb20678c29d383dc2952c28d39c4dd837fba",
+      "archive_sha256": "6986b02e94b984a58258915621aa7ccaab5874f4e5790293f9474aa8ecd6a34d",
+      "jvm_sources": 695,
+      "vs_imports": [
+        "import org.valkyrienskies.core.api.VsBeta",
+        "import org.valkyrienskies.core.api.attachment.getAttachment",
+        "import org.valkyrienskies.core.api.attachment.removeAttachment",
+        "import org.valkyrienskies.core.api.bodies.properties.BodyTransform",
+        "import org.valkyrienskies.core.api.events.CollisionEvent",
+        "import org.valkyrienskies.core.api.ships.*",
+        "import org.valkyrienskies.core.api.ships.ClientShip",
+        "import org.valkyrienskies.core.api.ships.LoadedServerShip",
+        "import org.valkyrienskies.core.api.ships.LoadedServerShip;",
+        "import org.valkyrienskies.core.api.ships.PhysShip",
+        "import org.valkyrienskies.core.api.ships.ServerShip",
+        "import org.valkyrienskies.core.api.ships.ServerTickListener",
+        "import org.valkyrienskies.core.api.ships.Ship",
+        "import org.valkyrienskies.core.api.ships.ShipPhysicsListener",
+        "import org.valkyrienskies.core.api.ships.Wing",
+        "import org.valkyrienskies.core.api.ships.properties.ChunkClaim",
+        "import org.valkyrienskies.core.api.ships.properties.ShipId",
+        "import org.valkyrienskies.core.api.ships.properties.ShipTransform",
+        "import org.valkyrienskies.core.api.util.AerodynamicUtils",
+        "import org.valkyrienskies.core.api.util.DoublePair",
+        "import org.valkyrienskies.core.api.util.GameTickOnly",
+        "import org.valkyrienskies.core.api.util.PhysTickOnly",
+        "import org.valkyrienskies.core.api.world.ClientShipWorld;",
+        "import org.valkyrienskies.core.api.world.PhysLevel",
+        "import org.valkyrienskies.core.api.world.connectivity.Component",
+        "import org.valkyrienskies.core.api.world.connectivity.ConnectionStatus",
+        "import org.valkyrienskies.core.api.world.connectivity.DoubleAugmentation",
+        "import org.valkyrienskies.core.api.world.connectivity.DoubleComponentAugmentation",
+        "import org.valkyrienskies.core.api.world.properties.DimensionId",
+        "import org.valkyrienskies.core.impl.api_impl.config.ConfigPhysicsBackendType",
+        "import org.valkyrienskies.core.impl.bodies.properties.BodyTransformFactory",
+        "import org.valkyrienskies.core.impl.config.VSCoreConfig",
+        "import org.valkyrienskies.core.impl.game.ships.PhysShipImpl",
+        "import org.valkyrienskies.core.impl.game.ships.ShipTransformImpl",
+        "import org.valkyrienskies.core.impl.shadow.DL",
+        "import org.valkyrienskies.core.impl.shadow.rX",
+        "import org.valkyrienskies.core.impl.shadow.re",
+        "import org.valkyrienskies.core.impl.util.serialization.VSJacksonUtil",
+        "import org.valkyrienskies.core.impl.util.serialization.VSJacksonUtil.defaultMapper",
+        "import org.valkyrienskies.core.internal.config.ConfigCategory",
+        "import org.valkyrienskies.core.internal.config.ConfigEntry",
+        "import org.valkyrienskies.core.internal.joints.*",
+        "import org.valkyrienskies.core.internal.joints.VSD6Joint",
+        "import org.valkyrienskies.core.internal.joints.VSD6Joint.D6Axis",
+        "import org.valkyrienskies.core.internal.joints.VSD6Joint.D6Drive",
+        "import org.valkyrienskies.core.internal.joints.VSD6Joint.D6Motion",
+        "import org.valkyrienskies.core.internal.joints.VSDistanceJoint",
+        "import org.valkyrienskies.core.internal.joints.VSFixedJoint",
+        "import org.valkyrienskies.core.internal.joints.VSJoint",
+        "import org.valkyrienskies.core.internal.joints.VSJointAndId",
+        "import org.valkyrienskies.core.internal.joints.VSJointId",
+        "import org.valkyrienskies.core.internal.joints.VSJointMaxForceTorque",
+        "import org.valkyrienskies.core.internal.joints.VSJointPose",
+        "import org.valkyrienskies.core.internal.joints.VSRevoluteJoint",
+        "import org.valkyrienskies.core.internal.joints.VSSphericalJoint",
+        "import org.valkyrienskies.core.internal.ships.VsiPhysShip",
+        "import org.valkyrienskies.core.internal.ships.VsiServerShip",
+        "import org.valkyrienskies.core.internal.world.VsiPhysLevel",
+        "import org.valkyrienskies.core.internal.world.VsiServerShipWorld",
+        "import org.valkyrienskies.core.util.asLong",
+        "import org.valkyrienskies.core.util.datastructures.DenseBlockPosSet",
+        "import org.valkyrienskies.core.util.pollUntilEmpty",
+        "import org.valkyrienskies.core.util.readVec3d",
+        "import org.valkyrienskies.core.util.squared",
+        "import org.valkyrienskies.core.util.writeVec3d",
+        "import org.valkyrienskies.core.util.x",
+        "import org.valkyrienskies.core.util.y",
+        "import org.valkyrienskies.core.util.z"
+      ],
+      "desktop_findings": [
+        {
+          "path": "common/src/main/java/org/valkyrienskies/clockwork/platform/NativePlatform.java",
+          "line": 78,
+          "text": "case WINDOWS -> switch (System.getProperty(\"os.arch\")) {"
+        },
+        {
+          "path": "common/src/main/java/org/valkyrienskies/clockwork/platform/NativePlatform.java",
+          "line": 82,
+          "text": "case LINUX -> switch (System.getProperty(\"os.arch\")) {"
+        },
+        {
+          "path": "common/src/main/java/org/valkyrienskies/clockwork/platform/NativePlatform.java",
+          "line": 86,
+          "text": "case OSX -> switch (System.getProperty(\"os.arch\")) {"
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/client/render/scanner/ShipScannerRenderer.kt",
+          "line": 17,
+          "text": "import org.lwjgl.opengl.GL11"
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/client/render/scanner/ShipScannerRenderer.kt",
+          "line": 18,
+          "text": "import org.lwjgl.opengl.GL30"
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/client/render/scanner/WorldScannerRenderer.kt",
+          "line": 17,
+          "text": "import org.lwjgl.opengl.GL11"
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/client/render/scanner/WorldScannerRenderer.kt",
+          "line": 18,
+          "text": "import org.lwjgl.opengl.GL30"
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/curiosities/tools/drill/HandheldMechanicalDrill.kt",
+          "line": 27,
+          "text": "import org.lwjgl.system.NonnullDefault"
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/curiosities/tools/saw/HandheldMechanicalSaw.kt",
+          "line": 26,
+          "text": "import org.lwjgl.system.NonnullDefault"
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/curiosities/tools/wanderwand/WanderwandHandler.kt",
+          "line": 14,
+          "text": "import org.lwjgl.glfw.GLFW"
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/physicalities/gyro/GyroBlockEntity.kt",
+          "line": 17,
+          "text": "import java.awt.Point"
+        }
+      ],
+      "integration_files": [
+        {
+          "path": "common/src/main/java/org/valkyrienskies/clockwork/mixin/content/fan/MixinEncasedFanTileEntity.java",
+          "sha256": "63e386219e63998d156f1c0cf40704001ff32455b41c2f0f9bc3a711a4761332",
+          "findings": [
+            {
+              "line": 23,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip;"
+            },
+            {
+              "line": 49,
+              "text": "EncasedFanController attachment = EncasedFanController.Companion.getOrCreate(ship);"
+            },
+            {
+              "line": 50,
+              "text": "if (attachment != null) {"
+            },
+            {
+              "line": 51,
+              "text": "tickData(attachment, true);"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/ClockworkAugmentations.kt",
+          "sha256": "0cc0b29fe8d96dfee62f30140d837cd61a9f819c7082428fd1f291b91f1ea13f",
+          "findings": [
+            {
+              "line": 5,
+              "text": "import org.valkyrienskies.core.api.world.connectivity.DoubleAugmentation"
+            },
+            {
+              "line": 6,
+              "text": "import org.valkyrienskies.core.api.world.connectivity.DoubleComponentAugmentation"
+            },
+            {
+              "line": 7,
+              "text": "import org.valkyrienskies.core.internal.world.VsiServerShipWorld"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/ClockworkMod.kt",
+          "sha256": "9ca432297ddfed8bbcb30ad16c70317f558005ca9099d72171ad096d6a83de5e",
+          "findings": [
+            {
+              "line": 40,
+              "text": "import org.valkyrienskies.core.api.VsBeta"
+            },
+            {
+              "line": 41,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel"
+            },
+            {
+              "line": 42,
+              "text": "import org.valkyrienskies.core.api.world.properties.DimensionId"
+            },
+            {
+              "line": 50,
+              "text": "import java.util.concurrent.ConcurrentLinkedQueue"
+            },
+            {
+              "line": 94,
+              "text": "val physTickOnce = ConcurrentLinkedQueue<Pair<DimensionId, (PhysLevel, Double, () -> Unit) -> Unit>>()"
+            },
+            {
+              "line": 126,
+              "text": "WanderShipControl.getOrCreate(ship).onShipLoad()"
+            },
+            {
+              "line": 128,
+              "text": "//TODO remove when attachment bug is fixed"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/contraptions/phys/bearing/PhysBearingAssembler.kt",
+          "sha256": "497c3c8627e4f65a5536ae506f1295641b17501f58d9299fe5fa492d81089adf",
+          "findings": [
+            {
+              "line": 13,
+              "text": "import org.valkyrienskies.core.api.ships.ServerShip"
+            },
+            {
+              "line": 14,
+              "text": "import org.valkyrienskies.core.util.datastructures.DenseBlockPosSet"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/contraptions/phys/bearing/PhysBearingBlock.kt",
+          "sha256": "e2df1c2cc3240a685ba8161c2f4c253bab60476710fe2d8895f5804b9101aa84",
+          "findings": [
+            {
+              "line": 27,
+              "text": "import org.valkyrienskies.core.api.ships.ServerShip"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/contraptions/phys/bearing/PhysBearingBlockEntity.kt",
+          "sha256": "8fb8d524f1544a2cfd71b6db38aa3865e02aff6405c6b9a90a99b765843cfc19",
+          "findings": [
+            {
+              "line": 42,
+              "text": "import org.valkyrienskies.core.api.attachment.getAttachment"
+            },
+            {
+              "line": 43,
+              "text": "import org.valkyrienskies.core.api.ships.PhysShip"
+            },
+            {
+              "line": 44,
+              "text": "import org.valkyrienskies.core.api.ships.properties.ShipId"
+            },
+            {
+              "line": 45,
+              "text": "import org.valkyrienskies.core.api.util.PhysTickOnly"
+            },
+            {
+              "line": 46,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel"
+            },
+            {
+              "line": 47,
+              "text": "import org.valkyrienskies.core.api.world.properties.DimensionId"
+            },
+            {
+              "line": 48,
+              "text": "import org.valkyrienskies.core.internal.joints.VSFixedJoint"
+            },
+            {
+              "line": 49,
+              "text": "import org.valkyrienskies.core.internal.joints.VSJoint"
+            },
+            {
+              "line": 50,
+              "text": "import org.valkyrienskies.core.internal.joints.VSJointId"
+            },
+            {
+              "line": 51,
+              "text": "import org.valkyrienskies.core.internal.joints.VSJointPose"
+            },
+            {
+              "line": 52,
+              "text": "import org.valkyrienskies.core.internal.joints.VSRevoluteJoint"
+            },
+            {
+              "line": 53,
+              "text": "import org.valkyrienskies.core.internal.world.VsiPhysLevel"
+            },
+            {
+              "line": 54,
+              "text": "import org.valkyrienskies.core.util.datastructures.DenseBlockPosSet"
+            },
+            {
+              "line": 766,
+              "text": "override fun attach(contraption: ControlledContraptionEntity) {}"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/contraptions/phys/gimbal/GimbalBearingBlock.kt",
+          "sha256": "dbec01b98bb42657e2efd9c2f2dabda8f8ec78cc1ae028bf3c3762d954f7dec6",
+          "findings": [
+            {
+              "line": 29,
+              "text": "import org.valkyrienskies.core.api.ships.ServerShip"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/contraptions/phys/gimbal/GimbalBearingBlockEntity.kt",
+          "sha256": "6a81818f66801f02a3b63fef83b8edc881294c4bcee1d86488f4536cb3ba013d",
+          "findings": [
+            {
+              "line": 45,
+              "text": "import org.valkyrienskies.core.api.attachment.getAttachment"
+            },
+            {
+              "line": 46,
+              "text": "import org.valkyrienskies.core.api.ships.PhysShip"
+            },
+            {
+              "line": 47,
+              "text": "import org.valkyrienskies.core.api.ships.properties.ShipId"
+            },
+            {
+              "line": 48,
+              "text": "import org.valkyrienskies.core.api.util.PhysTickOnly"
+            },
+            {
+              "line": 49,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel"
+            },
+            {
+              "line": 50,
+              "text": "import org.valkyrienskies.core.api.world.properties.DimensionId"
+            },
+            {
+              "line": 51,
+              "text": "import org.valkyrienskies.core.impl.bodies.properties.BodyTransformFactory"
+            },
+            {
+              "line": 52,
+              "text": "import org.valkyrienskies.core.internal.joints.VSD6Joint"
+            },
+            {
+              "line": 53,
+              "text": "import org.valkyrienskies.core.internal.joints.VSD6Joint.D6Axis"
+            },
+            {
+              "line": 54,
+              "text": "import org.valkyrienskies.core.internal.joints.VSD6Joint.D6Motion"
+            },
+            {
+              "line": 55,
+              "text": "import org.valkyrienskies.core.internal.joints.VSJoint"
+            },
+            {
+              "line": 56,
+              "text": "import org.valkyrienskies.core.internal.joints.VSJointPose"
+            },
+            {
+              "line": 57,
+              "text": "import org.valkyrienskies.core.internal.joints.VSSphericalJoint"
+            },
+            {
+              "line": 58,
+              "text": "import org.valkyrienskies.core.internal.world.VsiPhysLevel"
+            },
+            {
+              "line": 59,
+              "text": "import org.valkyrienskies.core.util.datastructures.DenseBlockPosSet"
+            },
+            {
+              "line": 103,
+              "text": "private var attachedBlock: BlockPos? = null"
+            },
+            {
+              "line": 243,
+              "text": "private fun getAttachedBlock(): BlockPos = attachedBlock ?: Vector3d(bearingPosInSub)"
+            },
+            {
+              "line": 381,
+              "text": "attachedBlock?.let { tag.putLong(\"AttachedBlock\", it.asLong()) }"
+            },
+            {
+              "line": 382,
+              "text": "writeGimbalDebug(tag)"
+            },
+            {
+              "line": 424,
+              "text": "attachedBlock = if (tag.contains(\"AttachedBlock\")) BlockPos.of(tag.getLong(\"AttachedBlock\")) else null"
+            },
+            {
+              "line": 425,
+              "text": "readGimbalDebug(tag)"
+            },
+            {
+              "line": 429,
+              "text": "private fun writeGimbalDebug(tag: CompoundTag) {"
+            },
+            {
+              "line": 454,
+              "text": "private fun readGimbalDebug(tag: CompoundTag) {"
+            },
+            {
+              "line": 571,
+              "text": "val attachPoint = worldPosition.relative(direction)"
+            },
+            {
+              "line": 598,
+              "text": "selection = collectGlued(level, attachPoint)"
+            },
+            {
+              "line": 614,
+              "text": "attachedBlock = Vector3d(attachPoint.center.toJOML()).add(delta).let { BlockPos.containing(it.x, it.y, it.z) }"
+            },
+            {
+              "line": 618,
+              "text": "attachedBlock = otherPos.blockPos.immutable()"
+            },
+            {
+              "line": 654,
+              "text": "attachKinetics()"
+            },
+            {
+              "line": 717,
+              "text": "detachKinetics()"
+            },
+            {
+              "line": 721,
+              "text": "attachedBlock = null"
+            },
+            {
+              "line": 817,
+              "text": "applyForcePair(subShip, physShip, force, forceApplicationLocal, hostAnchorLocal)"
+            },
+            {
+              "line": 891,
+              "text": "applyForcePair(subShip, physShip, force, forceApplicationLocal, hostAnchorLocal)"
+            },
+            {
+              "line": 1038,
+              "text": "private fun applyForcePair("
+            },
+            {
+              "line": 1046,
+              "text": "subShip.applyWorldForceToModelPos(force, Vector3d(subForceApplicationLocal))"
+            },
+            {
+              "line": 1047,
+              "text": "hostShip?.applyWorldForceToModelPos(Vector3d(force).mul(-1.0), Vector3d(hostAnchorLocal))"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/contraptions/phys/slicker/SlickerMovementBehavior.kt",
+          "sha256": "a262be0822a1793d29f55b3e6a56bae1a30c30c65cc4fc0a99c16b8ca069919f",
+          "findings": [
+            {
+              "line": 39,
+              "text": "import org.valkyrienskies.core.api.ships.ServerShip"
+            },
+            {
+              "line": 40,
+              "text": "import org.valkyrienskies.core.api.ships.Ship"
+            },
+            {
+              "line": 41,
+              "text": "import org.valkyrienskies.core.internal.joints.VSFixedJoint"
+            },
+            {
+              "line": 42,
+              "text": "import org.valkyrienskies.core.internal.joints.VSJointMaxForceTorque"
+            },
+            {
+              "line": 43,
+              "text": "import org.valkyrienskies.core.internal.joints.VSJointPose"
+            },
+            {
+              "line": 44,
+              "text": "import org.valkyrienskies.core.impl.util.serialization.VSJacksonUtil"
+            },
+            {
+              "line": 147,
+              "text": "tempQuat.mul(mapper.readValue(extraData.getByteArray(ClockworkConstants.Nbt.ATTACHMENT_CONSTRAINT), VSFixedJoint::class.java).pose0.rot, quaterniond)"
+            },
+            {
+              "line": 175,
+              "text": "val attachConstraintData = extraData.getByteArray(ClockworkConstants.Nbt.ATTACHMENT_CONSTRAINT)"
+            },
+            {
+              "line": 176,
+              "text": "val attachConstraint = mapper.readValue(attachConstraintData, VSFixedJoint::class.java)"
+            },
+            {
+              "line": 177,
+              "text": "val attachConstraintId = extraData.getInt(ClockworkConstants.Nbt.ATTACHMENT_CONSTRAINT_ID)"
+            },
+            {
+              "line": 179,
+              "text": "if (!attachConstraint.hasFinitePoseData()) {"
+            },
+            {
+              "line": 191,
+              "text": "attachConstraint,"
+            },
+            {
+              "line": 199,
+              "text": "attachConstraintId"
+            },
+            {
+              "line": 221,
+              "text": "realShip1Pos = Vector3d(attachConstraint.pose0.pos)"
+            },
+            {
+              "line": 232,
+              "text": "realShip1Rot = Quaterniond(attachConstraint.pose0.rot)"
+            },
+            {
+              "line": 239,
+              "text": "val constraintPair: VSFixedJoint? = makeConstraint(realShip1Pos, Vector3d(realShip1Pos), ship1, ship2, context.world as ServerLevel, realShip1Rot, ship2Rot, ship2Pos)"
+            },
+            {
+              "line": 242,
+              "text": "val attachConstraint2 = constraintPair"
+            },
+            {
+              "line": 243,
+              "text": "if (!attachConstraint2.hasFinitePoseData()) {"
+            },
+            {
+              "line": 256,
+              "text": "attachConstraint2,"
+            },
+            {
+              "line": 264,
+              "text": "extraData.putByteArray(ClockworkConstants.Nbt.ATTACHMENT_CONSTRAINT, mapper.writeValueAsBytes(attachConstraint2))"
+            },
+            {
+              "line": 267,
+              "text": "ClockworkMod.LOGGER.info(\"Updated constraint from ship ${attachConstraint2.shipId0} to ${attachConstraint2.shipId1} using points ${attachConstraint2.pose0.pos} && ${attachConstraint2.pose1.pos}\")"
+            },
+            {
+              "line": 277,
+              "text": "attach: Boolean,"
+            },
+            {
+              "line": 350,
+              "text": "if (result && !level.isClientSide && attach) doAttach("
+            },
+            {
+              "line": 389,
+              "text": "val attachConstraintId = tag.getInt(ClockworkConstants.Nbt.ATTACHMENT_CONSTRAINT_ID)"
+            },
+            {
+              "line": 390,
+              "text": "val storedConstraint = mapper.readValue("
+            },
+            {
+              "line": 396,
+              "text": "\"Discarding invalid slicker constraint data at {} during attach.\","
+            },
+            {
+              "line": 406,
+              "text": "\"attach\""
+            },
+            {
+              "line": 410,
+              "text": "\"Discarding stale or invalid slicker constraint at {} during attach (joint={}).\","
+            },
+            {
+              "line": 412,
+              "text": "attachConstraintId"
+            },
+            {
+              "line": 427,
+              "text": "val constraintPair: VSFixedJoint? = makeConstraint(realShip1Pos, ship2ConstraintPos, realShip1, realShip2, level, realShip1Rot, realShip2Rot, realShip2Pos)"
+            },
+            {
+              "line": 430,
+              "text": "val attachConstraint = constraintPair"
+            },
+            {
+              "line": 431,
+              "text": "if (!attachConstraint.hasFinitePoseData()) {"
+            },
+            {
+              "line": 433,
+              "text": "\"Rejecting corrupted slicker constraint at {} during attach.\","
+            },
+            {
+              "line": 443,
+              "text": "attachConstraint,"
+            },
+            {
+              "line": 451,
+              "text": "tag.putByteArray(ClockworkConstants.Nbt.ATTACHMENT_CONSTRAINT, mapper.writeValueAsBytes(attachConstraint))"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/contraptions/propeller/copter/CopterBearingBlockEntity.kt",
+          "sha256": "0b67ff0f5a687332801cc1facfb107123d28a96ec7c26608550a991ca8513785",
+          "findings": [
+            {
+              "line": 26,
+              "text": "import org.valkyrienskies.core.api.ships.PhysShip"
+            },
+            {
+              "line": 27,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel"
+            },
+            {
+              "line": 28,
+              "text": "import org.valkyrienskies.core.api.world.properties.DimensionId"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/curiosities/meteor/MeteorStorm.kt",
+          "sha256": "c0a939f22dddc06c87fc5007e404ae96a39f2593d0d1117f871ed813c49244a2",
+          "findings": [
+            {
+              "line": 18,
+              "text": "import org.valkyrienskies.core.api.VsBeta"
+            },
+            {
+              "line": 19,
+              "text": "import org.valkyrienskies.core.api.attachment.getAttachment"
+            },
+            {
+              "line": 20,
+              "text": "import org.valkyrienskies.core.api.events.CollisionEvent"
+            },
+            {
+              "line": 21,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip"
+            },
+            {
+              "line": 22,
+              "text": "import org.valkyrienskies.core.api.util.GameTickOnly"
+            },
+            {
+              "line": 28,
+              "text": "import java.util.concurrent.ConcurrentHashMap"
+            },
+            {
+              "line": 29,
+              "text": "import java.util.concurrent.ConcurrentLinkedQueue"
+            },
+            {
+              "line": 40,
+              "text": "private data class CollisionShips(val shipIdA: Long, val shipIdB: Long)"
+            },
+            {
+              "line": 42,
+              "text": "private val collisionsByDimension = ConcurrentHashMap<String, ConcurrentLinkedQueue<CollisionShips>>()"
+            },
+            {
+              "line": 43,
+              "text": "private val pendingMeteorShips = ConcurrentHashMap<String, ConcurrentHashMap<Long, PendingMeteor>>()"
+            },
+            {
+              "line": 44,
+              "text": "private val pendingGroundContacts = ConcurrentHashMap<String, ConcurrentHashMap<Long, Boolean>>()"
+            },
+            {
+              "line": 49,
+              "text": "collisionsByDimension.computeIfAbsent(event.dimensionId) { ConcurrentLinkedQueue() }"
+            },
+            {
+              "line": 50,
+              "text": ".add(CollisionShips(event.shipIdA, event.shipIdB))"
+            },
+            {
+              "line": 109,
+              "text": "val attachment = meteorShip.getAttachment<MeteorShipAttachment>()"
+            },
+            {
+              "line": 110,
+              "text": "if (attachment == null) {"
+            },
+            {
+              "line": 112,
+              "text": "} else if (!attachment.touchedGround) {"
+            },
+            {
+              "line": 124,
+              "text": "val attachment = ship?.getAttachment<MeteorShipAttachment>()"
+            },
+            {
+              "line": 125,
+              "text": "if (attachment != null) {"
+            },
+            {
+              "line": 126,
+              "text": "if (!attachment.touchedGround) {"
+            },
+            {
+              "line": 139,
+              "text": "val attachment = ship.getAttachment<MeteorShipAttachment>() ?: continue"
+            },
+            {
+              "line": 140,
+              "text": "if (attachment.touchedGround) {"
+            },
+            {
+              "line": 150,
+              "text": "active = !attachment.touchedGround"
+            },
+            {
+              "line": 179,
+              "text": "pendingMeteorShips.computeIfAbsent(level.dimensionId) { ConcurrentHashMap() }[ship.id] ="
+            },
+            {
+              "line": 194,
+              "text": "pendingGroundContacts.computeIfAbsent(level.dimensionId) { ConcurrentHashMap() }[shipId] = true"
+            },
+            {
+              "line": 220,
+              "text": "val spreadX = extents.x.coerceIn(1.5, 5.0)"
+            },
+            {
+              "line": 221,
+              "text": "val spreadZ = extents.z.coerceIn(1.5, 5.0)"
+            },
+            {
+              "line": 222,
+              "text": "level.sendParticles(ParticleTypes.LARGE_SMOKE, x, y, z, 180, spreadX, 1.0, spreadZ, 0.6)"
+            },
+            {
+              "line": 223,
+              "text": "level.sendParticles(ParticleTypes.FLAME, x, y, z, 120, spreadX * 0.7, 0.6, spreadZ * 0.7, 1.2)"
+            },
+            {
+              "line": 226,
+              "text": "x, y, z, 48, spreadX, 1.2, spreadZ, 0.2"
+            },
+            {
+              "line": 230,
+              "text": "x, y, z, 12, spreadX * 0.8, 1.0, spreadZ * 0.8, 0.16"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/curiosities/tools/gravitron/GravitronFrozenShip.kt",
+          "sha256": "27a6cfcea8e73fc57e9f7f5a088ad4afe1c3bc5794e57e4dac6be2c2d0b1d672",
+          "findings": [
+            {
+              "line": 9,
+              "text": "import org.valkyrienskies.core.api.ships.ServerShip"
+            },
+            {
+              "line": 10,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/curiosities/tools/gravitron/tool/GrabTool.kt",
+          "sha256": "112f92526ff622ac71a8959d17add825c4d95942ee1d4c784bd811957dbce202",
+          "findings": [
+            {
+              "line": 31,
+              "text": "import org.valkyrienskies.clockwork.util.ClockworkUtils.readVec3"
+            },
+            {
+              "line": 32,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip"
+            },
+            {
+              "line": 33,
+              "text": "import org.valkyrienskies.core.api.ships.ServerShip"
+            },
+            {
+              "line": 196,
+              "text": "val clickLocation = readVec3(tag!!.getList(\"GrabbedPosInShip\", Tag.TAG_DOUBLE.toInt()))"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/forces/BalloonController.kt",
+          "sha256": "6b7b33195816511abcecc6e2b39e498e43c2162d0fdfd30e7f954b4a22cfba87",
+          "findings": [
+            {
+              "line": 21,
+              "text": "import org.valkyrienskies.core.api.VsBeta"
+            },
+            {
+              "line": 22,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip"
+            },
+            {
+              "line": 23,
+              "text": "import org.valkyrienskies.core.api.ships.PhysShip"
+            },
+            {
+              "line": 24,
+              "text": "import org.valkyrienskies.core.api.ships.ShipPhysicsListener"
+            },
+            {
+              "line": 25,
+              "text": "import org.valkyrienskies.core.api.util.PhysTickOnly"
+            },
+            {
+              "line": 26,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel"
+            },
+            {
+              "line": 27,
+              "text": "import org.valkyrienskies.core.impl.game.ships.PhysShipImpl"
+            },
+            {
+              "line": 29,
+              "text": "import java.util.concurrent.ConcurrentHashMap"
+            },
+            {
+              "line": 42,
+              "text": "val balloons: ConcurrentHashMap<Int, BalloonData> = ConcurrentHashMap()"
+            },
+            {
+              "line": 159,
+              "text": "physShip.applyWorldForce(accumulatedForce, physShip.kinematics.position)"
+            },
+            {
+              "line": 162,
+              "text": "physShip.applyWorldTorque(accumulatedTorque)"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/forces/EncasedFanController.kt",
+          "sha256": "f49f8d81e28d83ea9fbe22b58408b94fb933ffa791363877e5f2dce15a8138d1",
+          "findings": [
+            {
+              "line": 11,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip"
+            },
+            {
+              "line": 12,
+              "text": "import org.valkyrienskies.core.api.ships.PhysShip"
+            },
+            {
+              "line": 13,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel"
+            },
+            {
+              "line": 14,
+              "text": "import org.valkyrienskies.core.api.world.properties.DimensionId"
+            },
+            {
+              "line": 15,
+              "text": "import java.util.concurrent.ConcurrentLinkedQueue"
+            },
+            {
+              "line": 21,
+              "text": "override val applierUpdateData: ConcurrentLinkedQueue<kotlin.Pair<Int, EncasedFanUpdateData>> = ConcurrentLinkedQueue(),"
+            },
+            {
+              "line": 22,
+              "text": "override val createdAppliers: ConcurrentLinkedQueue<kotlin.Pair<Int, EncasedFanCreateData>> = ConcurrentLinkedQueue(),"
+            },
+            {
+              "line": 23,
+              "text": "override val removedAppliers: ConcurrentLinkedQueue<Int> = ConcurrentLinkedQueue(),"
+            },
+            {
+              "line": 36,
+              "text": "physShip.applyModelForce(force, fanVector)"
+            },
+            {
+              "line": 90,
+              "text": "val attachment = ship.getAttachment(EncasedFanController::class.java)"
+            },
+            {
+              "line": 91,
+              "text": "attachment!!.dimensionId = ship.chunkClaimDimension"
+            },
+            {
+              "line": 92,
+              "text": "return attachment"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/forces/GravitronController.kt",
+          "sha256": "b2021b73ccdd5e83894979a6a220ee327479564e2ea27f9087868a151b541d92",
+          "findings": [
+            {
+              "line": 8,
+              "text": "import org.valkyrienskies.core.api.attachment.getAttachment"
+            },
+            {
+              "line": 9,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip"
+            },
+            {
+              "line": 10,
+              "text": "import org.valkyrienskies.core.api.ships.PhysShip"
+            },
+            {
+              "line": 11,
+              "text": "import org.valkyrienskies.core.api.ships.ShipPhysicsListener"
+            },
+            {
+              "line": 12,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel"
+            },
+            {
+              "line": 35,
+              "text": "physShip.applyWorldForceToBodyPos(force)"
+            },
+            {
+              "line": 61,
+              "text": "physShip.applyWorldTorque(torque)"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/forces/MultiInstanceForceApplier.kt",
+          "sha256": "75b88b3a3b501105203d25bef0b8b656fc2d1c56b096a60d28e329bf7f2077d7",
+          "findings": [
+            {
+              "line": 6,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip"
+            },
+            {
+              "line": 7,
+              "text": "import org.valkyrienskies.core.api.ships.PhysShip"
+            },
+            {
+              "line": 8,
+              "text": "import org.valkyrienskies.core.api.ships.ServerShip"
+            },
+            {
+              "line": 9,
+              "text": "import org.valkyrienskies.core.api.ships.ShipPhysicsListener"
+            },
+            {
+              "line": 10,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel"
+            },
+            {
+              "line": 11,
+              "text": "import java.util.concurrent.ConcurrentHashMap"
+            },
+            {
+              "line": 12,
+              "text": "import java.util.concurrent.ConcurrentLinkedQueue"
+            },
+            {
+              "line": 16,
+              "text": "val applierUpdateData: ConcurrentLinkedQueue<Pair<Int, A>>"
+            },
+            {
+              "line": 17,
+              "text": "val createdAppliers: ConcurrentLinkedQueue<Pair<Int, C>>"
+            },
+            {
+              "line": 18,
+              "text": "val removedAppliers: ConcurrentLinkedQueue<Int>"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/forces/PocketForcesController.kt",
+          "sha256": "ea0b415c390ef9546374ade5ae2e436ea5201ecb9e8da5a346aec6a7b39f9128",
+          "findings": [
+            {
+              "line": 15,
+              "text": "import org.valkyrienskies.core.api.VsBeta"
+            },
+            {
+              "line": 16,
+              "text": "import org.valkyrienskies.core.api.ships.*"
+            },
+            {
+              "line": 17,
+              "text": "import org.valkyrienskies.core.api.util.GameTickOnly"
+            },
+            {
+              "line": 18,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel"
+            },
+            {
+              "line": 19,
+              "text": "import org.valkyrienskies.core.api.world.connectivity.ConnectionStatus"
+            },
+            {
+              "line": 20,
+              "text": "import org.valkyrienskies.core.api.world.properties.DimensionId"
+            },
+            {
+              "line": 21,
+              "text": "import org.valkyrienskies.core.util.pollUntilEmpty"
+            },
+            {
+              "line": 31,
+              "text": "import java.util.concurrent.ConcurrentLinkedQueue"
+            },
+            {
+              "line": 41,
+              "text": "private val pocketQueue: ConcurrentLinkedQueue<PocketForcesQueueable> = ConcurrentLinkedQueue()"
+            },
+            {
+              "line": 57,
+              "text": "physShipImpl.applyWorldForceToModelPos(Vector3d(0.0, it.value, 0.0))"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/forces/PropellerController.kt",
+          "sha256": "15db60614ce60636ad3fe307d2d3e3fdefd074f349ea9054f26343a3e214cc7a",
+          "findings": [
+            {
+              "line": 12,
+              "text": "import org.valkyrienskies.core.api.ships.*"
+            },
+            {
+              "line": 13,
+              "text": "import org.valkyrienskies.core.api.ships.properties.ShipTransform"
+            },
+            {
+              "line": 14,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel"
+            },
+            {
+              "line": 15,
+              "text": "import org.valkyrienskies.core.api.world.properties.DimensionId"
+            },
+            {
+              "line": 16,
+              "text": "import org.valkyrienskies.core.internal.ships.VsiPhysShip"
+            },
+            {
+              "line": 17,
+              "text": "import java.util.concurrent.ConcurrentLinkedQueue"
+            },
+            {
+              "line": 24,
+              "text": "override val applierUpdateData: ConcurrentLinkedQueue<Pair<Int, PropUpdateData>> = ConcurrentLinkedQueue(),"
+            },
+            {
+              "line": 25,
+              "text": "override val createdAppliers: ConcurrentLinkedQueue<Pair<Int, PropCreateData>> = ConcurrentLinkedQueue(),"
+            },
+            {
+              "line": 26,
+              "text": "override val removedAppliers: ConcurrentLinkedQueue<Int> = ConcurrentLinkedQueue(),"
+            },
+            {
+              "line": 48,
+              "text": "physShip.applyWorldForceToBodyPos(force)"
+            },
+            {
+              "line": 49,
+              "text": "physShip.applyWorldTorque(torque)"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/forces/ReactionWheelController.kt",
+          "sha256": "7ec0e5e85ab567687f1f75fcf3ccae94b26e69ef6346dec6c97b70da8c3f004f",
+          "findings": [
+            {
+              "line": 11,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip"
+            },
+            {
+              "line": 12,
+              "text": "import org.valkyrienskies.core.api.ships.PhysShip"
+            },
+            {
+              "line": 13,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel"
+            },
+            {
+              "line": 14,
+              "text": "import org.valkyrienskies.core.impl.game.ships.PhysShipImpl"
+            },
+            {
+              "line": 15,
+              "text": "import java.util.concurrent.ConcurrentLinkedQueue"
+            },
+            {
+              "line": 20,
+              "text": "override val applierUpdateData: ConcurrentLinkedQueue<Pair<Int, ReactionWheelUpdateData>> = ConcurrentLinkedQueue(),"
+            },
+            {
+              "line": 21,
+              "text": "override val createdAppliers: ConcurrentLinkedQueue<Pair<Int, ReactionWheelCreateData>> = ConcurrentLinkedQueue(),"
+            },
+            {
+              "line": 22,
+              "text": "override val removedAppliers: ConcurrentLinkedQueue<Int> = ConcurrentLinkedQueue(),"
+            },
+            {
+              "line": 35,
+              "text": "physShip.applyWorldTorque("
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/forces/SugarRocketController.kt",
+          "sha256": "1dc995dbaeecc448ad6f7dfe800994a952e0ae7c4cd3576874cf45bba78b8103",
+          "findings": [
+            {
+              "line": 10,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip"
+            },
+            {
+              "line": 11,
+              "text": "import org.valkyrienskies.core.api.ships.PhysShip"
+            },
+            {
+              "line": 12,
+              "text": "import org.valkyrienskies.core.api.ships.ShipPhysicsListener"
+            },
+            {
+              "line": 13,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel"
+            },
+            {
+              "line": 16,
+              "text": "import java.util.concurrent.ConcurrentLinkedQueue"
+            },
+            {
+              "line": 21,
+              "text": "val newRockets = ConcurrentLinkedQueue<Pair<Vector3i, Vector3d>>()"
+            },
+            {
+              "line": 22,
+              "text": "val removedRockets = ConcurrentLinkedQueue<Vector3i>()"
+            },
+            {
+              "line": 38,
+              "text": "physShip.applyModelForce(data.force!!, shipPos)"
+            },
+            {
+              "line": 52,
+              "text": "val attachment = ship.getAttachment(SugarRocketController::class.java)"
+            },
+            {
+              "line": 53,
+              "text": "if (attachment == null) {"
+            },
+            {
+              "line": 58,
+              "text": "return attachment"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/forces/WanderShipControl.kt",
+          "sha256": "6f36e307e2a61329c89a39bb329342ed5ceac4f40c8d43a4af34ab8e0be92b22",
+          "findings": [
+            {
+              "line": 19,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip"
+            },
+            {
+              "line": 20,
+              "text": "import org.valkyrienskies.core.api.ships.PhysShip"
+            },
+            {
+              "line": 21,
+              "text": "import org.valkyrienskies.core.api.ships.ShipPhysicsListener"
+            },
+            {
+              "line": 22,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel"
+            },
+            {
+              "line": 26,
+              "text": "import java.util.concurrent.ConcurrentHashMap"
+            },
+            {
+              "line": 39,
+              "text": "val wanderBlocks: ConcurrentHashMap<Vector3i, Double> = ConcurrentHashMap()"
+            },
+            {
+              "line": 61,
+              "text": "physShip.applyWorldForceToModelPos(Vector3d(0.0, lift, 0.0), center)"
+            },
+            {
+              "line": 75,
+              "text": "fun onShipLoad() {"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/forces/contraption/BearingController.kt",
+          "sha256": "6879f7a5ca44b8cc5becf2117448445660733523ef19c393b2da784285c4def3",
+          "findings": [
+            {
+              "line": 14,
+              "text": "import org.valkyrienskies.core.api.VsBeta"
+            },
+            {
+              "line": 15,
+              "text": "import org.valkyrienskies.core.api.ships.*"
+            },
+            {
+              "line": 16,
+              "text": "import org.valkyrienskies.core.api.ships.properties.ShipTransform"
+            },
+            {
+              "line": 17,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel"
+            },
+            {
+              "line": 18,
+              "text": "import org.valkyrienskies.core.internal.world.VsiPhysLevel"
+            },
+            {
+              "line": 19,
+              "text": "import org.valkyrienskies.core.internal.joints.VSD6Joint"
+            },
+            {
+              "line": 20,
+              "text": "import org.valkyrienskies.core.internal.joints.VSRevoluteJoint"
+            },
+            {
+              "line": 21,
+              "text": "import org.valkyrienskies.core.internal.joints.VSJointPose"
+            },
+            {
+              "line": 49,
+              "text": "//attachment from subship moves iteslf"
+            },
+            {
+              "line": 61,
+              "text": "physShip.applyWorldTorque(torque)"
+            },
+            {
+              "line": 67,
+              "text": "physShip.applyWorldTorque(torque)"
+            },
+            {
+              "line": 70,
+              "text": "physShip.applyWorldTorque(torque)"
+            },
+            {
+              "line": 71,
+              "text": "physShipBearingIsOn.applyWorldTorque(torque.mul(-1.0, Vector3d()))"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/forces/contraption/BearingDriveSupport.kt",
+          "sha256": "4b5cc9e5bc0175143776e904f3ba2c311c555538e455f5ef4d176ec93ea37094",
+          "findings": [
+            {
+              "line": 7,
+              "text": "import org.valkyrienskies.core.api.ships.PhysShip"
+            },
+            {
+              "line": 8,
+              "text": "import org.valkyrienskies.core.impl.api_impl.config.ConfigPhysicsBackendType"
+            },
+            {
+              "line": 9,
+              "text": "import org.valkyrienskies.core.impl.config.VSCoreConfig"
+            },
+            {
+              "line": 10,
+              "text": "import org.valkyrienskies.core.internal.joints.*"
+            },
+            {
+              "line": 11,
+              "text": "import org.valkyrienskies.core.internal.world.VsiPhysLevel"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/forces/data/BalloonData.kt",
+          "sha256": "d4a1f06ee5ba232e7e92e985e988290b98111f321eda2f4d56d8efeb0967ddb3",
+          "findings": [
+            {
+              "line": 23,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/kinetics/universal_shaft/UniversalShaftBlock.kt",
+          "sha256": "7156b22a6776cf1f534e11dc4f17b2bbfb4d6adf5ce22336a60a22aa5638c91d",
+          "findings": [
+            {
+              "line": 41,
+              "text": "import org.valkyrienskies.core.api.ships.ServerShip"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/logistics/gas/exhaust/ExhaustBlockEntity.kt",
+          "sha256": "6913395660cb5421392e6b0669d77602ce6bc1fe5d246e0b6c53ccbeed1de620",
+          "findings": [
+            {
+              "line": 22,
+              "text": "import org.valkyrienskies.core.api.ships.PhysShip"
+            },
+            {
+              "line": 23,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel"
+            },
+            {
+              "line": 24,
+              "text": "import org.valkyrienskies.core.api.world.properties.DimensionId"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/physicalities/extendon/ExtendonBlockEntity.kt",
+          "sha256": "40abbb43efa0de82683541109f1aaa574071bbda385b8b93089c34a4b41c5494",
+          "findings": [
+            {
+              "line": 35,
+              "text": "import org.valkyrienskies.core.api.ships.ServerShip"
+            },
+            {
+              "line": 36,
+              "text": "import org.valkyrienskies.core.api.ships.properties.ShipId"
+            },
+            {
+              "line": 37,
+              "text": "import org.valkyrienskies.core.api.world.properties.DimensionId"
+            },
+            {
+              "line": 38,
+              "text": "import org.valkyrienskies.core.internal.joints.*"
+            },
+            {
+              "line": 39,
+              "text": "import org.valkyrienskies.core.internal.joints.VSD6Joint.D6Axis"
+            },
+            {
+              "line": 40,
+              "text": "import org.valkyrienskies.core.internal.joints.VSD6Joint.D6Motion"
+            },
+            {
+              "line": 41,
+              "text": "import org.valkyrienskies.core.internal.joints.VSD6Joint.D6Drive"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/physicalities/gas_thruster/GasThrusterBlockEntity.kt",
+          "sha256": "61c57f5771d062bf4f0f1739468e4eb221cf4ec07a2ca2d938c48834f62436c8",
+          "findings": [
+            {
+              "line": 16,
+              "text": "import org.valkyrienskies.core.api.VsBeta"
+            },
+            {
+              "line": 17,
+              "text": "import org.valkyrienskies.core.api.ships.PhysShip"
+            },
+            {
+              "line": 18,
+              "text": "import org.valkyrienskies.core.api.util.AerodynamicUtils"
+            },
+            {
+              "line": 19,
+              "text": "import org.valkyrienskies.core.api.util.GameTickOnly"
+            },
+            {
+              "line": 20,
+              "text": "import org.valkyrienskies.core.api.util.PhysTickOnly"
+            },
+            {
+              "line": 21,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel"
+            },
+            {
+              "line": 22,
+              "text": "import org.valkyrienskies.core.api.world.properties.DimensionId"
+            },
+            {
+              "line": 23,
+              "text": "import org.valkyrienskies.core.internal.world.VsiServerShipWorld"
+            },
+            {
+              "line": 173,
+              "text": "physShip.applyModelForce(force, blockPos.toJOMLD().add(0.5,0.5,0.5))"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/physicalities/gyro/GyroBlock.kt",
+          "sha256": "b9344a06d2ff45d18e22d61c74fb08bc64c32c491aa3fa95b2da4e6d1c71d9de",
+          "findings": [
+            {
+              "line": 25,
+              "text": "import org.valkyrienskies.core.api.attachment.getAttachment"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/physicalities/gyro/GyroBlockEntity.kt",
+          "sha256": "ba4409378a2579623692338657e5dedbe86841ed54fe86c4f42dcd552004f5ab",
+          "findings": [
+            {
+              "line": 15,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/physicalities/gyro/GyroShipControl.kt",
+          "sha256": "96f5c1de122c598d2724af86f38ac6bd9baed7a9398ea5c18aaefdae830f3bc7",
+          "findings": [
+            {
+              "line": 8,
+              "text": "import org.valkyrienskies.core.api.attachment.getAttachment"
+            },
+            {
+              "line": 9,
+              "text": "import org.valkyrienskies.core.api.attachment.removeAttachment"
+            },
+            {
+              "line": 10,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip"
+            },
+            {
+              "line": 11,
+              "text": "import org.valkyrienskies.core.api.ships.PhysShip"
+            },
+            {
+              "line": 12,
+              "text": "import org.valkyrienskies.core.api.ships.ServerTickListener"
+            },
+            {
+              "line": 13,
+              "text": "import org.valkyrienskies.core.api.ships.ShipPhysicsListener"
+            },
+            {
+              "line": 14,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel"
+            },
+            {
+              "line": 65,
+              "text": "physShip.applyWorldTorque(idealTorque)"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/physicalities/spinoff_bearing/SpinoffBearingBlock.kt",
+          "sha256": "9e44324724c8fc5e021c5990711a7abe41be11315685a982676766910a845cb8",
+          "findings": [
+            {
+              "line": 23,
+              "text": "import org.valkyrienskies.core.api.ships.ServerShip"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/content/physicalities/spinoff_bearing/SpinoffBearingBlockEntity.kt",
+          "sha256": "3a760a02555d919097f8c721b4bdb5b9d12ae692bc5ad1a51c33f5de6093fdcb",
+          "findings": [
+            {
+              "line": 25,
+              "text": "import org.valkyrienskies.core.api.VsBeta"
+            },
+            {
+              "line": 26,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip"
+            },
+            {
+              "line": 27,
+              "text": "import org.valkyrienskies.core.api.ships.PhysShip"
+            },
+            {
+              "line": 28,
+              "text": "import org.valkyrienskies.core.api.ships.properties.ShipId"
+            },
+            {
+              "line": 29,
+              "text": "import org.valkyrienskies.core.api.util.GameTickOnly"
+            },
+            {
+              "line": 30,
+              "text": "import org.valkyrienskies.core.api.util.PhysTickOnly"
+            },
+            {
+              "line": 31,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel"
+            },
+            {
+              "line": 32,
+              "text": "import org.valkyrienskies.core.api.world.properties.DimensionId"
+            },
+            {
+              "line": 33,
+              "text": "import org.valkyrienskies.core.internal.joints.VSJointId"
+            },
+            {
+              "line": 34,
+              "text": "import org.valkyrienskies.core.internal.joints.VSJointPose"
+            },
+            {
+              "line": 35,
+              "text": "import org.valkyrienskies.core.internal.joints.VSRevoluteJoint"
+            },
+            {
+              "line": 36,
+              "text": "import org.valkyrienskies.core.internal.world.VsiPhysLevel"
+            },
+            {
+              "line": 345,
+              "text": "val attachmentOffset0: Vector3dc = selfRotation.transform(Vector3d(0.0, 0.5, 0.0))"
+            },
+            {
+              "line": 346,
+              "text": "val attachmentOffset1: Vector3dc = partnerRotation.transform(Vector3d(0.0, 0.5, 0.0))"
+            },
+            {
+              "line": 348,
+              "text": "this.position.toJOMLD().add(0.5, 0.5, 0.5).add(attachmentOffset0),"
+            },
+            {
+              "line": 352,
+              "text": "partnerPos.toJOMLD().add(0.5, 0.5, 0.5).add(attachmentOffset1),"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/util/ClockworkUtils.kt",
+          "sha256": "9bd297de24847227ed27ca7869b901a956a627e3c4674c38fbbc521bf6fa5130",
+          "findings": [
+            {
+              "line": 25,
+              "text": "import org.valkyrienskies.core.api.ships.ServerShip"
+            },
+            {
+              "line": 26,
+              "text": "import org.valkyrienskies.core.api.ships.properties.ChunkClaim"
+            },
+            {
+              "line": 27,
+              "text": "import org.valkyrienskies.core.api.world.connectivity.DoubleComponentAugmentation"
+            },
+            {
+              "line": 28,
+              "text": "import org.valkyrienskies.core.impl.util.serialization.VSJacksonUtil.defaultMapper"
+            },
+            {
+              "line": 29,
+              "text": "import org.valkyrienskies.core.util.datastructures.DenseBlockPosSet"
+            },
+            {
+              "line": 184,
+              "text": "fun writeVec3(vec: Vec3): ListTag {"
+            },
+            {
+              "line": 193,
+              "text": "fun readVec3(tag: ListTag): Vec3 {"
+            },
+            {
+              "line": 212,
+              "text": "fun writeAABBi(bb: AABBic): ListTag {"
+            },
+            {
+              "line": 223,
+              "text": "fun readAABBi(bbtag: ListTag?): AABBic? {"
+            },
+            {
+              "line": 235,
+              "text": "fun writeVector3i(vec: Vector3ic): ListTag {"
+            },
+            {
+              "line": 243,
+              "text": "fun readVector3i(tag: ListTag): Vector3ic {"
+            },
+            {
+              "line": 247,
+              "text": "fun readVector3i(buf: FriendlyByteBuf): Vector3ic {"
+            },
+            {
+              "line": 248,
+              "text": "return Vector3i(buf.readInt(), buf.readInt(), buf.readInt())"
+            },
+            {
+              "line": 267,
+              "text": "fun writeVector3i(buf: FriendlyByteBuf, vector3f: Vector3ic) {"
+            },
+            {
+              "line": 268,
+              "text": "buf.writeInt(vector3f.x())"
+            },
+            {
+              "line": 269,
+              "text": "buf.writeInt(vector3f.y())"
+            },
+            {
+              "line": 270,
+              "text": "buf.writeInt(vector3f.z())"
+            },
+            {
+              "line": 278,
+              "text": "toolKit.overwriteFrom("
+            },
+            {
+              "line": 279,
+              "text": "defaultMapper.readValue("
+            },
+            {
+              "line": 292,
+              "text": "nbt.putByteArray(ClockworkConstants.Nbt.SELECTED_DATA, defaultMapper.writeValueAsBytes(area))"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/util/ShipAssemblyTransform.kt",
+          "sha256": "557e13d7e620a6b54cd6cab71e211293db170448963d8074e546000084e5a194",
+          "findings": [
+            {
+              "line": 6,
+              "text": "import org.valkyrienskies.core.api.ships.ServerShip"
+            },
+            {
+              "line": 7,
+              "text": "import org.valkyrienskies.core.internal.ships.VsiServerShip"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/clockwork/util/ShipDestroyer.kt",
+          "sha256": "445d9ef318e6b6710014492593856168c8c10f4551a53a8fdcdbfaee8aaccdbd",
+          "findings": [
+            {
+              "line": 13,
+              "text": "import org.valkyrienskies.core.api.ships.ServerShip"
+            }
+          ]
+        },
+        {
+          "path": "common/src/test/kotlin/org/valkyrienskies/clockwork/content/forces/BalloonRegressionTest.kt",
+          "sha256": "ce3106aae6992c9a044673c8e5fd28a0cc168a9a00fa85660e92638faab70460",
+          "findings": [
+            {
+              "line": 32,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip"
+            },
+            {
+              "line": 33,
+              "text": "import org.valkyrienskies.core.api.ships.properties.ShipTransform"
+            },
+            {
+              "line": 34,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel"
+            },
+            {
+              "line": 35,
+              "text": "import org.valkyrienskies.core.impl.game.ships.PhysShipImpl"
+            },
+            {
+              "line": 36,
+              "text": "import org.valkyrienskies.core.internal.world.VsiServerShipWorld"
+            },
+            {
+              "line": 249,
+              "text": "verify(exactly = 0) { ship.applyWorldTorque(any()) }"
+            },
+            {
+              "line": 250,
+              "text": "verify(exactly = 0) { ship.applyWorldForce(any(), any()) }"
+            },
+            {
+              "line": 265,
+              "text": "every { applyWorldForce(any(),any()) } answers { force = Vector3d(firstArg<Vector3dc>()); Unit }"
+            },
+            {
+              "line": 424,
+              "text": "val json = mapper.writeValueAsString(b)"
+            },
+            {
+              "line": 427,
+              "text": "val restored = mapper.readValue(json,BalloonData::class.java)"
+            }
+          ]
+        },
+        {
+          "path": "common/src/test/kotlin/org/valkyrienskies/clockwork/content/forces/PropellerForceRegressionTest.kt",
+          "sha256": "c0146f782e1e7cb9f0c2fa9798d50bad3d6776e0cdcd4373c8b4ced4cc400ef6",
+          "findings": [
+            {
+              "line": 21,
+              "text": "import org.valkyrienskies.core.api.ships.properties.ShipTransform"
+            },
+            {
+              "line": 22,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel"
+            },
+            {
+              "line": 23,
+              "text": "import org.valkyrienskies.core.internal.ships.VsiPhysShip"
+            },
+            {
+              "line": 340,
+              "text": "every { physicsShip.applyWorldForceToBodyPos(any(), any()) } answers { force.set(firstArg<Vector3dc>()); Unit }"
+            },
+            {
+              "line": 341,
+              "text": "every { physicsShip.applyWorldTorque(any()) } answers { torque.set(firstArg<Vector3dc>()); Unit }"
+            },
+            {
+              "line": 349,
+              "text": "verify(exactly = 1) { physicsShip.applyWorldForceToBodyPos(any(), match { it.lengthSquared() == 0.0 }) }"
+            },
+            {
+              "line": 350,
+              "text": "verify(exactly = 1) { physicsShip.applyWorldTorque(any()) }"
+            },
+            {
+              "line": 378,
+              "text": "verify(exactly = 1) { physicsShip.applyWorldForceToBodyPos("
+            },
+            {
+              "line": 381,
+              "text": "verify(exactly = 1) { physicsShip.applyWorldTorque(match { it.distance(expected.second) < 1e-8 }) }"
+            },
+            {
+              "line": 382,
+              "text": "verify(exactly = 0) { physicsShip.applyWorldForceToModelPos(any(), any()) }"
+            },
+            {
+              "line": 436,
+              "text": "every { physicsShip.applyWorldForceToBodyPos(any(), any()) } answers {"
+            },
+            {
+              "line": 439,
+              "text": "every { physicsShip.applyWorldTorque(any()) } answers {"
+            }
+          ]
+        },
+        {
+          "path": "common/src/test/kotlin/org/valkyrienskies/clockwork/content/forces/PropellerFormulaTest.kt",
+          "sha256": "a6941f79018484283b77741c7a077330ac2cd6fe124b47a24becfccf9fac4a9c",
+          "findings": [
+            {
+              "line": 9,
+              "text": "import org.valkyrienskies.core.api.ships.PhysShip"
+            },
+            {
+              "line": 10,
+              "text": "import org.valkyrienskies.core.api.util.AerodynamicUtils"
+            },
+            {
+              "line": 11,
+              "text": "import org.valkyrienskies.core.impl.game.ships.ShipTransformImpl"
+            },
+            {
+              "line": 12,
+              "text": "import org.valkyrienskies.core.impl.shadow.DL"
+            }
+          ]
+        },
+        {
+          "path": "common/src/test/kotlin/org/valkyrienskies/clockwork/content/forces/WanderShipControlTest.kt",
+          "sha256": "01152bf2dcbb14be4b125d49ac84e3f29b27cb305bd2e3189324c14df967a0aa",
+          "findings": [
+            {
+              "line": 10,
+              "text": "import org.valkyrienskies.core.api.ships.PhysShip"
+            },
+            {
+              "line": 11,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel"
+            },
+            {
+              "line": 31,
+              "text": "ship.applyWorldForceToModelPos(Vector3d(0.0, lift, 0.0), Vector3d(101.5, 50.5, 200.5))"
+            }
+          ]
+        },
+        {
+          "path": "common/src/test/kotlin/org/valkyrienskies/clockwork/content/forces/contraption/BearingDriveSupportTest.kt",
+          "sha256": "3bb5346d2ef5d03c8d865366389b03acded881769f9d7ad0a154e839a0a76f25",
+          "findings": [
+            {
+              "line": 10,
+              "text": "import org.valkyrienskies.core.api.ships.PhysShip"
+            },
+            {
+              "line": 11,
+              "text": "import org.valkyrienskies.core.api.ships.properties.ShipTransform"
+            },
+            {
+              "line": 12,
+              "text": "import org.valkyrienskies.core.impl.api_impl.config.ConfigPhysicsBackendType"
+            },
+            {
+              "line": 13,
+              "text": "import org.valkyrienskies.core.impl.config.VSCoreConfig"
+            },
+            {
+              "line": 14,
+              "text": "import org.valkyrienskies.core.internal.joints.*"
+            },
+            {
+              "line": 15,
+              "text": "import org.valkyrienskies.core.internal.world.VsiPhysLevel"
+            },
+            {
+              "line": 132,
+              "text": "verify(exactly = 0) { sub.applyWorldTorque(any()) }"
+            },
+            {
+              "line": 145,
+              "text": "verify(exactly = 0) { sub.applyWorldTorque(any()) }"
+            },
+            {
+              "line": 166,
+              "text": "verify(exactly = 0) { sub.applyWorldTorque(any()) }"
+            },
+            {
+              "line": 181,
+              "text": "verify(exactly = 0) { sub.applyWorldTorque(any()) }"
+            },
+            {
+              "line": 194,
+              "text": "verify(exactly = 1) { sub.applyWorldTorque(any()) }"
+            }
+          ]
+        },
+        {
+          "path": "forge/src/main/kotlin/org/valkyrienskies/clockwork/forge/gametest/ClockworkForgeGameTests.kt",
+          "sha256": "2f858fd03570187885adbeafb8e4e47fb48baa9a09dead925f16886ca710bbec",
+          "findings": [
+            {
+              "line": 37,
+              "text": "import org.valkyrienskies.core.api.ships.ServerShip"
+            },
+            {
+              "line": 38,
+              "text": "import org.valkyrienskies.core.impl.config.VSCoreConfig"
+            }
+          ]
+        },
+        {
+          "path": "forge/src/main/kotlin/org/valkyrienskies/clockwork/forge/gametest/ExtendonGameTests.kt",
+          "sha256": "827a47c025dea8af81ef1308fde9baabe3abdf679f02adfed5f8d9e3514ab4dd",
+          "findings": [
+            {
+              "line": 22,
+              "text": "import org.valkyrienskies.core.api.ships.ServerShip"
+            },
+            {
+              "line": 23,
+              "text": "import org.valkyrienskies.core.impl.config.VSCoreConfig"
+            }
+          ]
+        },
+        {
+          "path": "forge/src/main/kotlin/org/valkyrienskies/clockwork/forge/gametest/WanderliteGameTests.kt",
+          "sha256": "e14bb1ecd27e8f7808350b20eb5332ca243d0207314f08183bd337c9006f392f",
+          "findings": [
+            {
+              "line": 32,
+              "text": "import org.valkyrienskies.core.impl.config.VSCoreConfig"
+            },
+            {
+              "line": 143,
+              "text": "control.onShipLoad()"
+            }
+          ]
+        }
+      ],
+      "build_files": [
+        {
+          "path": "forge/gradle.properties",
+          "sha256": "92820b1080c37b147b8fe29f913573b1bca4c522884865d6c3a6e59eda103a79",
+          "findings": []
+        },
+        {
+          "path": "forge/src/main/resources/META-INF/mods.toml",
+          "sha256": "21368d1351c16d21fefdf8c2ab7913ab9fd7c4ffb7a9ae118d9414312eaa899d",
+          "findings": [
+            {
+              "line": 1,
+              "text": "modLoader = \"javafml\""
+            },
+            {
+              "line": 2,
+              "text": "loaderVersion = \"[${forge_version},)\""
+            },
+            {
+              "line": 7,
+              "text": "modId = \"vs_clockwork\""
+            },
+            {
+              "line": 20,
+              "text": "modId = \"forge\""
+            },
+            {
+              "line": 21,
+              "text": "mandatory = true"
+            },
+            {
+              "line": 22,
+              "text": "versionRange = \"[${forge_version},)\""
+            },
+            {
+              "line": 27,
+              "text": "modId = \"minecraft\""
+            },
+            {
+              "line": 28,
+              "text": "mandatory = true"
+            },
+            {
+              "line": 29,
+              "text": "versionRange = \"${minecraft_version}\""
+            },
+            {
+              "line": 34,
+              "text": "modId = \"valkyrienskies\""
+            },
+            {
+              "line": 35,
+              "text": "mandatory = true"
+            },
+            {
+              "line": 36,
+              "text": "versionRange = \"[2.4.8,)\""
+            },
+            {
+              "line": 41,
+              "text": "modId = \"kelvin\""
+            },
+            {
+              "line": 42,
+              "text": "mandatory = true"
+            },
+            {
+              "line": 43,
+              "text": "versionRange = \"[0.5.2,)\""
+            },
+            {
+              "line": 48,
+              "text": "modId = \"create\""
+            },
+            {
+              "line": 49,
+              "text": "mandatory = true"
+            },
+            {
+              "line": 50,
+              "text": "versionRange = \"[6.0.7,)\""
+            },
+            {
+              "line": 55,
+              "text": "modId = \"architectury\""
+            },
+            {
+              "line": 56,
+              "text": "mandatory = true"
+            },
+            {
+              "line": 57,
+              "text": "versionRange = \"[9.1.12,)\""
+            }
+          ]
+        },
+        {
+          "path": "gradle.properties",
+          "sha256": "af874fcd4f0afec76861a80dbc7f878796be9ef536788aee9b7ff870b2643975",
+          "findings": [
+            {
+              "line": 17,
+              "text": "#createbigcannons_version= 0.5.2-nightly-e815ca4"
+            },
+            {
+              "line": 28,
+              "text": "vs2_version=2.4.11+076dd115af"
+            },
+            {
+              "line": 29,
+              "text": "vscore_version=1.1.0+cf208d8b56"
+            },
+            {
+              "line": 31,
+              "text": "kelvin_version=0.5.1+03469006fc"
+            },
+            {
+              "line": 39,
+              "text": "forge_version = 47.4.2"
+            },
+            {
+              "line": 42,
+              "text": "kotlin_version=4.11.0"
+            },
+            {
+              "line": 43,
+              "text": "fabric_language_kotlin_version = 1.11.0+kotlin.2.0.0"
+            },
+            {
+              "line": 49,
+              "text": "# https://modrinth.com/mod/create-fabric/versions"
+            },
+            {
+              "line": 50,
+              "text": "create_fabric_version = 6.0.8.1+build.1744-mc1.20.1"
+            },
+            {
+              "line": 56,
+              "text": "create_forge_version = 6.0.7-281"
+            },
+            {
+              "line": 57,
+              "text": "registrate_forge_version = MC1.20-1.3.3"
+            },
+            {
+              "line": 58,
+              "text": "flywheel_forge_minecraft_version = 1.20.1"
+            },
+            {
+              "line": 59,
+              "text": "flywheel_forge_version = 1.0.5"
+            },
+            {
+              "line": 93,
+              "text": "forge_config_api_port_version = 8.0.2"
+            },
+            {
+              "line": 96,
+              "text": "kotlin.code.style=official"
+            }
+          ]
+        }
+      ],
+      "native_candidates": []
+    },
+    "trackwork": {
+      "repository": "Endalion/trackwork",
+      "commit": "a9c4c8dc42b5cf9dbbda976ef52dceeaf37622c9",
+      "url": "https://codeload.github.com/Endalion/trackwork/tar.gz/a9c4c8dc42b5cf9dbbda976ef52dceeaf37622c9",
+      "archive_sha256": "7af110f39d4805307a71e139253f5cfd2737d320c895aff4295c4a5136d9626c",
+      "jvm_sources": 70,
+      "vs_imports": [
+        "import org.valkyrienskies.core.api.VsCoreApi;",
+        "import org.valkyrienskies.core.api.attachment.AttachmentRegistration;",
+        "import org.valkyrienskies.core.api.attachment.AttachmentSerializer;",
+        "import org.valkyrienskies.core.api.bodies.properties.BodyKinematics;",
+        "import org.valkyrienskies.core.api.physics.RayCastResult;",
+        "import org.valkyrienskies.core.api.ships.*;",
+        "import org.valkyrienskies.core.api.ships.LoadedServerShip;",
+        "import org.valkyrienskies.core.api.ships.PhysShip;",
+        "import org.valkyrienskies.core.api.ships.ServerShip;",
+        "import org.valkyrienskies.core.api.ships.Ship;",
+        "import org.valkyrienskies.core.api.ships.ShipPhysicsListener;",
+        "import org.valkyrienskies.core.api.ships.properties.ShipInertiaData;",
+        "import org.valkyrienskies.core.api.ships.properties.ShipTransform;",
+        "import org.valkyrienskies.core.api.util.PhysTickOnly;",
+        "import org.valkyrienskies.core.api.world.PhysLevel;",
+        "import org.valkyrienskies.core.impl.bodies.properties.BodyKinematicsImpl;",
+        "import org.valkyrienskies.core.impl.game.ships.PhysShipImpl;",
+        "import org.valkyrienskies.core.impl.game.ships.ShipTransformImpl;",
+        "import org.valkyrienskies.core.internal.ShipTeleportData;",
+        "import org.valkyrienskies.core.internal.joints.*;",
+        "import org.valkyrienskies.core.internal.joints.VSRevoluteJoint;",
+        "import org.valkyrienskies.core.internal.physics.PhysicsEntityData;",
+        "import org.valkyrienskies.core.internal.physics.PhysicsEntityServer;",
+        "import org.valkyrienskies.core.internal.physics.VSSphereCollisionShapeData;",
+        "import org.valkyrienskies.core.internal.world.VsiServerShipWorld;",
+        "import org.valkyrienskies.physics_api.PoseVel;"
+      ],
+      "desktop_findings": [],
+      "integration_files": [
+        {
+          "path": "src/main/java/edn/stratodonut/trackwork/TrackworkMod.java",
+          "sha256": "cfd6c5d7e556d85cd1210cd7f4e2e162b3fe3c506cfeae66839dccf1f4032fb1",
+          "findings": [
+            {
+              "line": 21,
+              "text": "import org.valkyrienskies.core.api.VsCoreApi;"
+            },
+            {
+              "line": 22,
+              "text": "import org.valkyrienskies.core.api.attachment.AttachmentRegistration;"
+            },
+            {
+              "line": 23,
+              "text": "import org.valkyrienskies.core.api.attachment.AttachmentSerializer;"
+            }
+          ]
+        },
+        {
+          "path": "src/main/java/edn/stratodonut/trackwork/TrackworkUtil.java",
+          "sha256": "9c1853efd059a0a3c590a3116556130f77b18997cc7cf891ffadeaa86f08498c",
+          "findings": [
+            {
+              "line": 12,
+              "text": "import org.valkyrienskies.core.api.bodies.properties.BodyKinematics;"
+            },
+            {
+              "line": 13,
+              "text": "import org.valkyrienskies.core.api.physics.RayCastResult;"
+            },
+            {
+              "line": 14,
+              "text": "import org.valkyrienskies.core.api.ships.PhysShip;"
+            },
+            {
+              "line": 15,
+              "text": "import org.valkyrienskies.core.api.ships.properties.ShipTransform;"
+            },
+            {
+              "line": 16,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel;"
+            }
+          ]
+        },
+        {
+          "path": "src/main/java/edn/stratodonut/trackwork/blocks/TrackAdjusterBlockEntity.java",
+          "sha256": "00f682ec443c9a936ad28c5fe948d6ab15fc79c153cf0d57dbbd2ba0c7124d8d",
+          "findings": [
+            {
+              "line": 14,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip;"
+            },
+            {
+              "line": 15,
+              "text": "import org.valkyrienskies.core.api.ships.ServerShip;"
+            }
+          ]
+        },
+        {
+          "path": "src/main/java/edn/stratodonut/trackwork/items/ControllerResetStick.java",
+          "sha256": "11bb47156a08f14903415c6b1322fa3252ff0c533a1ea60a2347395b391124aa",
+          "findings": [
+            {
+              "line": 12,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip;"
+            },
+            {
+              "line": 13,
+              "text": "import org.valkyrienskies.core.api.ships.ServerShip;"
+            },
+            {
+              "line": 14,
+              "text": "import org.valkyrienskies.core.api.ships.Ship;"
+            }
+          ]
+        },
+        {
+          "path": "src/main/java/edn/stratodonut/trackwork/items/TrackToolkit.java",
+          "sha256": "e285dcbae954db0ee818eb403ec8263d5c8dade1f95a0377bb10ea51e1f28267",
+          "findings": [
+            {
+              "line": 30,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip;"
+            },
+            {
+              "line": 31,
+              "text": "import org.valkyrienskies.core.api.ships.ServerShip;"
+            },
+            {
+              "line": 32,
+              "text": "import org.valkyrienskies.core.api.ships.Ship;"
+            }
+          ]
+        },
+        {
+          "path": "src/main/java/edn/stratodonut/trackwork/tracks/blocks/OleoWheelBlockEntity.java",
+          "sha256": "fd2349dd423abca68acda20201121309c2958e38358b6afa0a908e09f0863918",
+          "findings": [
+            {
+              "line": 33,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip;"
+            },
+            {
+              "line": 34,
+              "text": "import org.valkyrienskies.core.api.ships.Ship;"
+            },
+            {
+              "line": 35,
+              "text": "import org.valkyrienskies.core.impl.bodies.properties.BodyKinematicsImpl;"
+            }
+          ]
+        },
+        {
+          "path": "src/main/java/edn/stratodonut/trackwork/tracks/blocks/PhysEntityTrackBlockEntity.java",
+          "sha256": "587ef3cb6f9f5c3d14c721c1cda1f444214b037b6d515741b06e6cc68e3ba9b4",
+          "findings": [
+            {
+              "line": 33,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip;"
+            },
+            {
+              "line": 34,
+              "text": "import org.valkyrienskies.core.api.ships.ServerShip;"
+            },
+            {
+              "line": 35,
+              "text": "import org.valkyrienskies.core.api.ships.Ship;"
+            },
+            {
+              "line": 36,
+              "text": "import org.valkyrienskies.core.api.ships.properties.ShipTransform;"
+            },
+            {
+              "line": 37,
+              "text": "import org.valkyrienskies.core.internal.joints.*;"
+            },
+            {
+              "line": 38,
+              "text": "import org.valkyrienskies.core.internal.physics.PhysicsEntityData;"
+            },
+            {
+              "line": 39,
+              "text": "import org.valkyrienskies.core.impl.game.ships.ShipTransformImpl;"
+            },
+            {
+              "line": 40,
+              "text": "import org.valkyrienskies.core.internal.physics.PhysicsEntityServer;"
+            },
+            {
+              "line": 160,
+              "text": "double attachCompliance = 1e-8;"
+            },
+            {
+              "line": 161,
+              "text": "double attachMaxForce = 1e50;"
+            },
+            {
+              "line": 180,
+              "text": "new VSJointMaxForceTorque((float) attachMaxForce, (float) hingeMaxForce),"
+            },
+            {
+              "line": 181,
+              "text": "attachCompliance,"
+            }
+          ]
+        },
+        {
+          "path": "src/main/java/edn/stratodonut/trackwork/tracks/blocks/SuspensionTrackBlockEntity.java",
+          "sha256": "8acd69c745d4d076a8faed0e6d5608ff92fb996d7b3e29aa142aad72bb54ab05",
+          "findings": [
+            {
+              "line": 38,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip;"
+            },
+            {
+              "line": 39,
+              "text": "import org.valkyrienskies.core.api.ships.ServerShip;"
+            },
+            {
+              "line": 40,
+              "text": "import org.valkyrienskies.core.api.ships.Ship;"
+            },
+            {
+              "line": 41,
+              "text": "import org.valkyrienskies.core.impl.bodies.properties.BodyKinematicsImpl;"
+            }
+          ]
+        },
+        {
+          "path": "src/main/java/edn/stratodonut/trackwork/tracks/blocks/WheelBlockEntity.java",
+          "sha256": "02cabac887089ba6755b72dc1633df6f34d64dd00a9030cb67552e3ff1b2b06c",
+          "findings": [
+            {
+              "line": 39,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip;"
+            },
+            {
+              "line": 40,
+              "text": "import org.valkyrienskies.core.api.ships.ServerShip;"
+            },
+            {
+              "line": 41,
+              "text": "import org.valkyrienskies.core.api.ships.Ship;"
+            },
+            {
+              "line": 42,
+              "text": "import org.valkyrienskies.core.impl.bodies.properties.BodyKinematicsImpl;"
+            },
+            {
+              "line": 44,
+              "text": "import org.valkyrienskies.physics_api.PoseVel;"
+            }
+          ]
+        },
+        {
+          "path": "src/main/java/edn/stratodonut/trackwork/tracks/data/PhysEntityTrackData.java",
+          "sha256": "d3a25fd4a818d3c3e0a0ab43c3d1c8dc718d120373f8275908d50ee66a1f4ad9",
+          "findings": [
+            {
+              "line": 6,
+              "text": "import org.valkyrienskies.core.internal.joints.VSRevoluteJoint;"
+            }
+          ]
+        },
+        {
+          "path": "src/main/java/edn/stratodonut/trackwork/tracks/forces/OleoWheelController.java",
+          "sha256": "dfda0a5377d8bda7728e935602c31a7f3413301d2eb24669e638140fdc3b2819",
+          "findings": [
+            {
+              "line": 14,
+              "text": "import org.valkyrienskies.core.api.bodies.properties.BodyKinematics;"
+            },
+            {
+              "line": 15,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip;"
+            },
+            {
+              "line": 16,
+              "text": "import org.valkyrienskies.core.api.ships.PhysShip;"
+            },
+            {
+              "line": 17,
+              "text": "import org.valkyrienskies.core.api.ships.ShipPhysicsListener;"
+            },
+            {
+              "line": 18,
+              "text": "import org.valkyrienskies.core.api.ships.properties.ShipTransform;"
+            },
+            {
+              "line": 19,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel;"
+            },
+            {
+              "line": 26,
+              "text": "import java.util.concurrent.ConcurrentHashMap;"
+            },
+            {
+              "line": 27,
+              "text": "import java.util.concurrent.ConcurrentLinkedQueue;"
+            },
+            {
+              "line": 50,
+              "text": "private final ConcurrentHashMap<Long, TrackworkUtil.ClipResult> suspensionData = new ConcurrentHashMap<>();"
+            },
+            {
+              "line": 53,
+              "text": "private ConcurrentHashMap<Long, OleoWheelData> wheelUpdateData = new ConcurrentHashMap<>();"
+            },
+            {
+              "line": 54,
+              "text": "private ConcurrentLinkedQueue<Long> removedWheels = new ConcurrentLinkedQueue<>();"
+            },
+            {
+              "line": 86,
+              "text": "if (result.linearForce.isFinite()) physShip.applyWorldForce(result.linearForce, physShip.getTransform().getPositionInWorld());"
+            },
+            {
+              "line": 87,
+              "text": "if (result.torque.isFinite()) physShip.applyWorldTorque(result.torque);"
+            }
+          ]
+        },
+        {
+          "path": "src/main/java/edn/stratodonut/trackwork/tracks/forces/PhysEntityTrackController.java",
+          "sha256": "606e5445f99f744d5a14d86b17b6a7d8278bfa0fe65df0d7794d229311c2af67",
+          "findings": [
+            {
+              "line": 14,
+              "text": "import org.valkyrienskies.core.api.ships.*;"
+            },
+            {
+              "line": 15,
+              "text": "import org.valkyrienskies.core.api.ships.properties.ShipTransform;"
+            },
+            {
+              "line": 16,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel;"
+            },
+            {
+              "line": 17,
+              "text": "import org.valkyrienskies.core.impl.game.ships.PhysShipImpl;"
+            },
+            {
+              "line": 23,
+              "text": "import java.util.concurrent.ConcurrentHashMap;"
+            },
+            {
+              "line": 24,
+              "text": "import java.util.concurrent.ConcurrentLinkedQueue;"
+            },
+            {
+              "line": 41,
+              "text": "private final ConcurrentLinkedQueue<Pair<Long, PhysEntityTrackData.CreateData>> createdTrackData = new ConcurrentLinkedQueue<>();"
+            },
+            {
+              "line": 43,
+              "text": "private final ConcurrentHashMap<Long, PhysEntityTrackData.UpdateData> trackUpdateData = new ConcurrentHashMap<>();"
+            },
+            {
+              "line": 44,
+              "text": "private final ConcurrentLinkedQueue<Long> removedTracks = new ConcurrentLinkedQueue<>();"
+            },
+            {
+              "line": 48,
+              "text": "private static final ConcurrentHashMap<Long, List<Long>> ignoreIdsPerVehicle = new ConcurrentHashMap<>();"
+            },
+            {
+              "line": 93,
+              "text": "//                if (forces.getSecond().isFinite()) wheel.applyWorldTorque(forces.getSecond());"
+            }
+          ]
+        },
+        {
+          "path": "src/main/java/edn/stratodonut/trackwork/tracks/forces/PhysicsTrackController.java",
+          "sha256": "25e6d603e6fdab326b7e1dfd0918fe7639b45dc558da9daefacfb1018678ed6d",
+          "findings": [
+            {
+              "line": 17,
+              "text": "import org.valkyrienskies.core.api.bodies.properties.BodyKinematics;"
+            },
+            {
+              "line": 18,
+              "text": "import org.valkyrienskies.core.api.physics.RayCastResult;"
+            },
+            {
+              "line": 19,
+              "text": "import org.valkyrienskies.core.api.ships.*;"
+            },
+            {
+              "line": 20,
+              "text": "import org.valkyrienskies.core.api.ships.properties.ShipTransform;"
+            },
+            {
+              "line": 21,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel;"
+            },
+            {
+              "line": 22,
+              "text": "import org.valkyrienskies.core.impl.game.ships.PhysShipImpl;"
+            },
+            {
+              "line": 26,
+              "text": "import java.util.concurrent.ConcurrentHashMap;"
+            },
+            {
+              "line": 27,
+              "text": "import java.util.concurrent.ConcurrentLinkedQueue;"
+            },
+            {
+              "line": 55,
+              "text": "private final ConcurrentLinkedQueue<Pair<Long, PhysTrackData.PhysTrackCreateData>> createdTrackData = new ConcurrentLinkedQueue<>();"
+            },
+            {
+              "line": 57,
+              "text": "private final ConcurrentHashMap<Long, PhysTrackData.PhysTrackUpdateData> trackUpdateData = new ConcurrentHashMap<>();"
+            },
+            {
+              "line": 58,
+              "text": "private final ConcurrentLinkedQueue<Long> removedTracks = new ConcurrentLinkedQueue<>();"
+            },
+            {
+              "line": 130,
+              "text": "physShip.applyWorldForce(netLinearForce, physShip.getKinematics().getPosition());"
+            },
+            {
+              "line": 131,
+              "text": "if (netTorque.isFinite()) physShip.applyWorldTorque(netTorque);"
+            }
+          ]
+        },
+        {
+          "path": "src/main/java/edn/stratodonut/trackwork/tracks/forces/SimpleWheelController.java",
+          "sha256": "285aa26ac9dfb8bc3b06213498c362ad721b313aabbce39cfd5931d8927c3dea",
+          "findings": [
+            {
+              "line": 17,
+              "text": "import org.valkyrienskies.core.api.bodies.properties.BodyKinematics;"
+            },
+            {
+              "line": 18,
+              "text": "import org.valkyrienskies.core.api.physics.RayCastResult;"
+            },
+            {
+              "line": 19,
+              "text": "import org.valkyrienskies.core.api.ships.*;"
+            },
+            {
+              "line": 20,
+              "text": "import org.valkyrienskies.core.api.ships.properties.ShipTransform;"
+            },
+            {
+              "line": 21,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel;"
+            },
+            {
+              "line": 22,
+              "text": "import org.valkyrienskies.core.impl.game.ships.PhysShipImpl;"
+            },
+            {
+              "line": 29,
+              "text": "import java.util.concurrent.ConcurrentHashMap;"
+            },
+            {
+              "line": 30,
+              "text": "import java.util.concurrent.ConcurrentLinkedQueue;"
+            },
+            {
+              "line": 55,
+              "text": "private final ConcurrentHashMap<Long, TrackworkUtil.ClipResult> suspensionData = new ConcurrentHashMap<>();"
+            },
+            {
+              "line": 58,
+              "text": "private final ConcurrentLinkedQueue<Pair<Long, SimpleWheelData.SimpleWheelCreateData>> createdTrackData = new ConcurrentLinkedQueue<>();"
+            },
+            {
+              "line": 60,
+              "text": "private final ConcurrentHashMap<Long, SimpleWheelData.SimpleWheelUpdateData> trackUpdateData = new ConcurrentHashMap<>();"
+            },
+            {
+              "line": 61,
+              "text": "private final ConcurrentLinkedQueue<Long> removedTracks = new ConcurrentLinkedQueue<>();"
+            },
+            {
+              "line": 120,
+              "text": "physShip.applyInvariantForce(netLinearForce);"
+            },
+            {
+              "line": 121,
+              "text": "if (netTorque.isFinite()) physShip.applyInvariantTorque(netTorque);"
+            }
+          ]
+        },
+        {
+          "path": "src/main/java/edn/stratodonut/trackwork/wheel/WheelEntity.java",
+          "sha256": "80da545aa2f164597ae0f2bf3e9826df99e6f507de31d2c7b24da38e8ea9205b",
+          "findings": [
+            {
+              "line": 12,
+              "text": "import org.valkyrienskies.core.api.ships.properties.ShipInertiaData;"
+            },
+            {
+              "line": 13,
+              "text": "import org.valkyrienskies.core.api.ships.properties.ShipTransform;"
+            },
+            {
+              "line": 14,
+              "text": "import org.valkyrienskies.core.internal.ShipTeleportData;"
+            },
+            {
+              "line": 15,
+              "text": "import org.valkyrienskies.core.internal.physics.PhysicsEntityData;"
+            },
+            {
+              "line": 16,
+              "text": "import org.valkyrienskies.core.internal.physics.PhysicsEntityServer;"
+            },
+            {
+              "line": 17,
+              "text": "import org.valkyrienskies.core.internal.physics.VSSphereCollisionShapeData;"
+            },
+            {
+              "line": 18,
+              "text": "import org.valkyrienskies.core.internal.world.VsiServerShipWorld;"
+            }
+          ]
+        }
+      ],
+      "build_files": [
+        {
+          "path": "gradle.properties",
+          "sha256": "34487906d225e4c78637e30a95214c60b482fabed1eca21c925f8e5d9047b8d9",
+          "findings": [
+            {
+              "line": 9,
+              "text": "forge_version=47.2.0"
+            },
+            {
+              "line": 10,
+              "text": "forge_version_range=[47,)"
+            },
+            {
+              "line": 16,
+              "text": "vs2_version=2.4.6"
+            },
+            {
+              "line": 17,
+              "text": "vs_core_version=1.1.0+a5203f1d01"
+            },
+            {
+              "line": 19,
+              "text": "create_version = 6.0.8-289"
+            }
+          ]
+        },
+        {
+          "path": "src/main/resources/META-INF/mods.toml",
+          "sha256": "00409f47db2118917b1764c4c39ab4cb2a362fe06ecdfeab8d4bf5f684a646ca",
+          "findings": [
+            {
+              "line": 1,
+              "text": "modLoader=\"javafml\" #mandatory"
+            },
+            {
+              "line": 3,
+              "text": "loaderVersion=\"${loader_version_range}\""
+            },
+            {
+              "line": 7,
+              "text": "modId=\"${mod_id}\""
+            },
+            {
+              "line": 8,
+              "text": "version=\"${mod_version}\" #mandatory"
+            },
+            {
+              "line": 9,
+              "text": "displayName=\"${mod_name}\" #mandatory"
+            },
+            {
+              "line": 20,
+              "text": "modId=\"forge\" #mandatory"
+            },
+            {
+              "line": 22,
+              "text": "mandatory=true #mandatory"
+            },
+            {
+              "line": 24,
+              "text": "versionRange=\"${forge_version_range}\" #mandatory"
+            },
+            {
+              "line": 25,
+              "text": "# An ordering relationship for the dependency - BEFORE or AFTER required if the relationship is not mandatory"
+            },
+            {
+              "line": 31,
+              "text": "modId = \"minecraft\""
+            },
+            {
+              "line": 32,
+              "text": "mandatory = true"
+            },
+            {
+              "line": 33,
+              "text": "versionRange = \"${minecraft_version_range}\""
+            },
+            {
+              "line": 38,
+              "text": "modId=\"valkyrienskies\""
+            },
+            {
+              "line": 39,
+              "text": "mandatory=true"
+            },
+            {
+              "line": 40,
+              "text": "versionRange=\"[2.4,)\""
+            },
+            {
+              "line": 45,
+              "text": "modId=\"create\""
+            },
+            {
+              "line": 46,
+              "text": "mandatory=true"
+            },
+            {
+              "line": 47,
+              "text": "versionRange=\"[6.0.0,6.1.0)\""
+            }
+          ]
+        }
+      ],
+      "native_candidates": []
+    },
+    "eureka": {
+      "repository": "ValkyrienSkies/Eureka",
+      "commit": "4228d9b742407f1fcca14f26593b5c011cb5c814",
+      "url": "https://codeload.github.com/ValkyrienSkies/Eureka/tar.gz/4228d9b742407f1fcca14f26593b5c011cb5c814",
+      "archive_sha256": "7256bc1de2dfae7f9402f8e6a45fb70b010696f30f99ea75fc078272da12a20c",
+      "jvm_sources": 57,
+      "vs_imports": [
+        "import org.valkyrienskies.core.api.VsBeta",
+        "import org.valkyrienskies.core.api.attachment.getAttachment",
+        "import org.valkyrienskies.core.api.attachment.removeAttachment",
+        "import org.valkyrienskies.core.api.ships.LoadedServerShip",
+        "import org.valkyrienskies.core.api.ships.PhysShip",
+        "import org.valkyrienskies.core.api.ships.ServerShip",
+        "import org.valkyrienskies.core.api.ships.ServerTickListener",
+        "import org.valkyrienskies.core.api.ships.Ship",
+        "import org.valkyrienskies.core.api.ships.ShipPhysicsListener",
+        "import org.valkyrienskies.core.api.util.GameTickOnly",
+        "import org.valkyrienskies.core.api.util.PhysTickOnly",
+        "import org.valkyrienskies.core.api.world.PhysLevel",
+        "import org.valkyrienskies.core.internal.config.ConfigEntry",
+        "import org.valkyrienskies.core.internal.world.chunks.VsiBlockType",
+        "import org.valkyrienskies.core.util.datastructures.DenseBlockPosSet"
+      ],
+      "desktop_findings": [],
+      "integration_files": [
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/eureka/EurekaMod.kt",
+          "sha256": "31ef57d267d9db184da1725d7eacd507b7060153e467b4231ce57407fa5c8f64",
+          "findings": [
+            {
+              "line": 3,
+              "text": "import org.valkyrienskies.core.api.VsBeta"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/eureka/block/AnchorBlock.kt",
+          "sha256": "5840b56a37fb80c5c051ed761e815c31cb4c5225a39517e3831470fa23b8bf9e",
+          "findings": [
+            {
+              "line": 18,
+              "text": "import org.valkyrienskies.core.api.VsBeta"
+            },
+            {
+              "line": 19,
+              "text": "import org.valkyrienskies.core.api.util.GameTickOnly"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/eureka/block/BalloonBlock.kt",
+          "sha256": "02a0191fa9b95e7207129dadb842a83ea9982a640dc4921265aa15cba09abc89",
+          "findings": [
+            {
+              "line": 12,
+              "text": "import org.valkyrienskies.core.api.VsBeta"
+            },
+            {
+              "line": 13,
+              "text": "import org.valkyrienskies.core.api.util.GameTickOnly"
+            },
+            {
+              "line": 15,
+              "text": "import org.valkyrienskies.core.api.attachment.getAttachment"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/eureka/block/FloaterBlock.kt",
+          "sha256": "518a1455b36a9b568919f5ed2ff67cce10360cf86d23e03dff1ead520ec931de",
+          "findings": [
+            {
+              "line": 13,
+              "text": "import org.valkyrienskies.core.api.VsBeta"
+            },
+            {
+              "line": 14,
+              "text": "import org.valkyrienskies.core.api.attachment.getAttachment"
+            },
+            {
+              "line": 15,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip"
+            },
+            {
+              "line": 16,
+              "text": "import org.valkyrienskies.core.api.ships.ServerShip"
+            },
+            {
+              "line": 17,
+              "text": "import org.valkyrienskies.core.api.util.GameTickOnly"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/eureka/block/ShipHelmBlock.kt",
+          "sha256": "e812f9511f9fbace0f928f2248cc17f7d1bcfbd2ee2c70645456f1680bde08d6",
+          "findings": [
+            {
+              "line": 27,
+              "text": "import org.valkyrienskies.core.api.VsBeta"
+            },
+            {
+              "line": 28,
+              "text": "import org.valkyrienskies.core.api.attachment.getAttachment"
+            },
+            {
+              "line": 29,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip"
+            },
+            {
+              "line": 30,
+              "text": "import org.valkyrienskies.core.api.ships.ServerShip"
+            },
+            {
+              "line": 31,
+              "text": "import org.valkyrienskies.core.api.util.GameTickOnly"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/eureka/blockentity/EngineBlockEntity.kt",
+          "sha256": "85ebe4e1de892e8ee21b68b710f2ecaa7a5c96dddc34daaa2761e4582f158ffb",
+          "findings": [
+            {
+              "line": 20,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip"
+            },
+            {
+              "line": 21,
+              "text": "import org.valkyrienskies.core.api.util.GameTickOnly"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/eureka/blockentity/ShipHelmBlockEntity.kt",
+          "sha256": "9af1f22cc22ac8c581db3e56b5156ddef3cae331b9cd422e4e27bda6d40e646d",
+          "findings": [
+            {
+              "line": 25,
+              "text": "import org.valkyrienskies.core.api.VsBeta"
+            },
+            {
+              "line": 26,
+              "text": "import org.valkyrienskies.core.api.attachment.getAttachment"
+            },
+            {
+              "line": 27,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip"
+            },
+            {
+              "line": 28,
+              "text": "import org.valkyrienskies.core.api.util.GameTickOnly"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/eureka/ship/EurekaShipControl.kt",
+          "sha256": "2363451e84c8c1e473c728f76a3ca8052f3613f43ba877c3b29da6aa24dc3cce",
+          "findings": [
+            {
+              "line": 11,
+              "text": "import org.valkyrienskies.core.api.VsBeta"
+            },
+            {
+              "line": 12,
+              "text": "import org.valkyrienskies.core.api.ships.LoadedServerShip"
+            },
+            {
+              "line": 13,
+              "text": "import org.valkyrienskies.core.api.ships.PhysShip"
+            },
+            {
+              "line": 14,
+              "text": "import org.valkyrienskies.core.api.ships.ServerShip"
+            },
+            {
+              "line": 15,
+              "text": "import org.valkyrienskies.core.api.ships.ServerTickListener"
+            },
+            {
+              "line": 16,
+              "text": "import org.valkyrienskies.core.api.ships.ShipPhysicsListener"
+            },
+            {
+              "line": 17,
+              "text": "import org.valkyrienskies.core.api.attachment.getAttachment"
+            },
+            {
+              "line": 18,
+              "text": "import org.valkyrienskies.core.api.attachment.removeAttachment"
+            },
+            {
+              "line": 19,
+              "text": "import org.valkyrienskies.core.api.util.GameTickOnly"
+            },
+            {
+              "line": 20,
+              "text": "import org.valkyrienskies.core.api.util.PhysTickOnly"
+            },
+            {
+              "line": 21,
+              "text": "import org.valkyrienskies.core.api.world.PhysLevel"
+            },
+            {
+              "line": 111,
+              "text": "physShip.applyWorldForce(Vector3d(0.0, balloonForce, 0.0))"
+            },
+            {
+              "line": 141,
+              "text": "physShip.applyWorldForce(direction)"
+            },
+            {
+              "line": 153,
+              "text": "physShip.applyWorldTorque(idealTorque)"
+            },
+            {
+              "line": 210,
+              "text": "physShip.applyWorldForce(Vector3d(0.0,"
+            },
+            {
+              "line": 302,
+              "text": "physShip.applyWorldTorque(moiTensor.transform(Vector3d(0.0, idealAlphaY, 0.0)).add(getPlayerControlledBanking(control, physShip, moiTensor, -idealAlphaY)))"
+            },
+            {
+              "line": 304,
+              "text": "physShip.applyWorldForce(getPlayerForwardVel(control, physShip, liftFraction))"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/eureka/ship/Stabilize.kt",
+          "sha256": "d7e4a9507b9cc742cd0bff9bf998a84c3bcb5755132f8b2582edd80424cbfc93",
+          "findings": [
+            {
+              "line": 5,
+              "text": "import org.valkyrienskies.core.api.ships.PhysShip"
+            },
+            {
+              "line": 52,
+              "text": "forces.applyInvariantTorque(stabilizationTorque)"
+            },
+            {
+              "line": 65,
+              "text": "forces.applyInvariantForce(idealVelocity)"
+            }
+          ]
+        },
+        {
+          "path": "common/src/main/kotlin/org/valkyrienskies/eureka/util/ShipAssembler.kt",
+          "sha256": "b25ef3448c4f53cd874b46fd277c56aaedb16f5e5835f60880031b5ab3264bd0",
+          "findings": [
+            {
+              "line": 14,
+              "text": "import org.valkyrienskies.core.api.ships.ServerShip"
+            },
+            {
+              "line": 15,
+              "text": "import org.valkyrienskies.core.util.datastructures.DenseBlockPosSet"
+            }
+          ]
+        }
+      ],
+      "build_files": [
+        {
+          "path": "fabric/gradle.properties",
+          "sha256": "1c15cce1c2a15fecada8a797f8fe3f23fd1b5c5285cd76bcd51183ed8cdde76e",
+          "findings": []
+        },
+        {
+          "path": "forge/gradle.properties",
+          "sha256": "321e83c69f5bb8667187314152c3a014dc78b36622d8a7eeaf5940c61cfb400d",
+          "findings": [
+            {
+              "line": 3,
+              "text": "kotlin.stdlib.default.dependency=false"
+            }
+          ]
+        },
+        {
+          "path": "forge/src/main/resources/META-INF/mods.toml",
+          "sha256": "f8f2bc1c690eadd9252fa194a8408ef5632dfca7ef3c77fd916232092eff647a",
+          "findings": [
+            {
+              "line": 1,
+              "text": "modLoader = \"kotlinforforge\""
+            },
+            {
+              "line": 2,
+              "text": "loaderVersion = \"[3.12.0,)\""
+            },
+            {
+              "line": 7,
+              "text": "modId = \"vs_eureka\""
+            },
+            {
+              "line": 17,
+              "text": "modId = \"forge\""
+            },
+            {
+              "line": 18,
+              "text": "mandatory = true"
+            },
+            {
+              "line": 19,
+              "text": "versionRange = \"[47.0.18,)\""
+            },
+            {
+              "line": 24,
+              "text": "modId = \"minecraft\""
+            },
+            {
+              "line": 25,
+              "text": "mandatory = true"
+            },
+            {
+              "line": 26,
+              "text": "versionRange = \"[1.20.1,)\""
+            },
+            {
+              "line": 31,
+              "text": "modId = \"valkyrienskies\""
+            },
+            {
+              "line": 32,
+              "text": "mandatory = true"
+            },
+            {
+              "line": 33,
+              "text": "versionRange = \"[${vs2_version},)\""
+            }
+          ]
+        },
+        {
+          "path": "gradle.properties",
+          "sha256": "88c8909653bf422f32e2b6e439b3b4d948fe454f6894c4ebc3d36db1efeec3c5",
+          "findings": [
+            {
+              "line": 14,
+              "text": "vs2_version=2.4.10+48c1fbdda1"
+            },
+            {
+              "line": 15,
+              "text": "vs_core_version=1.1.0+1d4a7373e9"
+            },
+            {
+              "line": 20,
+              "text": "forge_version=1.20.1-47.4.2"
+            },
+            {
+              "line": 22,
+              "text": "kotlin_version=2.0.0"
+            },
+            {
+              "line": 23,
+              "text": "fabric_kotlin=1.11.0"
+            },
+            {
+              "line": 24,
+              "text": "forge_kotlin_version=4.11.0"
+            },
+            {
+              "line": 27,
+              "text": "# https://modrinth.com/mod/forge-config-screens/versions"
+            }
+          ]
+        }
+      ],
+      "native_candidates": []
+    }
+  },
+  "clockwork_platform_references": [
+    {
+      "path": "common/src/main/java/org/valkyrienskies/clockwork/platform/NativePlatform.java",
+      "line": 14,
+      "text": "public enum NativePlatform {"
+    },
+    {
+      "path": "common/src/main/java/org/valkyrienskies/clockwork/platform/NativePlatform.java",
+      "line": 24,
+      "text": "public static boolean isRunningOnUnsupportedPlatform() {"
+    },
+    {
+      "path": "common/src/main/java/org/valkyrienskies/clockwork/platform/NativePlatform.java",
+      "line": 33,
+      "text": "public static NativePlatform current() {"
+    },
+    {
+      "path": "common/src/main/java/org/valkyrienskies/clockwork/platform/NativePlatform.java",
+      "line": 53,
+      "text": "private static final Supplier<NativePlatform> CURRENT = Suppliers.memoize(NativePlatform::findCurrent);"
+    },
+    {
+      "path": "common/src/main/java/org/valkyrienskies/clockwork/platform/NativePlatform.java",
+      "line": 54,
+      "text": "private static final Supplier<File> INSTALL_FOLDER = Suppliers.memoize(NativePlatform::findNativeFolder);"
+    },
+    {
+      "path": "common/src/main/java/org/valkyrienskies/clockwork/platform/NativePlatform.java",
+      "line": 60,
+      "text": "NativePlatform(String libFormat) {"
+    },
+    {
+      "path": "common/src/main/java/org/valkyrienskies/clockwork/platform/NativePlatform.java",
+      "line": 65,
+      "text": "NativePlatform(String libFormat, String prefix) {"
+    },
+    {
+      "path": "common/src/main/java/org/valkyrienskies/clockwork/platform/NativePlatform.java",
+      "line": 69,
+      "text": "NativePlatform(String libFormat, String prefix, boolean unsupported) {"
+    },
+    {
+      "path": "common/src/main/java/org/valkyrienskies/clockwork/platform/NativePlatform.java",
+      "line": 76,
+      "text": "public static NativePlatform findCurrent() {"
+    },
+    {
+      "path": "fabric/src/main/java/org/valkyrienskies/clockwork/platform/fabric/NativePlatformImpl.java",
+      "line": 8,
+      "text": "public class NativePlatformImpl {"
+    },
+    {
+      "path": "forge/src/main/java/org/valkyrienskies/clockwork/platform/forge/NativePlatformImpl.java",
+      "line": 6,
+      "text": "public class NativePlatformImpl {"
+    }
+  ],
+  "upstream_public_statements": [
+    {
+      "number": 1052,
+      "url": "https://github.com/ValkyrienSkies/Valkyrien-Skies-2/issues/1052",
+      "title": "How to build libkrunchjni.so on non-x86/arm Linux platform\uff1f",
+      "state": "closed",
+      "state_reason": "not_planned",
+      "relevant_comments": [
+        {
+          "url": "https://github.com/ValkyrienSkies/Valkyrien-Skies-2/issues/1052#issuecomment-2571583630",
+          "author": "PriestOfFern",
+          "association": "CONTRIBUTOR",
+          "body": "@OvOla2 Krunch is a closed source c++ physics engine developed by Triode, one of the main developers of vs2 "
+        }
+      ]
+    },
+    {
+      "number": 1649,
+      "url": "https://github.com/ValkyrienSkies/Valkyrien-Skies-2/issues/1649",
+      "title": "Request Authorization",
+      "state": "closed",
+      "state_reason": "completed",
+      "relevant_comments": [
+        {
+          "url": "https://github.com/ValkyrienSkies/Valkyrien-Skies-2/issues/1649#issuecomment-3815166157",
+          "author": "blockninja124",
+          "association": "CONTRIBUTOR",
+          "body": "No offence, but why should we trust you? VS core is closed to prevent code theft, what's stopping you from leaking it the second you get access (I don't think you will, but we can't ignore the possibility, otherwise VS core would just be open source). \n\nDo you have discord by any chance? It might be good to discuss in the VS discord, so we can get to know you more and discuss in more depth you getting vs core access for your mod. \n\nIf you don't have discord, discussing here is fine, just a little clunky :P"
+        },
+        {
+          "url": "https://github.com/ValkyrienSkies/Valkyrien-Skies-2/issues/1649#issuecomment-3815285502",
+          "author": "blockninja124",
+          "association": "CONTRIBUTOR",
+          "body": "The physics engine is in Krunch, a custom (closed source) C++ library. Krunch communicates with Java through VScore. VScore then communicates with VS, telling it where to render ships and handle player-ship collisions."
+        }
+      ]
+    },
+    {
+      "number": 2001,
+      "url": "https://github.com/ValkyrienSkies/Valkyrien-Skies-2/issues/2001",
+      "title": "Permission to ship a patched 2.4.11 build (Canary compatibility) in the Build Secure Protect modpack",
+      "state": "open",
+      "state_reason": "reopened",
+      "relevant_comments": [
+        {
+          "url": "https://github.com/ValkyrienSkies/Valkyrien-Skies-2/issues/2001#issuecomment-6427226829",
+          "author": "blockninja124",
+          "association": "CONTRIBUTOR",
+          "body": "Changing the priority still leaves the VS mixin broken, it just doesn't crash. Canary/radium completely rewrites the POI code so any VS mixin on it won't work. Is the canary poi mixin really that critical to your packs performance? I've always found it a bit of a placebo myself. \n\nIf your modpack contains a \"core mod\" under your control, you can make it have a mixin plugin to turn off the VS mixin without meddling with the VS jar yourself. \n\nIf you still want to distribute the custom VS, you're allowed to as VS is licensed LGPL. The jar simply must stay as LGPL (can't have the jar be ARR) and your fork must be open source. "
+        },
+        {
+          "url": "https://github.com/ValkyrienSkies/Valkyrien-Skies-2/issues/2001#issuecomment-6427375304",
+          "author": "blockninja124",
+          "association": "CONTRIBUTOR",
+          "body": "I just reread your post more carefully. You say you've changed the mixin to getInRange instead of getInSquare? Does that preserve functionality even with canaries mixin?\n\nAlso Curseforge will not allow a public modpack to contain mods in the overrides that aren't posted to Curseforge. \n\nIn the past we haven't taken any action against VS forks even though they redistribute krunch, so that's kinda the standard. \n\nI recommend you version it as 2.4.11+blablapatch however to make it a better semver.\n\nIdeally look at making a mixin plugin though, it's just nicer to have less published forks. And your PR may get merged for next VS update, or if it doesn't I'll add a config specifically to turn off the poi mixin on VS's end. No promises on when the next VS update will be however. "
+        }
+      ]
+    },
+    {
+      "number": 1550,
+      "url": "https://github.com/ValkyrienSkies/Valkyrien-Skies-2/issues/1550",
+      "title": "<title>Supports Android devices.",
+      "state": "closed",
+      "state_reason": "not_planned",
+      "relevant_comments": []
+    },
+    {
+      "number": 1978,
+      "url": "https://github.com/ValkyrienSkies/Valkyrien-Skies-2/issues/1978",
+      "title": "Valkyrien skies singleplayer android crash",
+      "state": "closed",
+      "state_reason": "not_planned",
+      "relevant_comments": [
+        {
+          "url": "https://github.com/ValkyrienSkies/Valkyrien-Skies-2/issues/1978#issuecomment-5612730456",
+          "author": "blockninja124",
+          "association": "CONTRIBUTOR",
+          "body": "This requires us to compile a custom version of Krunch and PhysX for android hardware, which is doable, but not at the top of our priorities right now. I may do it at some point. Until then, you can join a server that has VS from pojav just fine (assuming the server is hosted on a non-android device) , its only singleplayer thats broken. You can also use Termux or another linux terminal emulator to run a VS server from there, since the krunch binaries will load as linux arm in that environment and work. More complicated to setup though."
+        },
+        {
+          "url": "https://github.com/ValkyrienSkies/Valkyrien-Skies-2/issues/1978#issuecomment-5629142369",
+          "author": "blockninja124",
+          "association": "CONTRIBUTOR",
+          "body": "The problem is krunch and PhysX which VS bundles are not compiled for android standard libraries. Linux ARM is supported, which is probably how the kali container workes, but Android ARM is not.\n"
+        },
+        {
+          "url": "https://github.com/ValkyrienSkies/Valkyrien-Skies-2/issues/1978#issuecomment-5959584530",
+          "author": "blockninja124",
+          "association": "CONTRIBUTOR",
+          "body": "https://www.curseforge.com/minecraft/mc-mods/valdroid"
+        },
+        {
+          "url": "https://github.com/ValkyrienSkies/Valkyrien-Skies-2/issues/1978#issuecomment-6104779120",
+          "author": "blockninja124",
+          "association": "CONTRIBUTOR",
+          "body": "Not planned for now, might be fixed at a later update. For now Valdroid can be used. "
+        }
+      ]
+    },
+    {
+      "number": 1969,
+      "url": "https://github.com/ValkyrienSkies/Valkyrien-Skies-2/issues/1969",
+      "title": "Alpine Linux server crash - can't load Krunch libraries",
+      "state": "open",
+      "state_reason": null,
+      "relevant_comments": []
+    }
+  ],
+  "independent_engine_source_leads": [
+    {
+      "repository": "NVIDIA-Omniverse/PhysX",
+      "commit": "f87feb8a733d81fe168e427656bdcc11be104187",
+      "tree_truncated": false,
+      "android_paths": [
+        "flow/external/vulkan/vulkan_android.h"
+      ],
+      "licence_observation": "BSD-3-Clause as reported by GitHub; inspect exact selected component terms",
+      "relationship_to_krunch": "Not established as the exact revision/fork used by Krunch; no build executed"
+    },
+    {
+      "repository": "NVIDIAGameWorks/PhysX",
+      "commit": "a2c0428acab643e60618c681b501e86f7fd558cc",
+      "tree_truncated": false,
+      "android_paths": [
+        "externals/cmakemodules/android/AndroidCMake.tps",
+        "externals/cmakemodules/android/AndroidNdkGdb.cmake",
+        "externals/cmakemodules/android/AndroidNdkModules.cmake",
+        "externals/cmakemodules/android/README.md",
+        "externals/cmakemodules/android/android.toolchain.cmake",
+        "externals/cmakemodules/android/ndk_links.md",
+        "physx/buildtools/presets/public/android-arm64-v8a.xml",
+        "physx/buildtools/presets/public/android.xml",
+        "physx/documentation/platformreadme/android/readme_android.html",
+        "physx/snippets/compiler/cmake/android/CMakeLists.txt",
+        "physx/snippets/compiler/cmake/android/SnippetTemplate.cmake",
+        "physx/snippets/compiler/cmake/android/SnippetUtils.cmake",
+        "physx/snippets/compiler/cmake/android/SnippetVehicleTemplate.cmake",
+        "physx/source/compiler/cmake/android/CMakeLists.txt",
+        "physx/source/compiler/cmake/android/FastXml.cmake",
+        "physx/source/compiler/cmake/android/LowLevel.cmake",
+        "physx/source/compiler/cmake/android/LowLevelAABB.cmake",
+        "physx/source/compiler/cmake/android/LowLevelDynamics.cmake",
+        "physx/source/compiler/cmake/android/PhysX.cmake",
+        "physx/source/compiler/cmake/android/PhysXCharacterKinematic.cmake",
+        "physx/source/compiler/cmake/android/PhysXCommon.cmake",
+        "physx/source/compiler/cmake/android/PhysXCooking.cmake",
+        "physx/source/compiler/cmake/android/PhysXExtensions.cmake",
+        "physx/source/compiler/cmake/android/PhysXFoundation.cmake",
+        "physx/source/compiler/cmake/android/PhysXPvdSDK.cmake",
+        "physx/source/compiler/cmake/android/PhysXTask.cmake",
+        "physx/source/compiler/cmake/android/PhysXVehicle.cmake",
+        "physx/source/compiler/cmake/android/SceneQuery.cmake",
+        "physx/source/compiler/cmake/android/SimulationController.cmake",
+        "physx/tools/binarymetadata/android/android.metaData"
+      ],
+      "licence_observation": "Root licence permits source/binary redistribution with conditions; read exact terms",
+      "relationship_to_krunch": "Not established as the exact revision/fork used by Krunch; no build executed"
+    },
+    {
+      "repository": "jrouwe/JoltPhysics",
+      "commit": "f360d4aa3ae05b49744e1075b0ff968d7fda0f2b",
+      "tree_truncated": false,
+      "android_paths": [
+        "Build/Android/.gitignore",
+        "Build/Android/PerformanceTest/build.gradle",
+        "Build/Android/PerformanceTest/src/main/AndroidManifest.xml",
+        "Build/Android/PerformanceTest/src/main/cpp/CMakeLists.txt",
+        "Build/Android/Samples/build.gradle",
+        "Build/Android/Samples/src/main/AndroidManifest.xml",
+        "Build/Android/Samples/src/main/cpp/CMakeLists.txt",
+        "Build/Android/UnitTests/build.gradle",
+        "Build/Android/UnitTests/src/main/AndroidManifest.xml",
+        "Build/Android/UnitTests/src/main/cpp/CMakeLists.txt",
+        "Build/Android/build.gradle",
+        "Build/Android/gradle.properties",
+        "Build/Android/gradle/gradle-daemon-jvm.properties",
+        "Build/Android/gradle/wrapper/gradle-wrapper.jar",
+        "Build/Android/gradle/wrapper/gradle-wrapper.properties",
+        "Build/Android/gradlew",
+        "Build/Android/gradlew.bat",
+        "Build/Android/run_unit_tests.sh",
+        "Build/Android/settings.gradle",
+        "TestFramework/Input/Android/KeyboardAndroid.cpp",
+        "TestFramework/Input/Android/KeyboardAndroid.h",
+        "TestFramework/Input/Android/MouseAndroid.cpp",
+        "TestFramework/Input/Android/MouseAndroid.h",
+        "TestFramework/Window/ApplicationWindowAndroid.cpp",
+        "TestFramework/Window/ApplicationWindowAndroid.h"
+      ],
+      "licence_observation": "MIT root licence inspected",
+      "relationship_to_krunch": "Not established as the exact revision/fork used by Krunch; no build executed"
+    }
+  ],
+  "valdroid_public_metadata_probe": {
+    "run": 47486234224,
+    "job": 145568419376,
+    "driver_commit": "770c58469a8691604fe555b1f5f44854a1318229",
+    "job_conclusion": "success",
+    "probes": [
+      {
+        "url": "https://www.curseforge.com/minecraft/mc-mods/valdroid",
+        "http": 403
+      },
+      {
+        "url": "https://api.modrinth.com/v2/project/valdroid",
+        "http": 404
+      },
+      {
+        "url": "https://api.modrinth.com/v2/search?query=valdroid&limit=10",
+        "http": 200,
+        "bytes": 48,
+        "sha256": "77ff6da977d7dfe75c3a613346eee4004665c8fb966e0ba89639e3ac672aaf63",
+        "public_metadata": {
+          "hits": [],
+          "offset": 0,
+          "limit": 10,
+          "total_hits": 0
+        }
+      }
+    ],
+    "interpretation": "Evidence collection succeeded, but Valdroid source/licence/binary provenance was NOT verified; CurseForge public page 403, Modrinth search empty/project404."
+  },
+  "public_source_discovery": {
+    "organization": "ValkyrienSkies",
+    "public_repository_count_in_response": 26,
+    "native_repositories_found_in_response": [],
+    "repositories_returning_404": [
+      "ValkyrienSkies/vs-core",
+      "ValkyrienSkies/Krunch",
+      "ValkyrienSkies/physics_api_krunch"
+    ],
+    "warning": "One public org listing and bounded repository/code searches are not proof of universal absence or permanent unavailability."
+  },
+  "launcher_reviewed_files": [
+    {
+      "path": "ZalithLauncher/src/main/java/com/movtery/zalithlauncher/game/download/wow/WowCatalog.kt",
+      "sha256": "86a82a562b6288b09d34b40608fbb10092bdbb7eebbfac94fb30ae97d7085807"
+    },
+    {
+      "path": "ZalithLauncher/src/main/java/com/movtery/zalithlauncher/game/download/wow/WowCreateCompatibility.kt",
+      "sha256": "238047a52d62ad2bebae39cee195d55e6c81fa53916ae34bd1d1f153b13f0678"
+    },
+    {
+      "path": "ZalithLauncher/src/main/java/com/movtery/zalithlauncher/game/download/wow/WowGameSetup.kt",
+      "sha256": "201f9f3d81bad6897fc59560592ec16b58964e38f12f83a6ba38cf966e896df8"
+    },
+    {
+      "path": "ZalithLauncher/src/main/java/com/movtery/zalithlauncher/game/download/wow/WowInstaller.kt",
+      "sha256": "43b2cdd14ee86d75b47740c9bc13d0ae57eab438872d042e3326c0ed30e4e608"
+    },
+    {
+      "path": "ZalithLauncher/src/main/java/com/movtery/zalithlauncher/game/download/wow/WowJarValidator.kt",
+      "sha256": "039b5f668b36bf8d31dffff36f6afa372901815b8f65c575f36496fee6fe0c29"
+    },
+    {
+      "path": "ZalithLauncher/src/main/java/com/movtery/zalithlauncher/game/download/wow/WowNativeCompatibility.kt",
+      "sha256": "1c076682bba8a1ed8bd0bb05e3083ed966bc6196aa04ea9c4e67a0a7e198f570"
+    },
+    {
+      "path": "ZalithLauncher/src/main/java/com/movtery/zalithlauncher/game/download/wow/WowPreset.kt",
+      "sha256": "dc26f36f4a095f1896d2717127a7ffefbca6f7e54de5649e9c77eeeaab8b37c2"
+    },
+    {
+      "path": "ZalithLauncher/src/main/java/com/movtery/zalithlauncher/game/download/wow/WowSetupSequence.kt",
+      "sha256": "8fcf940e28913f8a049a2f49220a8d195cc2230818c78de98217148f5d14c692"
+    },
+    {
+      "path": "ZalithLauncher/src/main/java/com/movtery/zalithlauncher/game/download/wow/WowTransaction.kt",
+      "sha256": "30a5e4f9640761bb84302426344bf76b1290c42afa7684fe2858f62c4c286a6b"
+    }
+  ],
+  "status": {
+    "source_complete": false,
+    "native_source_identity_known": false,
+    "android_krunch_built": false,
+    "jni_runtime_tested": false,
+    "forge_runtime_tested": false,
+    "phone_tested": false,
+    "release_ready": false
+  },
+  "local_validation": {
+    "offline_fixture_tests": {
+      "test_vs_binary_inspection.py": 7,
+      "test_mod_source_builds.py": 7,
+      "test_official_mod_downloads.py": 2,
+      "test_vs_feasibility_tools.py": 3
+    },
+    "all_fixture_tests_passed": true,
+    "verifiers_passed": [
+      "verify_wow_setup.py",
+      "verify_rust_migration.py",
+      "verify_no_google_login.py"
+    ],
+    "source_inventory_reproduced": true,
+    "test_scope": "Tooling and existing feature/safety wiring only. No new Android JNI, Forge, native physics or phone execution."
+  }
+}

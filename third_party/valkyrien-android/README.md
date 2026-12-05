@@ -1,3 +1,5 @@
+> **Technical feasibility proposal:** [VS-ANDROID-FEASIBILITY.md](../../docs/VS-ANDROID-FEASIBILITY.md) and [buildable milestone roadmap](../../docs/VS-ANDROID-ROADMAP.md). These go beyond the historical source audit, examine public PhysX/Jolt and the Valdroid lead, and preserve the distinction between plausible engineering and demonstrated Android support. No existing installation is changed.
+
 # Valkyrien Skies Android port: evidence and source gate
 
 **Status: audit only; no Android port, Krunch build or release is implemented by this directory.**

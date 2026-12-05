@@ -1,5 +1,7 @@
 # Valkyrien Skies Android 11+ port — blocked source audit report
 
+**Follow-up:** the [technical feasibility investigation](VS-ANDROID-FEASIBILITY.md) and [implementation roadmap](VS-ANDROID-ROADMAP.md) extend this historical audit with fresh source/API review, upstream Android/Valdroid leads, an NDK adaptation proposal and gated milestones. They do not claim the port is impossible or completed.
+
 ## Outcome
 
 **A genuine Android port could not be built: the matching native physics implementation/build source and complete Core implementation source were not located in the reviewed public materials. No Android-compatible VS JAR or Krunch `.so` was produced.**

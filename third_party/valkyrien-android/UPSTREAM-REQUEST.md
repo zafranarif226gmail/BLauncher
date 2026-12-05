@@ -20,6 +20,13 @@ Could you clarify:
 
 We will not publish an Android-compatible release until source/rights, build provenance, ELF/JNI closure, Forge startup and Android runtime/physics tests are established. We can share the reproducible audit/report without distributing restricted native binaries.
 
+## Additional feasibility questions (draft, not sent)
+
+- Issue 1978 describes Android Krunch/PhysX compilation as doable and later points to the CurseForge Minecraft Valdroid project. Is this an authorized Android engine build, a loader integration, or another mechanism? What are its official source/maintainer URLs, exact native build/source revisions and distribution terms?
+- Which PhysX version/fork (and any other backend/static dependencies) produced the pinned Krunch binary? The public VS source exposes classic/PhysX/Jolt backend labels; which implementations and regression fixtures are actually available for this release?
+- Can the matching Core binary remain unchanged with an Android JNI payload, or is a supported Core loader/build patch required? Is an upstream-owned build possible without public disclosure of restricted source?
+- Can you supply direct-buffer layouts, JNI generator inputs, required native method coverage and expected non-dummy backend initialization/physics results?
+
 ## Legitimate next steps
 
 - Use the official repository's maintainer-facing issue/discussion channels or the contact/developer community linked by upstream; do not send tokens, passwords or private source in chat.
