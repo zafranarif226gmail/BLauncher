@@ -1,0 +1,82 @@
+name: VS Android source and native audit ONLY
+on:
+  workflow_dispatch:
+  push:
+    branches: ['**']
+    paths:
+      - '.github/workflows/vs-android-audit.yml'
+      - '.github/scripts/audit_vs_android.py'
+      - '.github/scripts/vs_binary_inspection.py'
+      - '.github/scripts/test_vs_binary_inspection.py'
+      - 'third_party/valkyrien-android/**'
+permissions:
+  contents: read
+jobs:
+  audit:
+    name: Evidence collection — NOT an Android build or release
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test static inspection without executing mods
+        run: python3 -m unittest discover -s .github/scripts -p test_vs_binary_inspection.py -v
+      - name: Load exact source identity
+        id: source
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          data=json.loads(Path('third_party/valkyrien-android/audit-target.json').read_text())
+          print('repository='+data['repository'])
+          print('commit='+data['source_commit'])
+          print('ndk='+data['ndk_version'])
+          PY
+      - uses: actions/checkout@v6
+        with:
+          repository: ${{ steps.source.outputs.repository }}
+          ref: ${{ steps.source.outputs.commit }}
+          path: vs-upstream
+          persist-credentials: false
+          # The pinned tree has no gitlinks; the audit records/verifies the actual tree.
+          submodules: false
+      - name: Locate or install exact Android NDK inspection tools
+        env:
+          NDK_VERSION: ${{ steps.source.outputs.ndk }}
+        run: |
+          set -euo pipefail
+          ndk="$ANDROID_HOME/ndk/$NDK_VERSION"
+          if [ ! -f "$ndk/source.properties" ]; then
+            manager=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -1)
+            test -n "$manager"
+            "$manager" --install "ndk;$NDK_VERSION"
+          fi
+          test -x "$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf"
+          mkdir -p reports/vs-audit
+          cp "$ndk/source.properties" reports/vs-audit/ndk-package.txt
+          echo "VS_AUDIT_READELF=$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf" >> "$GITHUB_ENV"
+      - name: Audit pinned source, official artifacts, Maven sources and actual JNI/ELF metadata
+        run: python3 .github/scripts/audit_vs_android.py --source vs-upstream --reports reports/vs-audit --readelf "$VS_AUDIT_READELF"
+      - name: Record audit boundaries
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          file=Path('reports/vs-audit/vs-android-audit.json')
+          data=json.loads(file.read_text()) if file.exists() else {'status':'audit did not complete'}
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
+              out.write('# Valkyrien Skies Android audit ONLY\n\n')
+              out.write('Status: **'+data['status']+'**\n\n')
+              out.write('No native source compilation, JNI execution, Forge/game startup, Android phone test, APK overwrite or release publication is performed by this workflow. Static findings do not authorize activation.\n')
+          PY
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: vs-android-audit-evidence
+          retention-days: 14
+          path: |
+            reports/vs-audit/*.json
+            reports/vs-audit/*.txt
+          if-no-files-found: warn

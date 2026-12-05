@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "repository": "ValkyrienSkies/Valkyrien-Skies-2",
+  "source_ref": "release/2.4.11",
+  "source_commit": "9a09dd2609d482948f261a02c8103c1ba44ba5c1",
+  "target": {"minimum_android_api": 30, "abi": "arm64-v8a", "minecraft": "1.20.1", "forge": "47.4.2", "java": 17},
+  "source_properties": {
+    "vs_core_version": "1.1.0+cf208d8b56",
+    "krunch_version": "1.0.0+69647b99c1",
+    "krunch_api_version": "1.0.0+e0c015f294"
+  },
+  "published_artifact": {
+    "modrinth_version": "pOkdwuUh",
+    "project_id": "V5ujR2yw",
+    "filename": "valkyrienskies-120-2.4.11.jar",
+    "sha512": "6a0d959ed4bf76f08dcad0e6a360bda842d85386a05f510069eafbcc6b46b4216cdcfd9e377f82e4266b0f07e6b74118d8382af0bafcbdd65712f8a92f16e146"
+  },
+  "ndk_version": "27.2.12479018",
+  "status": "audit_only_no_android_port",
+  "android_release_authorized": false
+}
