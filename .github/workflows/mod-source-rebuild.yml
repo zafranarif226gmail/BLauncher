@@ -5,7 +5,7 @@ on:
       mod:
         description: Source rebuild target (not Android gameplay certification)
         type: choice
-        options: [all, clockwork, trackwork, eureka, official-links]
+        options: [all, clockwork, trackwork, eureka, official-links, feasibility-leads]
         default: all
   push:
     branches: ['**']
@@ -19,7 +19,7 @@ permissions:
   contents: read
 jobs:
   source:
-    if: inputs.mod != 'official-links'
+    if: inputs.mod != 'official-links' && inputs.mod != 'feasibility-leads'
     name: Source rebuild (${{ matrix.mod }}) — NOT Android certified
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -121,4 +121,23 @@ jobs:
           name: official-forge-1.20.1-LINKS-ONLY-NOT-ANDROID
           retention-days: 14
           path: official-mod-downloads/
+          if-no-files-found: error
+
+  feasibility-leads:
+    if: inputs.mod == 'feasibility-leads'
+    name: Public source lead metadata — no port build or binary execution
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Read public port project metadata without credentials
+        run: python3 .github/scripts/probe_vs_port_leads.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: vs-port-public-source-leads-NO-BINARIES
+          retention-days: 14
+          path: vs-port-leads/*.json
           if-no-files-found: error
