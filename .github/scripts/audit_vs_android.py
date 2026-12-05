@@ -18,6 +18,8 @@ from vs_binary_inspection import inspect_class, inspect_readelf
 
 ROOT = Path(__file__).resolve().parents[2]
 TARGET_FILE = ROOT / "third_party/valkyrien-android/audit-target.json"
+NATIVE_EXTENSIONS = (".cpp", ".cc", ".cxx", ".c", ".h", ".hpp", ".cmake", ".rs", ".zig", ".go", ".m", ".mm", ".s", ".cu", ".cuh")
+NATIVE_BUILD_NAMES = ("CMakeLists.txt", "Cargo.toml", "Makefile", "build.rs")
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -61,7 +63,7 @@ def source_audit(source, target):
             continue
         relative = file.relative_to(source).as_posix()
         file_count += 1
-        if file.suffix.lower() in (".cpp", ".cc", ".cxx", ".c", ".h", ".hpp", ".cmake") or file.name == "CMakeLists.txt":
+        if file.suffix.lower() in NATIVE_EXTENSIONS or file.name in NATIVE_BUILD_NAMES:
             native.append(relative)
         if file.suffix not in (".java", ".kt", ".gradle", ".kts", ".properties") or file.stat().st_size > 2 * 1024 * 1024:
             continue
@@ -79,7 +81,7 @@ def source_audit(source, target):
 
 
 def archive_inspection(data, label, reports, readelf, inspect_binaries=True):
-    result = {"label": label, "native_files": [], "native_methods": [], "loader_classes": [], "bytecode_major_counts": {}, "nested_archives": [], "cpp_source_entries": [], "licence_entries": []}
+    result = {"label": label, "native_files": [], "native_methods": [], "loader_classes": [], "bytecode_major_counts": {}, "nested_archives": [], "cpp_source_entries": [], "native_source_entries": [], "jvm_source_files": [], "source_platform_findings": [], "embedded_archive_candidates": [], "licence_entries": []}
     budget = [1024 * 1024 * 1024, 128]
     def scan(blob, prefix, depth):
         budget[1] -= 1
@@ -95,8 +97,21 @@ def archive_inspection(data, label, reports, readelf, inspect_binaries=True):
                 if entry.is_dir():
                     continue
                 path = prefix + "!/" + name
+                if lower.endswith(NATIVE_EXTENSIONS) or name.rsplit("/", 1)[-1] in NATIVE_BUILD_NAMES:
+                    result["native_source_entries"].append(path)
                 if lower.endswith((".cpp", ".cc", ".cxx", ".c", ".h", ".hpp", ".cmake")) or name.endswith("CMakeLists.txt"):
                     result["cpp_source_entries"].append(path)
+                if lower.endswith((".zip", ".tar", ".tar.gz", ".7z")):
+                    result["embedded_archive_candidates"].append(path)
+                if lower.endswith((".java", ".kt")):
+                    if entry.file_size > 2 * 1024 * 1024 or entry.file_size > budget[0]:
+                        raise ValueError("Oversized JVM source entry")
+                    source = archive.read(entry)
+                    budget[0] -= len(source)
+                    result["jvm_source_files"].append({"path": path, "sha256": hashlib.sha256(source).hexdigest()})
+                    for number, line in enumerate(source.decode(errors="replace").splitlines(), 1):
+                        if re.search(r"System\.(?:load|loadLibrary)|external fun|\bnative\s+\w|os\.(?:name|arch)|java\.awt|GLIBC|libKrunch", line):
+                            result["source_platform_findings"].append({"path": path, "line": number, "text": line.strip()[:500]})
                 if re.search(r"(?i)(^|/)(license|licence|notice|copying)(\.|$)", name):
                     result["licence_entries"].append(path)
                 selected = lower.endswith((".jar", ".so", ".dll", ".dylib", ".jnilib")) or (inspect_binaries and lower.endswith(".class"))

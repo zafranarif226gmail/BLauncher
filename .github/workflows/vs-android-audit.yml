@@ -7,6 +7,7 @@ on:
       - '.github/workflows/vs-android-audit.yml'
       - '.github/scripts/audit_vs_android.py'
       - '.github/scripts/vs_binary_inspection.py'
+      - '.github/scripts/emit_vs_audit_evidence.py'
       - '.github/scripts/test_vs_binary_inspection.py'
       - 'third_party/valkyrien-android/**'
 permissions:
@@ -58,6 +59,18 @@ jobs:
           echo "VS_AUDIT_READELF=$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf" >> "$GITHUB_ENV"
       - name: Audit pinned source, official artifacts, Maven sources and actual JNI/ELF metadata
         run: python3 .github/scripts/audit_vs_android.py --source vs-upstream --reports reports/vs-audit --readelf "$VS_AUDIT_READELF"
+      - name: Retain JSON evidence in check annotations (batch 1)
+        if: always()
+        run: python3 .github/scripts/emit_vs_audit_evidence.py --report reports/vs-audit/vs-android-audit.json --batch 0
+      - name: Retain JSON evidence in check annotations (batch 2)
+        if: always()
+        run: python3 .github/scripts/emit_vs_audit_evidence.py --report reports/vs-audit/vs-android-audit.json --batch 1
+      - name: Retain JSON evidence in check annotations (batch 3)
+        if: always()
+        run: python3 .github/scripts/emit_vs_audit_evidence.py --report reports/vs-audit/vs-android-audit.json --batch 2
+      - name: Retain JSON evidence in check annotations (batch 4)
+        if: always()
+        run: python3 .github/scripts/emit_vs_audit_evidence.py --report reports/vs-audit/vs-android-audit.json --batch 3
       - name: Record audit boundaries
         if: always()
         run: |
