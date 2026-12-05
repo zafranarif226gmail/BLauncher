@@ -91,6 +91,37 @@ versionRange="[2.4.11,)"
             with self.assertRaisesRegex(ValueError, "Changed output"):
                 package("eureka", source, reports, Path(root) / "other")
 
+    def test_clockwork_external_architectury_is_required_not_bundled(self):
+        _, spec = build.load_spec("clockwork")
+        for required, bundled in [(True, False), (False, False), (True, True)]:
+            with self.subTest(required=required, bundled=bundled), tempfile.TemporaryDirectory() as root:
+                source, reports, output = [Path(root) / name for name in ("source", "reports", "download")]
+                jars = source / spec["jar_directory"]
+                jars.mkdir(parents=True)
+                reports.mkdir()
+                fixture = self.make_jar(jars, spec, version="0.5.7.2-blauncher-prep.1-external-architectury")
+                # Rebuild the synthetic ZIP rather than append duplicate metadata entries.
+                with zipfile.ZipFile(fixture) as jar:
+                    entries = {item.filename: jar.read(item) for item in jar.infolist()}
+                if required:
+                    entries["META-INF/mods.toml"] += b'\n[[dependencies.vs_clockwork]]\nmodId="architectury"\nmandatory=true\nversionRange="[9.1.12,)"\n'
+                if bundled:
+                    entries["META-INF/jars/architectury-forge-9.1.12.jar"] = b"synthetic fixture, never executed"
+                with zipfile.ZipFile(fixture, "w") as jar:
+                    for name, raw in entries.items():
+                        jar.writestr(name, raw)
+                (source / "LICENSE").write_bytes((build.ROOT / "third_party/mods/licenses/Apache-2.0.txt").read_bytes())
+                result = {"status": "source_build_passed_not_android_verified", "commit": spec["commit"], "output": build.inspect_jar(fixture, spec)}
+                (reports / "source-build.json").write_text(json.dumps(result))
+                if required and not bundled:
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        package("clockwork", source, reports, output)
+                    self.assertEqual((output / fixture.name).read_bytes(), fixture.read_bytes())
+                else:
+                    with self.assertRaises(ValueError):
+                        package("clockwork", source, reports, output)
+                    self.assertFalse(output.exists())
+
     def test_trackwork_distribution_blocked_before_reading_or_copying(self):
         with tempfile.TemporaryDirectory() as root:
             path = Path(root)
