@@ -1,0 +1,752 @@
+{
+  "provenance": {
+    "run": 47485077177,
+    "job": 145564737572,
+    "conclusion": "success",
+    "driver_commit": "fd3f8927e8256fb2874caf42c54016f371c4453e"
+  },
+  "scope": "Official originals, not BLauncher builds, not a resolved modpack and NOT Android compatible. No files installed or rehosted. Download SHA-512/size verified by hosted job.",
+  "downloads": [
+    {
+      "name": "Kelvin (Clockwork dependency)",
+      "selection": "Exact required Clockwork catalog dependency",
+      "project_id": "dJYaD0al",
+      "version_id": "ksuir4gC",
+      "version": "1.20.1-0.5.2-forge",
+      "version_type": "release",
+      "catalog_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "ordsPcFz",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "date_published": "2026-11-13T23:31:41.857728Z",
+      "loaders": [
+        "forge"
+      ],
+      "game_versions": [
+        "1.20.1"
+      ],
+      "file": {
+        "id": "CkI2xxA8",
+        "hashes": {
+          "sha1": "62099a5e5b02e394f6ef1a627fb32d6865a3887f",
+          "sha512": "be37482d3a2253b120339e07c551107fb32ea66f6708f5268457f20700e820d862ca10c802d4df44ab21792f6f284dd7c5ebbd4d88501eedef6396ae6ae8e0cd"
+        },
+        "url": "https://cdn.modrinth.com/data/dJYaD0al/versions/ksuir4gC/kelvin-1.20.1-0.5.2.jar",
+        "filename": "kelvin-1.20.1-0.5.2.jar",
+        "primary": true,
+        "size": 836931,
+        "file_type": null
+      },
+      "download_sha512_and_size_verified": true,
+      "forge_metadata": {
+        "modLoader": "kotlinforforge",
+        "loaderVersion": "[4.11.0,)",
+        "issueTrackerURL": "https://github.com/ValkyrienSkies/Kelvin/issues",
+        "license": "Apache-2.0",
+        "mods": [
+          {
+            "modId": "kelvin",
+            "version": "1.20.1-0.5.2",
+            "displayName": "Kelvin",
+            "displayURL": "https://valkyrienskies.org/",
+            "authors": [
+              "ThePlasticPotato, PriestOfFern"
+            ],
+            "description": "A dynamic gas framework for Minecraft.\n",
+            "logoFile": "icon.png"
+          }
+        ],
+        "dependencies": {
+          "kelvin": [
+            {
+              "modId": "forge",
+              "mandatory": true,
+              "versionRange": "[20.1-47.2.0,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "minecraft",
+              "mandatory": true,
+              "versionRange": "[1.20.1,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "architectury",
+              "mandatory": true,
+              "versionRange": "[9.1.12,)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            }
+          ]
+        }
+      },
+      "root_native_entries": [],
+      "origin": "Unmodified official author-published JAR; NOT rebuilt or rehosted by BLauncher.",
+      "android_verified": false,
+      "installed": false
+    },
+    {
+      "name": "Kotlin for Forge",
+      "selection": "Newest stable matching official Modrinth release",
+      "project_id": "ordsPcFz",
+      "version_id": "Zsh14XeQ",
+      "version": "4.12.0",
+      "version_type": "release",
+      "catalog_dependencies": [],
+      "date_published": "2025-12-03T19:48:01.561702Z",
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "game_versions": [
+        "1.19.3",
+        "1.19.4",
+        "1.20",
+        "1.20.1",
+        "1.20.2",
+        "1.20.3",
+        "1.20.4"
+      ],
+      "file": {
+        "id": "xYoHr1NU",
+        "hashes": {
+          "sha1": "962fdb760409d6d71cbf079235f1ca94e3863a22",
+          "sha512": "767f40030ed4b370a3838fa65ae1b79974f31979342fff7cc834a0d5f39eb28612642519352ff2a1dd5226ce1f745f8b3156ee3625ffde01219137d064c1ee40"
+        },
+        "url": "https://cdn.modrinth.com/data/ordsPcFz/versions/Zsh14XeQ/kotlinforforge-4.12.0-all.jar",
+        "filename": "kotlinforforge-4.12.0-all.jar",
+        "primary": true,
+        "size": 7442998,
+        "file_type": null
+      },
+      "download_sha512_and_size_verified": true,
+      "forge_metadata": {
+        "kind": "Forge language-provider/container, not a root mod",
+        "service_entries": [
+          "META-INF/services/",
+          "META-INF/services/kotlin.reflect.jvm.internal.impl.builtins.BuiltInsLoader",
+          "META-INF/services/kotlin.reflect.jvm.internal.impl.km.internal.extensions.MetadataExtensions",
+          "META-INF/services/kotlin.reflect.jvm.internal.impl.resolve.ExternalOverridabilityCondition"
+        ],
+        "jarjar_metadata": {
+          "jars": [
+            {
+              "identifier": {
+                "group": "thedarkcolour",
+                "artifact": "kfflang"
+              },
+              "version": {
+                "range": "[4.12.0,)",
+                "artifactVersion": "4.12.0"
+              },
+              "path": "META-INF/jarjar/kfflang-4.12.0.jar",
+              "isObfuscated": false
+            },
+            {
+              "identifier": {
+                "group": "thedarkcolour",
+                "artifact": "kfflib"
+              },
+              "version": {
+                "range": "[4.12.0,)",
+                "artifactVersion": "4.12.0"
+              },
+              "path": "META-INF/jarjar/kfflib-4.12.0.jar",
+              "isObfuscated": false
+            },
+            {
+              "identifier": {
+                "group": "thedarkcolour",
+                "artifact": "kffmod"
+              },
+              "version": {
+                "range": "[4.12.0,)",
+                "artifactVersion": "4.12.0"
+              },
+              "path": "META-INF/jarjar/kffmod-4.12.0.jar",
+              "isObfuscated": false
+            }
+          ]
+        }
+      },
+      "root_native_entries": [],
+      "origin": "Unmodified official author-published JAR; NOT rebuilt or rehosted by BLauncher.",
+      "android_verified": false,
+      "installed": false
+    },
+    {
+      "name": "Architectury API",
+      "selection": "Newest stable matching official Modrinth release",
+      "project_id": "lhGA9TYQ",
+      "version_id": "1MKTLiiG",
+      "version": "9.2.14+forge",
+      "version_type": "release",
+      "catalog_dependencies": [],
+      "date_published": "2024-02-26T13:19:00.816154Z",
+      "loaders": [
+        "forge"
+      ],
+      "game_versions": [
+        "1.20",
+        "1.20.1"
+      ],
+      "file": {
+        "id": "8klw0xxP",
+        "hashes": {
+          "sha1": "a52918a500ff421180a1cbd1a0cabee712134ec4",
+          "sha512": "cf67f2050cafa00f0bee42e6d7bef77fdb808ac4f71742f7b4d6d5c1e6ffb49561a5a252f332d2b78a9767bdb5faa284611790dba303fbdc736ae36d794f61c7"
+        },
+        "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/1MKTLiiG/architectury-9.2.14-forge.jar",
+        "filename": "architectury-9.2.14-forge.jar",
+        "primary": true,
+        "size": 580602,
+        "file_type": null
+      },
+      "download_sha512_and_size_verified": true,
+      "forge_metadata": {
+        "modLoader": "javafml",
+        "loaderVersion": "[46,)",
+        "issueTrackerURL": "https://github.com/shedaniel/architectury/issues",
+        "license": "GNU LGPLv3",
+        "mods": [
+          {
+            "modId": "architectury",
+            "version": "9.2.14",
+            "displayName": "Architectury",
+            "authors": "shedaniel",
+            "description": "A intermediary api aimed to ease developing multiplatform mods.\n",
+            "logoFile": "icon.png",
+            "license": "LGPL-3"
+          }
+        ],
+        "dependencies": {
+          "architectury": [
+            {
+              "modId": "minecraft",
+              "mandatory": true,
+              "versionRange": "[1.20,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "forge",
+              "mandatory": true,
+              "versionRange": "[46,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            }
+          ]
+        }
+      },
+      "root_native_entries": [],
+      "origin": "Unmodified official author-published JAR; NOT rebuilt or rehosted by BLauncher.",
+      "android_verified": false,
+      "installed": false
+    },
+    {
+      "name": "Eureka Ships",
+      "selection": "Newest stable matching official Modrinth release",
+      "project_id": "EO8aSHxh",
+      "version_id": "J1B6BA08",
+      "version": "1.20.1-forge-1.6.4",
+      "version_type": "release",
+      "catalog_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "V5ujR2yw",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "date_published": "2026-11-01T09:07:36.813792Z",
+      "loaders": [
+        "forge"
+      ],
+      "game_versions": [
+        "1.20.1"
+      ],
+      "file": {
+        "id": "YP099yaw",
+        "hashes": {
+          "sha1": "dfcc1df058fbf8535f5e34ebf5f01810db60addc",
+          "sha512": "6e0749e48673ab020527a04c19292d28ce5ca4833bb1db860ac422c5894eff63954023f77d23a1ba87e83cdfca917d47044d5674186f90d9ef2c5bfd8e3734c4"
+        },
+        "url": "https://cdn.modrinth.com/data/EO8aSHxh/versions/J1B6BA08/eureka-1201-1.6.4.jar",
+        "filename": "eureka-1201-1.6.4.jar",
+        "primary": true,
+        "size": 467753,
+        "file_type": null
+      },
+      "download_sha512_and_size_verified": true,
+      "forge_metadata": {
+        "modLoader": "kotlinforforge",
+        "loaderVersion": "[3.12.0,)",
+        "issueTrackerURL": "https://github.com/ValkyrienSkies/Eureka/issues",
+        "license": "Apache-2.0",
+        "mods": [
+          {
+            "modId": "vs_eureka",
+            "version": "1.6.4",
+            "displayName": "VS Eureka Mod",
+            "authors": [
+              "Tri0de",
+              "ewoudje",
+              "millennIumAMbiguity",
+              "VS2 Discord Artists"
+            ],
+            "description": "Basically Archimedes Ships, but with VS2 as the backend!\n",
+            "logoFile": "icon.png"
+          }
+        ],
+        "dependencies": {
+          "vs_eureka": [
+            {
+              "modId": "forge",
+              "mandatory": true,
+              "versionRange": "[47.0.18,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "minecraft",
+              "mandatory": true,
+              "versionRange": "[1.20.1,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "valkyrienskies",
+              "mandatory": true,
+              "versionRange": "[2.4.10,)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            }
+          ]
+        }
+      },
+      "root_native_entries": [],
+      "origin": "Unmodified official author-published JAR; NOT rebuilt or rehosted by BLauncher.",
+      "android_verified": false,
+      "installed": false
+    },
+    {
+      "name": "Clockwork",
+      "selection": "Newest stable matching official Modrinth release",
+      "project_id": "84USeAvk",
+      "version_id": "59xsEihl",
+      "version": "1.20.1-forge-0.5.7.2",
+      "version_type": "release",
+      "catalog_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "LNytGWDc",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "V5ujR2yw",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": "ksuir4gC",
+          "project_id": "dJYaD0al",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "date_published": "2026-11-28T02:02:11.527718Z",
+      "loaders": [
+        "forge"
+      ],
+      "game_versions": [
+        "1.20.1"
+      ],
+      "file": {
+        "id": "JJCt0IKR",
+        "hashes": {
+          "sha512": "0a62b74f0db94b0c45ff2baa52d30074d1b0d8df2cb308efc110d2b50aa00bebe7c4b7bf17eabec6759f68afd5aa1fba1c92f1f43f0b3a30db3fd08c5cb0e8b4",
+          "sha1": "533df827277276d6c6172643722a4fc955ecbd78"
+        },
+        "url": "https://cdn.modrinth.com/data/84USeAvk/versions/59xsEihl/clockwork-0.5.7.2.jar",
+        "filename": "clockwork-0.5.7.2.jar",
+        "primary": true,
+        "size": 11263154,
+        "file_type": null
+      },
+      "download_sha512_and_size_verified": true,
+      "forge_metadata": {
+        "modLoader": "javafml",
+        "loaderVersion": "[47,)",
+        "issueTrackerURL": "https://github.com/ValkyrienSkies/Clockwork-Issues/issues",
+        "license": "Apache-2.0",
+        "mods": [
+          {
+            "modId": "vs_clockwork",
+            "version": "0.5.7.2",
+            "displayName": "Clockwork",
+            "authors": [
+              "potato",
+              "priestoffern",
+              "mrsterner",
+              "fluffy"
+            ],
+            "description": "Clockwork is a mod built on the framework of Valkyrien Skies 2 and Create, providing new opportunities for exploration,\nand new ways to discover your own path to adventure in your world.\nFrom new mechanics to new biomes, new creatures and new machines-\nwhen magical whimsy and technological ingenuity collide, Clockwork stands in their wake.\n",
+            "logoFile": "icon.png"
+          }
+        ],
+        "dependencies": {
+          "vs_clockwork": [
+            {
+              "modId": "forge",
+              "mandatory": true,
+              "versionRange": "[47,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "minecraft",
+              "mandatory": true,
+              "versionRange": "1.20.1",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "valkyrienskies",
+              "mandatory": true,
+              "versionRange": "[2.4.8,)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            },
+            {
+              "modId": "kelvin",
+              "mandatory": true,
+              "versionRange": "[0.5.2,)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            },
+            {
+              "modId": "create",
+              "mandatory": true,
+              "versionRange": "[6.0.7,)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            },
+            {
+              "modId": "architectury",
+              "mandatory": true,
+              "versionRange": "[9.1.12,)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            }
+          ]
+        }
+      },
+      "root_native_entries": [],
+      "origin": "Unmodified official author-published JAR; NOT rebuilt or rehosted by BLauncher.",
+      "android_verified": false,
+      "installed": false
+    },
+    {
+      "name": "Valkyrien Skies",
+      "selection": "Newest stable matching official Modrinth release",
+      "project_id": "V5ujR2yw",
+      "version_id": "pOkdwuUh",
+      "version": "1.20.1-forge-2.4.11",
+      "version_type": "release",
+      "catalog_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "9s6osm5g",
+          "file_name": null,
+          "dependency_type": "embedded"
+        },
+        {
+          "version_id": null,
+          "project_id": "ordsPcFz",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "date_published": "2026-04-10T20:28:26.906001Z",
+      "loaders": [
+        "forge"
+      ],
+      "game_versions": [
+        "1.20.1"
+      ],
+      "file": {
+        "id": "Kxn1dwqd",
+        "hashes": {
+          "sha512": "6a0d959ed4bf76f08dcad0e6a360bda842d85386a05f510069eafbcc6b46b4216cdcfd9e377f82e4266b0f07e6b74118d8382af0bafcbdd65712f8a92f16e146",
+          "sha1": "bd3478fcd43d4168950dfa7e77188d7bb12fd43e"
+        },
+        "url": "https://cdn.modrinth.com/data/V5ujR2yw/versions/pOkdwuUh/valkyrienskies-120-2.4.11.jar",
+        "filename": "valkyrienskies-120-2.4.11.jar",
+        "primary": true,
+        "size": 27752937,
+        "file_type": null
+      },
+      "download_sha512_and_size_verified": true,
+      "forge_metadata": {
+        "modLoader": "javafml",
+        "loaderVersion": "[40,)",
+        "issueTrackerURL": "https://github.com/ValkyrienSkies/Valkyrien-Skies-2/issues",
+        "license": "Apache-2.0",
+        "mods": [
+          {
+            "modId": "valkyrienskies",
+            "version": "2.4.11",
+            "displayName": "Valkyrien Skies 2",
+            "authors": [
+              "Tri0de",
+              "Rubydesic"
+            ],
+            "description": "Moving blocks with physics :)\n",
+            "logoFile": "icon.png"
+          }
+        ],
+        "dependencies": {
+          "valkyrienskies": [
+            {
+              "modId": "forge",
+              "mandatory": true,
+              "versionRange": "[47.2.0,),[47.1.21,47.1.47]",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "minecraft",
+              "mandatory": true,
+              "versionRange": "[1.20.1]",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "create",
+              "mandatory": false,
+              "versionRange": "[6.0.6, )",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "computercraft",
+              "mandatory": false,
+              "versionRange": "[1.115.1,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            }
+          ]
+        },
+        "lithium:options": {
+          "mixin": {
+            "ai": {
+              "poi": false
+            }
+          }
+        }
+      },
+      "root_native_entries": [
+        "KrunchJni64.dll",
+        "libKrunchJni64.dylib",
+        "libKrunchJni64.so",
+        "libKrunchJniarm64.dylib",
+        "libKrunchJniarm64.so"
+      ],
+      "origin": "Unmodified official author-published JAR; NOT rebuilt or rehosted by BLauncher.",
+      "android_verified": false,
+      "installed": false
+    },
+    {
+      "name": "Trackwork",
+      "selection": "Newest stable matching official Modrinth release",
+      "project_id": "FXDpZRJG",
+      "version_id": "i5GpwEF8",
+      "version": "1.20.1-1.2.3",
+      "version_type": "release",
+      "catalog_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "V5ujR2yw",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "LNytGWDc",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "date_published": "2026-01-07T10:24:41.983945Z",
+      "loaders": [
+        "forge"
+      ],
+      "game_versions": [
+        "1.20.1"
+      ],
+      "file": {
+        "id": "D8x63Rxt",
+        "hashes": {
+          "sha1": "458e00fcd2afb2fabf634edc118f8d651c8857f5",
+          "sha512": "e9451d16696a68b313c8fb5a8a239dfad1af4595496db83f15bfbf76685fbfd41af620150a257f860f6465e151f1e8d0f856954e7972c90f1d6cc13a70bff20b"
+        },
+        "url": "https://cdn.modrinth.com/data/FXDpZRJG/versions/i5GpwEF8/trackwork-1.20.1-1.2.3.jar",
+        "filename": "trackwork-1.20.1-1.2.3.jar",
+        "primary": true,
+        "size": 576332,
+        "file_type": null
+      },
+      "download_sha512_and_size_verified": true,
+      "forge_metadata": {
+        "modLoader": "javafml",
+        "loaderVersion": "[47,)",
+        "license": "MIT License",
+        "mods": [
+          {
+            "modId": "trackwork",
+            "version": "1.2.3",
+            "displayName": "Trackwork Mod",
+            "logoFile": "logo.png",
+            "credits": "Create Mod; Valkyrien Skies 2",
+            "authors": "Endalion",
+            "description": "Endalion"
+          }
+        ],
+        "dependencies": {
+          "trackwork": [
+            {
+              "modId": "forge",
+              "mandatory": true,
+              "versionRange": "[47,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "minecraft",
+              "mandatory": true,
+              "versionRange": "1.20.1",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "valkyrienskies",
+              "mandatory": true,
+              "versionRange": "[2.4,)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            },
+            {
+              "modId": "create",
+              "mandatory": true,
+              "versionRange": "[6.0.0,6.1.0)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            }
+          ]
+        }
+      },
+      "root_native_entries": [],
+      "origin": "Unmodified official author-published JAR; NOT rebuilt or rehosted by BLauncher.",
+      "android_verified": false,
+      "installed": false
+    },
+    {
+      "name": "Create",
+      "selection": "Newest stable matching official Modrinth release",
+      "project_id": "LNytGWDc",
+      "version_id": "8amzvn9x",
+      "version": "mc1.20.1-6.0.8",
+      "version_type": "release",
+      "catalog_dependencies": [],
+      "date_published": "2025-11-02T16:10:25.364809Z",
+      "loaders": [
+        "forge",
+        "neoforge"
+      ],
+      "game_versions": [
+        "1.20.1"
+      ],
+      "file": {
+        "id": "WyoEI6Wi",
+        "hashes": {
+          "sha1": "b13d912b9247a38d66d11598c121442585a1c1e9",
+          "sha512": "5b51f5d31437d9bfbf221b67459abd87260d284874e1e23b7ed1d522b23a48059a3b1d2c1c541428da35dc6be15561b4f3c7f36aac6df3a0e8db6a278f6b0316"
+        },
+        "url": "https://cdn.modrinth.com/data/LNytGWDc/versions/8amzvn9x/create-1.20.1-6.0.8.jar",
+        "filename": "create-1.20.1-6.0.8.jar",
+        "primary": true,
+        "size": 19170905,
+        "file_type": null
+      },
+      "download_sha512_and_size_verified": true,
+      "forge_metadata": {
+        "modLoader": "javafml",
+        "loaderVersion": "[47,)",
+        "issueTrackerURL": "https://github.com/Creators-of-Create/Create/issues",
+        "license": "MIT",
+        "mods": [
+          {
+            "modId": "create",
+            "version": "6.0.8",
+            "displayName": "Create",
+            "displayURL": "https://www.curseforge.com/minecraft/mc-mods/create",
+            "logoFile": "icon.png",
+            "authors": "simibubi",
+            "description": "Technology that empowers the player.\n"
+          }
+        ],
+        "dependencies": {
+          "create": [
+            {
+              "modId": "forge",
+              "mandatory": true,
+              "versionRange": "[47.1.3,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "minecraft",
+              "mandatory": true,
+              "versionRange": "[1.20.1]",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "flywheel",
+              "mandatory": true,
+              "versionRange": "[1.0.0,2.0)",
+              "ordering": "AFTER",
+              "side": "CLIENT"
+            },
+            {
+              "modId": "ponder",
+              "mandatory": true,
+              "versionRange": "[0.8,)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            },
+            {
+              "modId": "jei",
+              "mandatory": false,
+              "versionRange": "[15.19.0,)",
+              "ordering": "NONE",
+              "side": "CLIENT"
+            }
+          ]
+        }
+      },
+      "root_native_entries": [],
+      "origin": "Unmodified official author-published JAR; NOT rebuilt or rehosted by BLauncher.",
+      "android_verified": false,
+      "installed": false
+    }
+  ]
+}

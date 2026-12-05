@@ -8,7 +8,7 @@ Requested target: Minecraft **1.20.1**, Forge **47.4.2**, Android Java **17**, *
 
 | Mod | Upstream source | Build changes |
 | --- | --- | --- |
-| Clockwork | [release/0.5.7.2 at cae8bb20678c29d383dc2952c28d39c4dd837fba](https://github.com/ValkyrienSkies/Clockwork/tree/cae8bb20678c29d383dc2952c28d39c4dd837fba) | Replace the gyro's actual `java.awt.Point` usage with a two-integer Java-base-only class. Preserve the existing signal mapping and save keys. Build/test with Gradle 8.3 and Java 17. |
+| Clockwork | [release/0.5.7.2 at cae8bb20678c29d383dc2952c28d39c4dd837fba](https://github.com/ValkyrienSkies/Clockwork/tree/cae8bb20678c29d383dc2952c28d39c4dd837fba) | Replace the gyro's actual `java.awt.Point` usage with a two-integer Java-base-only class. Preserve signal mapping and save keys. Build/test with Gradle 8.3 and Java 17. The separately labelled `external-architectury` variant also uses real Architectury as a mandatory external dependency instead of embedding its library. |
 | Trackwork | [release.1.2.4 at a9c4c8dc42b5cf9dbbda976ef52dceeaf37622c9](https://github.com/Endalion/trackwork/tree/a9c4c8dc42b5cf9dbbda976ef52dceeaf37622c9) | Compile with Forge 47.4.2 instead of the source's 47.2.0 development pin. Scope the Registrate mirror to its intended group so it cannot block unrelated VS/Forge resolution with HTTP 502. Retain required VS/Create dependencies; no runtime code patch justified by this review. |
 | Eureka | [release/1.6.4 at 4228d9b742407f1fcca14f26593b5c011cb5c814](https://github.com/ValkyrienSkies/Eureka/tree/4228d9b742407f1fcca14f26593b5c011cb5c814) | Rebuild the tagged source with Java 17 / Forge 47.4.2, preserving the VS dependency. This tag still has `eureka_version=1.6.3`; the build property provides an explicit local preparation label. No runtime code patch justified by this review. |
 
@@ -49,7 +49,7 @@ Trackwork's original code licence, including its explicit asset exclusion, is re
 
 The source checkout stays in the hosted runner. Approved Clockwork/Eureka download artifacts expire after 14 days; Trackwork binaries are not uploaded. Built JARs are not stored in Git. This repository stores only the pin manifest, a small source patch, tests, notices and build/report tooling.
 
-Current download outcome: **Eureka JAR available; Clockwork compiled but packaging blocked by a missing bundled Architectury notice; Trackwork compiled but full JAR distribution withheld for ARR assets.** See [MOD-FORGE-DOWNLOADS.md](../../docs/MOD-FORGE-DOWNLOADS.md) for actual results and the Eureka download. No workflow success is claimed for the overall failed runs.
+Current download outcome: **Clockwork external-Architectury variant and Eureka JARs available; Trackwork compiled but full JAR distribution withheld for ARR assets.** See [MOD-FORGE-DOWNLOADS.md](../../docs/MOD-FORGE-DOWNLOADS.md) for actual results and the Eureka download. The new Clockwork-only run succeeded. Earlier overall failed runs remain documented as failures. Verified official originals for Create, Trackwork, VS and support libraries are linked separately; they are not rebuilds or Android ports.
 
 ## Latest-release selection (2026-12-03)
 
