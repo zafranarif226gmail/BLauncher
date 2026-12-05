@@ -14,6 +14,8 @@ The release source declares:
 - Physics adapter: `org.valkyrienskies:physics_api_krunch:1.0.0+69647b99c1` (the source property is named `krunch_version`; this is **not automatically the native engine's own revision**).
 - Physics interface: `org.valkyrienskies:physics_api:1.0.0+e0c015f294`.
 
+The hosted audit also found public source classifiers for Core API/internal interfaces and the physics API/Java JNI binding layer. Core `impl` and `util` source classifier requests returned 404, and no native implementation/build sources were located in the checked archives. All five native resources in `physics_api_krunch:1.0.0+69647b99c1` match the actual published VS JAR byte-for-byte. This is binary payload provenance, not identification of the independent native engine source commit.
+
 The exact source tree has an empty `.gitmodules` and no Git submodule entries. `settings.gradle` supports a separately supplied `vs-core` directory, but it is not in that tree. No C/C++/CMake engine implementation was found in the pinned wrapper tree. The full external implementation audit therefore remains blocked until source is obtained.
 
 ## Reproduce evidence collection
@@ -43,6 +45,17 @@ python3 .github/scripts/audit_vs_android.py \
 ```
 
 An audit can finish successfully **while explicitly reporting the port blocked**. It cannot mark a release ready. Raw reports are uploaded as `vs-android-audit-evidence`; no APKs, JARs or native binaries are published by this workflow. This is a reproducible audit script, **not a pretend native-build script**. No CMake project, compiler flags or ABI shim are fabricated for an unavailable engine.
+
+The complete structured result is saved at [docs/VS-ANDROID-AUDIT.json](../../docs/VS-ANDROID-AUDIT.json), with per-stage conclusions in [VS-ANDROID-REPORT.md](../../docs/VS-ANDROID-REPORT.md) and the [dependency/licence report](../../docs/VS-DEPENDENCIES-LICENCES.md).
+
+To recover a fresh blocked report from the repository's hosted job without downloading native binaries, use a **new** output filename:
+
+```sh
+python3 .github/scripts/collect_vs_audit.py --job 145501640186 \
+  --output artifacts/vs-android-audit-recovered.json
+```
+
+The collector validates completeness, bounded decompression, job success, pinned source and blocked-report flags. It refuses to overwrite files or write an APK. Raw `llvm-readelf` text remains in the Actions evidence artifact; the saved JSON retains the parsed dependencies, symbols, hashes and JNI declarations.
 
 ## Genuine port gate
 

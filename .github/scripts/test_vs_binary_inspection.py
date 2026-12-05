@@ -7,6 +7,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).parent))
 from vs_binary_inspection import inspect_class, inspect_readelf, jni_mangle
 from emit_vs_audit_evidence import chunks
+from collect_vs_audit import decode_evidence
 
 
 def u2(number):
@@ -81,6 +82,12 @@ Machine: AArch64
         data = json.dumps({"android_release_ready": False, "android_native_built": False, "evidence": "data"}).encode()
         parts = chunks(data)
         self.assertEqual(zlib.decompress(base64.b64decode("".join(parts))), data)
+        annotations = [{"title": f"VS audit evidence {i + 1:02d} of {len(parts):02d}", "message": part} for i, part in enumerate(parts)]
+        self.assertEqual(decode_evidence(annotations)[0], data)
+        with self.assertRaises(ValueError):
+            decode_evidence([])
+        with self.assertRaises(ValueError):
+            decode_evidence(annotations + annotations)
         with self.assertRaises(ValueError):
             chunks(b'{"android_release_ready":true,"android_native_built":false}')
 

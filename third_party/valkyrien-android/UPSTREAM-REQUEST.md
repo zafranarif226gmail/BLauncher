@@ -6,6 +6,10 @@ We are investigating a genuine Android 11+ (API 30+) ARM64 port for Minecraft 1.
 
 The VS release/2.4.11 source commit `9a09dd2609d482948f261a02c8103c1ba44ba5c1` pins Core `1.1.0+cf208d8b56`, `physics_api_krunch:1.0.0+69647b99c1` and `physics_api:1.0.0+e0c015f294`. Its public source tree has no gitlinks and does not contain the native physics implementation. The checked published Modrinth release is `pOkdwuUh`; its ARM64 Krunch ELF is linked for desktop glibc.
 
+The matching Maven `physics_api_krunch` binary contains byte-for-byte matches of all five native payloads in the release. Its source classifier has 37 JVM source files (including JNI declarations/loader) but no native implementation/build source. Core API/internal source classifiers are available, but matching Core `impl` and `util` source classifiers returned 404. The six checked POMs have no licence or SCM declarations.
+
+Static inspection found 141 Java native declarations and 131 defined JNI-name exports in each Linux ELF; 11 compound-shape-related declarations have no matching name export observed. We have not executed the engine and do not assume those declarations prove a desktop runtime failure; dynamic registration, unused APIs and call paths need clarification.
+
 Could you clarify:
 
 1. Which native engine/JNI revision and Core revision produced that artifact, including any native dependencies or code generators?

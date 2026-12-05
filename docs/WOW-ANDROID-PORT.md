@@ -1,5 +1,7 @@
 # wow! Android port investigation
 
+For the exact VS 2.4.11 release/Core/Krunch source, JNI, native dependency and licence audit, see [VS-ANDROID-REPORT.md](VS-ANDROID-REPORT.md). That evidence identifies the missing implementation sources; it does not claim a completed port.
+
 Physics-port status: **blocked; this investigation does not implement an Android physics port**. The existing activation gate remains enabled. Separate Create-only compatibility work and the 2.11.5 preview are recorded in [WOW-CREATE-PREPARATION.md](WOW-CREATE-PREPARATION.md).
 
 Requested scope: Minecraft 1.20.1 / Forge 47.4.2 / Android ARM64, with Create, Valkyrien Skies 2, Clockwork, Trackwork and Eureka Ships. Trackwork and Eureka are requested port targets, **not additions to the currently shipped wow! catalog**.
