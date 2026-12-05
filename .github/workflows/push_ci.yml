@@ -8,6 +8,10 @@ on:
         description: Publish a public debug-signed test preview after validation
         type: boolean
         default: false
+      require_curseforge_access:
+        description: Stop this build unless the saved project key passes official Minecraft API authorization
+        type: boolean
+        default: false
 permissions:
   contents: write
 jobs:
@@ -15,4 +19,5 @@ jobs:
     uses: ./.github/workflows/apk-fix.yml
     with:
       publish: ${{ inputs.publish || false }}
+      require_curseforge_access: ${{ inputs.require_curseforge_access || false }}
     secrets: inherit
