@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import struct
@@ -138,11 +139,23 @@ def run_build(mod, source, reports):
         print(f"{mod} source build FAILED: {error}", file=sys.stderr)
         log = reports / "gradle-build.log"
         if log.exists():
-            print("\n".join(log.read_text(errors="replace").splitlines()[-160:]), file=sys.stderr)
+            content = log.read_text(errors="replace")
+            if "* What went wrong:" in content:
+                summary = content.split("* What went wrong:", 1)[1].split("* Try:", 1)[0]
+            else:
+                summary = "\n".join(line for line in content.splitlines() if any(word in line for word in ("e: ", "error:", "Could not", "FAILURE:")))
+            result["build_error_summary"] = (summary.strip() or "\n".join(content.splitlines()[-80:]))[:12000]
+            print(result["build_error_summary"], file=sys.stderr)
+            print("\n".join(content.splitlines()[-80:]), file=sys.stderr)
         return 1
     finally:
         (reports / "source-build.json").write_text(json.dumps(result, indent=2) + "\n")
         print(json.dumps(result, indent=2))
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            kind = "error" if result["status"] == "failed" else "notice"
+            message = json.dumps({key: result[key] for key in ("status", "error", "build_error_summary", "java_base_test", "output", "scope") if key in result})[:12000]
+            message = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+            print(f"::{kind} title={mod} source-build result::{message}")
 
 
 def main():
