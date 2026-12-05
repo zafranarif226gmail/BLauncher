@@ -53,10 +53,20 @@ def resolve(name, project):
     with zipfile.ZipFile(io.BytesIO(blob)) as jar:
         if jar.testzip() is not None:
             raise ValueError("Corrupt official JAR")
-        metadata = tomllib.loads(jar.read("META-INF/mods.toml").decode())
+        if "META-INF/mods.toml" in jar.namelist():
+            metadata = tomllib.loads(jar.read("META-INF/mods.toml").decode())
+        elif name == "Kotlin for Forge" and any(
+                path.startswith("META-INF/services/") or path == "META-INF/jarjar/metadata.json" for path in jar.namelist()):
+            # A Forge language-provider distribution need not be a root @Mod JAR.
+            metadata = {"kind": "Forge language-provider/container, not a root mod",
+                        "service_entries": [path for path in jar.namelist() if path.startswith("META-INF/services/")],
+                        "jarjar_metadata": json.loads(jar.read("META-INF/jarjar/metadata.json")) if "META-INF/jarjar/metadata.json" in jar.namelist() else None}
+        else:
+            raise ValueError("Missing expected Forge mod/provider metadata")
         root_natives = [path for path in jar.namelist() if path.endswith((".so", ".dll", ".dylib"))]
     return {"name": name, "project_id": version["project_id"], "version_id": version["id"],
             "version": version["version_number"], "version_type": version["version_type"],
+            "catalog_dependencies": version.get("dependencies", []),
             "date_published": version["date_published"], "loaders": version["loaders"], "game_versions": version["game_versions"],
             "file": file, "download_sha512_and_size_verified": True,
             "forge_metadata": metadata, "root_native_entries": root_natives,
