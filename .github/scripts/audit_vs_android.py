@@ -176,6 +176,8 @@ def maven_audit(target, reports, readelf, packaged):
             ns = {"m": "http://maven.apache.org/POM/4.0.0"}
             def value(node, key):
                 return node.findtext("m:" + key, default="", namespaces=ns)
+            record["project_url"] = xml.findtext("m:url", default="", namespaces=ns)
+            record["scm"] = {key: xml.findtext("m:scm/m:" + key, default="", namespaces=ns) for key in ("url", "connection", "developerConnection", "tag")}
             record["declared_licences"] = [{"name": value(node, "name"), "url": value(node, "url")} for node in xml.findall("m:licenses/m:license", ns)]
             record["dependencies"] = [{key: value(node, key) for key in ("groupId", "artifactId", "version", "scope", "classifier")} for node in xml.findall("m:dependencies/m:dependency", ns)]
             for dep in record["dependencies"]:
