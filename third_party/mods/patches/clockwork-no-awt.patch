@@ -1,0 +1,54 @@
+--- a/common/src/main/kotlin/org/valkyrienskies/clockwork/content/physicalities/gyro/GyroBlockEntity.kt
++++ b/common/src/main/kotlin/org/valkyrienskies/clockwork/content/physicalities/gyro/GyroBlockEntity.kt
+@@ -14,13 +14,12 @@
+ import org.valkyrienskies.clockwork.content.physicalities.IClockworkWheelBE
+ import org.valkyrienskies.core.api.ships.LoadedServerShip
+ import org.valkyrienskies.mod.common.getShipObjectManagingPos
+-import java.awt.Point
+ 
+ 
+ class GyroBlockEntity(typeIn: BlockEntityType<*>?, pos: BlockPos, state: BlockState) :
+     KineticBlockEntity(typeIn, pos, state), IClockworkWheelBE {
+ 
+-    var redstonePower: Point = Point(0,0)
++    var redstonePower: RedstonePower = RedstonePower(0,0)
+ 
+     override var visualSpeed: LerpedFloat = LerpedFloat.linear()
+     override var angle: Double = 0.0
+@@ -83,7 +82,7 @@
+         val powerXP = worldIn.getSignal(pos.relative(Direction.EAST), Direction.EAST)
+         val powerXN = worldIn.getSignal(pos.relative(Direction.WEST), Direction.WEST)
+ 
+-        this.redstonePower = Point( powerZN - powerZP,  powerXN - powerXP)
++        this.redstonePower = RedstonePower( powerZN - powerZP,  powerXN - powerXP)
+     }
+ 
+     public override fun write(compound: CompoundTag, clientPacket: Boolean) {
+@@ -101,7 +100,7 @@
+             shipUpVec = Vector3d(compound.getDouble("X"), compound.getDouble("Y"), compound.getDouble("Z"))
+         }
+         if (compound.contains("PowerX")) {
+-            redstonePower = Point(compound.getInt("PowerX"), compound.getInt("PowerXZ"))
++            redstonePower = RedstonePower(compound.getInt("PowerX"), compound.getInt("PowerXZ"))
+         }
+         super.read(compound, clientPacket)
+ 
+--- /dev/null
++++ b/common/src/main/java/org/valkyrienskies/clockwork/content/physicalities/gyro/RedstonePower.java
+@@ -0,0 +1,16 @@
++package org.valkyrienskies.clockwork.content.physicalities.gyro;
++
++/**
++ * Two integer signal differences without a dependency on desktop AWT.
++ * BLauncher preparation patch; licensed under Apache-2.0 (see upstream LICENSE).
++ * Does not replace ship physics or add an Android renderer.
++ */
++public final class RedstonePower {
++    public final int x;
++    public final int y;
++
++    public RedstonePower(int x, int y) {
++        this.x = x;
++        this.y = y;
++    }
++}

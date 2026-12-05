@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "target": {
+    "minecraft": "1.20.1",
+    "forge": "47.4.2",
+    "java": 17,
+    "minimum_android_api": 30,
+    "minimum_android_version": "11",
+    "android_gameplay_verified": false,
+    "valkyrien_skies_android_physics_required": true
+  },
+  "mods": {
+    "clockwork": {
+      "repository": "ValkyrienSkies/Clockwork",
+      "commit": "cae8bb20678c29d383dc2952c28d39c4dd837fba",
+      "source_tag": "release/0.5.7.2",
+      "mod_id": "vs_clockwork",
+      "class_prefix": "org/valkyrienskies/clockwork/",
+      "gradle": "8.3",
+      "tasks": [":common:test", ":forge:remapJar"],
+      "properties": {"mod_version": "0.5.7.2-blauncher-prep.1"},
+      "patches": ["clockwork-no-awt.patch"],
+      "jar_directory": "forge/build/libs",
+      "licence": "Apache-2.0; retain upstream notices; audit bundled assets before redistribution"
+    },
+    "trackwork": {
+      "repository": "Endalion/trackwork",
+      "commit": "3bae6dab3578d727fe77912189f4e4f11d7bf1a0",
+      "source_tag": "release-1.2.3",
+      "mod_id": "trackwork",
+      "class_prefix": "edn/stratodonut/trackwork/",
+      "gradle": "8.14",
+      "tasks": ["test", "jar", "reobfJar"],
+      "properties": {"mod_version": "1.2.3-blauncher-prep.1", "forge_version": "47.4.2"},
+      "patches": [],
+      "jar_directory": "build/libs",
+      "licence": "MIT code, All Rights Reserved assets; no rebuilt JAR publication in this workflow"
+    },
+    "eureka": {
+      "repository": "ValkyrienSkies/Eureka",
+      "commit": "4228d9b742407f1fcca14f26593b5c011cb5c814",
+      "source_tag": "release/1.6.4",
+      "mod_id": "vs_eureka",
+      "class_prefix": "org/valkyrienskies/eureka/",
+      "gradle": "8.3",
+      "tasks": [":common:test", ":forge:remapJar"],
+      "properties": {"eureka_version": "1.6.4-blauncher-prep.1"},
+      "patches": [],
+      "jar_directory": "forge/build/libs",
+      "licence": "Apache-2.0; retain upstream notices; audit bundled assets before redistribution"
+    }
+  }
+}

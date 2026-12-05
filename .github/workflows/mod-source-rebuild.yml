@@ -1,0 +1,82 @@
+name: Experimental mod source rebuilds
+on:
+  workflow_dispatch:
+  push:
+    branches: ['**']
+    paths:
+      - '.github/workflows/mod-source-rebuild.yml'
+      - '.github/scripts/build_mod_sources.py'
+      - '.github/scripts/test_mod_source_builds.py'
+      - 'third_party/mods/**'
+permissions:
+  contents: read
+jobs:
+  source:
+    name: Source rebuild (${{ matrix.mod }}) — NOT Android certified
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        mod: [clockwork, trackwork, eureka]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test source-build verifier with offline fixtures
+        run: python3 -m unittest discover -s .github/scripts -p test_mod_source_builds.py -v
+      - name: Load pinned upstream source
+        id: pin
+        env:
+          MOD: ${{ matrix.mod }}
+        run: python3 .github/scripts/build_mod_sources.py pin --mod "$MOD" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v6
+        with:
+          repository: ${{ steps.pin.outputs.repository }}
+          ref: ${{ steps.pin.outputs.commit }}
+          path: upstream
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: ${{ steps.pin.outputs.gradle }}
+          cache-disabled: true
+      - name: Apply reviewed code patch, build source and inspect Java 17 output
+        env:
+          MOD: ${{ matrix.mod }}
+          # Never expose launcher/project/provider credentials to third-party build scripts.
+          GITHUB_TOKEN: ''
+          GH_TOKEN: ''
+        run: python3 .github/scripts/build_mod_sources.py build --mod "$MOD" --source upstream --reports "mod-reports/$MOD"
+      - name: Summarize source result without claiming Android support
+        if: always()
+        env:
+          MOD: ${{ matrix.mod }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          mod=os.environ['MOD']
+          report=Path('mod-reports')/mod/'source-build.json'
+          data=json.loads(report.read_text()) if report.exists() else {'status':'failed before source build'}
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
+              out.write(f"## {mod}: {data['status']}\n\n")
+              out.write('Target: Minecraft 1.20.1 / Forge 47.4.2 / Java 17 / Android 11+ launcher policy.\n\n')
+              out.write('**No Android gameplay test or native physics port. No rebuilt JAR is published or installed.**\n\n')
+              out.write('```json\n'+json.dumps(data, indent=2)+'\n```\n')
+          PY
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: source-rebuild-report-${{ matrix.mod }}
+          retention-days: 14
+          # Reports only: do not redistribute restricted assets in rebuilt binaries.
+          path: |
+            mod-reports/${{ matrix.mod }}/*.json
+            mod-reports/${{ matrix.mod }}/*.log
+            mod-reports/${{ matrix.mod }}/*.txt
+          if-no-files-found: warn
