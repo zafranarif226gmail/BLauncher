@@ -1,0 +1,12 @@
+# Quarantine only. Do not commit mod binaries, copies of worlds or runtime scratch data.
+originals/*
+!originals/.gitkeep
+reports/*
+!reports/.gitkeep
+scratch/*
+!scratch/.gitkeep
+*.jar
+*.so
+*.dll
+*.dylib
+*.zip

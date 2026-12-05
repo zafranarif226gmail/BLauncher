@@ -5,7 +5,7 @@ on:
       mod:
         description: Source rebuild target (not Android gameplay certification)
         type: choice
-        options: [all, clockwork, trackwork, eureka, official-links, feasibility-leads]
+        options: [all, clockwork, trackwork, eureka, official-links, feasibility-leads, verify-retained]
         default: all
   push:
     branches: ['**']
@@ -19,7 +19,7 @@ permissions:
   contents: read
 jobs:
   source:
-    if: inputs.mod != 'official-links' && inputs.mod != 'feasibility-leads'
+    if: inputs.mod != 'official-links' && inputs.mod != 'feasibility-leads' && inputs.mod != 'verify-retained'
     name: Source rebuild (${{ matrix.mod }}) — NOT Android certified
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -141,3 +141,48 @@ jobs:
           retention-days: 14
           path: vs-port-leads/*.json
           if-no-files-found: error
+
+  verify-retained:
+    if: inputs.mod == 'verify-retained'
+    name: Read-only original rebuild verification — no activation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test retained-original verifier with offline fixtures
+        run: python3 -m unittest discover -s .github/scripts -p test_retained_mods.py -v
+      - name: Download unchanged original Clockwork bundle into quarantine
+        uses: actions/download-artifact@v5
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47484573887
+          name: experimental-forge-1.20.1-clockwork-NOT-ANDROID-VERIFIED
+          path: retained-quarantine/originals/clockwork
+      - name: Download unchanged original Eureka bundle into quarantine
+        uses: actions/download-artifact@v5
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47481578756
+          name: experimental-forge-1.20.1-eureka-NOT-ANDROID-VERIFIED
+          path: retained-quarantine/originals/eureka
+      - name: Download Trackwork 1.2.3 report only — original JAR was not retained
+        uses: actions/download-artifact@v5
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47462543773
+          name: source-rebuild-report-trackwork
+          path: retained-quarantine/receipts/trackwork
+      - name: Verify hashes, metadata, recursive Java 17 bytecode and notices without executing mods
+        run: python3 .github/scripts/verify_retained_mods.py --quarantine retained-quarantine --output retained-quarantine/reports/verification.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: retained-rebuild-verification-REPORT-ONLY-NO-ACTIVATION
+          retention-days: 14
+          path: retained-quarantine/reports/*.json
+          if-no-files-found: warn
