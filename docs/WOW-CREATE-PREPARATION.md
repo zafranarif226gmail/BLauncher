@@ -44,7 +44,11 @@ The exact source snapshots, external Core/Krunch dependency issue, development-v
 
 ## Verification
 
-Local source checks and credential-probe regressions pass. Android compilation, offline Kotlin regression tests and live artifact verification run in the hosted APK workflow. A successful APK build is **not** an Android gameplay test. Hosted run/release results are recorded after completion.
+Local source checks and credential-probe regressions pass. Hosted run [47458284496](https://github.com/zafranarif226gmail/BLauncher/actions/runs/47458284496), attempt 2, **passed** Android compilation, offline Kotlin regressions, live artifact checks, packaging, ABI/linkage checks and APK signature verification, and published the preview. The first attempt stopped on a Forge installer checksum mismatch; the unchanged strict check passed on a fresh rerun. The inconsistent first response's cause is not established. See [WOW-CREATE-VERIFICATION.txt](WOW-CREATE-VERIFICATION.txt).
+
+[Download the 2.11.5 preview APK](https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-efa25854/BLauncher-fix-preview-universal-debug.apk) (460,090,295 bytes; SHA-256 `c115bc768b598d078b043df611607e1305fa497ec0832c318dd54a8cadbc48ca`). A successful APK build is **not** an Android gameplay test.
+
+Verified public candidates: Create **6.0.8**, Clockwork **0.5.7.2**, Trackwork **1.2.3**, Eureka **1.6.4**, with VS **2.4.11**, Kotlin for Forge **4.11.0**, Architectury **9.2.14** and Kelvin **0.5.2**. Their Forge ranges passed as a set. Only Create-only is made available as a new experimental install choice; the preparation set is not activated.
 
 New checks cover profile isolation, legacy ownership, config creation/preservation, malformed/oversized configs, symlink rejection, the unchanged physics-required choice, and separation of preparation from activation. The live Create-only check exercises verified JAR installation and idempotent retry using the native gate and Flywheel config. The live ship preparation check must preserve the current Android-physics block.
 
