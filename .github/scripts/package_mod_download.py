@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import zipfile
@@ -77,4 +78,10 @@ if __name__ == "__main__":
     parser.add_argument("--reports", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    package(args.mod, args.source.resolve(), args.reports.resolve(), args.output.resolve())
+    try:
+        package(args.mod, args.source.resolve(), args.reports.resolve(), args.output.resolve())
+    except Exception as error:
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            message = str(error).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+            print(f"::error title={args.mod} download packaging blocked::{message}")
+        raise
