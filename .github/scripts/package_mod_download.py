@@ -23,6 +23,12 @@ def package(mod, source, reports, output):
     actual = inspect_jar(jar, spec)
     if actual["sha256"] != result["output"]["sha256"] or actual["root_native_entries"]:
         raise ValueError("Changed output or unexpected native payload")
+    if mod == "clockwork":
+        if not any(dep.get("modId") == "architectury" and dep.get("mandatory") is True
+                   and dep.get("versionRange") == "[9.1.12,)" for dep in actual["forge_dependencies"]):
+            raise ValueError("Clockwork must retain mandatory external Architectury >=9.1.12")
+        if "external-architectury" not in actual["version"]:
+            raise ValueError("Clockwork distribution variant must be clearly labelled")
     licence = source / "LICENSE"
     expected = ROOT / "third_party/mods/licenses/Apache-2.0.txt"
     if licence.read_bytes().strip() != expected.read_bytes().strip():
@@ -35,6 +41,8 @@ def package(mod, source, reports, output):
                 continue
             if not any(name in entry.filename.lower() for name in ("mixinextras", "architectury")):
                 raise ValueError("Unreviewed bundled library: " + entry.filename)
+            if mod == "clockwork" and "architectury" in entry.filename.lower():
+                raise ValueError("External-Architectury variant must not bundle Architectury")
             raw = archive.read(entry)
             with zipfile.ZipFile(io.BytesIO(raw)) as dependency:
                 files = dependency.namelist()
@@ -62,6 +70,9 @@ def package(mod, source, reports, output):
         "Original authors retain their copyright; see LICENSE.upstream and bundled notices.\n"
         "BLauncher modifications: distinct preparation version; Clockwork only: replace gyro\n"
         "AWT Point with two integer fields (getter/setter ABI changed; external addons unverified).\n"
+        "Clockwork distribution variant: Architectury is NOT bundled. Install the real Forge\n"
+        "Architectury API >=9.1.12 separately. Its mandatory dependency is preserved.\n"
+        "No empty/stub replacement was added. All other declared dependencies remain required.\n"
         "See included source-build.json, source patches and checksums for precise provenance.\n"
     )
     patches = output / "patches"

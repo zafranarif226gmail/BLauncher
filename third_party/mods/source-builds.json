@@ -22,10 +22,11 @@
         ":forge:remapJar"
       ],
       "properties": {
-        "mod_version": "0.5.7.2-blauncher-prep.1"
+        "mod_version": "0.5.7.2-blauncher-prep.1-external-architectury"
       },
       "patches": [
-        "clockwork-no-awt.patch"
+        "clockwork-no-awt.patch",
+        "clockwork-external-architectury.patch"
       ],
       "jar_directory": "forge/build/libs",
       "licence": "Apache-2.0; retain upstream notices; audit bundled assets before redistribution"

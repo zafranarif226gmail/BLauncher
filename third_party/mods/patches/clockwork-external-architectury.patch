@@ -1,0 +1,13 @@
+--- a/forge/build.gradle
++++ b/forge/build.gradle
+@@ -74,7 +74,9 @@
+     common(project(path: ":common", configuration: "namedElements")) { transitive = false }
+     shadowCommon(project(path: ":common", configuration: "transformProductionForge")) { transitive = false }
+ 
+-    include(modApi("dev.architectury:architectury-forge:${rootProject.architectury_version}"))
++    // BLauncher distribution change: keep Architectury as a REQUIRED external mod.
++    // Do not embed an unnotified library; mods.toml retains the mandatory dependency.
++    modApi("dev.architectury:architectury-forge:${rootProject.architectury_version}")
+     implementation(include((("io.github.llamalad7:mixinextras-forge:${rootProject.mixinextras_version}"))))
+     implementation("com.github.bawnorton.mixinsquared:mixinsquared-forge:0.3.7-beta.1")
+ 
