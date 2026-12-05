@@ -110,7 +110,7 @@ def archive_inspection(data, label, reports, readelf, inspect_binaries=True):
                     budget[0] -= len(source)
                     result["jvm_source_files"].append({"path": path, "sha256": hashlib.sha256(source).hexdigest()})
                     for number, line in enumerate(source.decode(errors="replace").splitlines(), 1):
-                        if re.search(r"System\.(?:load|loadLibrary)|external fun|\bnative\s+\w|os\.(?:name|arch)|java\.awt|GLIBC|libKrunch", line):
+                        if re.search(r"System\.(?:load|loadLibrary)|external fun|\bnative\s+\w|os\.(?:name|arch)|java\.awt|GLIBC|libKrunch|isAndroid|java\.(?:vm|runtime)\.name|mapLibraryName|platformName|krunchFileName|isARM|is64Bit|isWindows|isLinux|isMac|KrunchJni", line):
                             result["source_platform_findings"].append({"path": path, "line": number, "text": line.strip()[:500]})
                 if re.search(r"(?i)(^|/)(license|licence|notice|copying)(\.|$)", name):
                     result["licence_entries"].append(path)
