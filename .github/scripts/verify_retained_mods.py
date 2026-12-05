@@ -65,7 +65,11 @@ def inspect_archive(blob):
                 content = jar.read(entry)
                 label = prefix + '!/' + name
                 if any(term in name.lower() for term in ('license', 'licence', 'notice')):
-                    notices.append({'path': label, 'sha256': hashlib.sha256(content).hexdigest(), 'bytes': len(content)})
+                    text = content.decode('utf-8', errors='replace')
+                    mit = 'Permission is hereby granted, free of charge' in text and 'THE SOFTWARE IS PROVIDED' in text
+                    notices.append({'path': label, 'sha256': hashlib.sha256(content).hexdigest(), 'bytes': len(content),
+                                    'licence_text_observation': 'MIT grant/disclaimer text observed' if mit else 'Unclassified notice; manual review required',
+                                    'copyright_lines': [line.strip() for line in text.splitlines() if 'copyright' in line.lower()][:4]})
                 if name.lower().endswith(('.so', '.dll', '.dylib', '.jnilib')):
                     natives.append(label)
                 if name.endswith('.jar'):
@@ -171,6 +175,18 @@ def main():
             report['mods'][name] = {'status': 'original_rebuilt_jar_not_retained_not_downloadable',
                 'historical_output_only': spec['expected'], 'fresh_byte_verification': False,
                 'reason': spec['reason'], 'licence': spec['licence_review'], 'activation_allowed': False}
+            receipt_path = args.quarantine / 'receipts' / name / 'source-build.json'
+            try:
+                receipt = json.loads(receipt_path.read_text())
+                if receipt.get('status') != 'source_build_passed_not_android_verified' or receipt.get('output') != spec['expected']:
+                    raise ValueError('Original Trackwork report identity mismatch')
+                if list((args.quarantine / 'originals' / name).rglob('*.jar')):
+                    raise ValueError('Unexpected Trackwork candidate; do not substitute unavailable original bytes')
+                report['mods'][name]['historical_receipt_downloaded_and_matched'] = True
+                report['mods'][name]['historical_receipt_sha256'] = hashlib.sha256(receipt_path.read_bytes()).hexdigest()
+            except Exception as error:
+                failed = True
+                report['mods'][name]['receipt_error'] = str(error)
         else:
             try:
                 report['mods'][name] = verify_bundle(args.quarantine / 'originals' / name, spec, manifest['candidate_provider_versions_for_metadata_only'])
