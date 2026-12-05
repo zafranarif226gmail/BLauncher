@@ -1,5 +1,7 @@
 # Clockwork / Trackwork / Eureka source rebuild results
 
+**Historical builds:** The newer Trackwork 1.2.4 attempt and actual Eureka JAR download are recorded separately in [MOD-FORGE-DOWNLOADS.md](MOD-FORGE-DOWNLOADS.md). The earlier temporary outputs below were not retained.
+
 Target: Minecraft **1.20.1** / Forge **47.4.2** / Java **17** / **Android 11+ (API 30), 64-bit launcher policy**.
 
 **All three individual source-build jobs passed. This is NOT completion of their Android ports.** No phone gameplay, renderer or native-physics test was performed. The Valkyrien Skies/Core/Krunch engine and the launcher's native activation gate remain unchanged.

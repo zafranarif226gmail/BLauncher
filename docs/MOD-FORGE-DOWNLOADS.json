@@ -1,0 +1,347 @@
+{
+  "run": 47481578756,
+  "driver_commit": "182df43e2f0d1a08b92242de07cdcb1b46e535e2",
+  "android_verified": false,
+  "activated_in_wow": false,
+  "jobs": {
+    "eureka": {
+      "job": 145553540965,
+      "result": [
+        {
+          "status": "source_build_passed_not_android_verified",
+          "output": {
+            "file": "eureka-1201-1.6.4-blauncher-prep.1+4228d9b742.jar",
+            "bytes": 467886,
+            "sha256": "0840bcdae209e6dbf9d2f363dd9799429b2cb159693c6fe862a3e50d5b37915a",
+            "version": "1.6.4-blauncher-prep.1+4228d9b742",
+            "mod_class_count": 97,
+            "java_max_class_major": 61,
+            "maximum_allowed_class_major": 61,
+            "direct_desktop_ui_references": [],
+            "root_native_entries": [],
+            "forge_dependencies": [
+              {
+                "modId": "forge",
+                "mandatory": true,
+                "versionRange": "[47.0.18,)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              },
+              {
+                "modId": "minecraft",
+                "mandatory": true,
+                "versionRange": "[1.20.1,)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              },
+              {
+                "modId": "valkyrienskies",
+                "mandatory": true,
+                "versionRange": "[2.4.10,)",
+                "ordering": "AFTER",
+                "side": "BOTH"
+              }
+            ],
+            "scope": "Root JAR bytecode/metadata only; nested and external native runtime dependencies remain unverified."
+          },
+          "scope": "Source compilation experiment, not an Android port or runtime certification."
+        }
+      ]
+    },
+    "trackwork": {
+      "job": 145553540984,
+      "result": [
+        {
+          "status": "source_build_passed_not_android_verified",
+          "output": {
+            "file": "trackwork-1.20.1-1.2.4-blauncher-prep.1.jar",
+            "bytes": 577296,
+            "sha256": "47905088c2e704edf698d4a4bb52226748c601c03b01253979ea6be84fe52fbd",
+            "version": "1.2.4-blauncher-prep.1",
+            "mod_class_count": 103,
+            "java_max_class_major": 61,
+            "maximum_allowed_class_major": 61,
+            "direct_desktop_ui_references": [],
+            "root_native_entries": [],
+            "forge_dependencies": [
+              {
+                "modId": "forge",
+                "mandatory": true,
+                "versionRange": "[47,)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              },
+              {
+                "modId": "minecraft",
+                "mandatory": true,
+                "versionRange": "1.20.1",
+                "ordering": "NONE",
+                "side": "BOTH"
+              },
+              {
+                "modId": "valkyrienskies",
+                "mandatory": true,
+                "versionRange": "[2.4,)",
+                "ordering": "AFTER",
+                "side": "BOTH"
+              },
+              {
+                "modId": "create",
+                "mandatory": true,
+                "versionRange": "[6.0.0,6.1.0)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              }
+            ],
+            "scope": "Root JAR bytecode/metadata only; nested and external native runtime dependencies remain unverified."
+          },
+          "scope": "Source compilation experiment, not an Android port or runtime certification."
+        }
+      ]
+    },
+    "clockwork": {
+      "job": 145553540788,
+      "job_conclusion": "failure",
+      "build_result": [
+        {
+          "status": "source_build_passed_not_android_verified",
+          "java_base_test": "passed",
+          "output": {
+            "file": "clockwork-1.20.1-0.5.7.2-blauncher-prep.1-forge-cae8bb2067.jar",
+            "bytes": 11263889,
+            "sha256": "0c8d34f050f4212ac402cab3badbe4a01132df6d21b2b2ea640591562d4d6905",
+            "version": "1.20.1-0.5.7.2-blauncher-prep.1-forge-cae8bb2067",
+            "mod_class_count": 1059,
+            "java_max_class_major": 61,
+            "maximum_allowed_class_major": 61,
+            "direct_desktop_ui_references": [],
+            "root_native_entries": [],
+            "forge_dependencies": [
+              {
+                "modId": "forge",
+                "mandatory": true,
+                "versionRange": "[47,)",
+                "ordering": "NONE",
+                "side": "BOTH"
+              },
+              {
+                "modId": "minecraft",
+                "mandatory": true,
+                "versionRange": "1.20.1",
+                "ordering": "NONE",
+                "side": "BOTH"
+              },
+              {
+                "modId": "valkyrienskies",
+                "mandatory": true,
+                "versionRange": "[2.4.8,)",
+                "ordering": "AFTER",
+                "side": "BOTH"
+              },
+              {
+                "modId": "kelvin",
+                "mandatory": true,
+                "versionRange": "[0.5.2,)",
+                "ordering": "AFTER",
+                "side": "BOTH"
+              },
+              {
+                "modId": "create",
+                "mandatory": true,
+                "versionRange": "[6.0.7,)",
+                "ordering": "AFTER",
+                "side": "BOTH"
+              },
+              {
+                "modId": "architectury",
+                "mandatory": true,
+                "versionRange": "[9.1.12,)",
+                "ordering": "AFTER",
+                "side": "BOTH"
+              }
+            ],
+            "scope": "Root JAR bytecode/metadata only; nested and external native runtime dependencies remain unverified."
+          },
+          "scope": "Source compilation experiment, not an Android port or runtime certification."
+        }
+      ],
+      "failed_stage": "Prepare reviewed experimental download (not Android certified)",
+      "packaging_error": "Not retained by original job; diagnostic rerun pending"
+    }
+  },
+  "artifacts": [
+    {
+      "id": 15917050241,
+      "name": "source-rebuild-report-trackwork",
+      "size_in_bytes": 3003,
+      "expired": false
+    },
+    {
+      "id": 15917026140,
+      "name": "source-rebuild-report-eureka",
+      "size_in_bytes": 6809,
+      "expired": false
+    },
+    {
+      "id": 15916986423,
+      "name": "experimental-forge-1.20.1-eureka-NOT-ANDROID-VERIFIED",
+      "size_in_bytes": 399584,
+      "expired": false
+    },
+    {
+      "id": 15916828263,
+      "name": "source-rebuild-report-clockwork",
+      "size_in_bytes": 42872,
+      "expired": false
+    }
+  ],
+  "local_download": "Blocked by sandbox egress to GitHub Actions blob storage; use GitHub artifact link. No local JAR inspection claimed.",
+  "initial_run_conclusion": "failure",
+  "clockwork_diagnostic": {
+    "run": 47482768069,
+    "driver_commit": "2ee1c4838cd2bffaee732a938e75962b7df0129e",
+    "job": 145557339499,
+    "conclusion": "failure",
+    "source_results": [
+      {
+        "status": "source_build_passed_not_android_verified",
+        "java_base_test": "passed",
+        "output": {
+          "file": "clockwork-1.20.1-0.5.7.2-blauncher-prep.1-forge-cae8bb2067.jar",
+          "bytes": 11263888,
+          "sha256": "e95e4aafe24530d7eca4bb8ccc14bf5b811b6b3a1b4c877aa4dbaae83f1a4cde",
+          "version": "1.20.1-0.5.7.2-blauncher-prep.1-forge-cae8bb2067",
+          "mod_class_count": 1059,
+          "java_max_class_major": 61,
+          "maximum_allowed_class_major": 61,
+          "direct_desktop_ui_references": [],
+          "root_native_entries": [],
+          "forge_dependencies": [
+            {
+              "modId": "forge",
+              "mandatory": true,
+              "versionRange": "[47,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "minecraft",
+              "mandatory": true,
+              "versionRange": "1.20.1",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "valkyrienskies",
+              "mandatory": true,
+              "versionRange": "[2.4.8,)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            },
+            {
+              "modId": "kelvin",
+              "mandatory": true,
+              "versionRange": "[0.5.2,)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            },
+            {
+              "modId": "create",
+              "mandatory": true,
+              "versionRange": "[6.0.7,)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            },
+            {
+              "modId": "architectury",
+              "mandatory": true,
+              "versionRange": "[9.1.12,)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            }
+          ],
+          "scope": "Root JAR bytecode/metadata only; nested and external native runtime dependencies remain unverified."
+        },
+        "scope": "Source compilation experiment, not an Android port or runtime certification."
+      }
+    ],
+    "packaging_errors": [
+      "Bundled dependency has no retained licence/notice: META-INF/jars/architectury-forge-9.1.12.jar"
+    ]
+  },
+  "selected_sources": {
+    "schema": 1,
+    "target": {
+      "minecraft": "1.20.1",
+      "forge": "47.4.2",
+      "java": 17,
+      "minimum_android_api": 30,
+      "minimum_android_version": "11",
+      "android_gameplay_verified": false,
+      "valkyrien_skies_android_physics_required": true
+    },
+    "mods": {
+      "clockwork": {
+        "repository": "ValkyrienSkies/Clockwork",
+        "commit": "cae8bb20678c29d383dc2952c28d39c4dd837fba",
+        "source_tag": "release/0.5.7.2",
+        "mod_id": "vs_clockwork",
+        "class_prefix": "org/valkyrienskies/clockwork/",
+        "gradle": "8.3",
+        "tasks": [
+          ":common:test",
+          ":forge:remapJar"
+        ],
+        "properties": {
+          "mod_version": "0.5.7.2-blauncher-prep.1"
+        },
+        "patches": [
+          "clockwork-no-awt.patch"
+        ],
+        "jar_directory": "forge/build/libs",
+        "licence": "Apache-2.0; retain upstream notices; audit bundled assets before redistribution"
+      },
+      "trackwork": {
+        "repository": "Endalion/trackwork",
+        "commit": "a9c4c8dc42b5cf9dbbda976ef52dceeaf37622c9",
+        "source_tag": "release.1.2.4",
+        "mod_id": "trackwork",
+        "class_prefix": "edn/stratodonut/trackwork/",
+        "gradle": "8.14",
+        "tasks": [
+          "test",
+          "jar",
+          "reobfJar"
+        ],
+        "properties": {
+          "mod_version": "1.2.4-blauncher-prep.1",
+          "forge_version": "47.4.2"
+        },
+        "patches": [
+          "trackwork-repository-scope.patch"
+        ],
+        "jar_directory": "build/libs",
+        "licence": "MIT code, All Rights Reserved assets; no rebuilt JAR publication in this workflow"
+      },
+      "eureka": {
+        "repository": "ValkyrienSkies/Eureka",
+        "commit": "4228d9b742407f1fcca14f26593b5c011cb5c814",
+        "source_tag": "release/1.6.4",
+        "mod_id": "vs_eureka",
+        "class_prefix": "org/valkyrienskies/eureka/",
+        "gradle": "8.3",
+        "tasks": [
+          ":common:test",
+          ":forge:remapJar"
+        ],
+        "properties": {
+          "eureka_version": "1.6.4-blauncher-prep.1"
+        },
+        "patches": [],
+        "jar_directory": "forge/build/libs",
+        "licence": "Apache-2.0; retain upstream notices; audit bundled assets before redistribution"
+      }
+    }
+  },
+  "selection_scope": "Newest non-playtest release tags found in reviewed GitHub upstream metadata for Forge Minecraft 1.20.1; not a guarantee about every distribution-site listing."
+}
