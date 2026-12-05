@@ -1,5 +1,7 @@
 # Experimental Forge 1.20.1 JAR downloads
 
+**Fresh original-byte verification:** [REBUILT-JAR-VERIFICATION.md](REBUILT-JAR-VERIFICATION.md) records re-downloaded retained bundles, recursive Java 17 bytecode, licence/dependency checks and the missing original Trackwork 1.2.3 JAR. No Android activation is allowed.
+
 **Current:** Clockwork and Eureka rebuild JAR bundles are now downloadable. Trackwork remains build-only due to asset restrictions. [Verified official Create, Trackwork, VS and other original JAR links](OFFICIAL-FORGE-1.20.1-DOWNLOADS.md) are available separately; those originals are not our rebuilds. None is an Android port.
 
 These are **source rebuilds**, not Android ports, official upstream releases or a tested modpack. Target compiler/runtime baseline: Java 17 / Minecraft 1.20.1 / Forge 47.4.2. They retain their required VS/Core and other mod dependencies. No wow! preset, existing APK or instance/world was changed or activated.

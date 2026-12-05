@@ -47,7 +47,7 @@ Checks: exact source/native identities recorded, no release flag true, no app/ru
 
 ### M1 — Compile-time contracts, runtime graph and reference tests
 
-**Status: proposed; can start with public/binary inputs, before native source access.**
+**Status: partially started.** [VS-JNI-CONTRACT.json](VS-JNI-CONTRACT.json) now freezes 141 audited JNI descriptors/names with 11 unresolved static name matches; the exporter/negative tests run without native execution. The Java execution harness, full addon linkage and complete runtime graph below are **not completed**. See [fresh rebuilt-JAR verification](REBUILT-JAR-VERIFICATION.md). Remaining work can start with public/binary inputs before native source access.
 
 Buildable outputs:
 

@@ -1,0 +1,3740 @@
+{
+  "schema": 1,
+  "milestone": "M1.1 static contract snapshot ONLY; Java harness/full linkage checks not completed",
+  "source_audit_provenance": {
+    "repository": "zafranarif226gmail/BLauncher",
+    "job": 145501640186,
+    "run": 47465648608,
+    "url": "https://github.com/zafranarif226gmail/BLauncher/actions/runs/47465648608/job/145501640186",
+    "driver_commit": "4cbbf3f675df6bd7953ceca5dd5221a6b68069f8",
+    "raw_report_sha256": "0e36d112c5d538a73ec0e9f4e3419297c8bf7ac96358240275d0c5b0ae528b5c",
+    "scope": "Successful AUDIT job, NOT an Android build or release."
+  },
+  "method_count": 141,
+  "class_counts": {
+    "org/valkyrienskies/physics_api_krunch/KrunchByteBuffer": 1,
+    "org/valkyrienskies/physics_api_krunch/KrunchCollisionShapeFactory": 6,
+    "org/valkyrienskies/physics_api_krunch/KrunchDebug": 1,
+    "org/valkyrienskies/physics_api_krunch/KrunchNativeBoxShapeReference": 3,
+    "org/valkyrienskies/physics_api_krunch/KrunchNativeCapsuleShapeReference": 5,
+    "org/valkyrienskies/physics_api_krunch/KrunchNativeCompoundShapeReference": 10,
+    "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsThreadPoolReference": 6,
+    "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsWorldIsland": 3,
+    "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsWorldReference": 19,
+    "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference": 41,
+    "org/valkyrienskies/physics_api_krunch/KrunchNativeSphereShapeReference": 3,
+    "org/valkyrienskies/physics_api_krunch/KrunchNativeVoxelShapeReference": 20,
+    "org/valkyrienskies/physics_api_krunch/KrunchNativeWheelShapeReference": 7,
+    "org/valkyrienskies/physics_api_krunch/voxel/KrunchLod1BlockRegistry": 8,
+    "org/valkyrienskies/physics_api_krunch/voxel/KrunchUnsafeVoxelChunk16Reference": 1,
+    "org/valkyrienskies/physics_api_krunch/voxel/KrunchVoxelChunk16": 7
+  },
+  "contract_sha256": "42cd18f937e735c94597c018cf641bc5282b77756aae178cbe25a087e1625080",
+  "methods": [
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchByteBuffer",
+      "method": "getDirectBufferAddress",
+      "descriptor": "(Ljava/nio/ByteBuffer;)J",
+      "static": true,
+      "arguments": [
+        "Ljava/nio/ByteBuffer;"
+      ],
+      "returns": "J",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchByteBuffer_getDirectBufferAddress",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchByteBuffer_getDirectBufferAddress__Ljava_nio_ByteBuffer_2",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchCollisionShapeFactory",
+      "method": "createBoxShape",
+      "descriptor": "(DDD)J",
+      "static": true,
+      "arguments": [
+        "D",
+        "D",
+        "D"
+      ],
+      "returns": "J",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchCollisionShapeFactory_createBoxShape",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchCollisionShapeFactory_createBoxShape__DDD",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchCollisionShapeFactory",
+      "method": "createCapsuleShape",
+      "descriptor": "(DD)J",
+      "static": true,
+      "arguments": [
+        "D",
+        "D"
+      ],
+      "returns": "J",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchCollisionShapeFactory_createCapsuleShape",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchCollisionShapeFactory_createCapsuleShape__DD",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchCollisionShapeFactory",
+      "method": "createCompoundShape",
+      "descriptor": "()J",
+      "static": true,
+      "arguments": [],
+      "returns": "J",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchCollisionShapeFactory_createCompoundShape",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchCollisionShapeFactory_createCompoundShape__",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": false,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": false,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchCollisionShapeFactory",
+      "method": "createSphereShape",
+      "descriptor": "(D)J",
+      "static": true,
+      "arguments": [
+        "D"
+      ],
+      "returns": "J",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchCollisionShapeFactory_createSphereShape",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchCollisionShapeFactory_createSphereShape__D",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchCollisionShapeFactory",
+      "method": "createVoxelShape",
+      "descriptor": "(IIIIIIIIIIIIJ)J",
+      "static": true,
+      "arguments": [
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "J"
+      ],
+      "returns": "J",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchCollisionShapeFactory_createVoxelShape",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchCollisionShapeFactory_createVoxelShape__IIIIIIIIIIIIJ",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchCollisionShapeFactory",
+      "method": "createWheelShape",
+      "descriptor": "(DDI)J",
+      "static": true,
+      "arguments": [
+        "D",
+        "D",
+        "I"
+      ],
+      "returns": "J",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchCollisionShapeFactory_createWheelShape",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchCollisionShapeFactory_createWheelShape__DDI",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchDebug",
+      "method": "getVoxelChunkCount",
+      "descriptor": "()I",
+      "static": true,
+      "arguments": [],
+      "returns": "I",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchDebug_getVoxelChunkCount",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchDebug_getVoxelChunkCount__",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeBoxShapeReference",
+      "method": "deleteBoxShape",
+      "descriptor": "(J)Z",
+      "static": true,
+      "arguments": [
+        "J"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeBoxShapeReference_deleteBoxShape",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeBoxShapeReference_deleteBoxShape__J",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeBoxShapeReference",
+      "method": "getLengths",
+      "descriptor": "(J[D)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "[D"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeBoxShapeReference_getLengths",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeBoxShapeReference_getLengths__J_3D",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeBoxShapeReference",
+      "method": "setLengths",
+      "descriptor": "(J[D)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "[D"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeBoxShapeReference_setLengths",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeBoxShapeReference_setLengths__J_3D",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeCapsuleShapeReference",
+      "method": "deleteCapsuleShape",
+      "descriptor": "(J)Z",
+      "static": true,
+      "arguments": [
+        "J"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCapsuleShapeReference_deleteCapsuleShape",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCapsuleShapeReference_deleteCapsuleShape__J",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeCapsuleShapeReference",
+      "method": "getHalfLength",
+      "descriptor": "(J[D)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "[D"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCapsuleShapeReference_getHalfLength",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCapsuleShapeReference_getHalfLength__J_3D",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeCapsuleShapeReference",
+      "method": "getRadius",
+      "descriptor": "(J[D)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "[D"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCapsuleShapeReference_getRadius",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCapsuleShapeReference_getRadius__J_3D",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeCapsuleShapeReference",
+      "method": "setHalfLength",
+      "descriptor": "(JD)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "D"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCapsuleShapeReference_setHalfLength",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCapsuleShapeReference_setHalfLength__JD",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeCapsuleShapeReference",
+      "method": "setRadius",
+      "descriptor": "(JD)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "D"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCapsuleShapeReference_setRadius",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCapsuleShapeReference_setRadius__JD",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeCompoundShapeReference",
+      "method": "createSegmentNative",
+      "descriptor": "(JI)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "I"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCompoundShapeReference_createSegmentNative",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCompoundShapeReference_createSegmentNative__JI",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": false,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": false,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeCompoundShapeReference",
+      "method": "deleteCompoundShape",
+      "descriptor": "(J)Z",
+      "static": true,
+      "arguments": [
+        "J"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCompoundShapeReference_deleteCompoundShape",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCompoundShapeReference_deleteCompoundShape__J",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": false,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": false,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeCompoundShapeReference",
+      "method": "deleteSegmentNative",
+      "descriptor": "(JI)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "I"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCompoundShapeReference_deleteSegmentNative",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCompoundShapeReference_deleteSegmentNative__JI",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": false,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": false,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeCompoundShapeReference",
+      "method": "getCollisionShapeOffsetNative",
+      "descriptor": "(JI[D)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "[D"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCompoundShapeReference_getCollisionShapeOffsetNative",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCompoundShapeReference_getCollisionShapeOffsetNative__JI_3D",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": false,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": false,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeCompoundShapeReference",
+      "method": "getCollisionShapeScalingNative",
+      "descriptor": "(JI)D",
+      "static": true,
+      "arguments": [
+        "J",
+        "I"
+      ],
+      "returns": "D",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCompoundShapeReference_getCollisionShapeScalingNative",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCompoundShapeReference_getCollisionShapeScalingNative__JI",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": false,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": false,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeCompoundShapeReference",
+      "method": "getPoseVelNative",
+      "descriptor": "(JI[B)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "[B"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCompoundShapeReference_getPoseVelNative",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCompoundShapeReference_getPoseVelNative__JI_3B",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": false,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": false,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeCompoundShapeReference",
+      "method": "setCollisionShapeOffsetNative",
+      "descriptor": "(JI[D)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "[D"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCompoundShapeReference_setCollisionShapeOffsetNative",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCompoundShapeReference_setCollisionShapeOffsetNative__JI_3D",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": false,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": false,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeCompoundShapeReference",
+      "method": "setCollisionShapeScalingNative",
+      "descriptor": "(JID)D",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "D"
+      ],
+      "returns": "D",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCompoundShapeReference_setCollisionShapeScalingNative",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCompoundShapeReference_setCollisionShapeScalingNative__JID",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": false,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": false,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeCompoundShapeReference",
+      "method": "setPoseVelNative",
+      "descriptor": "(JI[B)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "[B"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCompoundShapeReference_setPoseVelNative",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCompoundShapeReference_setPoseVelNative__JI_3B",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": false,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": false,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeCompoundShapeReference",
+      "method": "setSegmentCollisionShape",
+      "descriptor": "(JIJ)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "J"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCompoundShapeReference_setSegmentCollisionShape",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeCompoundShapeReference_setSegmentCollisionShape__JIJ",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": false,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": false,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsThreadPoolReference",
+      "method": "createKrunchNativePhysicsThreadPoolReference",
+      "descriptor": "(I)J",
+      "static": true,
+      "arguments": [
+        "I"
+      ],
+      "returns": "J",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsThreadPoolReference_createKrunchNativePhysicsThreadPoolReference",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsThreadPoolReference_createKrunchNativePhysicsThreadPoolReference__I",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsThreadPoolReference",
+      "method": "deletePhysicsThreadPool",
+      "descriptor": "(J)Z",
+      "static": true,
+      "arguments": [
+        "J"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsThreadPoolReference_deletePhysicsThreadPool",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsThreadPoolReference_deletePhysicsThreadPool__J",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsThreadPoolReference",
+      "method": "getMaxThreadCountNative",
+      "descriptor": "(J)I",
+      "static": true,
+      "arguments": [
+        "J"
+      ],
+      "returns": "I",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsThreadPoolReference_getMaxThreadCountNative",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsThreadPoolReference_getMaxThreadCountNative__J",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsThreadPoolReference",
+      "method": "getThreadCountNative",
+      "descriptor": "(J)I",
+      "static": true,
+      "arguments": [
+        "J"
+      ],
+      "returns": "I",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsThreadPoolReference_getThreadCountNative",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsThreadPoolReference_getThreadCountNative__J",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsThreadPoolReference",
+      "method": "setThreadCountNative",
+      "descriptor": "(JI)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsThreadPoolReference_setThreadCountNative",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsThreadPoolReference_setThreadCountNative__JI",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsThreadPoolReference",
+      "method": "simulateMultipleWorlds",
+      "descriptor": "(J[J[DD)[Ljava/util/concurrent/CompletableFuture;",
+      "static": false,
+      "arguments": [
+        "J",
+        "[J",
+        "[D",
+        "D"
+      ],
+      "returns": "[Ljava/util/concurrent/CompletableFuture;",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsThreadPoolReference_simulateMultipleWorlds",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsThreadPoolReference_simulateMultipleWorlds__J_3J_3DD",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsWorldIsland",
+      "method": "postStep",
+      "descriptor": "(JI)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldIsland_postStep",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldIsland_postStep__JI",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsWorldIsland",
+      "method": "preStep",
+      "descriptor": "(JIDDDD)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "D",
+        "D",
+        "D",
+        "D"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldIsland_preStep",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldIsland_preStep__JIDDDD",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsWorldIsland",
+      "method": "subStep",
+      "descriptor": "(JIDDDD)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "D",
+        "D",
+        "D",
+        "D"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldIsland_subStep",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldIsland_subStep__JIDDDD",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsWorldReference",
+      "method": "addConstraintAndId2",
+      "descriptor": "(J[BZ)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "[B",
+        "Z"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_addConstraintAndId2",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_addConstraintAndId2__J_3BZ",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsWorldReference",
+      "method": "createKrunchNativePhysicsWorld",
+      "descriptor": "(J)J",
+      "static": true,
+      "arguments": [
+        "J"
+      ],
+      "returns": "J",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_createKrunchNativePhysicsWorld",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_createKrunchNativePhysicsWorld__J",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsWorldReference",
+      "method": "createRigidBody",
+      "descriptor": "(JJZ)I",
+      "static": true,
+      "arguments": [
+        "J",
+        "J",
+        "Z"
+      ],
+      "returns": "I",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_createRigidBody",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_createRigidBody__JJZ",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsWorldReference",
+      "method": "deleteKrunchNativePhysicsWorld",
+      "descriptor": "(J)V",
+      "static": true,
+      "arguments": [
+        "J"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_deleteKrunchNativePhysicsWorld",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_deleteKrunchNativePhysicsWorld__J",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsWorldReference",
+      "method": "deleteRigidBody",
+      "descriptor": "(JI)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "I"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_deleteRigidBody",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_deleteRigidBody__JI",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsWorldReference",
+      "method": "disableCollisionBetweenBodies",
+      "descriptor": "(JII)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_disableCollisionBetweenBodies",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_disableCollisionBetweenBodies__JII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsWorldReference",
+      "method": "enableCollisionBetweenBodies",
+      "descriptor": "(JII)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_enableCollisionBetweenBodies",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_enableCollisionBetweenBodies__JII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsWorldReference",
+      "method": "getCollisionEvents",
+      "descriptor": "(J)[B",
+      "static": true,
+      "arguments": [
+        "J"
+      ],
+      "returns": "[B",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_getCollisionEvents",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_getCollisionEvents__J",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsWorldReference",
+      "method": "getConstraints",
+      "descriptor": "(J)[B",
+      "static": true,
+      "arguments": [
+        "J"
+      ],
+      "returns": "[B",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_getConstraints",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_getConstraints__J",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsWorldReference",
+      "method": "getConstraintsBrokenLastTick",
+      "descriptor": "(J)[B",
+      "static": true,
+      "arguments": [
+        "J"
+      ],
+      "returns": "[B",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_getConstraintsBrokenLastTick",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_getConstraintsBrokenLastTick__J",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsWorldReference",
+      "method": "getConstraintsRemovedFromDeletedBodiesLastTick",
+      "descriptor": "(J)[B",
+      "static": true,
+      "arguments": [
+        "J"
+      ],
+      "returns": "[B",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_getConstraintsRemovedFromDeletedBodiesLastTick",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_getConstraintsRemovedFromDeletedBodiesLastTick__J",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsWorldReference",
+      "method": "postStep",
+      "descriptor": "(J)V",
+      "static": true,
+      "arguments": [
+        "J"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_postStep",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_postStep__J",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsWorldReference",
+      "method": "preStep",
+      "descriptor": "(JDDDD)[B",
+      "static": true,
+      "arguments": [
+        "J",
+        "D",
+        "D",
+        "D",
+        "D"
+      ],
+      "returns": "[B",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_preStep",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_preStep__JDDDD",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsWorldReference",
+      "method": "rayTrace",
+      "descriptor": "(JDDDDDDD[I)[B",
+      "static": true,
+      "arguments": [
+        "J",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "[I"
+      ],
+      "returns": "[B",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_rayTrace",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_rayTrace__JDDDDDDD_3I",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsWorldReference",
+      "method": "rayTraceWithVel",
+      "descriptor": "(JDDDDDDD[I)[B",
+      "static": true,
+      "arguments": [
+        "J",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "[I"
+      ],
+      "returns": "[B",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_rayTraceWithVel",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_rayTraceWithVel__JDDDDDDD_3I",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsWorldReference",
+      "method": "removeConstraint",
+      "descriptor": "(JI)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "I"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_removeConstraint",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_removeConstraint__JI",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsWorldReference",
+      "method": "setGroundBodyId",
+      "descriptor": "(JIZ)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "Z"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_setGroundBodyId",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_setGroundBodyId__JIZ",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsWorldReference",
+      "method": "setSettings",
+      "descriptor": "(JIIIDDDDDIIDDII)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "I",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "I",
+        "I",
+        "D",
+        "D",
+        "I",
+        "I"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_setSettings",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_setSettings__JIIIDDDDDIIDDII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativePhysicsWorldReference",
+      "method": "updateConstraint",
+      "descriptor": "(J[B)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "[B"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_updateConstraint",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativePhysicsWorldReference_updateConstraint__J_3B",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "addInvariantForceAtPosToNextPhysTick",
+      "descriptor": "(JIIDDDDDD)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_addInvariantForceAtPosToNextPhysTick",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_addInvariantForceAtPosToNextPhysTick__JIIDDDDDD",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "addInvariantForceToNextPhysTick",
+      "descriptor": "(JIIDDD)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "D",
+        "D",
+        "D"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_addInvariantForceToNextPhysTick",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_addInvariantForceToNextPhysTick__JIIDDD",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "addInvariantTorqueToNextPhysTick",
+      "descriptor": "(JIIDDD)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "D",
+        "D",
+        "D"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_addInvariantTorqueToNextPhysTick",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_addInvariantTorqueToNextPhysTick__JIIDDD",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "addRotDependentForceToNextPhysTick",
+      "descriptor": "(JIIDDD)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "D",
+        "D",
+        "D"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_addRotDependentForceToNextPhysTick",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_addRotDependentForceToNextPhysTick__JIIDDD",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "addRotDependentTorqueToNextPhysTick",
+      "descriptor": "(JIIDDD)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "D",
+        "D",
+        "D"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_addRotDependentTorqueToNextPhysTick",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_addRotDependentTorqueToNextPhysTick__JIIDDD",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "getAABB",
+      "descriptor": "(JII[D)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "[D"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getAABB",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getAABB__JII_3D",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "getBuoyancyFactor",
+      "descriptor": "(JII)D",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I"
+      ],
+      "returns": "D",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getBuoyancyFactor",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getBuoyancyFactor__JII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "getCachedRigidBodyIndex",
+      "descriptor": "(JII)I",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I"
+      ],
+      "returns": "I",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getCachedRigidBodyIndex",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getCachedRigidBodyIndex__JII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "getCollisionMask",
+      "descriptor": "(JII)I",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I"
+      ],
+      "returns": "I",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getCollisionMask",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getCollisionMask__JII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "getCollisionShapeOffset",
+      "descriptor": "(JII)Lorg/joml/Vector3dc;",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I"
+      ],
+      "returns": "Lorg/joml/Vector3dc;",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getCollisionShapeOffset",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getCollisionShapeOffset__JII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "getCollisionShapeScaling",
+      "descriptor": "(JII)D",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I"
+      ],
+      "returns": "D",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getCollisionShapeScaling",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getCollisionShapeScaling__JII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "getDoFluidDrag",
+      "descriptor": "(JII)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getDoFluidDrag",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getDoFluidDrag__JII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "getDynamicFrictionCoefficient",
+      "descriptor": "(JII)D",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I"
+      ],
+      "returns": "D",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getDynamicFrictionCoefficient",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getDynamicFrictionCoefficient__JII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "getInertiaData",
+      "descriptor": "(JII[B)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "[B"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getInertiaData",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getInertiaData__JII_3B",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "getInvariantForcesAtPosNextPhysTick",
+      "descriptor": "(JII[D)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "[D"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getInvariantForcesAtPosNextPhysTick",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getInvariantForcesAtPosNextPhysTick__JII_3D",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "getInvariantForcesAtPosNextPhysTickCount",
+      "descriptor": "(JII)I",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I"
+      ],
+      "returns": "I",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getInvariantForcesAtPosNextPhysTickCount",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getInvariantForcesAtPosNextPhysTickCount__JII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "getIsStatic",
+      "descriptor": "(JII)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getIsStatic",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getIsStatic__JII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "getKinematicTarget",
+      "descriptor": "(JII[B)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "[B"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getKinematicTarget",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getKinematicTarget__JII_3B",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "getLiquidCollisionOverlap",
+      "descriptor": "(JII)D",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I"
+      ],
+      "returns": "D",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getLiquidCollisionOverlap",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getLiquidCollisionOverlap__JII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "getPoseVel",
+      "descriptor": "(JII[B)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "[B"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getPoseVel",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getPoseVel__JII_3B",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "getRestitutionCoefficient",
+      "descriptor": "(JII)D",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I"
+      ],
+      "returns": "D",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getRestitutionCoefficient",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getRestitutionCoefficient__JII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "getStaticFrictionCoefficient",
+      "descriptor": "(JII)D",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I"
+      ],
+      "returns": "D",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getStaticFrictionCoefficient",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getStaticFrictionCoefficient__JII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "getTotalInvariantForcesNextPhysTick",
+      "descriptor": "(JII[D)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "[D"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getTotalInvariantForcesNextPhysTick",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getTotalInvariantForcesNextPhysTick__JII_3D",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "getTotalInvariantTorquesNextPhysTick",
+      "descriptor": "(JII[D)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "[D"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getTotalInvariantTorquesNextPhysTick",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getTotalInvariantTorquesNextPhysTick__JII_3D",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "getTotalRotDependentForcesNextPhysTick",
+      "descriptor": "(JII[D)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "[D"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getTotalRotDependentForcesNextPhysTick",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getTotalRotDependentForcesNextPhysTick__JII_3D",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "getTotalRotDependentTorquesNextPhysTick",
+      "descriptor": "(JII[D)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "[D"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getTotalRotDependentTorquesNextPhysTick",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_getTotalRotDependentTorquesNextPhysTick__JII_3D",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "isAsleep",
+      "descriptor": "(JII)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_isAsleep",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_isAsleep__JII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "setBuoyancyFactor",
+      "descriptor": "(JIID)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "D"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setBuoyancyFactor",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setBuoyancyFactor__JIID",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "setCollisionMask",
+      "descriptor": "(JIII)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "I"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setCollisionMask",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setCollisionMask__JIII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "setCollisionShape",
+      "descriptor": "(JIIJZ)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "J",
+        "Z"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setCollisionShape",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setCollisionShape__JIIJZ",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "setCollisionShapeOffset",
+      "descriptor": "(JIIDDD)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "D",
+        "D",
+        "D"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setCollisionShapeOffset",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setCollisionShapeOffset__JIIDDD",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "setCollisionShapeScaling",
+      "descriptor": "(JIID)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "D"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setCollisionShapeScaling",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setCollisionShapeScaling__JIID",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "setDoFluidDrag",
+      "descriptor": "(JIIZ)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "Z"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setDoFluidDrag",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setDoFluidDrag__JIIZ",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "setDynamicFrictionCoefficient",
+      "descriptor": "(JIID)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "D"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setDynamicFrictionCoefficient",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setDynamicFrictionCoefficient__JIID",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "setInertiaData",
+      "descriptor": "(JII[B)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "[B"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setInertiaData",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setInertiaData__JII_3B",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "setKinematicTarget",
+      "descriptor": "(JIIZ[B)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "Z",
+        "[B"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setKinematicTarget",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setKinematicTarget__JIIZ_3B",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "setPoseVel",
+      "descriptor": "(JII[B)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "[B"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setPoseVel",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setPoseVel__JII_3B",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "setRestitutionCoefficient",
+      "descriptor": "(JIID)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "D"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setRestitutionCoefficient",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setRestitutionCoefficient__JIID",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "setStatic",
+      "descriptor": "(JIIZ)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "Z"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setStatic",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setStatic__JIIZ",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "setStaticFrictionCoefficient",
+      "descriptor": "(JIID)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "D"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setStaticFrictionCoefficient",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_setStaticFrictionCoefficient__JIID",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeRigidBodyReference",
+      "method": "wakeUp",
+      "descriptor": "(JII)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_wakeUp",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeRigidBodyReference_wakeUp__JII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeSphereShapeReference",
+      "method": "deleteSphereShape",
+      "descriptor": "(J)Z",
+      "static": true,
+      "arguments": [
+        "J"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeSphereShapeReference_deleteSphereShape",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeSphereShapeReference_deleteSphereShape__J",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeSphereShapeReference",
+      "method": "getRadius",
+      "descriptor": "(J[D)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "[D"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeSphereShapeReference_getRadius",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeSphereShapeReference_getRadius__J_3D",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeSphereShapeReference",
+      "method": "setRadius",
+      "descriptor": "(JD)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "D"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeSphereShapeReference_setRadius",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeSphereShapeReference_setRadius__JD",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeVoxelShapeReference",
+      "method": "bakeVoxelShape",
+      "descriptor": "(J)V",
+      "static": true,
+      "arguments": [
+        "J"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_bakeVoxelShape",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_bakeVoxelShape__J",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeVoxelShapeReference",
+      "method": "copyVoxel16Chunk",
+      "descriptor": "(JIII)J",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "I"
+      ],
+      "returns": "J",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_copyVoxel16Chunk",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_copyVoxel16Chunk__JIII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeVoxelShapeReference",
+      "method": "deleteChunk",
+      "descriptor": "(JIIIZ)J",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "I",
+        "Z"
+      ],
+      "returns": "J",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_deleteChunk",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_deleteChunk__JIIIZ",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeVoxelShapeReference",
+      "method": "deleteVoxelShape",
+      "descriptor": "(J)Z",
+      "static": true,
+      "arguments": [
+        "J"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_deleteVoxelShape",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_deleteVoxelShape__J",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeVoxelShapeReference",
+      "method": "getIsBaked",
+      "descriptor": "(J)Z",
+      "static": true,
+      "arguments": [
+        "J"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getIsBaked",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getIsBaked__J",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeVoxelShapeReference",
+      "method": "getIsVoxelTerrainFullyLoaded",
+      "descriptor": "(J)Z",
+      "static": true,
+      "arguments": [
+        "J"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getIsVoxelTerrainFullyLoaded",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getIsVoxelTerrainFullyLoaded__J",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeVoxelShapeReference",
+      "method": "getLiquidVoxelState",
+      "descriptor": "(JIII)I",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "I"
+      ],
+      "returns": "I",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getLiquidVoxelState",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getLiquidVoxelState__JIII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeVoxelShapeReference",
+      "method": "getSolidSetVoxels",
+      "descriptor": "(J[I)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "[I"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getSolidSetVoxels",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getSolidSetVoxels__J_3I",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeVoxelShapeReference",
+      "method": "getSolidSetVoxelsSize",
+      "descriptor": "(J)I",
+      "static": true,
+      "arguments": [
+        "J"
+      ],
+      "returns": "I",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getSolidSetVoxelsSize",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getSolidSetVoxelsSize__J",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeVoxelShapeReference",
+      "method": "getSolidVoxelState",
+      "descriptor": "(JIII)I",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "I"
+      ],
+      "returns": "I",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getSolidVoxelState",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getSolidVoxelState__JIII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeVoxelShapeReference",
+      "method": "getVoxel16ChunkPtrUnsafe",
+      "descriptor": "(JIII)J",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "I"
+      ],
+      "returns": "J",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getVoxel16ChunkPtrUnsafe",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getVoxel16ChunkPtrUnsafe__JIII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeVoxelShapeReference",
+      "method": "getVoxelChunkCountNative",
+      "descriptor": "(J)I",
+      "static": true,
+      "arguments": [
+        "J"
+      ],
+      "returns": "I",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getVoxelChunkCountNative",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getVoxelChunkCountNative__J",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeVoxelShapeReference",
+      "method": "getVoxelOffsetNative",
+      "descriptor": "(J[D)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "[D"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getVoxelOffsetNative",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getVoxelOffsetNative__J_3D",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeVoxelShapeReference",
+      "method": "getVoxelShapeAABB",
+      "descriptor": "(J[I)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "[I"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getVoxelShapeAABB",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_getVoxelShapeAABB__J_3I",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeVoxelShapeReference",
+      "method": "insertAirChunk",
+      "descriptor": "(JIIIZ)J",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "I",
+        "Z"
+      ],
+      "returns": "J",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_insertAirChunk",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_insertAirChunk__JIIIZ",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeVoxelShapeReference",
+      "method": "insertChunk",
+      "descriptor": "(JIIIJZ)J",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "I",
+        "J",
+        "Z"
+      ],
+      "returns": "J",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_insertChunk",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_insertChunk__JIIIJZ",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeVoxelShapeReference",
+      "method": "setDefinedAABBNative",
+      "descriptor": "(JIIIIII)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "I",
+        "I",
+        "I",
+        "I"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_setDefinedAABBNative",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_setDefinedAABBNative__JIIIIII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeVoxelShapeReference",
+      "method": "setIsVoxelTerrainFullyLoaded",
+      "descriptor": "(JZ)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "Z"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_setIsVoxelTerrainFullyLoaded",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_setIsVoxelTerrainFullyLoaded__JZ",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeVoxelShapeReference",
+      "method": "setVoxelOffsetNative",
+      "descriptor": "(JDDD)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "D",
+        "D",
+        "D"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_setVoxelOffsetNative",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_setVoxelOffsetNative__JDDD",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeVoxelShapeReference",
+      "method": "voxel16ChunkExists",
+      "descriptor": "(JIII)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "I"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_voxel16ChunkExists",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeVoxelShapeReference_voxel16ChunkExists__JIII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeWheelShapeReference",
+      "method": "deleteWheelShape",
+      "descriptor": "(J)Z",
+      "static": true,
+      "arguments": [
+        "J"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_deleteWheelShape",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_deleteWheelShape__J",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeWheelShapeReference",
+      "method": "getHalfThickness",
+      "descriptor": "(J[D)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "[D"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_getHalfThickness",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_getHalfThickness__J_3D",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeWheelShapeReference",
+      "method": "getPointShellSize",
+      "descriptor": "(J[I)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "[I"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_getPointShellSize",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_getPointShellSize__J_3I",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeWheelShapeReference",
+      "method": "getWheelRadius",
+      "descriptor": "(J[D)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "[D"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_getWheelRadius",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_getWheelRadius__J_3D",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeWheelShapeReference",
+      "method": "setHalfThickness",
+      "descriptor": "(JD)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "D"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_setHalfThickness",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_setHalfThickness__JD",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeWheelShapeReference",
+      "method": "setPointShellSize",
+      "descriptor": "(JI)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "I"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_setPointShellSize",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_setPointShellSize__JI",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/KrunchNativeWheelShapeReference",
+      "method": "setWheelRadius",
+      "descriptor": "(JD)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "D"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_setWheelRadius",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_KrunchNativeWheelShapeReference_setWheelRadius__JD",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/voxel/KrunchLod1BlockRegistry",
+      "method": "allocateNewKrunchLod1BlockRegistry",
+      "descriptor": "()J",
+      "static": true,
+      "arguments": [],
+      "returns": "J",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_allocateNewKrunchLod1BlockRegistry",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_allocateNewKrunchLod1BlockRegistry__",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/voxel/KrunchLod1BlockRegistry",
+      "method": "deleteKrunchLod1BlockRegistry",
+      "descriptor": "(J)V",
+      "static": true,
+      "arguments": [
+        "J"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_deleteKrunchLod1BlockRegistry",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_deleteKrunchLod1BlockRegistry__J",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/voxel/KrunchLod1BlockRegistry",
+      "method": "getLod1BlockState",
+      "descriptor": "(JIJI)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "J",
+        "I"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_getLod1BlockState",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_getLod1BlockState__JIJI",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/voxel/KrunchLod1BlockRegistry",
+      "method": "getLod1LiquidBlockState",
+      "descriptor": "(JIJI)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "J",
+        "I"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_getLod1LiquidBlockState",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_getLod1LiquidBlockState__JIJI",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/voxel/KrunchLod1BlockRegistry",
+      "method": "getLod1SolidBlockState",
+      "descriptor": "(JIJI)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "J",
+        "I"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_getLod1SolidBlockState",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_getLod1SolidBlockState__JIJI",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/voxel/KrunchLod1BlockRegistry",
+      "method": "registerLod1BlockState",
+      "descriptor": "(JIII)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "I"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_registerLod1BlockState",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_registerLod1BlockState__JIII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/voxel/KrunchLod1BlockRegistry",
+      "method": "registerLod1LiquidBlockState",
+      "descriptor": "(JJI)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "J",
+        "I"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_registerLod1LiquidBlockState",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_registerLod1LiquidBlockState__JJI",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/voxel/KrunchLod1BlockRegistry",
+      "method": "registerLod1SolidBlockState",
+      "descriptor": "(JJI)Z",
+      "static": true,
+      "arguments": [
+        "J",
+        "J",
+        "I"
+      ],
+      "returns": "Z",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_registerLod1SolidBlockState",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchLod1BlockRegistry_registerLod1SolidBlockState__JJI",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/voxel/KrunchUnsafeVoxelChunk16Reference",
+      "method": "copyVoxel16ChunkUnsafe",
+      "descriptor": "(J)J",
+      "static": true,
+      "arguments": [
+        "J"
+      ],
+      "returns": "J",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchUnsafeVoxelChunk16Reference_copyVoxel16ChunkUnsafe",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchUnsafeVoxelChunk16Reference_copyVoxel16ChunkUnsafe__J",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/voxel/KrunchVoxelChunk16",
+      "method": "applyDenseVoxelChunkUpdate",
+      "descriptor": "(JJJI)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "J",
+        "J",
+        "I"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_applyDenseVoxelChunkUpdate",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_applyDenseVoxelChunkUpdate__JJJI",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/voxel/KrunchVoxelChunk16",
+      "method": "applySparseVoxelChunkUpdate",
+      "descriptor": "(JJJI)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "J",
+        "J",
+        "I"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_applySparseVoxelChunkUpdate",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_applySparseVoxelChunkUpdate__JJJI",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/voxel/KrunchVoxelChunk16",
+      "method": "bakeVoxel16Chunk",
+      "descriptor": "(JJ)V",
+      "static": true,
+      "arguments": [
+        "J",
+        "J"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_bakeVoxel16Chunk",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_bakeVoxel16Chunk__JJ",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/voxel/KrunchVoxelChunk16",
+      "method": "createEmptyVoxelChunk16Native",
+      "descriptor": "()J",
+      "static": true,
+      "arguments": [],
+      "returns": "J",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_createEmptyVoxelChunk16Native",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_createEmptyVoxelChunk16Native__",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/voxel/KrunchVoxelChunk16",
+      "method": "deleteChunk",
+      "descriptor": "(J)V",
+      "static": true,
+      "arguments": [
+        "J"
+      ],
+      "returns": "V",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_deleteChunk",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_deleteChunk__J",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/voxel/KrunchVoxelChunk16",
+      "method": "getLod1LiquidBlockStateId",
+      "descriptor": "(JIII)I",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "I"
+      ],
+      "returns": "I",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_getLod1LiquidBlockStateId",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_getLod1LiquidBlockStateId__JIII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    },
+    {
+      "class": "org/valkyrienskies/physics_api_krunch/voxel/KrunchVoxelChunk16",
+      "method": "getLod1SolidBlockStateId",
+      "descriptor": "(JIII)I",
+      "static": true,
+      "arguments": [
+        "J",
+        "I",
+        "I",
+        "I"
+      ],
+      "returns": "I",
+      "jni_short_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_getLod1SolidBlockStateId",
+      "jni_long_name": "Java_org_valkyrienskies_physics_1api_1krunch_voxel_KrunchVoxelChunk16_getLod1SolidBlockStateId__JIII",
+      "overloaded": false,
+      "name_observations": {
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJni64.so": {
+          "short_defined": true,
+          "long_defined": false
+        },
+        "valkyrienskies-120-2.4.11.jar!/libKrunchJniarm64.so": {
+          "short_defined": true,
+          "long_defined": false
+        }
+      },
+      "runtime_verified": false
+    }
+  ],
+  "no_name_match_observed": [
+    "org/valkyrienskies/physics_api_krunch/KrunchCollisionShapeFactory.createCompoundShape()J",
+    "org/valkyrienskies/physics_api_krunch/KrunchNativeCompoundShapeReference.createSegmentNative(JI)Z",
+    "org/valkyrienskies/physics_api_krunch/KrunchNativeCompoundShapeReference.deleteCompoundShape(J)Z",
+    "org/valkyrienskies/physics_api_krunch/KrunchNativeCompoundShapeReference.deleteSegmentNative(JI)Z",
+    "org/valkyrienskies/physics_api_krunch/KrunchNativeCompoundShapeReference.getCollisionShapeOffsetNative(JI[D)Z",
+    "org/valkyrienskies/physics_api_krunch/KrunchNativeCompoundShapeReference.getCollisionShapeScalingNative(JI)D",
+    "org/valkyrienskies/physics_api_krunch/KrunchNativeCompoundShapeReference.getPoseVelNative(JI[B)V",
+    "org/valkyrienskies/physics_api_krunch/KrunchNativeCompoundShapeReference.setCollisionShapeOffsetNative(JI[D)Z",
+    "org/valkyrienskies/physics_api_krunch/KrunchNativeCompoundShapeReference.setCollisionShapeScalingNative(JID)D",
+    "org/valkyrienskies/physics_api_krunch/KrunchNativeCompoundShapeReference.setPoseVelNative(JI[B)V",
+    "org/valkyrienskies/physics_api_krunch/KrunchNativeCompoundShapeReference.setSegmentCollisionShape(JIJ)Z"
+  ],
+  "scope": "Names/descriptors reconstructed from prior SHA-verified release inspection. Export name matches do NOT prove registration, ABI correctness, source revision or runtime behavior. Unmatched methods require call-path/registration investigation, not stubs.",
+  "native_code_generated": false,
+  "native_engine_built": false,
+  "android_verified": false,
+  "activation_allowed": false,
+  "missing_inputs": [
+    "Matching authorized Krunch/JNI implementation/build source and native dependency revisions",
+    "Authoritative direct-buffer/struct layouts and JNI lifecycle/registration contracts",
+    "Required-method runtime coverage and upstream physics regression data",
+    "Core loader/implementation integration rights/source or verified upstream build path"
+  ],
+  "input_evidence_sha256": "ff7c0afd254327df6aacd51415d413a3e3aca8d828dbedba565a7d234f871479"
+}

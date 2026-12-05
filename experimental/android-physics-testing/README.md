@@ -21,3 +21,5 @@ Do not put account exports, provider credentials, personal backups or existing w
 - The successful Trackwork 1.2.3 run uploaded only a ~3-KiB report artifact. The actual rebuilt JAR was not retained. Its historical output identity is recorded, but it cannot be downloaded from that report. Complete binary redistribution also needs its ARR asset permissions resolved. A future rebuild is a **new** artifact, not recovery of the old exact bytes.
 
 No files under a working installation, existing APK or world are modified by this setup.
+
+Fresh hosted verification results: [REBUILT-JAR-VERIFICATION.md](../../docs/REBUILT-JAR-VERIFICATION.md). Port contract progress: [VS-JNI-CONTRACT.json](../../docs/VS-JNI-CONTRACT.json). These are evidence, never activation receipts.

@@ -1,0 +1,298 @@
+{
+  "provenance": {
+    "run": 47487385989,
+    "job": 145572072104,
+    "driver_commit": "f7bad2a747c0c68f865a6b89b04d2856a6223b8d",
+    "conclusion": "success",
+    "url": "https://github.com/zafranarif226gmail/BLauncher/actions/runs/47487385989/job/145572072104",
+    "report_artifact_id": 15918901847
+  },
+  "scope": "Original retained JARs downloaded into hosted quarantine and read without execution/modification. Verification job success does not establish Android runtime compatibility or recover Trackwork bytes.",
+  "status": "verification_completed_trackwork_unavailable_no_activation",
+  "android_verified": false,
+  "activation_allowed": false,
+  "mods": {
+    "trackwork": {
+      "status": "original_rebuilt_jar_not_retained_not_downloadable",
+      "historical_output_only": {
+        "file": "trackwork-1.20.1-1.2.3-blauncher-prep.1.jar",
+        "bytes": 576073,
+        "sha256": "d8457dd2916cc4f4a11d613b8cb84bc119ee5d7f2dc92755533437bc824c6209",
+        "version": "1.2.3-blauncher-prep.1",
+        "mod_class_count": 103,
+        "java_max_class_major": 61,
+        "maximum_allowed_class_major": 61,
+        "direct_desktop_ui_references": [],
+        "root_native_entries": [],
+        "forge_dependencies": [
+          {
+            "modId": "forge",
+            "mandatory": true,
+            "versionRange": "[47,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "minecraft",
+            "mandatory": true,
+            "versionRange": "1.20.1",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "valkyrienskies",
+            "mandatory": true,
+            "versionRange": "[2.4,)",
+            "ordering": "AFTER",
+            "side": "BOTH"
+          },
+          {
+            "modId": "create",
+            "mandatory": true,
+            "versionRange": "[6.0.0,6.1.0)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          }
+        ],
+        "scope": "Root JAR bytecode/metadata only; nested and external native runtime dependencies remain unverified."
+      },
+      "fresh_byte_verification": false,
+      "reason": "Original rebuilt 1.2.3 JAR was not uploaded. Only reports retained; cannot download or freshly verify missing bytes. Do not substitute official 1.2.3 or rebuilt 1.2.4.",
+      "licence": "MIT code excludes ARR assets; no complete rebuilt JAR redistribution permission established.",
+      "activation_allowed": false,
+      "historical_receipt_downloaded_and_matched": true,
+      "historical_receipt_sha256": "60718d7b06a085ddd4d02f33a27b0e39d9217cc78a0fef8b941e5fbcf5a5f84a"
+    },
+    "eureka": {
+      "status": "retained_original_verified_static_only",
+      "filename": "eureka-1201-1.6.4-blauncher-prep.1+4228d9b742.jar",
+      "bytes": 467886,
+      "sha256": "0840bcdae209e6dbf9d2f363dd9799429b2cb159693c6fe862a3e50d5b37915a",
+      "original_bytes_unchanged": true,
+      "minecraft_1_20_1_declared_range_accepted": true,
+      "forge_47_4_2_declared_range_accepted": true,
+      "forge_language_loader": "kotlinforforge",
+      "loader_version_range": "[3.12.0,)",
+      "language_loader_declared_range_accepted": true,
+      "declared_requirements": [
+        {
+          "modId": "forge",
+          "mandatory": true,
+          "versionRange": "[47.0.18,)",
+          "ordering": "NONE",
+          "side": "BOTH",
+          "candidate_version": "47.4.2",
+          "candidate_satisfies_declared_range": true
+        },
+        {
+          "modId": "minecraft",
+          "mandatory": true,
+          "versionRange": "[1.20.1,)",
+          "ordering": "NONE",
+          "side": "BOTH",
+          "candidate_version": "1.20.1",
+          "candidate_satisfies_declared_range": true
+        },
+        {
+          "modId": "valkyrienskies",
+          "mandatory": true,
+          "versionRange": "[2.4.10,)",
+          "ordering": "AFTER",
+          "side": "BOTH",
+          "candidate_version": "2.4.11",
+          "candidate_satisfies_declared_range": true
+        }
+      ],
+      "class_and_native_scan": {
+        "java_class_major_counts": {
+          "61": 99,
+          "52": 86,
+          "50": 7
+        },
+        "java17_eligible_class_screen_passed": true,
+        "ignored_java18plus_multi_release_entries": [],
+        "native_entries": [],
+        "retained_notice_entries": [
+          {
+            "path": "original.jar!/META-INF/jars/mixinextras-forge-0.2.0.jar!/META-INF/jars/MixinExtras-0.2.0.jar!/LICENSE_MixinExtras",
+            "sha256": "1b5184463c82bdb915cebd412f4d7beccd3c01706d0ea2fa28a92510f2df8653",
+            "bytes": 1095,
+            "licence_text_observation": "MIT grant/disclaimer text observed",
+            "copyright_lines": [
+              "Copyright (c) 2022-present LlamaLad7",
+              "The above copyright notice and this permission notice shall be included in all",
+              "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+            ]
+          },
+          {
+            "path": "original.jar!/META-INF/jars/mixinextras-forge-0.2.0.jar!/LICENSE_MixinExtras",
+            "sha256": "1b5184463c82bdb915cebd412f4d7beccd3c01706d0ea2fa28a92510f2df8653",
+            "bytes": 1095,
+            "licence_text_observation": "MIT grant/disclaimer text observed",
+            "copyright_lines": [
+              "Copyright (c) 2022-present LlamaLad7",
+              "The above copyright notice and this permission notice shall be included in all",
+              "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+            ]
+          }
+        ],
+        "scope": "Recursive JAR static inspection only, not JVM/linkage/Android execution."
+      },
+      "licence": {
+        "root": "Apache-2.0 text matched",
+        "bundle_licence_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "nested_notices_observed": true,
+        "redistribution_review": "Root Apache terms permit redistribution subject to obligations; retain original bundle notices and patches. No blanket clearance of external dependencies or assets is inferred."
+      },
+      "runtime_linkage_verified": false,
+      "dependencies_present_or_executed": false,
+      "android_verified": false,
+      "activation_allowed": false
+    },
+    "clockwork": {
+      "status": "retained_original_verified_static_only",
+      "filename": "clockwork-1.20.1-0.5.7.2-blauncher-prep.1-external-architectury-forge-cae8bb2067.jar",
+      "bytes": 10759996,
+      "sha256": "d60f301b13a9660000d88b09c177e07dd3b142b5b20af2de1ac85b23520979df",
+      "original_bytes_unchanged": true,
+      "minecraft_1_20_1_declared_range_accepted": true,
+      "forge_47_4_2_declared_range_accepted": true,
+      "forge_language_loader": "javafml",
+      "loader_version_range": "[47,)",
+      "language_loader_declared_range_accepted": true,
+      "declared_requirements": [
+        {
+          "modId": "forge",
+          "mandatory": true,
+          "versionRange": "[47,)",
+          "ordering": "NONE",
+          "side": "BOTH",
+          "candidate_version": "47.4.2",
+          "candidate_satisfies_declared_range": true
+        },
+        {
+          "modId": "minecraft",
+          "mandatory": true,
+          "versionRange": "1.20.1",
+          "ordering": "NONE",
+          "side": "BOTH",
+          "candidate_version": "1.20.1",
+          "candidate_satisfies_declared_range": true
+        },
+        {
+          "modId": "valkyrienskies",
+          "mandatory": true,
+          "versionRange": "[2.4.8,)",
+          "ordering": "AFTER",
+          "side": "BOTH",
+          "candidate_version": "2.4.11",
+          "candidate_satisfies_declared_range": true
+        },
+        {
+          "modId": "kelvin",
+          "mandatory": true,
+          "versionRange": "[0.5.2,)",
+          "ordering": "AFTER",
+          "side": "BOTH",
+          "candidate_version": "0.5.2",
+          "candidate_satisfies_declared_range": true
+        },
+        {
+          "modId": "create",
+          "mandatory": true,
+          "versionRange": "[6.0.7,)",
+          "ordering": "AFTER",
+          "side": "BOTH",
+          "candidate_version": "6.0.8",
+          "candidate_satisfies_declared_range": true
+        },
+        {
+          "modId": "architectury",
+          "mandatory": true,
+          "versionRange": "[9.1.12,)",
+          "ordering": "AFTER",
+          "side": "BOTH",
+          "candidate_version": "9.2.14",
+          "candidate_satisfies_declared_range": true
+        }
+      ],
+      "class_and_native_scan": {
+        "java_class_major_counts": {
+          "61": 1061,
+          "52": 119,
+          "50": 8
+        },
+        "java17_eligible_class_screen_passed": true,
+        "ignored_java18plus_multi_release_entries": [],
+        "native_entries": [],
+        "retained_notice_entries": [
+          {
+            "path": "original.jar!/META-INF/jars/mixinextras-forge-0.4.1.jar!/META-INF/jars/MixinExtras-0.4.1.jar!/LICENSE_MixinExtras",
+            "sha256": "7a9004d4183dc1596d15d332618274a4f013f1c453f1e90b791d73ecc6bf6199",
+            "bytes": 1074,
+            "licence_text_observation": "MIT grant/disclaimer text observed",
+            "copyright_lines": [
+              "Copyright (c) 2022-present LlamaLad7",
+              "The above copyright notice and this permission notice shall be included in all",
+              "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+            ]
+          },
+          {
+            "path": "original.jar!/META-INF/jars/mixinextras-forge-0.4.1.jar!/LICENSE_MixinExtras",
+            "sha256": "7a9004d4183dc1596d15d332618274a4f013f1c453f1e90b791d73ecc6bf6199",
+            "bytes": 1074,
+            "licence_text_observation": "MIT grant/disclaimer text observed",
+            "copyright_lines": [
+              "Copyright (c) 2022-present LlamaLad7",
+              "The above copyright notice and this permission notice shall be included in all",
+              "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER"
+            ]
+          }
+        ],
+        "scope": "Recursive JAR static inspection only, not JVM/linkage/Android execution."
+      },
+      "licence": {
+        "root": "Apache-2.0 text matched",
+        "bundle_licence_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "nested_notices_observed": true,
+        "redistribution_review": "Root Apache terms permit redistribution subject to obligations; retain original bundle notices and patches. No blanket clearance of external dependencies or assets is inferred."
+      },
+      "runtime_linkage_verified": false,
+      "dependencies_present_or_executed": false,
+      "android_verified": false,
+      "activation_allowed": false
+    }
+  },
+  "local_original_jars_present": false,
+  "local_quarantine": "experimental/android-physics-testing",
+  "local_note": "Only scaffold, identities and checksum file; local sandbox cannot access GitHub Actions blob storage. Byte verification happened in the hosted runner, not locally.",
+  "trackwork_search": {
+    "requested_version": "1.2.3-blauncher-prep.1",
+    "source_run_artifacts": "Report-only artifact15908640329, 3004bytes; no JAR retained",
+    "repository_actions_artifact_listing": "All paginated Trackwork-named entries were source-rebuild reports only (15917050241,15908640329,15907665719,15907231225).",
+    "release_asset_search": "No matching Trackwork/Clockwork/Eureka assets in checked first100release records.",
+    "local_search": "No Trackwork JAR in artifacts/, third_party/ or .cache/.",
+    "not_substituted": [
+      "official1.2.3",
+      "rebuilt1.2.4"
+    ],
+    "redistribution": "Complete Trackwork asset-containing rebuild publication remains unapproved."
+  },
+  "local_validation": {
+    "fixture_tests_passed": 28,
+    "suites": {
+      "test_vs_binary_inspection.py": 7,
+      "test_mod_source_builds.py": 7,
+      "test_official_mod_downloads.py": 2,
+      "test_vs_feasibility_tools.py": 3,
+      "test_retained_mods.py": 6,
+      "test_vs_jni_contract.py": 3
+    },
+    "verifiers_passed": [
+      "verify_wow_setup.py",
+      "verify_rust_migration.py",
+      "verify_no_google_login.py"
+    ],
+    "scope": "Tooling/static/policy tests only, not Java/Forge/native/Android runtime."
+  }
+}
