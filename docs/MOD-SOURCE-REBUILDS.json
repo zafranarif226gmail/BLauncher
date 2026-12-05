@@ -1,0 +1,222 @@
+{
+  "target": {
+    "minecraft": "1.20.1",
+    "forge": "47.4.2",
+    "java": 17,
+    "minimum_android_api": 30,
+    "minimum_android_version": "11",
+    "android_gameplay_verified": false,
+    "valkyrien_skies_android_physics_required": true
+  },
+  "android_gameplay_verified": false,
+  "new_apk_published": false,
+  "rebuilt_jars_published": false,
+  "mods_installed": false,
+  "notes": [
+    "All three individual source jobs passed across two runs. Run 47461427304 has an overall failure because the earlier Trackwork job failed before its repository-scope patch. The patched Trackwork run 47462543773 passed.",
+    "Output JARs were built and inspected in hosted runners; reports/logs only were uploaded. Hashes identify those temporary build outputs, not downloadable release assets.",
+    "No VS/Core/Krunch engine was rebuilt. Android 11+ is the existing launcher installation policy, not Android runtime certification or a JAR minimum-SDK declaration."
+  ],
+  "mods": {
+    "clockwork": {
+      "run": 47461427304,
+      "job": 145487647601,
+      "url": "https://github.com/zafranarif226gmail/BLauncher/actions/runs/47461427304/job/145487647601",
+      "driver_commit": "11dd52e8c4dee7b3c35931bbdde4f7bbb3b83f58",
+      "source_repository": "ValkyrienSkies/Clockwork",
+      "source_commit": "cae8bb20678c29d383dc2952c28d39c4dd837fba",
+      "gradle_tasks": [
+        ":common:test",
+        ":forge:remapJar"
+      ],
+      "properties": {
+        "mod_version": "0.5.7.2-blauncher-prep.1"
+      },
+      "patches": [
+        "clockwork-no-awt.patch"
+      ],
+      "reported_result": {
+        "status": "source_build_passed_not_android_verified",
+        "java_base_test": "passed",
+        "output": {
+          "file": "clockwork-1.20.1-0.5.7.2-blauncher-prep.1-forge-cae8bb2067.jar",
+          "bytes": 11263885,
+          "sha256": "8553a9b593bc3708384b2a10abb38660b5ec565bc511e713f9a3ef672d1e3ac1",
+          "version": "1.20.1-0.5.7.2-blauncher-prep.1-forge-cae8bb2067",
+          "mod_class_count": 1059,
+          "java_max_class_major": 61,
+          "maximum_allowed_class_major": 61,
+          "direct_desktop_ui_references": [],
+          "root_native_entries": [],
+          "forge_dependencies": [
+            {
+              "modId": "forge",
+              "mandatory": true,
+              "versionRange": "[47,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "minecraft",
+              "mandatory": true,
+              "versionRange": "1.20.1",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "valkyrienskies",
+              "mandatory": true,
+              "versionRange": "[2.4.8,)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            },
+            {
+              "modId": "kelvin",
+              "mandatory": true,
+              "versionRange": "[0.5.2,)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            },
+            {
+              "modId": "create",
+              "mandatory": true,
+              "versionRange": "[6.0.7,)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            },
+            {
+              "modId": "architectury",
+              "mandatory": true,
+              "versionRange": "[9.1.12,)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            }
+          ],
+          "scope": "Root JAR bytecode/metadata only; nested and external native runtime dependencies remain unverified."
+        },
+        "scope": "Source compilation experiment, not an Android port or runtime certification."
+      }
+    },
+    "eureka": {
+      "run": 47461427304,
+      "job": 145487647369,
+      "url": "https://github.com/zafranarif226gmail/BLauncher/actions/runs/47461427304/job/145487647369",
+      "driver_commit": "11dd52e8c4dee7b3c35931bbdde4f7bbb3b83f58",
+      "source_repository": "ValkyrienSkies/Eureka",
+      "source_commit": "4228d9b742407f1fcca14f26593b5c011cb5c814",
+      "gradle_tasks": [
+        ":common:test",
+        ":forge:remapJar"
+      ],
+      "properties": {
+        "eureka_version": "1.6.4-blauncher-prep.1"
+      },
+      "patches": [],
+      "reported_result": {
+        "status": "source_build_passed_not_android_verified",
+        "output": {
+          "file": "eureka-1201-1.6.4-blauncher-prep.1+4228d9b742.jar",
+          "bytes": 467886,
+          "sha256": "285a254acae9109079ce566a4c438cec346428f3dda34383a4574d04a18c64b6",
+          "version": "1.6.4-blauncher-prep.1+4228d9b742",
+          "mod_class_count": 97,
+          "java_max_class_major": 61,
+          "maximum_allowed_class_major": 61,
+          "direct_desktop_ui_references": [],
+          "root_native_entries": [],
+          "forge_dependencies": [
+            {
+              "modId": "forge",
+              "mandatory": true,
+              "versionRange": "[47.0.18,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "minecraft",
+              "mandatory": true,
+              "versionRange": "[1.20.1,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "valkyrienskies",
+              "mandatory": true,
+              "versionRange": "[2.4.10,)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            }
+          ],
+          "scope": "Root JAR bytecode/metadata only; nested and external native runtime dependencies remain unverified."
+        },
+        "scope": "Source compilation experiment, not an Android port or runtime certification."
+      }
+    },
+    "trackwork": {
+      "run": 47462543773,
+      "job": 145491340181,
+      "url": "https://github.com/zafranarif226gmail/BLauncher/actions/runs/47462543773/job/145491340181",
+      "driver_commit": "8099feb74324e984a26978dfbb0203cfa5f66876",
+      "source_repository": "Endalion/trackwork",
+      "source_commit": "3bae6dab3578d727fe77912189f4e4f11d7bf1a0",
+      "gradle_tasks": [
+        "test",
+        "jar",
+        "reobfJar"
+      ],
+      "properties": {
+        "mod_version": "1.2.3-blauncher-prep.1",
+        "forge_version": "47.4.2"
+      },
+      "patches": [
+        "trackwork-repository-scope.patch"
+      ],
+      "reported_result": {
+        "status": "source_build_passed_not_android_verified",
+        "output": {
+          "file": "trackwork-1.20.1-1.2.3-blauncher-prep.1.jar",
+          "bytes": 576073,
+          "sha256": "d8457dd2916cc4f4a11d613b8cb84bc119ee5d7f2dc92755533437bc824c6209",
+          "version": "1.2.3-blauncher-prep.1",
+          "mod_class_count": 103,
+          "java_max_class_major": 61,
+          "maximum_allowed_class_major": 61,
+          "direct_desktop_ui_references": [],
+          "root_native_entries": [],
+          "forge_dependencies": [
+            {
+              "modId": "forge",
+              "mandatory": true,
+              "versionRange": "[47,)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "minecraft",
+              "mandatory": true,
+              "versionRange": "1.20.1",
+              "ordering": "NONE",
+              "side": "BOTH"
+            },
+            {
+              "modId": "valkyrienskies",
+              "mandatory": true,
+              "versionRange": "[2.4,)",
+              "ordering": "AFTER",
+              "side": "BOTH"
+            },
+            {
+              "modId": "create",
+              "mandatory": true,
+              "versionRange": "[6.0.0,6.1.0)",
+              "ordering": "NONE",
+              "side": "BOTH"
+            }
+          ],
+          "scope": "Root JAR bytecode/metadata only; nested and external native runtime dependencies remain unverified."
+        },
+        "scope": "Source compilation experiment, not an Android port or runtime certification."
+      }
+    }
+  }
+}
