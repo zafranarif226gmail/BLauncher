@@ -1,4 +1,50 @@
-# Current status — 2.10.7 browser fallback
+# Current status — 2.11.4 project credential configured; official search authorized
+
+The user configured `CURSEFORGE_API_KEY` privately in repository Actions secrets.
+No credential was copied into source, chat replies or verification output.
+[Hosted run 47452596145](https://github.com/zafranarif226gmail/BLauncher/actions/runs/47452596145)
+**SUCCESS**, dispatched with `publish=true` and `require_curseforge_access=true`.
+The official Minecraft search endpoint returned HTTP 200 with a JSON `data` array.
+The sanitized result is [CURSEFORGE-VERIFICATION.json](CURSEFORGE-VERIFICATION.json).
+
+Source: `6fed52031b43d1141bc8f54977b8d865fe678b56`.
+Version `2.11.4-rust-stage1-curseforge-preview` / code `200069`.
+[Public experimental APK](https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-6fed5203/BLauncher-fix-preview-universal-debug.apk)
+— **460,082,503 bytes**; GitHub asset SHA-256
+`d5cf81b97ce3b49c490195969c4770dc1c14e117715d0da05df7a3ea394c00f7`.
+
+## Integration and verification boundary
+
+- Existing Gradle `getKeyFromLocal` reads the Actions environment, and BuildKeys
+  provides `CURSEFORGE_API` to the application's existing official API client.
+  The key is not added as a plaintext source constant or ignored local key file.
+- The default credential is now configured for this APK; players should not need
+  their own developer account/key. Phone runtime execution remains unverified.
+- A locally saved key takes precedence. **Settings → Other → CurseForge API
+  access → Remove saved key** returns to the built-in configuration if an old
+  local key is causing rejection. Account/world data is not affected.
+- The new optional required-access workflow gate fails closed on missing/rejected/
+  malformed/unverified responses. Ordinary non-CurseForge builds may still run
+  without a credential; they must not be described as API-authorized releases.
+- The probe rejects redirects, validates inputs, bounds responses and never prints
+  credentials, request headers, response bodies or raw exception messages. Four
+  offline regression tests pass, including strict/optional gate behavior.
+- Build/tests also passed Rust/JNI/native FPS, preserved-feature regressions,
+  actual Forge/mod downloads, four ABI/video packaging and APK linkage/signature.
+- HTTP authorization is **not** independent authentication of an approval email
+  or confirmation of legal/distribution terms. Approval is user-reported; the
+  publisher remains responsible for permitted APK distribution. An embedded key
+  remains extractable regardless of build-time obfuscation or Actions Secrets.
+- This check demonstrates official search access from CI, **not** every author's
+  download permission, actual phone searches/downloads, or physical gameplay.
+- wow!'s desktop Krunch physics/native blocker remains unchanged. API credentials
+  cannot provide an Android physics port or an FPS gain; the negative native
+  activation check still passed. See [WOW-INSTALLER.md](WOW-INSTALLER.md).
+- The public download website/ZIP were not updated. Use the direct APK above.
+
+---
+
+# Historical status — 2.10.7 browser fallback
 
 Native CurseForge API search is **still blocked by missing authorized credentials**.
 An APK rebuild, browser button or passing unit tests cannot grant API access.
@@ -28,7 +74,7 @@ The hosted CI credential probe reports access independently of build success.
 
 ---
 
-## Current build and publication
+## Historical 2.10.7 build and publication
 
 - Source: `b8b5f3e876f79672fe1d0d2a25916492b23c8a59`.
 - Hosted CI: https://github.com/zafranarif226gmail/BLauncher/actions/runs/47340432145 **SUCCESS**.

@@ -1,0 +1,11 @@
+{
+  "status": "authorized",
+  "http_status": 200,
+  "endpoint": "https://api.curseforge.com/v1/mods/search?gameId=432&pageSize=1",
+  "response_validation": "JSON object with data array; no response body retained",
+  "run": "https://github.com/zafranarif226gmail/BLauncher/actions/runs/47452596145",
+  "source": "6fed52031b43d1141bc8f54977b8d865fe678b56",
+  "require_curseforge_access": true,
+  "result": "success",
+  "scope": "Hosted Minecraft search authorization only; not phone downloads, distribution approval, native physics or FPS verification"
+}
