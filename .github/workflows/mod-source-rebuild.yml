@@ -5,7 +5,7 @@ on:
       mod:
         description: Source rebuild target (not Android gameplay certification)
         type: choice
-        options: [all, clockwork, trackwork, eureka, official-links, feasibility-leads, verify-retained]
+        options: [all, clockwork, trackwork, eureka, official-links, feasibility-leads, verify-retained, requested-forge]
         default: all
   push:
     branches: ['**']
@@ -19,7 +19,7 @@ permissions:
   contents: read
 jobs:
   source:
-    if: inputs.mod != 'official-links' && inputs.mod != 'feasibility-leads' && inputs.mod != 'verify-retained'
+    if: inputs.mod != 'official-links' && inputs.mod != 'feasibility-leads' && inputs.mod != 'verify-retained' && inputs.mod != 'requested-forge'
     name: Source rebuild (${{ matrix.mod }}) — NOT Android certified
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -185,4 +185,51 @@ jobs:
           name: retained-rebuild-verification-REPORT-ONLY-NO-ACTIVATION
           retention-days: 14
           path: retained-quarantine/reports/*.json
+          if-no-files-found: warn
+
+  requested-forge:
+    if: inputs.mod == 'requested-forge'
+    name: Actual Forge JAR build (${{ matrix.mod }}) — NOT an Android engine port
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        mod: [valkyrienskies, trackwork]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Load exact requested source
+        id: pin
+        env:
+          MOD: ${{ matrix.mod }}
+        run: python3 .github/scripts/build_requested_forge.py pin --mod "$MOD" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v6
+        with:
+          repository: ${{ steps.pin.outputs.repository }}
+          ref: ${{ steps.pin.outputs.commit }}
+          path: upstream
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: ${{ steps.pin.outputs.gradle }}
+          cache-disabled: true
+      - name: Compile and remap actual source to a Forge JAR
+        env:
+          MOD: ${{ matrix.mod }}
+          GITHUB_TOKEN: ''
+          GH_TOKEN: ''
+        run: python3 .github/scripts/build_requested_forge.py build --mod "$MOD" --source upstream --reports "requested-forge-reports/$MOD"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: requested-forge-build-evidence-${{ matrix.mod }}
+          retention-days: 14
+          path: requested-forge-reports/${{ matrix.mod }}/
           if-no-files-found: warn

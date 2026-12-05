@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "purpose": "Actual Forge source recompilation, NOT an Android engine build or activation authorization.",
+  "target": {"minecraft": "1.20.1", "forge": "47.4.2", "java": 17, "minimum_android_api": 30, "android_gameplay_verified": false},
+  "mods": {
+    "valkyrienskies": {
+      "repository": "ValkyrienSkies/Valkyrien-Skies-2",
+      "commit": "9a09dd2609d482948f261a02c8103c1ba44ba5c1",
+      "source_tag": "release/2.4.11",
+      "mod_id": "valkyrienskies",
+      "class_prefix": "org/valkyrienskies/mod/",
+      "gradle": "8.3",
+      "tasks": [":common:test", ":forge:remapJar"],
+      "properties": {"mod_version": "2.4.11-blauncher-prep.1-forge-rebuild"},
+      "patches": [],
+      "jar_directory": "forge/build/libs",
+      "distribution": "No Android release. If rebuilt, desktop native payload must be byte-identical to the published baseline; retain source, LGPL terms and dependency notices. Native rights review remains separate."
+    },
+    "trackwork": {
+      "repository": "Endalion/trackwork",
+      "commit": "3bae6dab3578d727fe77912189f4e4f11d7bf1a0",
+      "source_tag": "release-1.2.3",
+      "mod_id": "trackwork",
+      "class_prefix": "edn/stratodonut/trackwork/",
+      "gradle": "8.14",
+      "tasks": ["test", "jar", "reobfJar"],
+      "properties": {"mod_version": "1.2.3-blauncher-prep.1-rebuild.2", "forge_version": "47.4.2"},
+      "patches": ["trackwork-repository-scope.patch"],
+      "jar_directory": "build/libs",
+      "distribution": "Full JAR built in runner only; no publication of ARR assets without permission. No substitution or Android claim."
+    }
+  }
+}
