@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "scope": "Actual pinned Forge source builds, NOT Android native builds or downloadable JAR delivery",
+  "run_url": "https://github.com/zafranarif226gmail/BLauncher/actions/runs/47488508382",
+  "driver_commit": "8335a9bce0d836d290c76dd19c55f02f115bc1b1",
+  "conclusion": "success",
+  "mods": {
+    "valkyrienskies": {
+      "status": "source_build_passed_not_android_verified",
+      "source": {
+        "repository": "ValkyrienSkies/Valkyrien-Skies-2",
+        "commit": "9a09dd2609d482948f261a02c8103c1ba44ba5c1",
+        "source_tag": "release/2.4.11",
+        "mod_id": "valkyrienskies",
+        "class_prefix": "org/valkyrienskies/mod/",
+        "gradle": "8.3",
+        "tasks": [
+          ":common:test",
+          ":forge:remapJar"
+        ],
+        "properties": {
+          "mod_version": "2.4.11-blauncher-prep.1-forge-rebuild"
+        },
+        "patches": [
+          "vs-repository-scope.patch"
+        ],
+        "jar_directory": "forge/build/libs",
+        "distribution": "No Android release. If rebuilt, desktop native payload must be byte-identical to the published baseline; retain source, LGPL terms and dependency notices. Native rights review remains separate."
+      },
+      "job_url": "https://github.com/zafranarif226gmail/BLauncher/actions/runs/47488508382/job/145575620988",
+      "output": {
+        "file": "valkyrienskies-120-2.4.11-blauncher-prep.1-forge-rebuild+9a09dd2609.jar",
+        "sha256": "905111127cfd2624be77524e0bb3a56fbaa5a1a68cc1f2229ed313d17d797571",
+        "version": "2.4.11-blauncher-prep.1-forge-rebuild+9a09dd2609",
+        "bytes": 27753137,
+        "mod_class_count": 662,
+        "java_max_class_major": 61,
+        "native_payload_validation": "All five root desktop native resource paths and SHA256 digests matched the pinned official 2.4.11 baseline. No native compilation performed.",
+        "recursive_class_major_counts": {
+          "61": 1500,
+          "50": 202,
+          "53": 7,
+          "51": 793,
+          "60": 326,
+          "52": 2576,
+          "49": 2608,
+          "46": 21
+        }
+      },
+      "jar_retained": false,
+      "jar_download_url": null,
+      "evidence_artifact_url": "https://github.com/zafranarif226gmail/BLauncher/actions/runs/47488508382/artifacts/15919189966",
+      "artifact_contents": "Build JSON and Gradle log ONLY, not a JAR bundle",
+      "publication_status": "Not staged for publication: bundled Core/Krunch and dependency distribution review remains outstanding",
+      "android_verified": false,
+      "installed": false,
+      "activation_allowed": false
+    },
+    "trackwork": {
+      "status": "source_build_passed_not_android_verified",
+      "source": {
+        "repository": "Endalion/trackwork",
+        "commit": "3bae6dab3578d727fe77912189f4e4f11d7bf1a0",
+        "source_tag": "release-1.2.3",
+        "mod_id": "trackwork",
+        "class_prefix": "edn/stratodonut/trackwork/",
+        "gradle": "8.14",
+        "tasks": [
+          "test",
+          "jar",
+          "reobfJar"
+        ],
+        "properties": {
+          "mod_version": "1.2.3-blauncher-prep.1-rebuild.2",
+          "forge_version": "47.4.2"
+        },
+        "patches": [
+          "trackwork-repository-scope.patch"
+        ],
+        "jar_directory": "build/libs",
+        "distribution": "Full JAR built in runner only; no publication of ARR assets without permission. No substitution or Android claim."
+      },
+      "job_url": "https://github.com/zafranarif226gmail/BLauncher/actions/runs/47488508382/job/145575621033",
+      "output": {
+        "file": "trackwork-1.20.1-1.2.3-blauncher-prep.1-rebuild.2.jar",
+        "bytes": 576086,
+        "sha256": "8e39431aadded27a9e0c5bb044c050cd940a07155b423fd8656ea46d9aa56e57",
+        "version": "1.2.3-blauncher-prep.1-rebuild.2",
+        "mod_class_count": 103,
+        "java_max_class_major": 61,
+        "maximum_allowed_class_major": 61,
+        "direct_desktop_ui_references": [],
+        "root_native_entries": [],
+        "forge_dependencies": [
+          {
+            "modId": "forge",
+            "mandatory": true,
+            "versionRange": "[47,)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "minecraft",
+            "mandatory": true,
+            "versionRange": "1.20.1",
+            "ordering": "NONE",
+            "side": "BOTH"
+          },
+          {
+            "modId": "valkyrienskies",
+            "mandatory": true,
+            "versionRange": "[2.4,)",
+            "ordering": "AFTER",
+            "side": "BOTH"
+          },
+          {
+            "modId": "create",
+            "mandatory": true,
+            "versionRange": "[6.0.0,6.1.0)",
+            "ordering": "NONE",
+            "side": "BOTH"
+          }
+        ],
+        "scope": "Root JAR bytecode/metadata only; nested and external native runtime dependencies remain unverified."
+      },
+      "jar_retained": false,
+      "jar_download_url": null,
+      "evidence_artifact_url": "https://github.com/zafranarif226gmail/BLauncher/actions/runs/47488508382/artifacts/15919981005",
+      "artifact_contents": "Build JSON and Gradle log ONLY, not a JAR bundle",
+      "publication_status": "Withheld: full assets-containing JAR has ARR assets",
+      "android_verified": false,
+      "installed": false,
+      "activation_allowed": false
+    }
+  },
+  "earlier_attempt": {
+    "run": 47487976384,
+    "driver_commit": "b43089f4cab0b9f3cb803b6e64694c307b27c671",
+    "trackwork": "passed",
+    "valkyrienskies": "failed: Registrate mirror incorrectly queried for ForgeConfigAPIPort; HTTP 502",
+    "trackwork_output": {
+      "file": "trackwork-1.20.1-1.2.3-blauncher-prep.1-rebuild.2.jar",
+      "bytes": 576087,
+      "sha256": "933f2ed43edfb52890da693288c29e18cf81c0b3a5e66aa90798d696bbe5c736",
+      "version": "1.2.3-blauncher-prep.1-rebuild.2",
+      "mod_class_count": 103,
+      "java_max_class_major": 61,
+      "maximum_allowed_class_major": 61,
+      "direct_desktop_ui_references": [],
+      "root_native_entries": [],
+      "forge_dependencies": [
+        {
+          "modId": "forge",
+          "mandatory": true,
+          "versionRange": "[47,)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        },
+        {
+          "modId": "minecraft",
+          "mandatory": true,
+          "versionRange": "1.20.1",
+          "ordering": "NONE",
+          "side": "BOTH"
+        },
+        {
+          "modId": "valkyrienskies",
+          "mandatory": true,
+          "versionRange": "[2.4,)",
+          "ordering": "AFTER",
+          "side": "BOTH"
+        },
+        {
+          "modId": "create",
+          "mandatory": true,
+          "versionRange": "[6.0.0,6.1.0)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        }
+      ],
+      "scope": "Root JAR bytecode/metadata only; nested and external native runtime dependencies remain unverified."
+    }
+  },
+  "evidence_limits": [
+    "Actual output identities observed from hosted build check annotations, not local JAR copies.",
+    "Full JSON and logs retained for 14 days as report-only artifacts. Verbose VS annotation truncates; full report is in its artifact.",
+    "Fresh builds are not the historical missing Trackwork JAR and are not asserted byte-reproducible.",
+    "No native code or game was executed; source tests do not prove runtime or device compatibility."
+  ]
+}
