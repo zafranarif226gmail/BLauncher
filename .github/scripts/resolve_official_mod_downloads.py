@@ -17,6 +17,9 @@ PROJECTS = {
     "Architectury API": "architectury-api", "Kotlin for Forge": "ordsPcFz",
 }
 
+# Exact required dependency observed in official Clockwork version 59xsEihl.
+PINNED = {"Kelvin (Clockwork dependency)": ("dJYaD0al", "ksuir4gC")}
+
 
 def choose_version(versions):
     compatible = [v for v in versions if "1.20.1" in v.get("game_versions", []) and "forge" in v.get("loaders", [])]
@@ -40,12 +43,16 @@ def select_file(version):
     return selected
 
 
-def resolve(name, project):
+def resolve(name, project, version_id=None):
     query = urllib.parse.urlencode({"loaders": '["forge"]', "game_versions": '["1.20.1"]'})
-    metadata, raw = fetch(f"https://api.modrinth.com/v2/project/{project}/version?{query}", limit=8 * 1024 * 1024)
+    endpoint = f"https://api.modrinth.com/v2/version/{version_id}" if version_id else f"https://api.modrinth.com/v2/project/{project}/version?{query}"
+    metadata, raw = fetch(endpoint, limit=8 * 1024 * 1024)
     if metadata["http"] != 200:
         raise ValueError(f"Official metadata unavailable: {metadata}")
-    version = choose_version(json.loads(raw))
+    version = json.loads(raw) if version_id else choose_version(json.loads(raw))
+    if version_id and (version.get("id") != version_id or version.get("project_id") != project or
+                       "1.20.1" not in version.get("game_versions", []) or "forge" not in version.get("loaders", [])):
+        raise ValueError("Pinned official dependency identity/platform mismatch")
     file = select_file(version)
     downloaded, blob = fetch(file["url"])
     if downloaded["http"] != 200 or len(blob) != file["size"] or hashlib.sha512(blob).hexdigest() != file["hashes"]["sha512"]:
@@ -64,7 +71,7 @@ def resolve(name, project):
         else:
             raise ValueError("Missing expected Forge mod/provider metadata")
         root_natives = [path for path in jar.namelist() if path.endswith((".so", ".dll", ".dylib"))]
-    return {"name": name, "project_id": version["project_id"], "version_id": version["id"],
+    return {"name": name, "selection": "Exact required Clockwork catalog dependency" if version_id else "Newest stable matching official Modrinth release", "project_id": version["project_id"], "version_id": version["id"],
             "version": version["version_number"], "version_type": version["version_type"],
             "catalog_dependencies": version.get("dependencies", []),
             "date_published": version["date_published"], "loaders": version["loaders"], "game_versions": version["game_versions"],
@@ -79,9 +86,10 @@ def main():
     output.mkdir(exist_ok=False)
     report = {"scope": "Official stable Forge 1.20.1 files, NOT a resolved/tested modpack or Android port.",
               "android_verified": False, "installed": False, "downloads": [], "errors": {}}
-    for name, project in PROJECTS.items():
+    targets = [(name, project, None) for name, project in PROJECTS.items()] + [(name, project, version) for name, (project, version) in PINNED.items()]
+    for name, project, version in targets:
         try:
-            row = resolve(name, project)
+            row = resolve(name, project, version)
             report["downloads"].append(row)
             message = json.dumps(row).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
             print(f"::notice title=Official JAR {name}::{message}")
