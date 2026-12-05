@@ -17,9 +17,16 @@
       "mod_id": "vs_clockwork",
       "class_prefix": "org/valkyrienskies/clockwork/",
       "gradle": "8.3",
-      "tasks": [":common:test", ":forge:remapJar"],
-      "properties": {"mod_version": "0.5.7.2-blauncher-prep.1"},
-      "patches": ["clockwork-no-awt.patch"],
+      "tasks": [
+        ":common:test",
+        ":forge:remapJar"
+      ],
+      "properties": {
+        "mod_version": "0.5.7.2-blauncher-prep.1"
+      },
+      "patches": [
+        "clockwork-no-awt.patch"
+      ],
       "jar_directory": "forge/build/libs",
       "licence": "Apache-2.0; retain upstream notices; audit bundled assets before redistribution"
     },
@@ -30,9 +37,18 @@
       "mod_id": "trackwork",
       "class_prefix": "edn/stratodonut/trackwork/",
       "gradle": "8.14",
-      "tasks": ["test", "jar", "reobfJar"],
-      "properties": {"mod_version": "1.2.3-blauncher-prep.1", "forge_version": "47.4.2"},
-      "patches": [],
+      "tasks": [
+        "test",
+        "jar",
+        "reobfJar"
+      ],
+      "properties": {
+        "mod_version": "1.2.3-blauncher-prep.1",
+        "forge_version": "47.4.2"
+      },
+      "patches": [
+        "trackwork-repository-scope.patch"
+      ],
       "jar_directory": "build/libs",
       "licence": "MIT code, All Rights Reserved assets; no rebuilt JAR publication in this workflow"
     },
@@ -43,8 +59,13 @@
       "mod_id": "vs_eureka",
       "class_prefix": "org/valkyrienskies/eureka/",
       "gradle": "8.3",
-      "tasks": [":common:test", ":forge:remapJar"],
-      "properties": {"eureka_version": "1.6.4-blauncher-prep.1"},
+      "tasks": [
+        ":common:test",
+        ":forge:remapJar"
+      ],
+      "properties": {
+        "eureka_version": "1.6.4-blauncher-prep.1"
+      },
       "patches": [],
       "jar_directory": "forge/build/libs",
       "licence": "Apache-2.0; retain upstream notices; audit bundled assets before redistribution"

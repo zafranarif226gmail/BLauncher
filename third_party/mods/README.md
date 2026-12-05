@@ -9,8 +9,10 @@ Requested target: Minecraft **1.20.1**, Forge **47.4.2**, Android Java **17**, *
 | Mod | Upstream source | Build changes |
 | --- | --- | --- |
 | Clockwork | [release/0.5.7.2 at cae8bb20678c29d383dc2952c28d39c4dd837fba](https://github.com/ValkyrienSkies/Clockwork/tree/cae8bb20678c29d383dc2952c28d39c4dd837fba) | Replace the gyro's actual `java.awt.Point` usage with a two-integer Java-base-only class. Preserve the existing signal mapping and save keys. Build/test with Gradle 8.3 and Java 17. |
-| Trackwork | [release-1.2.3 at 3bae6dab3578d727fe77912189f4e4f11d7bf1a0](https://github.com/Endalion/trackwork/tree/3bae6dab3578d727fe77912189f4e4f11d7bf1a0) | Compile with Forge 47.4.2 instead of the source's 47.2.0 development pin. Retain required VS/Create dependencies. No runtime code patch justified by this review. |
+| Trackwork | [release-1.2.3 at 3bae6dab3578d727fe77912189f4e4f11d7bf1a0](https://github.com/Endalion/trackwork/tree/3bae6dab3578d727fe77912189f4e4f11d7bf1a0) | Compile with Forge 47.4.2 instead of the source's 47.2.0 development pin. Scope the Registrate mirror to its intended group so it cannot block unrelated VS/Forge resolution with HTTP 502. Retain required VS/Create dependencies; no runtime code patch justified by this review. |
 | Eureka | [release/1.6.4 at 4228d9b742407f1fcca14f26593b5c011cb5c814](https://github.com/ValkyrienSkies/Eureka/tree/4228d9b742407f1fcca14f26593b5c011cb5c814) | Rebuild the tagged source with Java 17 / Forge 47.4.2, preserving the VS dependency. This tag still has `eureka_version=1.6.3`; the build property provides an explicit local preparation label. No runtime code patch justified by this review. |
+
+The Trackwork build-script patch is based on a hosted failure in which the Registrate mirror returned HTTP 502 for a Valkyrien Skies POM. It changes repository routing only, not mod behavior or checksums.
 
 All outputs use a `blauncher-prep.1` version suffix to distinguish them from official releases. Each upstream dependency graph is retained except the explicitly recorded Trackwork Forge development pin. This does **not** mean all build-time VS Core revisions have been unified or that binary/gameplay compatibility is established. See `source-builds.json` for all exact tasks/properties/pins.
 
@@ -42,5 +44,7 @@ Actual hosted outcomes are recorded in `docs/MOD-SOURCE-REBUILDS.md` after execu
 Clockwork and Eureka's reviewed root licences are Apache-2.0. The Clockwork source diff is a BLauncher compatibility modification; original code remains credited to the upstream authors. The Apache licence is retained in `licenses/Apache-2.0.txt`; upstream notices/assets must also be reviewed and retained as applicable before distributing binaries.
 
 Trackwork's root `LICENSE.txt` grants MIT terms for code but explicitly excludes its `src/main/resources/assets/trackwork` directory, whose licence declares All Rights Reserved. Rebuilding code does not remove those restrictions. No assets are copied into this repository, and the workflow publishes no rebuilt binaries. Do not use the CurseForge project API credential as evidence of rights to modify/repackage these assets.
+
+Trackwork's original code licence, including its explicit asset exclusion, is retained in `licenses/Trackwork-code-MIT.txt`.
 
 The source checkout and temporary build outputs stay in the hosted runner, not in Git. This repository stores only the pin manifest, a small source patch, tests, notices and build/report tooling.

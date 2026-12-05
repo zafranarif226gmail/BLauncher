@@ -1,6 +1,12 @@
 name: Experimental mod source rebuilds
 on:
   workflow_dispatch:
+    inputs:
+      mod:
+        description: Source rebuild target (not Android gameplay certification)
+        type: choice
+        options: [all, clockwork, trackwork, eureka]
+        default: all
   push:
     branches: ['**']
     paths:
@@ -18,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mod: [clockwork, trackwork, eureka]
+        mod: ${{ fromJSON(inputs.mod == 'clockwork' && '["clockwork"]' || inputs.mod == 'trackwork' && '["trackwork"]' || inputs.mod == 'eureka' && '["eureka"]' || '["clockwork","trackwork","eureka"]') }}
     steps:
       - uses: actions/checkout@v6
         with:

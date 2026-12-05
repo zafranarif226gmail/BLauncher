@@ -1,0 +1,15 @@
+--- a/build.gradle
++++ b/build.gradle
+@@ -150,7 +150,11 @@
+             includeGroup("com.tterrag.registrate")
+         }
+     }
+-    maven { url = "https://maven.ithundxr.dev/mirror" } // Registrate
++    // BLauncher build preparation: do not ask a Registrate mirror for VS/Forge artifacts.
++    maven {
++        url = "https://maven.ithundxr.dev/mirror"
++        content { includeGroup("com.tterrag.registrate") }
++    } // Registrate
+     maven { url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/" } // ForgeConfigAPIPort
+ 
+     maven {
