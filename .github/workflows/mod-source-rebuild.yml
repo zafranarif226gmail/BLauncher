@@ -13,6 +13,7 @@ on:
       - '.github/workflows/mod-source-rebuild.yml'
       - '.github/scripts/build_mod_sources.py'
       - '.github/scripts/test_mod_source_builds.py'
+      - '.github/scripts/package_mod_download.py'
       - 'third_party/mods/**'
 permissions:
   contents: read
@@ -72,7 +73,7 @@ jobs:
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
               out.write(f"## {mod}: {data['status']}\n\n")
               out.write('Target: Minecraft 1.20.1 / Forge 47.4.2 / Java 17 / Android 11+ launcher policy.\n\n')
-              out.write('**No Android gameplay test or native physics port. No rebuilt JAR is published or installed.**\n\n')
+              out.write('**No Android gameplay test or native physics port. Clockwork/Eureka experimental downloads only; Trackwork binary redistribution blocked. Nothing installed.**\n\n')
               out.write('```json\n'+json.dumps(data, indent=2)+'\n```\n')
           PY
       - uses: actions/upload-artifact@v7
@@ -86,3 +87,16 @@ jobs:
             mod-reports/${{ matrix.mod }}/*.log
             mod-reports/${{ matrix.mod }}/*.txt
           if-no-files-found: warn
+      - name: Prepare reviewed experimental download (not Android certified)
+        if: success() && matrix.mod != 'trackwork'
+        env:
+          MOD: ${{ matrix.mod }}
+        run: python3 .github/scripts/package_mod_download.py --mod "$MOD" --source upstream --reports "mod-reports/$MOD" --output "mod-downloads/$MOD"
+      - name: Retain experimental Forge JAR with licences and warnings
+        if: success() && matrix.mod != 'trackwork'
+        uses: actions/upload-artifact@v7
+        with:
+          name: experimental-forge-1.20.1-${{ matrix.mod }}-NOT-ANDROID-VERIFIED
+          retention-days: 14
+          path: mod-downloads/${{ matrix.mod }}/
+          if-no-files-found: error

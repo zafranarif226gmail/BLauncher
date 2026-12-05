@@ -1,12 +1,13 @@
 --- a/common/src/main/kotlin/org/valkyrienskies/clockwork/content/physicalities/gyro/GyroBlockEntity.kt
 +++ b/common/src/main/kotlin/org/valkyrienskies/clockwork/content/physicalities/gyro/GyroBlockEntity.kt
-@@ -14,13 +14,12 @@
+@@ -14,13 +14,13 @@
  import org.valkyrienskies.clockwork.content.physicalities.IClockworkWheelBE
  import org.valkyrienskies.core.api.ships.LoadedServerShip
  import org.valkyrienskies.mod.common.getShipObjectManagingPos
 -import java.awt.Point
  
  
++// BLauncher modification: replace desktop AWT Point with Java-base-only RedstonePower.
  class GyroBlockEntity(typeIn: BlockEntityType<*>?, pos: BlockPos, state: BlockState) :
      KineticBlockEntity(typeIn, pos, state), IClockworkWheelBE {
  

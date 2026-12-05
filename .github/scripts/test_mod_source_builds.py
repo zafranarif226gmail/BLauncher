@@ -8,6 +8,8 @@ import tempfile
 import unittest
 import zipfile
 
+from package_mod_download import package
+
 MODULE = Path(__file__).with_name("build_mod_sources.py")
 SPEC = importlib.util.spec_from_file_location("mod_source_build", MODULE)
 build = importlib.util.module_from_spec(SPEC)
@@ -64,6 +66,37 @@ versionRange="[2.4.11,)"
         policy = (build.ROOT / "ZalithLauncher/src/main/java/com/movtery/zalithlauncher/game/download/wow/WowCatalog.kt").read_text()
         self.assertIn("require(sdk >= 30)", policy)
         self.assertIn("require(process64)", policy)
+
+    def test_download_packaging_preserves_identity_not_android_claim(self):
+        _, spec = build.load_spec("eureka")
+        with tempfile.TemporaryDirectory() as root:
+            source = Path(root) / "source"
+            reports = Path(root) / "reports"
+            jars = source / spec["jar_directory"]
+            jars.mkdir(parents=True)
+            reports.mkdir()
+            jar = self.make_jar(jars, spec)
+            (source / "LICENSE").write_bytes((build.ROOT / "third_party/mods/licenses/Apache-2.0.txt").read_bytes())
+            result = {"status": "source_build_passed_not_android_verified", "commit": spec["commit"], "output": build.inspect_jar(jar, spec)}
+            (reports / "source-build.json").write_text(json.dumps(result))
+            output = Path(root) / "download"
+            with contextlib.redirect_stdout(io.StringIO()):
+                package("eureka", source, reports, output)
+            self.assertEqual((output / jar.name).read_bytes(), jar.read_bytes())
+            self.assertIn("NOT verified Android", (output / "READ-ME-FIRST.txt").read_text())
+            with self.assertRaises(FileExistsError):
+                package("eureka", source, reports, output)
+            result["output"]["sha256"] = "bad"
+            (reports / "source-build.json").write_text(json.dumps(result))
+            with self.assertRaisesRegex(ValueError, "Changed output"):
+                package("eureka", source, reports, Path(root) / "other")
+
+    def test_trackwork_distribution_blocked_before_reading_or_copying(self):
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root)
+            with self.assertRaisesRegex(ValueError, "ARR assets"):
+                package("trackwork", path, path, path / "output")
+            self.assertFalse((path / "output").exists())
 
     def test_wrong_source_checkout_fails_before_build_or_patching(self):
         with tempfile.TemporaryDirectory() as root, contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):

@@ -32,8 +32,8 @@
     },
     "trackwork": {
       "repository": "Endalion/trackwork",
-      "commit": "3bae6dab3578d727fe77912189f4e4f11d7bf1a0",
-      "source_tag": "release-1.2.3",
+      "commit": "a9c4c8dc42b5cf9dbbda976ef52dceeaf37622c9",
+      "source_tag": "release.1.2.4",
       "mod_id": "trackwork",
       "class_prefix": "edn/stratodonut/trackwork/",
       "gradle": "8.14",
@@ -43,7 +43,7 @@
         "reobfJar"
       ],
       "properties": {
-        "mod_version": "1.2.3-blauncher-prep.1",
+        "mod_version": "1.2.4-blauncher-prep.1",
         "forge_version": "47.4.2"
       },
       "patches": [
