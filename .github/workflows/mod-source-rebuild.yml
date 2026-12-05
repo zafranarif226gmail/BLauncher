@@ -5,7 +5,7 @@ on:
       mod:
         description: Source rebuild target (not Android gameplay certification)
         type: choice
-        options: [all, clockwork, trackwork, eureka]
+        options: [all, clockwork, trackwork, eureka, official-links]
         default: all
   push:
     branches: ['**']
@@ -19,6 +19,7 @@ permissions:
   contents: read
 jobs:
   source:
+    if: inputs.mod != 'official-links'
     name: Source rebuild (${{ matrix.mod }}) — NOT Android certified
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -99,4 +100,25 @@ jobs:
           name: experimental-forge-1.20.1-${{ matrix.mod }}-NOT-ANDROID-VERIFIED
           retention-days: 14
           path: mod-downloads/${{ matrix.mod }}/
+          if-no-files-found: error
+
+  links:
+    if: inputs.mod == 'official-links'
+    name: Official originals — NOT Android ports or BLauncher rebuilds
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test official version and file selection
+        run: python3 -m unittest discover -s .github/scripts -p test_official_mod_downloads.py -v
+      - name: Verify official metadata, SHA-512, sizes and Forge JAR metadata
+        run: python3 .github/scripts/resolve_official_mod_downloads.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: official-forge-1.20.1-LINKS-ONLY-NOT-ANDROID
+          retention-days: 14
+          path: official-mod-downloads/
           if-no-files-found: error
