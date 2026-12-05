@@ -3062,6 +3062,9 @@
     <string name="heavy_profile_title">Heavy modpack profile (experimental)</string>
     <string name="heavy_profile_summary">Applies on the next game launch, to all instances while enabled. Fast graphics; up to 6 render chunks and 4 simulation chunks; fewer particles and distant entities; no clouds or entity shadows. Uses your selected RAM maximum or less, with a smaller initial Java heap. Disabling restores the affected original graphics settings on each instance’s next launch.</string>
     <string name="heavy_profile_warning">Create / Clockwork / Valkyrien Skies / Trackwork / Eureka: not a compatibility guarantee. Matching Minecraft, loader and mod versions are required. Desktop native physics libraries may not work on Android, even with enough RAM. This profile cannot port them, speed up ship physics, guarantee FPS or prevent out-of-memory crashes. Back up worlds first; try each mod separately in a new test world. Shaders and large ships add load. FPS and VSync settings remain separate.</string>
+    <string name="wow_create_choice">Create only — experimental Android setup</string>
+    <string name="wow_physics_choice">Original physics pack — Android physics blocked</string>
+    <string name="wow_create_description">Installs Android Java 17, Minecraft 1.20.1, Forge 47.4.2 and Create 6.0.8 with its required libraries into a separate Create-only instance. Disables the advanced Flywheel rendering backend using its supported flywheel:off setting. Existing instances and Flywheel configs are not overwritten.\n\nDoes NOT install Valkyrien Skies, Clockwork, Trackwork or Eureka. This avoids their unresolved physics dependency; it does not port them. Create rendering and gameplay still require testing on your phone. No FPS improvement is promised.</string>
     <string name="wow_title">wow! — automatic mod setup</string>
     <string name="wow_install">Install Minecraft + Forge + mods</string>
     <string name="wow_close">Close</string>

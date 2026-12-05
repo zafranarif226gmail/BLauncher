@@ -36,8 +36,13 @@ interface WowCatalog {
 object WowPolicy {
     private fun hasVersion(number: String, expected: String) =
         Regex("(?<![0-9])${Regex.escape(expected)}(?![0-9])").containsMatchIn(number)
-    val roots = listOf(
-        WowRoot("create", "create") { hasVersion(it, "6.0.8") },
+    val createRoots = listOf(WowRoot("create", "create") { hasVersion(it, "6.0.8") })
+    // Preparation only: not used by either production install choice.
+    val preparationRoots: List<WowRoot> get() = roots + listOf(
+        WowRoot("trackwork", "trackwork") { true },
+        WowRoot("EO8aSHxh", "vs_eureka") { true }
+    )
+    val roots = createRoots + listOf(
         WowRoot("valkyrien-skies", "valkyrienskies") {
             val version = Regex("(?<![0-9])2\\.[0-9]+\\.[0-9]+(?:[^0-9].*)?$").find(it)?.value
             version != null && DefaultArtifactVersion(version) >= DefaultArtifactVersion("2.4.11")

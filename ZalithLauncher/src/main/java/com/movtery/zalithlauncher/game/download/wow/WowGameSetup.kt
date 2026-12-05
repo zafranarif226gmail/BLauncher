@@ -36,7 +36,7 @@ object WowGameSetup {
             it.getVersionInfo()?.getLoader(ModLoader.FORGE)?.version == "47.4.2" && it.isIsolation()
     } == true
 
-    suspend fun install(context: Context, progress: suspend (String) -> Unit): Version = coroutineScope {
+    suspend fun install(context: Context, preset: WowPreset = WowPreset.FULL_PHYSICS, progress: suspend (String) -> Unit): Version = coroutineScope {
         progress("Preparing the bundled Android Java 17 runtime…")
         val unpack = UnpackJreTask(context, Jre.JRE_17)
         check(!unpack.isCheckFailed()) { "This APK does not contain Android Java 17 for this CPU. No desktop Java fallback is used." }
@@ -49,7 +49,7 @@ object WowGameSetup {
             "Bundled Android Java 17 is not compatible with this 64-bit device."
         }
         val home = getGameHome()
-        val reservation = WowInstanceStore.reserve(File(getVersionsHome(home))) { directory ->
+        val reservation = WowInstanceStore.reserve(File(getVersionsHome(home)), preset) { directory ->
             matches(VersionsManager.loadVersion(home, directory.name))
         }
         val directory = reservation.directory
@@ -101,7 +101,7 @@ object WowGameSetup {
             javaRuntime = runtime.name
             saveWithThrowable()
         }
-        WowInstanceStore.markReady(directory)
+        WowInstanceStore.markReady(directory, preset)
         VersionsManager.refresh("wow automatic game installation", trySetVersion = directory.name)
         progress("Minecraft 1.20.1 / Forge 47.4.2 is installed. Checking mods for this Android device…")
         version

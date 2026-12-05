@@ -87,7 +87,7 @@ jobs:
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: |
           set -o pipefail
-          ./gradlew :ZalithLauncher:testDebugUnitTest --tests '*ProtectionPolicyTest' --tests '*SafeDestinationTest' --tests '*CurseForgeAccessTest' --tests '*GameFpsOptionsTest' --tests '*MeasuredFpsHistoryTest' --tests '*RustLauncherCoreTest' --tests '*HeavyModpackOptionsTest' --tests '*WowInstallerTest' --tests '*WowSetupTest' --tests '*WowLiveInstallTest' --tests '*CredentialCipherTest' --tests '*CreatorCreditTest' --tests '*BackupArchiveTest' --tests '*BackupDirectoryTransactionTest' --tests '*OfflinePolicyTest' --tests '*OfflineModeInterceptorTest' :ZalithLauncher:assembleDebug --stacktrace --no-daemon --max-workers=2 2>&1 | tee build-log.txt
+          ./gradlew :ZalithLauncher:testDebugUnitTest --tests '*ProtectionPolicyTest' --tests '*SafeDestinationTest' --tests '*CurseForgeAccessTest' --tests '*GameFpsOptionsTest' --tests '*MeasuredFpsHistoryTest' --tests '*RustLauncherCoreTest' --tests '*HeavyModpackOptionsTest' --tests '*Wow*Test' --tests '*CredentialCipherTest' --tests '*CreatorCreditTest' --tests '*BackupArchiveTest' --tests '*BackupDirectoryTransactionTest' --tests '*OfflinePolicyTest' --tests '*OfflineModeInterceptorTest' :ZalithLauncher:assembleDebug --stacktrace --no-daemon --max-workers=2 2>&1 | tee build-log.txt
       - name: Report wow installer test results
         if: always()
         run: |
@@ -102,7 +102,7 @@ jobs:
               for case in suite.findall('testcase'):
                   for failure in case.findall('failure'):
                       annotation('error', case.get('name','wow test'), failure.text or failure.get('message','Test failed'))
-          for name in ('wow-live-install.txt', 'wow-forge-installer.txt'):
+          for name in ('wow-live-install.txt', 'wow-forge-installer.txt', 'wow-create-install.txt', 'wow-four-mod-preparation.txt'):
               report=Path('ZalithLauncher/build/reports')/name
               if report.exists():
                   annotation('notice', name, report.read_text())
@@ -158,6 +158,8 @@ jobs:
             ZalithLauncher/build/reports/tests/
             ZalithLauncher/build/reports/wow-live-install.txt
             ZalithLauncher/build/reports/wow-forge-installer.txt
+            ZalithLauncher/build/reports/wow-create-install.txt
+            ZalithLauncher/build/reports/wow-four-mod-preparation.txt
             build-log.txt
             curseforge-access-report.json
             backup-backend-report.json

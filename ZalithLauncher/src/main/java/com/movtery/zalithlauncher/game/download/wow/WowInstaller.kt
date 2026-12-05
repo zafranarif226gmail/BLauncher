@@ -41,7 +41,7 @@ object WowInstaller {
         }
     }
 
-    private fun requireDeviceNatives(context: Context, gameDir: File, files: List<Pair<WowVersion, File>>) {
+    private fun requireDeviceNatives(context: Context, gameDir: File, files: List<Pair<WowVersion, File>>, preset: WowPreset) {
         val targetMachine = when (Architecture.getDeviceArchitecture()) {
             Architecture.ARCH_ARM64 -> 183
             Architecture.ARCH_X86_64 -> 62
@@ -49,7 +49,7 @@ object WowInstaller {
         }
         val report = File(gameDir, "wow-android-compatibility.txt")
         try {
-            WowNativeCompatibility.requireCompatible(files.map { it.second }, targetMachine, physicsRequired = true, reportFile = report)
+            WowNativeCompatibility.requireCompatible(files.map { it.second }, targetMachine, physicsRequired = preset.physicsRequired, reportFile = report)
         } finally {
             if (report.isFile) {
                 val memory = ActivityManager.MemoryInfo().also {
@@ -60,7 +60,7 @@ object WowInstaller {
         }
     }
 
-    suspend fun install(context: Context, progress: suspend (String) -> Unit): String = withContext(Dispatchers.IO) {
+    suspend fun install(context: Context, preset: WowPreset = WowPreset.FULL_PHYSICS, progress: suspend (String) -> Unit): String = withContext(Dispatchers.IO) {
         check(mutex.tryLock()) { "Another wow! installation is already running" }
         _busy.value = true
         try {
@@ -68,23 +68,31 @@ object WowInstaller {
             requireClosedGame(context)
             check(isNetworkAvailable(context)) { "wow! needs internet for Minecraft, Forge and mod downloads. Existing offline launcher features still work." }
             WowSetupSequence.run(
-                installGame = { WowGameSetup.install(context, progress) },
+                installGame = { WowGameSetup.install(context, preset, progress) },
                 installMods = { version ->
                     progress("Finding the requested Forge releases and required dependencies…")
-                    val plan = WowResolver(OfficialWowCatalog()).resolve(WowPolicy.roots)
+                    val plan = WowResolver(OfficialWowCatalog()).resolve(preset.roots)
                     DeviceProtection.requireSafeWrite(version.getGameDir(), plan.versions.sumOf { it.file().size } * 2)
-                    WowTransaction.install(
-                        gameDir = version.getGameDir(), plan = plan, roots = WowPolicy.roots,
+                    val result = WowTransaction.install(
+                        gameDir = version.getGameDir(), plan = plan, roots = preset.roots,
                         download = { spec, target ->
                             DeviceProtection.requireSafeWrite(target, spec.size)
                             downloadFile(spec.url, target, spec.hashes["sha1"])
                         },
                         platformCheck = { files ->
-                            requireDeviceNatives(context, version.getGameDir(), files)
+                            requireDeviceNatives(context, version.getGameDir(), files, preset)
+                            if (preset == WowPreset.CREATE_ONLY) {
+                                requireClosedGame(context)
+                                DeviceProtection.requireSafeWrite(version.getGameDir(), 4096)
+                                WowCreateCompatibility.prepare(version.getGameDir())
+                            }
                         },
                         beforeCommit = { requireClosedGame(context); DeviceProtection.requireSafeWorkload() },
                         progress = progress
                     )
+                    if (preset == WowPreset.CREATE_ONLY) {
+                        "Create-only setup complete in ${version.getGameDir().name}. Flywheel backend is off. Ships, Clockwork, Trackwork and Valkyrien Skies were NOT installed. Android rendering/gameplay still needs testing; use a new world."
+                    } else result
                 }
             )
         } finally {
