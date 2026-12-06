@@ -40,6 +40,8 @@ for required in ('settings.allowFileAccess = false', 'settings.allowContentAcces
 for forbidden in ('addJavascriptInterface', 'handler?.proceed', 'removeAllCookies', 'deleteQuietly',
                   'evaluateJavascript', 'userAgentString', 'GOCSPX-', 'client_secret', 'ProcessBuilder('):
     assert forbidden not in web + card + hosts + policy, forbidden
+assert 'Android does not call shouldOverrideUrlLoading' in web
+assert 'ServerHostingPolicy.navigation(provider, url.orEmpty())' in web
 assert 'uri.rawUserInfo != null' in policy and 'host.endsWith(".$root")' in policy
 assert 'uri.port !in listOf(-1, 443)' in policy
 print('Servers opens live in-app WebViews; provider-only HTTPS navigation, safe TLS/file settings, offline handling and explicit external-auth/browser fallback. No OAuth secret, UA spoofing, JS bridge or local-hosting claim.')

@@ -131,6 +131,14 @@ private fun HostingWebPanel(provider: ServerHost, visible: Boolean, openExternal
                     url?.let { navigate(view, it) } ?: true
 
                 override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
+                    // Defense in depth: Android does not call shouldOverrideUrlLoading for
+                    // every POST/programmatic navigation. Never display an off-provider page.
+                    if (ServerHostingPolicy.navigation(provider, url.orEmpty()) != ServerHostingPolicy.Navigation.EMBEDDED) {
+                        view?.stopLoading()
+                        loading = false
+                        blocked = true
+                        return
+                    }
                     loading = true
                     failed = false
                     blocked = false
