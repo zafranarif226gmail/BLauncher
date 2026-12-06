@@ -34,7 +34,7 @@ A developer OAuth client secret is neither needed nor appropriate for signing in
 - `ServerHostsTest`: two exact HTTPS entry points, no embedded URL credentials or tracking query.
 - `ServerHostingPolicyTest`: provider/subdomain navigation, external Google/off-provider handling, unsafe scheme/port/credential/malformed URL rejection, toolbar redaction.
 - Existing wow!, Rust stage 1, Google-login removal and Backup placement checks stay in the APK pipeline. The launcher remains staged Rust plus Kotlin UI, not a completed Rust rewrite.
-- Target preview: `2.11.7-rust-stage1-embedded-servers-preview`, code `200072`. A separate debug-signed preview is built/published only after compilation, selected JVM regressions, packaging, native ABI, navigation-linkage and signature checks. Earlier releases are not overwritten.
+- Target preview: `2.11.8-rust-stage1-expanded-servers-preview`, code `200073`. A separate debug-signed preview is built/published only after compilation, selected JVM regressions, packaging, native ABI, navigation-linkage and signature checks. Earlier releases are not overwritten.
 
 Physical-device rendering, Android WebView availability, provider login/CAPTCHA and server creation/joining still require device/provider testing. No bypass or guaranteed compatibility is claimed.
 
@@ -53,3 +53,9 @@ Version 2.11.6 / code 200071, commit `31b94a88`, [run 47587314660](https://githu
 - Earlier run `47590473329` was intentionally cancelled before publication to add the page-start origin guard covering navigation paths not caught by clicked-link interception; it is not a successful release build.
 
 No supplied OAuth credential was used or embedded. No website deployment, provider account, server, Minecraft instance or world was changed. Provider rendering/login/CAPTCHA, browser fallback and gameplay joining remain untested on a physical Android device.
+
+## Expanded page layout (2.11.8)
+
+Opening either host now gives its live page all remaining content space below one compact toolbar. The previous always-visible sign-in warning and multi-row header are removed. Provider name/origin, Reload and a three-dot menu remain; Back, optional browser fallback and opt-in **Sign-in help** are in that menu. Home text is shorter too. Help appears only after a deliberate menu selection, not automatically on opening a host.
+
+Actual offline/load/security errors still appear only when relevant. HTTPS/domain restrictions, TLS cancellation, Safe Browsing, disabled local-file access and credential handling are unchanged. This is a layout change, not a sign-in bypass or third-party website modification. Native launcher navigation remains available. The wiring verifier checks that the notice is only inside the opt-in dialog and that the WebView retains all remaining layout weight.

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="servers_title">Servers</string>
-    <string name="servers_summary">Create or manage a Minecraft server on the live hosting website inside BLauncher. Internet and a provider account are required. Hosting runs on the provider’s servers, not this phone. This is not an offline copy of their hosting service.</string>
+    <string name="servers_summary">Manage your server on Aternos or MCServerHost inside BLauncher. Hosting is provided online by the selected service.</string>
     <string name="servers_open_host">%1$s — open in app</string>
     <string name="servers_offline">You are offline. Reconnect to load the hosting website. Installed games and other offline features remain available.</string>
-    <string name="servers_join_help">Once your server is running, copy its address from the hosting dashboard. Launch the matching Minecraft Java version, then choose Multiplayer → Add Server. This does not automatically install server mods or make Android-incompatible mods compatible.</string>
+    <string name="servers_join_help">After starting your server, copy its address and join from Minecraft Java → Multiplayer → Add Server.</string>
     <string name="servers_dashboard_title">Servers — %1$s</string>
     <string name="servers_reload">Reload dashboard</string>
     <string name="servers_browser_fallback">Use browser if needed</string>
@@ -12,4 +12,6 @@
     <string name="servers_web_unavailable">The embedded website is unavailable. Enable or update Android System WebView and try again. You can also use the browser fallback.</string>
     <string name="servers_web_error">The hosting page could not load securely, or the provider returned an error. Check your connection and reload. If the site blocks embedded browsers, use the browser fallback. Certificate errors are not bypassed.</string>
     <string name="servers_navigation_blocked">This navigation was blocked. Only HTTPS hosting pages can open here; local files, app commands and insecure connections are not allowed.</string>
+    <string name="servers_more">Server page options</string>
+    <string name="servers_help">Sign-in help</string>
 </resources>

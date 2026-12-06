@@ -13,15 +13,17 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -33,9 +35,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -79,6 +84,8 @@ private fun HostingWebPanel(provider: ServerHost, visible: Boolean, openExternal
     var canGoBack by remember(provider) { mutableStateOf(false) }
     var origin by remember(provider) { mutableStateOf(ServerHostingPolicy.originLabel(provider.url)) }
     var loaded by remember(provider) { mutableStateOf(false) }
+    var showMenu by remember(provider) { mutableStateOf(false) }
+    var showHelp by remember(provider) { mutableStateOf(false) }
     // A missing/disabled Android System WebView must produce an explanation, not a button crash.
     val webView = remember(context, provider) {
         runCatching { WebView(context) }.getOrNull()
@@ -198,43 +205,63 @@ private fun HostingWebPanel(provider: ServerHost, visible: Boolean, openExternal
     BackHandler(enabled = visible && canGoBack) { webView?.goBack() }
 
     Column(Modifier.fillMaxSize()) {
-        // Keep the actual dashboard visible in landscape and at large accessibility font sizes.
-        Column(Modifier.fillMaxWidth().heightIn(max = 180.dp).verticalScroll(rememberScrollState())) {
-            Text(
-                stringResource(R.string.servers_dashboard_title, provider.displayName),
-                Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
-                style = MaterialTheme.typography.titleMedium
-            )
-            Text(origin, Modifier.padding(horizontal = 12.dp), style = MaterialTheme.typography.bodySmall)
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
-                TextButton(enabled = canGoBack && online, onClick = { webView?.goBack() }) {
-                    Text(stringResource(R.string.generic_back))
+        // One compact toolbar: the live dashboard gets all remaining space immediately.
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+                Text(provider.displayName, style = MaterialTheme.typography.titleSmall, maxLines = 1,
+                    overflow = TextOverflow.Ellipsis)
+                Text(origin, style = MaterialTheme.typography.bodySmall, maxLines = 1,
+                    overflow = TextOverflow.Ellipsis)
+            }
+            IconButton(enabled = online && webView != null, onClick = {
+                failed = false
+                blocked = false
+                loading = true
+                webView?.loadUrl(provider.url)
+            }) {
+                Icon(painterResource(R.drawable.ic_refresh), contentDescription = stringResource(R.string.servers_reload))
+            }
+            Box {
+                IconButton(onClick = { showMenu = true }) {
+                    Icon(painterResource(R.drawable.ic_more_vert), contentDescription = stringResource(R.string.servers_more))
                 }
-                TextButton(enabled = online && webView != null, onClick = {
-                    failed = false
-                    blocked = false
-                    loading = true
-                    // A failed first load is still retryable. Start from the selected provider, not a token URL.
-                    webView?.loadUrl(provider.url)
-                }) { Text(stringResource(R.string.servers_reload)) }
-                TextButton(enabled = online, onClick = { openExternal(provider.url) }) {
-                    Text(stringResource(R.string.servers_browser_fallback))
+                DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.generic_back)) },
+                        enabled = canGoBack,
+                        onClick = { showMenu = false; webView?.goBack() }
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.servers_browser_fallback)) },
+                        enabled = online,
+                        onClick = { showMenu = false; openExternal(provider.url) }
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.servers_help)) },
+                        onClick = { showMenu = false; showHelp = true }
+                    )
                 }
             }
-            Text(
-                stringResource(R.string.servers_signin_notice),
-                Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
-                style = MaterialTheme.typography.bodySmall
-            )
-            if (!online) Text(stringResource(R.string.servers_offline), Modifier.padding(12.dp))
-            if (webView == null) Text(stringResource(R.string.servers_web_unavailable), Modifier.padding(12.dp))
-            if (failed) Text(stringResource(R.string.servers_web_error), Modifier.padding(12.dp), color = MaterialTheme.colorScheme.error)
-            if (blocked) Text(stringResource(R.string.servers_navigation_blocked), Modifier.padding(12.dp), color = MaterialTheme.colorScheme.error)
         }
+        // Only actual connection/security errors occupy page space; no persistent warning.
+        if (!online) Text(stringResource(R.string.servers_offline), Modifier.padding(12.dp))
+        if (webView == null) Text(stringResource(R.string.servers_web_unavailable), Modifier.padding(12.dp))
+        if (failed) Text(stringResource(R.string.servers_web_error), Modifier.padding(12.dp), color = MaterialTheme.colorScheme.error)
+        if (blocked) Text(stringResource(R.string.servers_navigation_blocked), Modifier.padding(12.dp), color = MaterialTheme.colorScheme.error)
         if (loading) LinearProgressIndicator(Modifier.fillMaxWidth())
         if (webView != null) AndroidView(
             modifier = Modifier.fillMaxWidth().weight(1f),
             factory = { webView }
+        )
+    }
+    if (showHelp) {
+        AlertDialog(
+            onDismissRequest = { showHelp = false },
+            title = { Text(stringResource(R.string.servers_help)) },
+            text = { Text(stringResource(R.string.servers_signin_notice)) },
+            confirmButton = {
+                TextButton(onClick = { showHelp = false }) { Text(stringResource(R.string.generic_close)) }
+            }
         )
     }
 }
