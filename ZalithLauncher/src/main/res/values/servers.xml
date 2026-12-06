@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="servers_title">Servers</string>
-    <string name="servers_summary">Manage your server on Aternos or MCServerHost inside BLauncher. Hosting is provided online by the selected service.</string>
+    <string name="servers_summary">Manage your server on Aternos, MCServerHost or Apect inside BLauncher. Hosting is provided online by the selected service.</string>
     <string name="servers_open_host">%1$s — open in app</string>
     <string name="servers_offline">You are offline. Reconnect to load the hosting website. Installed games and other offline features remain available.</string>
     <string name="servers_join_help">After starting your server, copy its address and join from Minecraft Java → Multiplayer → Add Server.</string>

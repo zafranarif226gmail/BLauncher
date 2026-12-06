@@ -2,10 +2,11 @@
 
 ## Corrected behavior — embedded live websites, not browser-only shortcuts
 
-Home → **Servers** → **Aternos** or **MCServerHost** opens a dedicated in-app WebView dashboard. The home buttons no longer dispatch an external-link event or show raw URL shortcuts. The app loads the selected provider's live website after the user chooses it:
+Home → **Servers** → **Aternos**, **MCServerHost** or **Apect** opens a dedicated in-app WebView dashboard. The home buttons no longer dispatch an external-link event or show raw URL shortcuts. The app loads the selected provider's live website after the user chooses it:
 
 - Aternos: `https://aternos.org/servers/`
 - MCServerHost: `https://www.mcserverhost.com/create-free-server`
+- Apect: `https://www.apect.net`
 
 The provider brand and HTTPS origin remain visible in the dashboard. Back navigates web history before leaving the screen; Reload dashboard returns to the selected provider. An optional, explicitly labelled browser fallback remains for websites/authentication that reject embedded browsers.
 
@@ -31,10 +32,10 @@ A developer OAuth client secret is neither needed nor appropriate for signing in
 ## Validation
 
 - `python3 .github/scripts/verify_server_hosting.py`: offline source wiring/security checks, including dedicated home → route → embedded dashboard navigation and no OAuth secret/JS bridge/SSL-bypass wiring.
-- `ServerHostsTest`: two exact HTTPS entry points, no embedded URL credentials or tracking query.
+- `ServerHostsTest`: three exact HTTPS entry points, no embedded URL credentials or tracking query.
 - `ServerHostingPolicyTest`: provider/subdomain navigation, external Google/off-provider handling, unsafe scheme/port/credential/malformed URL rejection, toolbar redaction.
 - Existing wow!, Rust stage 1, Google-login removal and Backup placement checks stay in the APK pipeline. The launcher remains staged Rust plus Kotlin UI, not a completed Rust rewrite.
-- Target preview: `2.11.8-rust-stage1-expanded-servers-preview`, code `200073`. A separate debug-signed preview is built/published only after compilation, selected JVM regressions, packaging, native ABI, navigation-linkage and signature checks. Earlier releases are not overwritten.
+- Target preview: `2.11.9-rust-stage1-apect-servers-preview`, code `200074`. A separate debug-signed preview is built/published only after compilation, selected JVM regressions, packaging, native ABI, navigation-linkage and signature checks. Earlier releases are not overwritten.
 
 Physical-device rendering, Android WebView availability, provider login/CAPTCHA and server creation/joining still require device/provider testing. No bypass or guaranteed compatibility is claimed.
 
@@ -67,3 +68,7 @@ Actual offline/load/security errors still appear only when relevant. HTTPS/domai
 - [New test APK](https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-b2a74807/BLauncher-fix-preview-universal-debug.apk), **460,128,483 bytes**, separate debug-signed preview; earlier releases unchanged.
 - GitHub release API: asset state `uploaded`, SHA-256 `d91c1cfefdf302855c50519598ddaddff052b53e59c1337b40a0bb99d4f90d76`. [Published checksum file](https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-b2a74807/SHA256SUMS.txt). This is hosted build/signature evidence and release metadata, not a local binary re-download.
 - **35 local offline Python fixture tests passed**, along with server-hosting, wow!, Backup, Google-login-removal and Rust wiring checks. Physical-device visual sizing, font scaling and provider login still require phone testing. No website, provider account, server, world, instance or stored credential was changed.
+
+## Third provider: Apect (2.11.9)
+
+Added **Apect** at the exact requested address `https://www.apect.net` as the third home → Servers option. It reuses the expanded in-app dashboard, compact toolbar and opt-in help without adding a persistent warning. The navigation policy derives its boundary from `apect.net`; root/subdomain HTTPS pages stay inside, lookalike/other domains require external confirmation and unsafe schemes/credentials/ports remain blocked. New JVM fixtures cover that boundary and the three-provider list. No API credentials, accounts or server records were added, and no promise of provider login, availability or WebView support is made.

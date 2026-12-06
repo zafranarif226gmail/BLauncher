@@ -21,8 +21,9 @@ assert strings['servers_title'] == 'Servers'
 assert 'inside BLauncher' in strings['servers_summary']
 assert 'Hosting is provided online' in strings['servers_summary']
 assert 'separate' in strings['servers_signin_notice'] and 'client secret' in strings['servers_signin_notice']
-for target in ('https://aternos.org/servers/', 'https://www.mcserverhost.com/create-free-server'):
+for target in ('https://aternos.org/servers/', 'https://www.mcserverhost.com/create-free-server', 'https://www.apect.net'):
     assert target in hosts
+assert 'Apect' in strings['servers_summary'] and 'ServerHost.entries.forEach' in card
 assert 'LocalUriHandler' not in card and 'openHost?.invoke(host)' in card
 assert 'LocalServerHostOpen provides { host -> onOpenServerHost(host.name) }' in launcher
 assert 'NormalNavKey.ServerHosting(provider)' in main and 'entry<NormalNavKey.ServerHosting>' in main

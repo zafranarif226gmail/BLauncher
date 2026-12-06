@@ -4,6 +4,19 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class ServerHostingPolicyTest {
+    @Test fun apectUsesItsOwnHttpsDomainBoundary() {
+        for (url in listOf("https://www.apect.net", "https://apect.net/", "https://panel.apect.net/dashboard")) {
+            assertEquals(url, ServerHostingPolicy.Navigation.EMBEDDED, ServerHostingPolicy.navigation(ServerHost.APECT, url))
+        }
+        for (url in listOf("https://apect.net.example.com/", "https://notapect.net/", ServerHost.ATERNOS.url, ServerHost.MCSERVERHOST.url)) {
+            assertEquals(url, ServerHostingPolicy.Navigation.EXTERNAL, ServerHostingPolicy.navigation(ServerHost.APECT, url))
+        }
+        for (url in listOf("http://www.apect.net/", "https://user@www.apect.net/", "https://apect.net:8443/")) {
+            assertEquals(url, ServerHostingPolicy.Navigation.BLOCKED, ServerHostingPolicy.navigation(ServerHost.APECT, url))
+        }
+        assertEquals("https://www.apect.net", ServerHostingPolicy.originLabel("https://www.apect.net/callback?code=fixture#token"))
+    }
+
     @Test fun providerPagesAndTheirSubdomainsStayInsideTheApp() {
         for (url in listOf("https://aternos.org/servers/", "https://aternos.org/server/", "https://www.aternos.org/", "https://support.aternos.org/", "https://ATERNOS.ORG:443/")) {
             assertEquals(url, ServerHostingPolicy.Navigation.EMBEDDED, ServerHostingPolicy.navigation(ServerHost.ATERNOS, url))
