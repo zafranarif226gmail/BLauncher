@@ -90,7 +90,6 @@ import com.movtery.zalithlauncher.setting.enums.ActionMenuSide
 import com.movtery.zalithlauncher.ui.base.BaseScreen
 import com.movtery.zalithlauncher.ui.components.AnimatedDirection
 import com.movtery.zalithlauncher.ui.components.BackgroundCard
-import com.movtery.zalithlauncher.ui.components.LocalServerHostOpen
 import com.movtery.zalithlauncher.ui.components.MarqueeText
 import com.movtery.zalithlauncher.ui.components.PetModelView
 import com.movtery.zalithlauncher.ui.components.ScalingActionButton
@@ -130,7 +129,6 @@ fun LauncherScreen(
     onLaunchGame: (Version?) -> Unit,
     onQuickPlayServer: (Version?, String) -> Unit,
     onOpenLink: (String) -> Unit,
-    onOpenServerHost: (String) -> Unit,
     startGuideOnce: (GuideKeys.Keys) -> Unit,
 ) {
     LaunchedEffect(Unit) {
@@ -199,7 +197,6 @@ fun LauncherScreen(
                 }
 
                 CompositionLocalProvider(
-                    LocalServerHostOpen provides { host -> onOpenServerHost(host.name) },
                     LocalUriHandler provides object : UriHandler {
                         override fun openUri(uri: String) {
                             onOpenLink(uri)
