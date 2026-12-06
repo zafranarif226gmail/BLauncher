@@ -41,3 +41,15 @@ Physical-device rendering, Android WebView availability, provider login/CAPTCHA 
 ## Previous browser-only preview
 
 Version 2.11.6 / code 200071, commit `31b94a88`, [run 47587314660](https://github.com/zafranarif226gmail/BLauncher/actions/runs/47587314660), was successfully built but contained the rejected browser-only approach. Its release remains available as history, not as evidence for the new embedded dashboard. Do not label that older APK as containing this correction.
+
+## Corrected embedded preview: published successfully
+
+- Version **2.11.7**, code **200072**, build commit `75b0f0193d3d6b0ab1adf9e5230833ac9649602d`.
+- [Run 47590567497](https://github.com/zafranarif226gmail/BLauncher/actions/runs/47590567497): **success**; [APK/test job 145895723837](https://github.com/zafranarif226gmail/BLauncher/actions/runs/47590567497/job/145895723837) and publish job `145897845362` passed. Selected JVM regressions include both host-list and navigation-policy tests. Compilation, source wiring/security checks, Rust tests/lint, all native ABIs, navigation linkage and APK signature checks passed.
+- [Separate preview release](https://github.com/zafranarif226gmail/BLauncher/releases/tag/fix-preview-75b0f019).
+- [Corrected universal debug-signed APK](https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-75b0f019/BLauncher-fix-preview-universal-debug.apk): **460,123,215 bytes**, approximately 460 MB.
+- [SHA256SUMS.txt](https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-75b0f019/SHA256SUMS.txt). GitHub release-asset API reports APK SHA-256 `c73e6aeae0cd41e97889cd97fd86a2b6744a0a68f2223daa667fe15f8b39c41a`, state `uploaded`. This is hosted packaging/signature evidence plus release metadata, not a sandbox re-download or a phone/provider test.
+- **35 offline Python fixture tests passed** locally alongside server-hosting, wow!, Backup, Rust and Google-login-removal source checks.
+- Earlier run `47590473329` was intentionally cancelled before publication to add the page-start origin guard covering navigation paths not caught by clicked-link interception; it is not a successful release build.
+
+No supplied OAuth credential was used or embedded. No website deployment, provider account, server, Minecraft instance or world was changed. Provider rendering/login/CAPTCHA, browser fallback and gameplay joining remain untested on a physical Android device.
