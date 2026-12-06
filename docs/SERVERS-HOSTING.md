@@ -57,7 +57,7 @@ No supplied OAuth credential was used or embedded. No website deployment, provid
 
 ## Expanded page layout (2.11.8)
 
-Opening either host now gives its live page all remaining content space below one compact toolbar. The previous always-visible sign-in warning and multi-row header are removed. Provider name/origin, Reload and a three-dot menu remain; Back, optional browser fallback and opt-in **Sign-in help** are in that menu. Home text is shorter too. Help appears only after a deliberate menu selection, not automatically on opening a host.
+Opening a host now gives its live page all remaining content space below one compact toolbar. The previous always-visible sign-in warning and multi-row header are removed. Provider name/origin, Reload and a three-dot menu remain; Back, optional browser fallback and opt-in **Sign-in help** are in that menu. Home text is shorter too. Help appears only after a deliberate menu selection, not automatically on opening a host.
 
 Actual offline/load/security errors still appear only when relevant. HTTPS/domain restrictions, TLS cancellation, Safe Browsing, disabled local-file access and credential handling are unchanged. This is a layout change, not a sign-in bypass or third-party website modification. Native launcher navigation remains available. The wiring verifier checks that the notice is only inside the opt-in dialog and that the WebView retains all remaining layout weight.
 
@@ -72,3 +72,11 @@ Actual offline/load/security errors still appear only when relevant. HTTPS/domai
 ## Third provider: Apect (2.11.9)
 
 Added **Apect** at the exact requested address `https://www.apect.net` as the third home → Servers option. It reuses the expanded in-app dashboard, compact toolbar and opt-in help without adding a persistent warning. The navigation policy derives its boundary from `apect.net`; root/subdomain HTTPS pages stay inside, lookalike/other domains require external confirmation and unsafe schemes/credentials/ports remain blocked. New JVM fixtures cover that boundary and the three-provider list. No API credentials, accounts or server records were added, and no promise of provider login, availability or WebView support is made.
+
+### Apect preview published
+
+- Version **2.11.9**, code **200074**, build commit `7db21eb8757932ac1b8e0829cbec02490c8d151c`.
+- [Run 47592768439](https://github.com/zafranarif226gmail/BLauncher/actions/runs/47592768439): **success**; APK/test job `145902718211` and publish job `145904711729` passed. Selected JVM regressions include the three-provider list and Apect navigation boundary; compilation, source wiring, native ABI packaging, navigation linkage and APK signature checks passed.
+- [New universal test APK](https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-7db21eb8/BLauncher-fix-preview-universal-debug.apk), **460,128,347 bytes**. Separate debug-signed preview; previous releases unchanged.
+- GitHub release API reports state `uploaded`, SHA-256 `d60e2fd504dfee746f35024fe547ca75d27c4257a7e351e2ccdb63900c18929a`. [Checksum file](https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-7db21eb8/SHA256SUMS.txt). This is hosted packaging/signature evidence and release metadata, not a local binary re-download.
+- **35 local offline Python fixture tests passed** plus hosting/wow!/Backup/no-Google/Rust wiring checks. Apect rendering, redirects, login/CAPTCHA and hosting functionality still require physical-device/provider testing. No account, server, world, instance, stored credential or website deployment was changed.
