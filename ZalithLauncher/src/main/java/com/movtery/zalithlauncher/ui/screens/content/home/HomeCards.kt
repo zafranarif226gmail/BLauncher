@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import com.movtery.cardgrid.model.CardLimits
 import com.movtery.cardgrid.model.CardType
 import com.movtery.zalithlauncher.ui.components.DeveloperCredit
+import com.movtery.zalithlauncher.ui.components.ServerHostingCard
 import com.movtery.zalithlauncher.ui.components.BackgroundCard
 import com.movtery.zalithlauncher.ui.screens.content.home.server.ServerCardContent
 import com.movtery.zalithlauncher.ui.screens.content.home.version.VersionCardContent
@@ -87,8 +88,12 @@ object HomeCards {
     /** 用户卡片类型注册表 */
     val userCardTypes: List<CardType> = listOf(versionCardType, serverCardType)
 
-    /** Creator credit replaces the former non-dismissible debug warning. */
-    fun systemCards(): List<SystemCard> = listOf(creatorCreditCard())
+    /** Home actions remain available without requiring an account or a selected game. */
+    fun systemCards(): List<SystemCard> = listOf(creatorCreditCard(), serverHostingCard())
+
+    private fun serverHostingCard() = SystemCard(id = "system_servers") {
+        ServerHostingCard()
+    }
 
     private fun creatorCreditCard() = SystemCard(id = "system_creator_credit") {
         BackgroundCard(

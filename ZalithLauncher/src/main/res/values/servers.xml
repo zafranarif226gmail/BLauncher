@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="servers_title">Servers</string>
+    <string name="servers_summary">Create or manage a Minecraft server with a hosting service. These links open in your browser; sign in on the hosting website. BLauncher does not collect your hosting password or run the server on this phone. Accounts and availability are managed by each provider.</string>
+    <string name="servers_open_host">Open %1$s</string>
+    <string name="servers_offline">Internet is required to open a hosting website. Reconnect to use these buttons. Installed games and other offline features remain available.</string>
+    <string name="servers_join_help">Once your server is running, copy its address from the hosting website. Launch the matching Minecraft Java version, then choose Multiplayer → Add Server. This does not automatically install server mods or make Android-incompatible mods compatible.</string>
+</resources>
