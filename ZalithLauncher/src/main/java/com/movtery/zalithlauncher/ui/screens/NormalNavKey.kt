@@ -43,6 +43,10 @@ sealed interface NormalNavKey : TitledNavKey {
     ) : NormalNavKey {
         @Contextual override val title: AndroidStringText = androidText(R.string.page_title_account_list)
     }
+    /** Embedded hosting dashboard, pinned to one of the requested providers. */
+    @Serializable data class ServerHosting(val provider: String) : NormalNavKey {
+        @Contextual override val title: AndroidStringText = androidText(R.string.servers_title)
+    }
     /** Web屏幕 */
     @Serializable data class WebScreen(val url: String) : NormalNavKey
     /** 版本管理屏幕 */

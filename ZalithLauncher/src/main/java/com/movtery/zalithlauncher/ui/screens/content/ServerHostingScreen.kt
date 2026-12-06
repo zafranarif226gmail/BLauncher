@@ -1,0 +1,232 @@
+package com.movtery.zalithlauncher.ui.screens.content
+
+import android.annotation.SuppressLint
+import android.graphics.Bitmap
+import android.net.http.SslError
+import android.webkit.CookieManager
+import android.webkit.SslErrorHandler
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.movtery.zalithlauncher.R
+import com.movtery.zalithlauncher.ui.base.BaseScreen
+import com.movtery.zalithlauncher.ui.components.ServerHost
+import com.movtery.zalithlauncher.ui.components.ServerHostingPolicy
+import com.movtery.zalithlauncher.ui.screens.NormalNavKey
+import com.movtery.zalithlauncher.utils.network.ConnectivityStatus
+import com.movtery.zalithlauncher.viewmodel.EventViewModel
+import com.movtery.zalithlauncher.viewmodel.ScreenBackStackViewModel
+
+/** Live provider pages inside the APK; never clones their backend or intercepts sign-in. */
+@Composable
+fun ServerHostingScreen(
+    key: NormalNavKey.ServerHosting,
+    backStackViewModel: ScreenBackStackViewModel,
+    eventViewModel: EventViewModel
+) {
+    BaseScreen(screenKey = key, currentKey = backStackViewModel.mainScreen.currentKey) { visible ->
+        val provider = ServerHost.entries.firstOrNull { it.name == key.provider }
+        if (provider == null) {
+            Text(stringResource(R.string.servers_web_unavailable), Modifier.padding(16.dp))
+        } else {
+            HostingWebPanel(provider, visible) { url ->
+                // Only explicit browser fallback or off-provider navigation uses this confirmation.
+                eventViewModel.sendEvent(EventViewModel.Event.OpenLink(url))
+            }
+        }
+    }
+}
+
+@SuppressLint("SetJavaScriptEnabled")
+@Composable
+private fun HostingWebPanel(provider: ServerHost, visible: Boolean, openExternal: (String) -> Unit) {
+    val context = LocalContext.current
+    val online by ConnectivityStatus.online.collectAsStateWithLifecycle()
+    var loading by remember(provider) { mutableStateOf(false) }
+    var failed by remember(provider) { mutableStateOf(false) }
+    var blocked by remember(provider) { mutableStateOf(false) }
+    var canGoBack by remember(provider) { mutableStateOf(false) }
+    var origin by remember(provider) { mutableStateOf(ServerHostingPolicy.originLabel(provider.url)) }
+    var loaded by remember(provider) { mutableStateOf(false) }
+    // A missing/disabled Android System WebView must produce an explanation, not a button crash.
+    val webView = remember(context, provider) {
+        runCatching { WebView(context) }.getOrNull()
+    }
+
+    fun navigate(view: WebView?, url: String): Boolean = when (ServerHostingPolicy.navigation(provider, url)) {
+        ServerHostingPolicy.Navigation.EMBEDDED -> false
+        ServerHostingPolicy.Navigation.EXTERNAL -> {
+            // Google/other external authentication is not disguised as an embedded browser.
+            // No OAuth keys, UA spoofing, token interception or automatic external launch.
+            view?.stopLoading()
+            loading = false
+            openExternal(url)
+            true
+        }
+        ServerHostingPolicy.Navigation.BLOCKED -> {
+            blocked = true
+            loading = false
+            true
+        }
+    }
+
+    DisposableEffect(webView) {
+        webView?.apply {
+            settings.javaScriptEnabled = true
+            settings.domStorageEnabled = true
+            settings.allowFileAccess = false
+            settings.allowContentAccess = false
+            settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+            settings.safeBrowsingEnabled = true
+            settings.javaScriptCanOpenWindowsAutomatically = false
+            settings.setSupportMultipleWindows(false)
+            settings.setGeolocationEnabled(false)
+            settings.mediaPlaybackRequiresUserGesture = true
+            CookieManager.getInstance().setAcceptThirdPartyCookies(this, false)
+            // Platform WebView handles provider session cookies. No native password/token capture.
+            webChromeClient = WebChromeClient()
+            webViewClient = object : WebViewClient() {
+                override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
+                    val url = request?.url?.toString() ?: return true
+                    // Subframes must not trigger native dialogs for ads or hidden auth redirects.
+                    if (!request.isForMainFrame) {
+                        return ServerHostingPolicy.navigation(provider, url) != ServerHostingPolicy.Navigation.EMBEDDED
+                    }
+                    return navigate(view, url)
+                }
+
+                @Deprecated("Required for older WebView implementations")
+                override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean =
+                    url?.let { navigate(view, it) } ?: true
+
+                override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
+                    loading = true
+                    failed = false
+                    blocked = false
+                    origin = ServerHostingPolicy.originLabel(url.orEmpty())
+                }
+
+                override fun onPageFinished(view: WebView?, url: String?) {
+                    loading = false
+                    canGoBack = view?.canGoBack() == true
+                }
+
+                override fun doUpdateVisitedHistory(view: WebView?, url: String?, isReload: Boolean) {
+                    canGoBack = view?.canGoBack() == true
+                    origin = ServerHostingPolicy.originLabel(url.orEmpty())
+                }
+
+                override fun onReceivedError(view: WebView?, request: WebResourceRequest?, error: WebResourceError?) {
+                    if (request?.isForMainFrame == true) { failed = true; loading = false }
+                }
+
+                override fun onReceivedHttpError(view: WebView?, request: WebResourceRequest?, response: WebResourceResponse?) {
+                    if (request?.isForMainFrame == true) { failed = true; loading = false }
+                }
+
+                override fun onReceivedSslError(view: WebView?, handler: SslErrorHandler?, error: SslError?) {
+                    handler?.cancel() // NEVER continue past a TLS/certificate error.
+                    failed = true
+                    loading = false
+                }
+            }
+        }
+        onDispose {
+            webView?.apply {
+                stopLoading()
+                webViewClient = WebViewClient()
+                webChromeClient = null
+                // Keep provider sessions; never delete global WebView data or other accounts.
+                CookieManager.getInstance().flush()
+                removeAllViews()
+                destroy()
+            }
+        }
+    }
+
+    LaunchedEffect(webView, online, visible) {
+        if (webView != null) {
+            if (visible && online && !loaded) {
+                loaded = true
+                webView.loadUrl(provider.url)
+            } else if (!visible || !online) {
+                webView.stopLoading()
+                loading = false
+            }
+            if (visible) webView.onResume() else webView.onPause()
+        }
+    }
+    BackHandler(enabled = visible && canGoBack) { webView?.goBack() }
+
+    Column(Modifier.fillMaxSize()) {
+        // Keep the actual dashboard visible in landscape and at large accessibility font sizes.
+        Column(Modifier.fillMaxWidth().heightIn(max = 180.dp).verticalScroll(rememberScrollState())) {
+            Text(
+                stringResource(R.string.servers_dashboard_title, provider.displayName),
+                Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
+                style = MaterialTheme.typography.titleMedium
+            )
+            Text(origin, Modifier.padding(horizontal = 12.dp), style = MaterialTheme.typography.bodySmall)
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
+                TextButton(enabled = canGoBack && online, onClick = { webView?.goBack() }) {
+                    Text(stringResource(R.string.generic_back))
+                }
+                TextButton(enabled = online && webView != null, onClick = {
+                    failed = false
+                    blocked = false
+                    loading = true
+                    // A failed first load is still retryable. Start from the selected provider, not a token URL.
+                    webView?.loadUrl(provider.url)
+                }) { Text(stringResource(R.string.servers_reload)) }
+                TextButton(enabled = online, onClick = { openExternal(provider.url) }) {
+                    Text(stringResource(R.string.servers_browser_fallback))
+                }
+            }
+            Text(
+                stringResource(R.string.servers_signin_notice),
+                Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
+                style = MaterialTheme.typography.bodySmall
+            )
+            if (!online) Text(stringResource(R.string.servers_offline), Modifier.padding(12.dp))
+            if (webView == null) Text(stringResource(R.string.servers_web_unavailable), Modifier.padding(12.dp))
+            if (failed) Text(stringResource(R.string.servers_web_error), Modifier.padding(12.dp), color = MaterialTheme.colorScheme.error)
+            if (blocked) Text(stringResource(R.string.servers_navigation_blocked), Modifier.padding(12.dp), color = MaterialTheme.colorScheme.error)
+        }
+        if (loading) LinearProgressIndicator(Modifier.fillMaxWidth())
+        if (webView != null) AndroidView(
+            modifier = Modifier.fillMaxWidth().weight(1f),
+            factory = { webView }
+        )
+    }
+}

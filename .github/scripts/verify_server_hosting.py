@@ -1,36 +1,45 @@
-"""Offline source wiring checks; not a browser/device or provider-account test."""
+"""Offline embedded-hosting wiring checks; not a device/provider login test."""
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
 root = Path('ZalithLauncher/src/main')
 app = root / 'java/com/movtery/zalithlauncher'
 home = (app / 'ui/screens/content/home/HomeCards.kt').read_text()
-ui = (app / 'ui/components/ServerHostingCard.kt').read_text()
+card = (app / 'ui/components/ServerHostingCard.kt').read_text()
 hosts = (app / 'ui/components/ServerHosts.kt').read_text()
+policy = (app / 'ui/components/ServerHostingPolicy.kt').read_text()
 launcher = (app / 'ui/screens/content/LauncherScreen.kt').read_text()
 main = (app / 'ui/screens/main/MainScreen.kt').read_text()
-activity = (app / 'ui/activities/MainActivity.kt').read_text()
-network = (app / 'utils/network/NetWorkUtils.kt').read_text()
+nav = (app / 'ui/screens/NormalNavKey.kt').read_text()
+web = (app / 'ui/screens/content/ServerHostingScreen.kt').read_text()
 strings = {row.attrib['name']: row.text for row in ET.parse(root / 'res/values/servers.xml').getroot()}
 assert 'listOf(creatorCreditCard(), serverHostingCard())' in home
 assert 'SystemCard(id = "system_servers")' in home and 'ServerHostingCard()' in home
 assert home.index('DeveloperCredit(modifier') < home.index('WowInstallButton()')
-assert 'server_card' in home and 'ServerCardContent(cardId)' in home, 'Keep existing join-server cards'
+assert 'ServerCardContent(cardId)' in home
 assert strings['servers_title'] == 'Servers'
-for key in ('servers_summary', 'servers_open_host', 'servers_offline', 'servers_join_help'):
-    assert strings[key] and 'R.string.' + key in ui
-assert 'browser' in strings['servers_summary'] and 'not collect' in strings['servers_summary']
-assert 'does not automatically' in strings['servers_join_help']
+assert 'inside BLauncher' in strings['servers_summary']
+assert 'not an offline copy' in strings['servers_summary']
+assert 'separate' in strings['servers_signin_notice'] and 'client secret' in strings['servers_signin_notice']
 for target in ('https://aternos.org/servers/', 'https://www.mcserverhost.com/create-free-server'):
     assert target in hosts
-assert 'ConnectivityStatus.online.collectAsStateWithLifecycle()' in ui
-assert 'if (!online)' in ui and 'enabled = online' in ui
-assert 'uriHandler.openUri(host.url)' in ui and 'onClick = ' in ui
-assert 'LocalUriHandler provides object : UriHandler' in launcher and 'onOpenLink(uri)' in launcher
-assert 'EventViewModel.Event.OpenLink(it)' in main
-assert 'this@MainActivity.openLink(url)' in activity
-assert '.setNegativeButton(R.string.generic_cancel)' in network
-assert 'Intent(Intent.ACTION_VIEW, uri)' in network and 'catch (e: Exception)' in network
-for forbidden in ('WebView(', 'OkHttpClient(', 'startService(', 'ProcessBuilder(', 'LaunchedEffect(', 'requireInternet('):
-    assert forbidden not in ui, forbidden
-print('Servers home card: two HTTPS hosts, confirmed external-browser links, offline explanation, no embedded login/local server/automatic requests; existing credit/wow/join cards preserved.')
+assert 'LocalUriHandler' not in card and 'openHost?.invoke(host)' in card
+assert 'LocalServerHostOpen provides { host -> onOpenServerHost(host.name) }' in launcher
+assert 'NormalNavKey.ServerHosting(provider)' in main and 'entry<NormalNavKey.ServerHosting>' in main
+assert 'ServerHostingScreen(' in main and 'data class ServerHosting(val provider: String)' in nav
+assert 'ServerHost.entries.firstOrNull { it.name == key.provider }' in web
+assert 'WebView(context)' in web and 'AndroidView(' in web and 'webView.loadUrl(provider.url)' in web
+assert 'visible && online && !loaded' in web and 'webView.stopLoading()' in web
+for required in ('settings.allowFileAccess = false', 'settings.allowContentAccess = false',
+                 'WebSettings.MIXED_CONTENT_NEVER_ALLOW', 'settings.safeBrowsingEnabled = true',
+                 'settings.javaScriptCanOpenWindowsAutomatically = false',
+                 'setAcceptThirdPartyCookies(this, false)', 'handler?.cancel()',
+                 'ServerHostingPolicy.navigation(provider, url)', 'BackHandler(', 'destroy()',
+                 'servers_web_unavailable', 'servers_web_error', 'servers_browser_fallback'):
+    assert required in web, required
+for forbidden in ('addJavascriptInterface', 'handler?.proceed', 'removeAllCookies', 'deleteQuietly',
+                  'evaluateJavascript', 'userAgentString', 'GOCSPX-', 'client_secret', 'ProcessBuilder('):
+    assert forbidden not in web + card + hosts + policy, forbidden
+assert 'uri.rawUserInfo != null' in policy and 'host.endsWith(".$root")' in policy
+assert 'uri.port !in listOf(-1, 443)' in policy
+print('Servers opens live in-app WebViews; provider-only HTTPS navigation, safe TLS/file settings, offline handling and explicit external-auth/browser fallback. No OAuth secret, UA spoofing, JS bridge or local-hosting claim.')

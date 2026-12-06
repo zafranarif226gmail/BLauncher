@@ -1,34 +1,43 @@
-# Servers on the BLauncher home menu
+# Servers inside the BLauncher APK
 
-The home menu now has a **Servers** section below the existing creator credit / wow! card:
+## Corrected behavior — embedded live websites, not browser-only shortcuts
 
-- **Open Aternos** → `https://aternos.org/servers/`
-- **Open MCServerHost** → `https://www.mcserverhost.com/create-free-server`
+Home → **Servers** → **Aternos** or **MCServerHost** opens a dedicated in-app WebView dashboard. The home buttons no longer dispatch an external-link event or show raw URL shortcuts. The app loads the selected provider's live website after the user chooses it:
 
-The links use the existing launcher open-link confirmation (including Cancel and Copy), then open the Android browser. Account creation, authentication, server creation/start/stop and any provider queues or limits stay on the provider's website. This is not an API integration, embedded login, or local Minecraft server running inside BLauncher. No hosting account or server was created during development.
+- Aternos: `https://aternos.org/servers/`
+- MCServerHost: `https://www.mcserverhost.com/create-free-server`
 
-The section explains how to copy a running server's address and join from Minecraft Java Edition's Multiplayer menu. It does not automatically provision mods or resolve Android native-physics compatibility. Existing home join-server cards, accounts, worlds, settings, credits and wow! installation protections are unchanged.
+The provider brand and HTTPS origin remain visible in the dashboard. Back navigates web history before leaving the screen; Reload dashboard returns to the selected provider. An optional, explicitly labelled browser fallback remains for websites/authentication that reject embedded browsers.
 
-## Offline and privacy
+**This does not copy a third-party hosting backend into an APK.** No third-party source, branding assets or scraped HTML snapshot was bundled. Internet and the provider's own account are required. Their systems still handle creation, start/stop, hosting capacity, queues and availability; no server runs on the phone. No accounts or servers were created during development. This is not a hosting API integration or a promise that every provider flow supports WebView.
 
-The home menu and provider URLs render locally without fetching provider metadata. When the existing connectivity monitor reports offline, the website-opening buttons are disabled with an explanation; the URLs remain selectable/copyable and other offline launcher features are unaffected. No polling, auto-open, provider API credentials, hosting passwords or WebView were added. The normal browser handles provider authentication and cookies.
+## Sign-in and credentials
+
+Sign-in forms belong to the live provider website. Normal WebView cookies can retain its session; BLauncher adds no native password fields, token interception, JavaScript bridges, OAuth client-secret storage or automatic sign-in. Google login for launcher accounts remains removed.
+
+Google and other off-provider top-level HTTPS destinations are not loaded as if they were trusted hosting pages: the existing open-link confirmation offers a secure-browser handoff. No user-agent spoofing or bypass of Google's embedded-user-agent restrictions is attempted. Browser/WebView sessions are separate: completing authentication in a browser does not automatically sign in the embedded dashboard. If provider login/CAPTCHA rejects WebView, use that provider in the browser. Popup-only login, uploads/downloads and other unsupported WebView flows may likewise require the fallback; full provider functionality is not certified.
+
+A developer OAuth client secret is neither needed nor appropriate for signing into someone else's hosting service. No supplied Google credential was saved, tested, embedded, sent to a provider, or committed. Exposed credentials should be revoked/rotated by their owner in Google Cloud.
+
+## Security and offline behavior
+
+- Only HTTPS pages on the selected provider's root domain/subdomains stay embedded. Other top-level HTTPS sites require external-link confirmation. Non-HTTPS, local-file/content/app-command schemes, URL credentials and nonstandard ports are blocked.
+- File/content access and mixed HTTP content are disabled. Safe Browsing is enabled. TLS/certificate failures are cancelled, never bypassed. There is no native JavaScript interface, file chooser integration, custom user agent, permission grant or geolocation support.
+- Third-party cookies and automatic JavaScript popups are disabled. No provider login cookies are copied into a browser. On disposal the page is stopped and destroyed without deleting global WebView data or other accounts.
+- The toolbar shows only HTTPS origin, never query strings, login codes or fragments. WebView URLs/errors are not logged by this screen.
+- Home and local dashboard controls remain accessible offline; no initial page loads until the screen is visible and connectivity is available. Hidden/offline pages stop loading and pause. Errors, blocked navigation or missing Android System WebView produce explanations and a retry/fallback instead of a deliberate crash.
+- The home card does not preload either website. Existing account management, worlds, settings, creator credit, wow! protections and saved join-server cards are unchanged.
 
 ## Validation
 
-- `python3 .github/scripts/verify_server_hosting.py`: offline source wiring checks covering home placement, both exact URLs, offline behavior and the existing browser confirmation path.
-- `ServerHostsTest`: JVM fixtures covering the two requested services, exact destination paths, HTTPS and absence of embedded credentials/tracking queries.
-- Existing wow!, Rust stage 1, Google-login removal and Backup placement checks remain in the APK pipeline.
-- Target preview: version `2.11.6-rust-stage1-servers-preview`, code `200071`. The hosted APK workflow runs the new tests alongside existing regression tests, compilation, packaging, native ABI, navigation-linkage and signature checks before publishing a separate preview release. This does not overwrite the previous APK release.
+- `python3 .github/scripts/verify_server_hosting.py`: offline source wiring/security checks, including dedicated home → route → embedded dashboard navigation and no OAuth secret/JS bridge/SSL-bypass wiring.
+- `ServerHostsTest`: two exact HTTPS entry points, no embedded URL credentials or tracking query.
+- `ServerHostingPolicyTest`: provider/subdomain navigation, external Google/off-provider handling, unsafe scheme/port/credential/malformed URL rejection, toolbar redaction.
+- Existing wow!, Rust stage 1, Google-login removal and Backup placement checks stay in the APK pipeline. The launcher remains staged Rust plus Kotlin UI, not a completed Rust rewrite.
+- Target preview: `2.11.7-rust-stage1-embedded-servers-preview`, code `200072`. A separate debug-signed preview is built/published only after compilation, selected JVM regressions, packaging, native ABI, navigation-linkage and signature checks. Earlier releases are not overwritten.
 
-Physical-device layout, browser launch, provider login/CAPTCHA, account creation, hosting and Minecraft joining still need device/provider testing. Links are not promises of uptime, pricing, software support or successful server provisioning.
+Physical-device rendering, Android WebView availability, provider login/CAPTCHA and server creation/joining still require device/provider testing. No bypass or guaranteed compatibility is claimed.
 
-## Published preview and build evidence
+## Previous browser-only preview
 
-- **2.11.6**, code **200071**, driver commit `31b94a88e4bd6986f098d6f8bd3aae8269eb82cb`.
-- [Hosted run 47587314660](https://github.com/zafranarif226gmail/BLauncher/actions/runs/47587314660): **success**. APK build/test job `145885281125` and publish job `145887341117` both passed. The selected JVM regression suite includes `ServerHostsTest`; source wiring, Rust tests/lint, native ABI packaging, navigation linkage and APK signature verification also passed.
-- [Separate preview release](https://github.com/zafranarif226gmail/BLauncher/releases/tag/fix-preview-31b94a88) (previous release unchanged).
-- [Universal debug-signed test APK](https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-31b94a88/BLauncher-fix-preview-universal-debug.apk), **460,097,051 bytes** (about 460 MB).
-- [SHA256SUMS.txt](https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-31b94a88/SHA256SUMS.txt). GitHub release-asset API reports APK SHA-256 `e8b98b0fc965045999e5ec28213aac6ea8ab554449e62ed007f6928c62fd4f6d`, asset state `uploaded`. This is hosted packaging/signature evidence and release metadata, not a sandbox re-download or physical-device test.
-- **35 offline Python fixture tests passed** locally, plus the server-hosting/wow!/Backup/Rust/no-Google source checks.
-
-This remains a debug-signed preview, not a production-signed release or a claim that hosting providers were logged into or tested on a phone. No website deployment, account, Minecraft instance or world changes were made for this feature.
+Version 2.11.6 / code 200071, commit `31b94a88`, [run 47587314660](https://github.com/zafranarif226gmail/BLauncher/actions/runs/47587314660), was successfully built but contained the rejected browser-only approach. Its release remains available as history, not as evidence for the new embedded dashboard. Do not label that older APK as containing this correction.

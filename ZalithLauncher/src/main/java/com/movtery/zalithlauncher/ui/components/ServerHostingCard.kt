@@ -4,27 +4,27 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.utils.network.ConnectivityStatus
 
-/** Home-menu shortcuts, not a claim that either service offers an in-app hosting API. */
+/** Host pages use their own in-app route, not the generic external-link handler. */
+internal val LocalServerHostOpen = staticCompositionLocalOf<((ServerHost) -> Unit)?> { null }
+
+/** The live provider sites are embedded; this is not a copied hosting backend. */
 @Composable
 internal fun ServerHostingCard(modifier: Modifier = Modifier) {
     val online by ConnectivityStatus.online.collectAsStateWithLifecycle()
-    // Home's URI handler uses the existing open-link confirmation and browser path.
-    // No WebView, automatic sign-in, background requests or hosting-password collection.
-    val uriHandler = LocalUriHandler.current
+    val openHost = LocalServerHostOpen.current
 
     BackgroundCard(
         modifier = modifier.fillMaxWidth(),
@@ -46,14 +46,10 @@ internal fun ServerHostingCard(modifier: Modifier = Modifier) {
             ServerHost.entries.forEach { host ->
                 OutlinedButton(
                     modifier = Modifier.fillMaxWidth(),
-                    enabled = online,
-                    onClick = { uriHandler.openUri(host.url) }
+                    enabled = openHost != null,
+                    onClick = { openHost?.invoke(host) }
                 ) {
                     Text(stringResource(R.string.servers_open_host, host.displayName))
-                }
-                // Addresses stay visible/copyable offline without contacting the provider.
-                SelectionContainer {
-                    Text(host.url, style = MaterialTheme.typography.bodySmall)
                 }
             }
             Text(stringResource(R.string.servers_join_help), style = MaterialTheme.typography.bodySmall)

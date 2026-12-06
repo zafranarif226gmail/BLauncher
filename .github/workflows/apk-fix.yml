@@ -70,7 +70,7 @@ jobs:
         run: python3 .github/scripts/verify_rust_migration.py
       - name: Verify wow setup placement and actual install wiring
         run: python3 .github/scripts/verify_wow_setup.py
-      - name: Verify Servers home links and offline wiring
+      - name: Verify embedded Servers navigation and WebView safeguards
         run: python3 .github/scripts/verify_server_hosting.py
       - name: Verify private backup backend denies unauthenticated access
         run: python3 .github/scripts/verify_backup_backend.py
@@ -89,7 +89,7 @@ jobs:
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: |
           set -o pipefail
-          ./gradlew :ZalithLauncher:testDebugUnitTest --tests '*ProtectionPolicyTest' --tests '*SafeDestinationTest' --tests '*CurseForgeAccessTest' --tests '*GameFpsOptionsTest' --tests '*MeasuredFpsHistoryTest' --tests '*RustLauncherCoreTest' --tests '*HeavyModpackOptionsTest' --tests '*Wow*Test' --tests '*CredentialCipherTest' --tests '*CreatorCreditTest' --tests '*ServerHostsTest' --tests '*BackupArchiveTest' --tests '*BackupDirectoryTransactionTest' --tests '*OfflinePolicyTest' --tests '*OfflineModeInterceptorTest' :ZalithLauncher:assembleDebug --stacktrace --no-daemon --max-workers=2 2>&1 | tee build-log.txt
+          ./gradlew :ZalithLauncher:testDebugUnitTest --tests '*ProtectionPolicyTest' --tests '*SafeDestinationTest' --tests '*CurseForgeAccessTest' --tests '*GameFpsOptionsTest' --tests '*MeasuredFpsHistoryTest' --tests '*RustLauncherCoreTest' --tests '*HeavyModpackOptionsTest' --tests '*Wow*Test' --tests '*CredentialCipherTest' --tests '*CreatorCreditTest' --tests '*ServerHostsTest' --tests '*ServerHostingPolicyTest' --tests '*BackupArchiveTest' --tests '*BackupDirectoryTransactionTest' --tests '*OfflinePolicyTest' --tests '*OfflineModeInterceptorTest' :ZalithLauncher:assembleDebug --stacktrace --no-daemon --max-workers=2 2>&1 | tee build-log.txt
       - name: Report wow installer test results
         if: always()
         run: |
@@ -191,4 +191,4 @@ jobs:
           tag="fix-preview-${GITHUB_SHA:0:8}"
           gh release create "$tag" BLauncher-fix-preview-universal-debug.apk SHA256SUMS.txt \
             --target "$GITHUB_SHA" --prerelease --title 'BLauncher fixes and features — test preview' \
-            --notes 'Universal debug-signed test APK, Android 8+. Includes offline CurseForge/Modrinth intro videos, skippable BLauncher startup video, Other settings, FPS limit controls, wallpaper/colour settings, storage/battery-temperature/thermal checks, and a Servers home section with confirmed browser links to Aternos and MCServerHost. Hosting is provided by those third-party websites, not a server process on the phone; their accounts and availability remain external. Device protection is advisory and cannot guarantee hardware safety or 900 FPS. Button-crash resolution still needs confirmation on the affected phone. This preview uses a separate debug application ID; it is not a production-signed update. Build and automated policy/path tests passed; physical-device playback, navigation, and game performance require testing.'
+            --notes 'Universal debug-signed test APK, Android 8+. Includes offline CurseForge/Modrinth intro videos, skippable BLauncher startup video, Other settings, FPS limit controls, wallpaper/colour settings, storage/battery-temperature/thermal checks, and a Servers home section opening Aternos and MCServerHost inside the APK using live WebView pages. Hosting remains on provider servers, not this phone. HTTPS/TLS safeguards stay enabled. Google or provider sign-in/CAPTCHA may require the optional secure-browser fallback; browser sessions are separate and no OAuth client secret is embedded. Device protection is advisory and cannot guarantee hardware safety or 900 FPS. Button-crash resolution still needs confirmation on the affected phone. This preview uses a separate debug application ID; it is not a production-signed update. Build and automated policy/path tests passed; physical-device playback, navigation, and game performance require testing.'
