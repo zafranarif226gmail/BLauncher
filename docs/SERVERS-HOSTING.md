@@ -59,3 +59,11 @@ No supplied OAuth credential was used or embedded. No website deployment, provid
 Opening either host now gives its live page all remaining content space below one compact toolbar. The previous always-visible sign-in warning and multi-row header are removed. Provider name/origin, Reload and a three-dot menu remain; Back, optional browser fallback and opt-in **Sign-in help** are in that menu. Home text is shorter too. Help appears only after a deliberate menu selection, not automatically on opening a host.
 
 Actual offline/load/security errors still appear only when relevant. HTTPS/domain restrictions, TLS cancellation, Safe Browsing, disabled local-file access and credential handling are unchanged. This is a layout change, not a sign-in bypass or third-party website modification. Native launcher navigation remains available. The wiring verifier checks that the notice is only inside the opt-in dialog and that the WebView retains all remaining layout weight.
+
+### Expanded layout preview published
+
+- Version **2.11.8**, code **200073**, build commit `b2a748077a42fcde2cf1a3ae8c43c0145dae2bef`.
+- [Run 47591958243](https://github.com/zafranarif226gmail/BLauncher/actions/runs/47591958243): **success**. APK/test job `145900160779` and publish job `145901994324` passed, including selected JVM regressions, the expanded-layout source check, compilation, native ABI packaging, navigation linkage and APK signature checks.
+- [New test APK](https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-b2a74807/BLauncher-fix-preview-universal-debug.apk), **460,128,483 bytes**, separate debug-signed preview; earlier releases unchanged.
+- GitHub release API: asset state `uploaded`, SHA-256 `d91c1cfefdf302855c50519598ddaddff052b53e59c1337b40a0bb99d4f90d76`. [Published checksum file](https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-b2a74807/SHA256SUMS.txt). This is hosted build/signature evidence and release metadata, not a local binary re-download.
+- **35 local offline Python fixture tests passed**, along with server-hosting, wow!, Backup, Google-login-removal and Rust wiring checks. Physical-device visual sizing, font scaling and provider login still require phone testing. No website, provider account, server, world, instance or stored credential was changed.
