@@ -21,3 +21,14 @@ The home menu and provider URLs render locally without fetching provider metadat
 - Target preview: version `2.11.6-rust-stage1-servers-preview`, code `200071`. The hosted APK workflow runs the new tests alongside existing regression tests, compilation, packaging, native ABI, navigation-linkage and signature checks before publishing a separate preview release. This does not overwrite the previous APK release.
 
 Physical-device layout, browser launch, provider login/CAPTCHA, account creation, hosting and Minecraft joining still need device/provider testing. Links are not promises of uptime, pricing, software support or successful server provisioning.
+
+## Published preview and build evidence
+
+- **2.11.6**, code **200071**, driver commit `31b94a88e4bd6986f098d6f8bd3aae8269eb82cb`.
+- [Hosted run 47587314660](https://github.com/zafranarif226gmail/BLauncher/actions/runs/47587314660): **success**. APK build/test job `145885281125` and publish job `145887341117` both passed. The selected JVM regression suite includes `ServerHostsTest`; source wiring, Rust tests/lint, native ABI packaging, navigation linkage and APK signature verification also passed.
+- [Separate preview release](https://github.com/zafranarif226gmail/BLauncher/releases/tag/fix-preview-31b94a88) (previous release unchanged).
+- [Universal debug-signed test APK](https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-31b94a88/BLauncher-fix-preview-universal-debug.apk), **460,097,051 bytes** (about 460 MB).
+- [SHA256SUMS.txt](https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-31b94a88/SHA256SUMS.txt). GitHub release-asset API reports APK SHA-256 `e8b98b0fc965045999e5ec28213aac6ea8ab554449e62ed007f6928c62fd4f6d`, asset state `uploaded`. This is hosted packaging/signature evidence and release metadata, not a sandbox re-download or physical-device test.
+- **35 offline Python fixture tests passed** locally, plus the server-hosting/wow!/Backup/Rust/no-Google source checks.
+
+This remains a debug-signed preview, not a production-signed release or a claim that hosting providers were logged into or tested on a phone. No website deployment, account, Minecraft instance or world changes were made for this feature.
