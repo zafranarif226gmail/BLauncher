@@ -73,7 +73,7 @@ fun SearchModScreen(
         onPlatformChange = {
             MiscSettings.searchModPlatform.save(it)
             onPlatformChange(it)
-            if (BLauncherSettings.providerIntros.state) {
+            if (BLauncherSettings.providerIntros.getValue()) {
                 introAsset = if (it == Platform.CURSEFORGE) "curseforge.mp4" else "modrinth.mp4"
             }
         },

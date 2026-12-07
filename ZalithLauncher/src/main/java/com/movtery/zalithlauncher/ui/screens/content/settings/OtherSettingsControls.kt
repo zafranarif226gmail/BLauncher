@@ -25,7 +25,8 @@ import kotlin.math.roundToInt
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ThemeColourPicker() {
-    var selected by remember(LauncherSettings.launcherCustomColor.state) { mutableIntStateOf(LauncherSettings.launcherCustomColor.state) }
+    val currentColour = LauncherSettings.launcherCustomColor.state
+    var selected by remember(currentColour) { mutableIntStateOf(currentColour) }
     fun applyColour(value: Int) {
         selected = value
         LauncherSettings.launcherCustomColor.save(value)

@@ -86,7 +86,7 @@ fun IntroVideo(asset: String, onFinished: () -> Unit) {
 /** The bundled startup video is optional; finishing it goes straight to the launcher. */
 @Composable
 fun StartupIntro() {
-    val enabled = rememberSaveable { BLauncherSettings.startupIntro.state }
+    val enabled = rememberSaveable { BLauncherSettings.startupIntro.getValue() }
     var finished by rememberSaveable { mutableStateOf(false) }
     if (enabled && !finished) {
         IntroVideo("blauncher.mp4") { finished = true }

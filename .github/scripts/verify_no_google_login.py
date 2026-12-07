@@ -14,7 +14,7 @@ for path in java.rglob('*.kt'):
         assert removed not in text, f'Google sign-in reference left in {path}: {removed}'
 startup = (java / 'ui/components/IntroVideo.kt').read_text()
 assert 'fun StartupIntro()' in startup and 'IntroVideo("blauncher.mp4")' in startup
-assert 'BLauncherSettings.startupIntro.state' in startup
+assert 'BLauncherSettings.startupIntro.getValue()' in startup
 assert 'StartupIntro()' in (java / 'ui/activities/MainActivity.kt').read_text()
 backup = (java / 'ui/screens/content/settings/BackupSettingsScreen.kt').read_text()
 for feature in ('BackupManager.create(', 'BackupManager.stageRestore(', 'Download backup (.zip)', 'Download from backup (.zip)', 'Save to my Dropbox / share ZIP', 'BackupCloud.download(', 'BackupCloud.upload('):
