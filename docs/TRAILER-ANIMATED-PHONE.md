@@ -39,3 +39,15 @@ The slider changes **configured target** values only. The measured FPS field sta
 - No Android app code or APK binary is changed by the trailer revision.
 
 Local checks: **45 offline Python fixture tests passed** and **53 Chromium site assertions passed** after updating the trailer link/script. Representative phone boot, home and FPS artwork inspected. Encoded-video QR/audio/size evidence and full-APK/publication receipt are added after rendering and hosted publication complete.
+
+## Successful hosted inspection/publication receipt
+
+- Run: https://github.com/zafranarif226gmail/BLauncher/actions/runs/47767867148 — **SUCCESS**, media job `146457132035`.
+- Published revision-2 MP4: **4,511,386 bytes**, SHA-256 `bddd8fbd6c44e51c499ff3b761971529885997472804b2173a830b00e071a5e0`, GitHub asset `844309974`.
+- Public APK inspection evidence: https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-b077b1be/apk-trailer-inspection.json (asset `844310028`, 1,692 bytes).
+- The successful job annotation confirms full APK size/SHA/CRC, compiled manifest, landscape activity, matching BLauncher artwork pixels, three intro payloads and all four native ABIs. The debug build's actual versionName includes its expected `-debug` suffix; the inspector explicitly checks it rather than assuming the base Gradle version string.
+- Both local and hosted movie exports completed all 1,800 frames, carry a video-only H.264 stream, and decoded the website QR from the actual compressed end card. Small output-byte differences between local and hosted font/rendering environments are not used as a byte-reproducibility claim; the digest above is for the **published** file.
+- The APK binary and its renamed URL remain unchanged. The first trailer cut is retained; script/captions and the site-source link now target revision 2.
+- **Website deployment is not certified by this media run** (`verify_live=false`). The earlier direct Git deployment failed with `git_info_fail`; a subsequent static-file bootstrap deployment was rejected by the connector's files/data validation. Source/browser tests and the source ZIP passed, but no successful refreshed production deployment or live end-to-end check is claimed here.
+
+The revised movie is ready for the creator's recording/edit. No synthetic speech was generated and no speed-up was applied to non-existent audio.
