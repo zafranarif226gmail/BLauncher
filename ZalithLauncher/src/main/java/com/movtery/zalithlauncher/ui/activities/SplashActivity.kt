@@ -31,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.movtery.zalithlauncher.BuildKeys
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.components.Components
 import com.movtery.zalithlauncher.components.InstallableItem
@@ -41,7 +42,7 @@ import com.movtery.zalithlauncher.components.jre.UnpackJreTask
 import com.movtery.zalithlauncher.context.readAssetFile
 import com.movtery.zalithlauncher.legal.AvailableAgreement
 import com.movtery.zalithlauncher.path.GLOBAL_JSON
-import com.movtery.zalithlauncher.setting.AllSettings
+import com.movtery.zalithlauncher.setting.GameSettings
 import com.movtery.zalithlauncher.setting.launcherMMKV
 import com.movtery.zalithlauncher.ui.base.BaseAppCompatActivity
 import com.movtery.zalithlauncher.ui.screens.navigateOnce
@@ -51,6 +52,7 @@ import com.movtery.zalithlauncher.ui.theme.ZalithLauncherTheme
 import com.movtery.zalithlauncher.ui.theme.backgroundColor
 import com.movtery.zalithlauncher.ui.theme.onBackgroundColor
 import com.movtery.zalithlauncher.ui.theme.showThemed
+import com.movtery.zalithlauncher.utils.device.Architecture
 import com.movtery.zalithlauncher.utils.logging.Logger
 import com.movtery.zalithlauncher.viewmodel.SplashBackStackViewModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -75,8 +77,6 @@ const val IMPORT_TYPE_MODPACK = "modpack"
 const val IMPORT_TYPE_CONTROLS = "controls"
 const val IMPORT_TYPE_UNKNOWN = "unknown"
 
-private const val WELCOME_VERSION_KEY = "welcomeVersionKey"
-private const val WELCOME_VERSION_VALUE = 1
 private const val AGREEMENT_DATA_PATH = "legal/data.json"
 private const val ACCEPTED_AGREEMENT_VERSION_KEY = "acceptedAgreementVersion"
 
@@ -105,6 +105,7 @@ class SplashActivity : BaseAppCompatActivity() {
             )
         }
     }.onFailure {
+        if (it is CancellationException) throw it
         Logger.warning(TAG, "Failed to load agreement data", it)
     }.getOrNull()
 
@@ -148,11 +149,11 @@ class SplashActivity : BaseAppCompatActivity() {
                     SplashScreen(
                         startAllTask = { startAllTask() },
                         onWelcomeFinished = {
-                            launcherMMKV().putInt(WELCOME_VERSION_KEY, WELCOME_VERSION_VALUE).apply()
                             acceptCurrentAgreement()
                             switchScreen(SplashOperation.Loading)
                             checkTasksToMain()
                         },
+                        onExitClick = { finishAffinity() },
                         availableAgreement = availableAgreement,
                         unpackItems = unpackItems,
                         screenViewModel = backStackViewModel
@@ -164,6 +165,12 @@ class SplashActivity : BaseAppCompatActivity() {
         lifecycleScope.launch(Dispatchers.Main) {
             switchScreen(SplashOperation.Loading)
 
+            // 检查安装包架构与设备不匹配
+            if (!Architecture.isBuildArchCompatible(BuildKeys.BUILD_ARCH, Architecture.getDeviceArchitecture())) {
+                switchScreen(SplashOperation.ArchMismatch)
+                return@launch
+            }
+
             withContext(Dispatchers.IO) {
                 checkAllTask()
                 val agreement = loadAvailableAgreement()
@@ -172,14 +179,10 @@ class SplashActivity : BaseAppCompatActivity() {
 
             // 检查协议同意情况
             val acceptedAgreementVersion = launcherMMKV().getString(ACCEPTED_AGREEMENT_VERSION_KEY, null)
-            val agreementConsentRequired = requiresAgreementConsent()
-            if (
-                agreementConsentRequired ||
-                launcherMMKV().getInt(WELCOME_VERSION_KEY, 0) < WELCOME_VERSION_VALUE
-            ) {
+            if (requiresAgreementConsent()) {
                 switchScreen(SplashOperation.Welcome)
                 // 曾同意过旧版的协议，发布对话框提醒
-                if (acceptedAgreementVersion != null && agreementConsentRequired) {
+                if (acceptedAgreementVersion != null) {
                     showAgreementUpdateDialog()
                 }
             } else {
@@ -310,7 +313,7 @@ class SplashActivity : BaseAppCompatActivity() {
                 }
             jobs.joinAll()
             if (areAllTasksFinished()) {
-                AllSettings.javaRuntime.apply {
+                GameSettings.javaRuntime.apply {
                     //检查并设置默认的Java环境
                     if (getValue().isEmpty()) save(Jre.JRE_8.jreName)
                 }

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "upstream_repository": "ZalithLauncher/ZalithLauncher2",
+  "upstream_tag": "2.9.2",
+  "upstream_commit": "ea0a8a64cc2127be605c49117eeb33fbaaf9a49b",
+  "closest_snapshot_base": "67c63a9ee87e66e03effe6fff3ab8cca2970f197",
+  "base_reason": "Original snapshot reports 2.8.1; closest upstream first-parent source tree differs in only 4 source/module files, including fork addon pages and PetLib build integration.",
+  "pristine_key_sources": [
+    {
+      "path": "PetLib/rust/src/android_gl.rs",
+      "sha256": "88480f9e45ccca8bd52a384159af506ef8329ec0c3ca079ae3aea4c68a3ea60d"
+    },
+    {
+      "path": "PetLib/rust/src/render.rs",
+      "sha256": "c821829d1972b973eb797895e2e98d2d26a80b1a80e3d1ca42f284a723879719"
+    },
+    {
+      "path": "PetLib/src/main/java/com/movtery/petlib/PetGlContext.kt",
+      "sha256": "242a5b51638aceaf474b917942108608a69612d80c9476b1770c5952212581de"
+    },
+    {
+      "path": "ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/components/CutoutBox.kt",
+      "sha256": "20574ebf6698ca677a2167952bdb51872ad0875f6e9e8e0110c0ef40d422a024"
+    },
+    {
+      "path": "ZalithLauncher/src/main/java/com/movtery/zalithlauncher/path/PathManager.kt",
+      "sha256": "07cadbeef8fa0aa08d09d00a5dd85799a12f911165d081e9b7377dae48039f5c"
+    },
+    {
+      "path": "ZalithLauncher/src/main/java/com/movtery/zalithlauncher/utils/logging/Logger.kt",
+      "sha256": "fc776c1fa96697fdefe499de8fbcdf7683135055a0e2240806cf5469f45a3b47"
+    },
+    {
+      "path": "ZalithLauncher/src/main/jni/glfw/glfw_event_wait.c",
+      "sha256": "414b29a11a93fd276feb250c3119b8899eaef9a5df27f1051d3d818cd1ce7f6e"
+    },
+    {
+      "path": "ZalithLauncher/src/main/jni/input_bridge_v3.c",
+      "sha256": "231d154348d60d88af74118f27a3529a7b5fbfd5ae1db2661824ed5e316c2439"
+    }
+  ],
+  "fork_merged_key_sources": [
+    "ZalithLauncher/src/main/jni/egl_bridge.c"
+  ],
+  "retained_customizations": [
+    "BLauncherCore Rust stage 1",
+    "creator credit",
+    "startup/provider intro videos",
+    "Other settings / encrypted backup and restore isolation",
+    "offline behavior",
+    "CurseForge access handling",
+    "device protections / measured FPS / heavy profile",
+    "removed wow and hosting remain absent"
+  ],
+  "binary_inputs": "upstream-2.9.2-assets.json",
+  "binary_input_distribution": "Staged at build time with exact SHA256/size and a Gradle preBuild gate, not committed as a 178 MB binary patch.",
+  "excluded_from_upstream_import": [
+    ".github workflows retained as BLauncher CI/release policy"
+  ],
+  "device_runtime_verified": false
+}

@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "repository": "ZalithLauncher/ZalithLauncher2",
+  "tag": "2.9.2",
+  "commit": "ea0a8a64cc2127be605c49117eeb33fbaaf9a49b",
+  "source_baseline": "67c63a9ee87e66e03effe6fff3ab8cca2970f197",
+  "purpose": "Build-time exact upstream binary inputs; not an Android mod/native port. Download only into the source checkout, never a game instance.",
+  "assets": [
+    {
+      "path": "ZalithLauncher/libs/SDL-release.aar",
+      "bytes": 4217563,
+      "sha256": "f1a5d1616b67fa1ddcde840be8b85c92d28eb5d6ab4824fbf27aa83b1c48edfd",
+      "previous_sha256": "5527d2e59e76b7a58eef0d54bb8ae0ca153593a9dfc0ed73ac84fb829520298b"
+    },
+    {
+      "path": "ZalithLauncher/libs/lwjgl-3.4.1-natives-release.aar",
+      "bytes": 17119989,
+      "sha256": "5a8c40b5b94525385a90b64eaac1df83bc12efcb89ddcfa6bd4b967b85a89ffb",
+      "previous_sha256": "6324e76c4fcc26712053f86a2e1a6b75f112b3a69c10053d7673c40d33c741c5"
+    },
+    {
+      "path": "ZalithLauncher/src/main/assets/app_runtime/lwjgl/3.3.3/lwjgl-3.3.3-merged-modules.jar",
+      "bytes": 1130881,
+      "sha256": "a207df7018110cb5f3982a0b88147e81ece53df555bad4478bf154a06f721fc4",
+      "previous_sha256": "c6a79409270f14b6faf6ce8f95396f080603bd2e38539e4c999de761ca118ba4"
+    },
+    {
+      "path": "ZalithLauncher/src/main/assets/app_runtime/lwjgl/3.4.1/lwjgl-3.4.1-merged-modules.jar",
+      "bytes": 2099315,
+      "sha256": "1d9f42a546c8c9eb6e44861f7655b781bc84072f0f48800748276be70da38f5d",
+      "previous_sha256": "4aea16f6368c7d7db56f65c8f8e5127e68cf0efeff7629504349e9040f6f283f"
+    },
+    {
+      "path": "ZalithLauncher/src/main/assets/runtimes/jre-17/bin-arm.tar.xz",
+      "bytes": 4058676,
+      "sha256": "77b1c8058b6b7a2b08a8e1d199cc41a864cfcce57be061df5a542d0831e9473d",
+      "previous_sha256": "c50ae258586a6fb286ba45f311b8b5a5ed4a51aae7f7325d114945c7ad3c2e38"
+    },
+    {
+      "path": "ZalithLauncher/src/main/assets/runtimes/jre-17/bin-arm64.tar.xz",
+      "bytes": 4580344,
+      "sha256": "4e987ad08352e170ec047a19cb32dba959c3de681687ec44d08d5a8f074326dd",
+      "previous_sha256": "67f4510b0fa9c64ed851f4af924a5a8898538ada453f66d64542b72a0f04f92d"
+    },
+    {
+      "path": "ZalithLauncher/src/main/assets/runtimes/jre-17/bin-x86.tar.xz",
+      "bytes": 4851276,
+      "sha256": "36808cb750d244b12f572ffb49508e853e23ad143393f9b35c448c771f0c4743",
+      "previous_sha256": "6eacf05adbc9b5d59ad7a72170a0fccd781b38a364aec39815049cb4ecd29212"
+    },
+    {
+      "path": "ZalithLauncher/src/main/assets/runtimes/jre-17/bin-x86_64.tar.xz",
+      "bytes": 5960876,
+      "sha256": "fa55999abf2aacae10d067c8d0fdcbdb6cdc9c0750b77d3ac58a98a78fe629ba",
+      "previous_sha256": "725587381bf043c66bb0f494abca4d4c5b1f67ff791ad0370e8252bd9257c7e6"
+    },
+    {
+      "path": "ZalithLauncher/src/main/assets/runtimes/jre-17/universal.tar.xz",
+      "bytes": 17155612,
+      "sha256": "8c82167918ee78e84ea9903245fc7bf3dbd340404b9e0c0fad9a2644666912a5",
+      "previous_sha256": "d14ffda3b15b93a7000de26be864dd81b15f7eae8dbebe5ee71074973492a73b"
+    },
+    {
+      "path": "ZalithLauncher/src/main/assets/runtimes/jre-21/bin-arm.tar.xz",
+      "bytes": 5668244,
+      "sha256": "0ecd1baea0e74aed67df7b7baa6435c5a9688075fa63e9d86873c80027080c41",
+      "previous_sha256": "c782b17aabaa2be510144c464b5aa4784f984d2a07cfc4c3cd13a86ee399798e"
+    },
+    {
+      "path": "ZalithLauncher/src/main/assets/runtimes/jre-21/bin-arm64.tar.xz",
+      "bytes": 4804640,
+      "sha256": "e303d71affaa3d6fa215588f75928534c5358a2cf3f201143991d06b95cd4d5b",
+      "previous_sha256": "9889de6d0526e0c9708ea18c6e7e41a7c3d5ae366a02524ae3a392274d3462b5"
+    },
+    {
+      "path": "ZalithLauncher/src/main/assets/runtimes/jre-21/bin-x86.tar.xz",
+      "bytes": 5011304,
+      "sha256": "02cab015d8fc7d97db63831e538c00859c9a2f9400d6237e381e5332f812f929",
+      "previous_sha256": "12d3784ac1525c32b423559557dad380639d5c1433196cc9917a7f682a7eb7e0"
+    },
+    {
+      "path": "ZalithLauncher/src/main/assets/runtimes/jre-21/bin-x86_64.tar.xz",
+      "bytes": 6312128,
+      "sha256": "7c20f22f60dc5df59a36b1b16b7947b57f5862ddb614662113399623b967745e",
+      "previous_sha256": "1e1ccc34dd24f56efd2440aa80e658df5ac6efa2e3d866d8be0345d31284bef6"
+    },
+    {
+      "path": "ZalithLauncher/src/main/assets/runtimes/jre-21/universal.tar.xz",
+      "bytes": 19122240,
+      "sha256": "7ceefa93f4db3bd3b7019e60cd8bffa8e0a91eef1dedd317d8032682bdbbc1dd",
+      "previous_sha256": "57bd118b3696d572257c5f4be1762379eb6a81361a17da1c4b0b9f7131dd6d7c"
+    },
+    {
+      "path": "ZalithLauncher/src/main/assets/runtimes/jre-25/bin-arm.tar.xz",
+      "bytes": 4216848,
+      "sha256": "4ae746946b8fba9640d28b8220995a1bf3bf3b1b9d87a234df0a17ab16455b12",
+      "previous_sha256": "b7ee2a249bc81b6c2422f3763687e642df02b5abac6cb6f2f58888ef1c7f8e0f"
+    },
+    {
+      "path": "ZalithLauncher/src/main/assets/runtimes/jre-25/bin-arm64.tar.xz",
+      "bytes": 5449904,
+      "sha256": "c64de04c6fc45ec381962c92ac4f72579e0818d2812cabe6f9920c5cb51dcfaf",
+      "previous_sha256": "16f09d1d163c008ae556be68c624057c4791c21ae6d31302334e61d75439567b"
+    },
+    {
+      "path": "ZalithLauncher/src/main/assets/runtimes/jre-25/bin-x86_64.tar.xz",
+      "bytes": 6497880,
+      "sha256": "0e3fe8d4970b2047e33ab8d355aba02d21d2c9508e0842f87a55beb8d15d17a2",
+      "previous_sha256": "449fe8d37f2ed407322b8ba48cdb06daa5947b28bcf56225afea3d7cc2ccaecb"
+    },
+    {
+      "path": "ZalithLauncher/src/main/assets/runtimes/jre-25/universal.tar.xz",
+      "bytes": 32913776,
+      "sha256": "8e6471a849f73b4ece16191fab24b00a83d5ad34bcd65a34139811a8f0d541cb",
+      "previous_sha256": "23141bf4e0ed46ff0b751c6cc32b3863d39e6a37b720f3d86a4fe9318aeb8e9f"
+    },
+    {
+      "path": "ZalithLauncher/src/main/assets/runtimes/jre-8/bin-arm.tar.xz",
+      "bytes": 3386520,
+      "sha256": "606c1deddbd13401e1a2da782ee2c0abd579beef74543054067eb1d34b755cdd",
+      "previous_sha256": "dc9f0a1beb4d233dc32113955f452ac487d905b3611932ef287c5444c4711748"
+    },
+    {
+      "path": "ZalithLauncher/src/main/assets/runtimes/jre-8/bin-arm64.tar.xz",
+      "bytes": 4385620,
+      "sha256": "49af1a4193d03d0b190e5e1992768046df1d02d5df258224ef02564d901010df",
+      "previous_sha256": "deed9083a1047af1afaf2d7f1a2de4ae39fadf62c52881f075793e80274956cf"
+    },
+    {
+      "path": "ZalithLauncher/src/main/assets/runtimes/jre-8/bin-x86.tar.xz",
+      "bytes": 3912904,
+      "sha256": "c97c82178ea86d487c9398a900742c2249dd81556208c83c2e4663ff4d79329b",
+      "previous_sha256": "bf25b4be95c99ea9b9b2ca5cf961dc52ba3196914bb3cc3b1d07b10d2876ca06"
+    },
+    {
+      "path": "ZalithLauncher/src/main/assets/runtimes/jre-8/bin-x86_64.tar.xz",
+      "bytes": 5522984,
+      "sha256": "0c63f9523db9b7e03b0fd3e13f9a3c62737b60e2fabf17ec005c199a734bf870",
+      "previous_sha256": "37c3f7214ce3086575d7210baa25aee130d8db28c57739f598d24dfbfff32612"
+    },
+    {
+      "path": "ZalithLauncher/src/main/assets/runtimes/jre-8/universal.tar.xz",
+      "bytes": 9561448,
+      "sha256": "514d75a012914d25d153579216d9210f32f91089a30d1fd1af23d33c62e1fe01",
+      "previous_sha256": "150072cfa1d9e037c31e4bf9770aa5470ae46d0bfefd366b7ce5b2f940ede3f3"
+    }
+  ]
+}

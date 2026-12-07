@@ -22,6 +22,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.ui.res.stringResource
+import com.movtery.zalithlauncher.R
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.IntOffset
@@ -96,6 +99,9 @@ object HomeCards {
             shape = MaterialTheme.shapes.extraLarge
         ) {
             DeveloperCredit(modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp))
+            Text(stringResource(R.string.blauncher_unofficial),
+                modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = 12.dp),
+                style = MaterialTheme.typography.bodySmall)
         }
     }
 }

@@ -1,5 +1,8 @@
 package com.movtery.zalithlauncher.ui.screens.content.settings
 
+import com.movtery.zalithlauncher.setting.BLauncherSettings
+import com.movtery.zalithlauncher.setting.GameUiSettings
+
 import android.os.BatteryManager
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -13,7 +16,6 @@ import com.movtery.zalithlauncher.ui.components.DeveloperCredit
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.protection.DeviceProtection
 import com.movtery.zalithlauncher.protection.ProtectionPolicy
-import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.ui.base.BaseScreen
 import com.movtery.zalithlauncher.ui.screens.NestedNavKey
 import com.movtery.zalithlauncher.ui.screens.NormalNavKey
@@ -38,11 +40,11 @@ fun OtherSettingsScreen(
     ) { visible ->
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.settings_other), style = MaterialTheme.typography.headlineSmall)
-            SwitchSettingsCard(unit = AllSettings.startupIntro, title = stringResource(R.string.intro_startup), position = CardPosition.Top)
-            SwitchSettingsCard(unit = AllSettings.providerIntros, title = stringResource(R.string.intro_providers), position = CardPosition.Bottom)
+            SwitchSettingsCard(unit = BLauncherSettings.startupIntro, title = stringResource(R.string.intro_startup), position = CardPosition.Top)
+            SwitchSettingsCard(unit = BLauncherSettings.providerIntros, title = stringResource(R.string.intro_providers), position = CardPosition.Bottom)
             Text(stringResource(R.string.protection_title), style = MaterialTheme.typography.titleLarge)
-            SwitchSettingsCard(unit = AllSettings.phoneProtection, title = stringResource(R.string.protection_enabled), summary = stringResource(R.string.protection_summary), position = CardPosition.Top)
-            IntSliderSettingsCard(unit = AllSettings.storageReserveMb, title = stringResource(R.string.storage_reserve), valueRange = 256f..4096f, suffix = "MiB", position = CardPosition.Bottom, fineTuningControl = true)
+            SwitchSettingsCard(unit = BLauncherSettings.phoneProtection, title = stringResource(R.string.protection_enabled), summary = stringResource(R.string.protection_summary), position = CardPosition.Top)
+            IntSliderSettingsCard(unit = BLauncherSettings.storageReserveMb, title = stringResource(R.string.storage_reserve), valueRange = 256f..4096f, suffix = "MiB", position = CardPosition.Bottom, fineTuningControl = true)
             var status by remember { mutableStateOf(DeviceProtection.status()) }
             LaunchedEffect(visible) {
                 if (visible) while (isActive) { status = DeviceProtection.status(); delay(5000) }
@@ -72,20 +74,20 @@ fun OtherSettingsScreen(
                 onClick = { key.backStack.navigateTo(NormalNavKey.Settings.Backup) }
             )
             Text(stringResource(R.string.fps_title), style = MaterialTheme.typography.titleLarge)
-            SwitchSettingsCard(unit = AllSettings.applyFpsLimit, title = stringResource(R.string.fps_apply), position = CardPosition.Top)
-            IntSliderSettingsCard(unit = AllSettings.gameFpsLimit, title = stringResource(R.string.fps_target), summary = stringResource(R.string.fps_explanation), valueRange = 1f..900f, suffix = "FPS", position = CardPosition.Bottom, fineTuningControl = true)
-            SwitchSettingsCard(unit = AllSettings.disableVsyncForFps, title = stringResource(R.string.fps_disable_vsync), position = CardPosition.Top)
+            SwitchSettingsCard(unit = BLauncherSettings.applyFpsLimit, title = stringResource(R.string.fps_apply), position = CardPosition.Top)
+            IntSliderSettingsCard(unit = BLauncherSettings.gameFpsLimit, title = stringResource(R.string.fps_target), summary = stringResource(R.string.fps_explanation), valueRange = 1f..900f, suffix = "FPS", position = CardPosition.Bottom, fineTuningControl = true)
+            SwitchSettingsCard(unit = BLauncherSettings.disableVsyncForFps, title = stringResource(R.string.fps_disable_vsync), position = CardPosition.Top)
             SwitchSettingsCard(
-                checked = AllSettings.showFPS.state && AllSettings.showMenuBall.state,
+                checked = GameUiSettings.showFPS.state && GameUiSettings.showMenuBall.state,
                 onCheckedChange = { enabled ->
-                    AllSettings.showFPS.save(enabled)
-                    if (enabled) AllSettings.showMenuBall.save(true)
+                    GameUiSettings.showFPS.save(enabled)
+                    if (enabled) GameUiSettings.showMenuBall.save(true)
                 },
                 title = stringResource(R.string.fps_measured_overlay),
                 summary = stringResource(R.string.fps_measured_summary), position = CardPosition.Bottom
             )
             SwitchSettingsCard(
-                unit = AllSettings.heavyModpackProfile,
+                unit = BLauncherSettings.heavyModpackProfile,
                 title = stringResource(R.string.heavy_profile_title),
                 summary = stringResource(R.string.heavy_profile_summary),
                 position = CardPosition.Single

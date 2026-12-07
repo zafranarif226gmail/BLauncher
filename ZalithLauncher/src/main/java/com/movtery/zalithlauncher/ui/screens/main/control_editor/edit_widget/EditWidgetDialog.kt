@@ -22,7 +22,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -44,7 +43,6 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -116,6 +114,7 @@ fun EditWidgetDialog(
     sendText: (ObservableClickEventsProvider) -> Unit,
     openStyleList: () -> Unit,
     openJoystickStyleList: () -> Unit,
+    onEditJoystickEvents: () -> Unit,
 ) {
     val tween = rememberSwapTween()
 
@@ -210,7 +209,8 @@ fun EditWidgetDialog(
                                 onDismissRequested = {
                                     if (dialogTransparent == EditWidgetDialogState.SEMI_TRANSPARENT_USER) return@EditWidgetNavigation
                                     dialogTransparent = EditWidgetDialogState.OPAQUE
-                                }
+                                },
+                                onEditJoystickEvents = onEditJoystickEvents,
                             )
                         }
                         //底部操作栏
@@ -299,10 +299,8 @@ private fun EditWidgetTabLayout(
                     item.icon()
                 },
                 label = {
-                    Text(
-                        modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
+                    MarqueeText(
                         text = stringResource(item.textRes),
-                        maxLines = 1,
                         style = MaterialTheme.typography.labelMedium
                     )
                 }
@@ -326,7 +324,8 @@ private fun EditWidgetNavigation(
     openStyleList: () -> Unit,
     openJoystickStyleList: () -> Unit,
     onPreviewRequested: () -> Unit,
-    onDismissRequested: () -> Unit
+    onDismissRequested: () -> Unit,
+    onEditJoystickEvents: () -> Unit,
 ) {
     val currentKey = backStack.lastOrNull()
 
@@ -380,7 +379,10 @@ private fun EditWidgetNavigation(
                         data = data as ObservableJoystickData
                     )
                 }
-                entry<EditWidgetCategory.DirectionEvents> { key ->
+                entry<EditWidgetCategory.DirectionEvents> {
+                    LaunchedEffect(Unit) {
+                        onEditJoystickEvents()
+                    }
                     EditJoystickEvents(
                         data = data as ObservableJoystickData,
                         switchControlLayers = switchControlLayers,

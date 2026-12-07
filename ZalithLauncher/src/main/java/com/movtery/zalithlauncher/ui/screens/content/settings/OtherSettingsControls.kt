@@ -1,5 +1,7 @@
 package com.movtery.zalithlauncher.ui.screens.content.settings
 
+import com.movtery.zalithlauncher.setting.LauncherSettings
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -13,7 +15,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.movtery.zalithlauncher.R
-import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.ui.theme.ColorThemeType
 import com.movtery.zalithlauncher.utils.network.CurseForgeCredentials
 import kotlinx.coroutines.Dispatchers
@@ -24,11 +25,11 @@ import kotlin.math.roundToInt
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ThemeColourPicker() {
-    var selected by remember(AllSettings.launcherCustomColor.state) { mutableIntStateOf(AllSettings.launcherCustomColor.state) }
+    var selected by remember(LauncherSettings.launcherCustomColor.state) { mutableIntStateOf(LauncherSettings.launcherCustomColor.state) }
     fun applyColour(value: Int) {
         selected = value
-        AllSettings.launcherCustomColor.save(value)
-        AllSettings.launcherColorTheme.save(ColorThemeType.CUSTOM)
+        LauncherSettings.launcherCustomColor.save(value)
+        LauncherSettings.launcherColorTheme.save(ColorThemeType.CUSTOM)
     }
     val presets = listOf(
         R.string.colour_red to 0xFFF44336.toInt(), R.string.colour_orange to 0xFFFF9800.toInt(),
@@ -39,7 +40,7 @@ internal fun ThemeColourPicker() {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         presets.forEach { (name, value) ->
             FilterChip(
-                selected = AllSettings.launcherColorTheme.state == ColorThemeType.CUSTOM && selected == value,
+                selected = LauncherSettings.launcherColorTheme.state == ColorThemeType.CUSTOM && selected == value,
                 onClick = { applyColour(value) },
                 label = { Text(stringResource(name)) },
                 leadingIcon = { Box(Modifier.size(20.dp).background(Color(value), CircleShape)) }

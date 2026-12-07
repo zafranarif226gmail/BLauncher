@@ -31,6 +31,7 @@ import com.movtery.zalithlauncher.utils.logging.Logger
 import com.movtery.zalithlauncher.utils.network.ServerAddress
 import com.movtery.zalithlauncher.utils.string.stripColorCodes
 import com.tencent.mmkv.MMKV
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -298,6 +299,7 @@ object ServerCardManager {
         val result = runCatching {
             pingServer(ServerAddress.parse(ip).resolve())
         }.onFailure { e ->
+            if (e is CancellationException) throw e
             Logger.warning(TAG, "Unable to ping server: $ip", e)
         }.getOrNull()
 
@@ -326,9 +328,8 @@ object ServerCardManager {
                 else -> {
                     //favicon 与缓存不同时更新记录并落盘
                     val newIcon = result.status.favicon?.icon
-                    val changed = newIcon != null && !newIcon.contentEquals(current.record.icon)
+                    val changed = !newIcon.contentEquals(current.record.icon)
                     val newRecord = if (changed) current.record.copy(icon = newIcon) else current.record
-                    if (changed) saveRecords()
                     _cards.update { states ->
                         states.map {
                             if (it.record.cardId == cardId) {
@@ -336,6 +337,8 @@ object ServerCardManager {
                             } else it
                         }
                     }
+                    //内存更新后再落盘，确保序列化的是最新记录
+                    if (changed) saveRecords()
                     true
                 }
             }

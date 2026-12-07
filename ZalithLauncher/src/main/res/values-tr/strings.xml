@@ -48,7 +48,7 @@
     <string name="generic_save">Kaydet</string>
     <string name="generic_share">Paylaş</string>
     <string name="unit_day">Gün</string>
-    <string name="date_format">MMM d, yyyy, h:mm:ss a ÖÖ/ÖS</string>
+    <string name="date_format">MMM d, yyyy, HH:mm:ss</string>
     <string name="just_now">Şu anda</string>
     <string name="minutes_ago">%d dakika önce</string>
     <string name="hours_ago">%d saat önce</string>
@@ -93,6 +93,12 @@
     <string name="splash_screen_unpack_desc">Başlatıcı, Minecraft\'ın düzgün çalışmasını sağlamak için bu dosyaları yüklemelidir. Dosyalar uygulamaya dahil edilmiştir ve önce çıkarılmaları gerekir. Çıkarmayı ve güncellemeyi başlatmak için aşağıdaki düğmeye tıklayın.</string>
     <string name="splash_screen_installing">Başlatıcı bu içerikleri çıkarıyor; çıkarma tamamlandıktan sonra otomatik olarak ana ekrana geçilecektir. Lütfen sabırlı olun.</string>
     <string name="splash_screen_agree">Kur</string>
+    <string name="splash_arch_mismatch_title">Yanlış sürümü kurmuş olabilirsiniz!</string>
+    <string name="splash_arch_mismatch_package_arch">Kurulu başlatıcının derleme mimarisi: %s</string>
+    <string name="splash_arch_mismatch_device_arch">Cihazınızın mimarisi: %s</string>
+    <string name="splash_arch_mismatch_desc1">APK\'daki çalışma zamanları cihazınızla uyuşmuyor ve oyunu başlatmak için kullanılamaz.</string>
+    <string name="splash_arch_mismatch_desc2">Lütfen resmî kanaldan %s cihazları için APK\'yı indirin ve mevcut olanın üzerine kurun.</string>
+    <string name="splash_arch_mismatch_footer">Mimari bilgisi APK derleme yapılandırmasından ve sistemden gelir, yalnızca referans içindir.</string>
     <string name="notification_title">Bildirim İzni Kontrolü</string>
     <string name="notification_request">İzin İste</string>
     <string name="notification_data_jvm_service_message">Sorunsuz bir kurulum sağlamak için başlatıcının yükleyiciyi ön planda çalıştırması gerekir. Kararlılığı sağlamak için ön planda bir hizmet başlatmayı deneyeceğiz, ancak bunun için bildirim izinlerine ihtiyacımız var. Bildirim izinlerini etkinleştirmemize yardımcı olabilir misiniz? Bu, kurulum kesintilerini önlemeye yardımcı olacaktır!</string>
@@ -321,7 +327,6 @@
     <string name="account_logging_in">%s ile giriş yapılıyor</string>
     <string name="account_logging_in_failed">Giriş Başarısız</string>
     <string name="account_logging_in_saving">Oyuncu skin’i alınıyor, hesap bilgileri kaydediliyor</string>
-    <string name="account_logging_time_out">Ağ zaman aşımı. Bağlantıyı kontrol et.</string>
     <string name="account_logging_not_purchased_minecraft">Minecraft\'ın sahipliği doğrulanmadı. Lütfen Minecraft\'ın resmi web sitesinden satın alın.</string>
     <string name="account_type_microsoft">Microsoft</string>
     <string name="account_type_local">Çevrimdışı</string>
@@ -439,7 +444,7 @@
     <string name="versions_overview_screenshot_folder">Ekran Görüntüleri Klasörü</string>
     <string name="versions_overview_logs_folder">Günlük Klasörü</string>
     <string name="versions_overview_crash_report_folder">Çökme Raporu Klasörü</string>
-    <string name="versions_config_version_settings">Sürüm Bağımsız Ayarlar</string>
+    <string name="versions_config_version_settings">Sürüme Özel Ayarlar</string>
     <string name="versions_config_game_settings">Oyuna Özel Ayarlar</string>
     <string name="versions_config_support_settings">Ek Destek Ayarları</string>
     <string name="versions_config_isolation_title">Sürüm Yalıtımı</string>
@@ -465,7 +470,6 @@
     <string name="minecraft_download_verifying_and_repairing_files">Dosyalar doğrulanıyor \n(%1$d/%2$d, %3$s/%4$s)</string>
     <string name="minecraft_download_failed">Minecraft indirilirken bir hata oluştu</string>
     <string name="minecraft_download_failed_notfound">Bazı bağımlılık dosyaları indirilemedi. Birden fazla denemeden sonra sorun devam ederse, oyun gerekli kütüphanelerden yoksun olabilir. Oyunu yeniden yüklemenizi öneririz.</string>
-    <string name="settings_element_selected">Seçili: %s</string>
     <string name="settings_label_ignore_if_blank">Boş bırakılırsa görmezden gelinir</string>
     <string name="settings_tab_renderer">İşleyici</string>
     <string name="settings_tab_game">Oyun</string>
@@ -703,7 +707,7 @@
     <string name="game_menu_option_input_method">Klavye\'yi Aç</string>
     <string name="game_menu_option_switch_fps">Fps Göstergesi</string>
     <string name="game_menu_option_switch_memory">Ram Göstergesi</string>
-    <string name="game_menu_option_menu_ball_opacity">Menü Şeffaflığı</string>
+    <string name="game_menu_option_menu_ball_opacity">Menü Opaklığı</string>
     <string name="game_menu_option_send_keycode">Tuş Gönder</string>
     <string name="game_menu_option_replacement_control">Kontrol Düzenini Değiştir</string>
     <string name="game_menu_option_hotbar_rule">Hotbar\'ı Konumlandırma</string>
@@ -713,7 +717,7 @@
     <string name="game_menu_option_hotbar_height">Hotbar Yüksekliği</string>
     <string name="game_menu_option_show_menu">Menü Yer Paylaşımını Etkinleştir</string>
     <string name="game_menu_option_show_menu_hided">Oyun menüsü yer paylaşımı devre dışı bırakıldı. Oyun menüsünü sistem geri düğmesini kullanarak açabilirsiniz</string>
-    <string name="game_menu_option_controls_opacity">Kontrol Düzeni Şeffaflığı</string>
+    <string name="game_menu_option_controls_opacity">Kontrol Düzeni Opaklığı</string>
     <string name="renderer_version_storage_permissions">Mevcut render motoru %s, bir yapılandırma dosyası aracılığıyla yapılandırılabilir. Lütfen öncelikle başlatıcı için harici depolama iznini etkinleştirin, aksi takdirde render motorunun yapılandırmasını okuyamaz ve yükleyemez!</string>
     <string name="renderer_version_storage_permissions_sdk30">Mevcut render motoru %s, bir yapılandırma dosyası aracılığıyla yapılandırılabilir. Lütfen öncelikle başlatıcı için Tüm Dosyaları Yönet iznini etkinleştirin, aksi takdirde render motorunun yapılandırma dosyasını okuyup yükleyemez!</string>
     <string name="account_logging_xbox_banned">Hesabınız Xbox Topluluk Kurallarını ihlal ettiği için yasaklandı ve artık kullanılamaz!</string>
@@ -722,10 +726,8 @@
     <string name="account_logging_xbox_not_accepted_service">Hesabınız Xbox Hizmet Şartlarını kabul etmedi.</string>
     <string name="account_logging_xbox_blocked_region">Hesabınızın bulunduğu bölge Xbox hizmetlerini kullanmaya yetkili değil. Giriş denemesi engellendi.</string>
     <string name="account_logging_xbox_requires_proof_of_age">Hesabınız için yaşınızı doğrulamanız gerekmektedir. Gerekli bilgileri sağlamak için lütfen https://login.live.com/login.srf adresinden giriş yapın.</string>
-    <string name="account_logging_xbox_reached_playtime_limit">Hesabınızın oyun süresi sınırı doldu ve giriş yapmanız engellendi.</string>
     <string name="account_logging_xbox_underage">Hesapta yer alan doğum tarihi, kullanıcının 18 yaşından küçük olduğunu gösteriyor. Hesabı kullanmaya devam etmek için velinin bu hesabı bir aile grubuna eklemesi gerekiyor.</string>
     <string name="account_logging_frequent">Giriş denemeleri çok sık yapılıyor. Lütfen daha sonra tekrar deneyin.</string>
-    <string name="account_logging_blocked_ip">Mevcut IP adresinden giriş yapılması engellendi.</string>
     <string name="account_logging_profile_not_exists">Lütfen önce bir Minecraft oyuncu profili oluşturun, ardından tekrar giriş yapmayı deneyin!</string>
     <string name="account_change_skin_failed_to_import">Hedef dosya önbelleğe alınamadı</string>
     <string name="account_change_skin_invalid">Geçersiz cilt piksel boyutu, 64x32 piksel veya 64x64 piksel olmalıdır</string>
@@ -1045,8 +1047,8 @@
     <string name="versions_export_pack_also_pack_curseforge">CurseForge uzak kaynaklarını pakete dahil edin.</string>
     <string name="versions_export_pack_select_files">Dosyaları Seç</string>
     <string name="versions_export_pack_select_output">Dışarı çıkart:</string>
-    <string name="versions_export_pack_select_folder_title">Dışa Aktarma Dizini Seçin</string>
-    <string name="versions_export_pack_select_folder_message">Lütfen başlatıcının nihai mod paketi dosyasını oluşturacağı bir dizin seçin.</string>
+    <string name="versions_export_pack_select_folder_title">Kaydetme Konumunu Seçin</string>
+    <string name="versions_export_pack_select_folder_message">Dışa aktarılan mod paketi dosyasını kaydetmek için bir konum seçin</string>
     <string name="versions_export_pack_files">Paketlenecek İçerik</string>
     <string name="versions_export_pack_dir_empty">Bu dizin boş!</string>
     <string name="versions_export_task_fetch_remote">Uzaktan Veri Alma</string>
@@ -1185,6 +1187,9 @@
     <string name="guide_main_welcome_text">Ana ekranın işlevlerine hızlıca bir göz atalım.</string>
     <string name="guide_main_account">Hesap yöneticisini açmak için buraya dokunun; Minecraft hesaplarınızı buradan ekleyebilir veya yönetebilirsiniz</string>
     <string name="guide_main_version_list">Sürüm listesini açmak için buraya dokunun, kurduğunuz tüm oyun sürümleri burada listelenecek</string>
+    <string name="guide_main_version_icon_title">Sürüm simgesi ve ayarlar girişi</string>
+    <string name="guide_main_version_icon_text">Geçerli sürümün ayarlarını açmak ve bu sürüme özel seçenekleri düzenlemek için buraya dokunun</string>
+    <string name="guide_main_version_launch">Sağdaki oyunu başlat düğmesi geçerli sürümü doğrudan başlatır</string>
     <string name="guide_main_card_drag_title">İşlem menüsünün konumu hoşunuza gitmiyor mu?</string>
     <string name="guide_main_card_drag_text">Kartı kaldırmak için uzun basın, ardından diğer tarafa yuvalamak için sürükleyip bırakın</string>
     <string name="guide_main_card_tip_title">Burası biraz boş mu görünüyor?</string>
@@ -1224,4 +1229,14 @@
     <string name="guide_editor_save">Düzenlemeyi bitirdiğinde kontrol düzenini kaydetmeyi unutma!</string>
     <string name="guide_tip_blank">Sonraki adıma geçmek için boş bir yere dokunun</string>
     <string name="guide_tip_finish">Rehberi tamamlamak için boş bir yere dokunun</string>
+    <string name="guide_joystick_events_welcome_title">Joystick yön etkinliklerini düzenleme kılavuzu</string>
+    <string name="guide_joystick_events_welcome_text">Joystick\'in tüm yönlerine ayrı ayrı tetikleme etkinlikleri atanabilir</string>
+    <string name="guide_joystick_events_direction_title">Joystick\'in tetiklenebilen 8 yönü vardır</string>
+    <string name="guide_joystick_events_direction_text">Joystick ilgili alana itildiğinde, o yöne bağlı etkinlikler tetiklenir</string>
+    <string name="guide_joystick_events_lock_text1">Joystick\'in tam üzerinde bir algılama alanı bulunur: joystick\'i iterken parmağınızı belirli alana kaydırırsanız “İleri Kilidi” tetiklenir</string>
+    <string name="guide_joystick_events_lock_text2">“İleri Kilidi”, “Joystick Yapılandırması”ndan açılıp kapatılabilir; bu tetikleme alanının mesafesi de oradan ayarlanır</string>
+    <string name="guide_joystick_events_lock_text3">Parmak kilitlenebilir alana girdiğinde joystick “Kilit Etkinlikleri”ni tetikler; “İleri Kilidi” kapalıyken bunun bir etkisi olmaz</string>
+    <string name="guide_joystick_events_lock_text4">Tetikleme etkinliklerini düzenlemek için düğmeye dokunun</string>
+    <string name="guide_joystick_events_events_text1">Tetiklenebilen etkinlikler normal düğmelerle aynıdır, özgürlük çok yüksektir</string>
+    <string name="guide_joystick_events_events_text2">Sadece oyunu kontrol etmek istiyorsanız “Tuş” bölümündeki gerçek tuş atamalarını düzenlemeniz yeterlidir</string>
 </resources>

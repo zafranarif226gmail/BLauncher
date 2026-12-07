@@ -26,8 +26,8 @@
     <string name="generic_disable">ปิดใช้งาน</string>
     <string name="generic_open_link">เปิดในเบราวเซอร์</string>
     <string name="generic_cannot_empty">ข้อมูลไม่สามารถว่างเปล่าได้</string>
-    <string name="generic_input_invalid_character">มีตัวอักษรที่ไม่เกี่ยวกับข้อมูล: \"%s\"</string>
-    <string name="generic_input_failed_to_number">ข้อมูลไม่สามารถใส่แค่ตัวเลขได้</string>
+    <string name="generic_input_invalid_character">ชื่อมีอักขระที่ไม่ถูกต้อง: \"%s\"</string>
+    <string name="generic_input_failed_to_number">ไม่สามารถแปลงข้อมูลที่ป้อนเป็นตัวเลขได้</string>
     <string name="generic_input_too_small">ข้อมูลไม่สามารถมีค่าที่น้อยกว่า %s</string>
     <string name="generic_input_too_large">ข้อมูลไม่สามารถมีค่าที่มากกว่า %s</string>
     <string name="generic_input_length">ความยาวข้อความ: %1$d จาก %2$d ตัวอักษร</string>
@@ -63,7 +63,7 @@
     <string name="files_importing">กำลังนำเข้าไฟล์ของคุณ</string>
     <string name="files_delete_file">คุณจะต้องการจะลบ %s หรือไม่</string>
     <string name="unit_day">วัน</string>
-    <string name="date_format">d, MMM, yyyy, h:mm:ss</string>
+    <string name="date_format">d MMM yyyy, HH:mm:ss</string>
     <string name="just_now">ในขณะนี้</string>
     <string name="minutes_ago">%d นาที่แล้ว</string>
     <string name="hours_ago">%d ชั่วโมงที่แล้ว</string>
@@ -88,7 +88,7 @@
     <string name="theme_color_picker_title">เลือกสีจากหน้าจอ</string>
     <string name="theme_color_picker_edit_hex">แก้ไข Hex</string>
     <string name="theme_color_picker_edit_hex_invalid">ค่า Hex ผิดตามลักษณะ</string>
-    <string name="crash_launcher_title">%s พบปัญหาระดับชาติ</string>
+    <string name="crash_launcher_title">%s พบข้อผิดพลาดร้ายแรง</string>
     <string name="crash_launcher_message">แอปพลิเคชั่นแครชแบบสุดวิสัย ข้อมูลข้อผิดพลาดที่อยู่ด้านล่างนี้ช่วยทำให้นักพัฒนาทำการพัฒนาแอปนี้ได้ดีขึ้น</string>
     <string name="crash_exit_message">Java Virtual Machine ปิดด้วยรหัส %d</string>
     <string name="crash_singnal_message">Java Virtual Machine ถูกยกเลิกด้วยสัญญานมีปัญหาด้วยรหัส %d</string>
@@ -212,11 +212,17 @@
     <string name="error_network_unreachable">เครือข่ายไม่สามารถใช้งานได้ ณ ตอนนี้</string>
     <string name="error_connection_failed">การเข้าร่วมเซิฟเวอร์ล้มแหลว</string>
     <string name="error_parse_failed">การวิเคราะห์ข้อมูลล้มเหลว</string>
-    <string name="error_unauthorized">(%s) โปรดตรวจสอบและลองอีกรอบ</string>
+    <string name="error_unauthorized">(%s) โปรดตรวจสอบข้อมูลการเข้าสู่ระบบแล้วลองอีกครั้ง</string>
     <string name="error_notfound">(%s) ไม่พบรีแควส</string>
-    <string name="splash_screen_unpack_desc">รันเชอร์ต้องการติดตั้งไฟล์เหล่านีัเพื่อให้มันใจว่าminecraftทำงานได้ปกติ. ไฟล์เหล่านั้น</string>
-    <string name="splash_screen_installing">ตัวรันเซอร์จำเป็นต้องติดตั้งไฟล์เหล่านี้เพื่อให้แน่ใจว่า Minecraft จะทำงานได้อย่างถูกต้อง ไฟล์เหล่านี้ถูกรวมอยู่ในแอปแล้วและต้องทำการแตกไฟล์ก่อน คลิกที่ปุ่มด้านล่างเพื่อเริ่มการแตกไฟล์และอัปเดต</string>
+    <string name="splash_screen_unpack_desc">ตัวรันเซอร์จำเป็นต้องติดตั้งไฟล์เหล่านี้เพื่อให้แน่ใจว่า Minecraft จะทำงานได้อย่างถูกต้อง ไฟล์เหล่านี้ถูกรวมอยู่ในแอปแล้วและต้องทำการแตกไฟล์ก่อน คลิกที่ปุ่มด้านล่างเพื่อเริ่มการแตกไฟล์และอัปเดต</string>
+    <string name="splash_screen_installing">ตัวรันเซอร์กำลังแตกไฟล์เหล่านี้ เมื่อเสร็จเรียบร้อยจะเข้าสู่หน้าจอหลักโดยอัตโนมัติ โปรดรอสักครู่</string>
     <string name="splash_screen_agree">ติดตั้ง</string>
+    <string name="splash_arch_mismatch_title">ดูเหมือนว่าคุณติดตั้งเวอร์ชันที่ผิด!</string>
+    <string name="splash_arch_mismatch_package_arch">สถาปัตยกรรมบิลด์ของตัวรันเซอร์ที่ติดตั้ง: %s</string>
+    <string name="splash_arch_mismatch_device_arch">สถาปัตยกรรมของอุปกรณ์ของคุณ: %s</string>
+    <string name="splash_arch_mismatch_desc1">รันไทม์ใน APK ไม่ตรงกับอุปกรณ์ของคุณและไม่สามารถใช้เปิดเกมได้</string>
+    <string name="splash_arch_mismatch_desc2">โปรดดาวน์โหลด APK สำหรับอุปกรณ์ %s จากช่องทางทางการแล้วติดตั้งทับเวอร์ชันเดิม</string>
+    <string name="splash_arch_mismatch_footer">ข้อมูลสถาปัตยกรรมมาจากการกำหนดค่าบิลด์ของ APK และผลลัพธ์จากระบบ ใช้เพื่ออ้างอิงเท่านั้น</string>
     <string name="notification_title">ตรวจสอบการอนุญาตแจ้งเตือน</string>
     <string name="notification_request">เรียกร้องคำขอ</string>
     <string name="notification_data_jvm_service_message">เพื่อให้การติดตั้งเป็นไปอย่างราบรื่น ตัวเรียกเกมจำเป็นต้องทำงานในเบื้องหน้า เราจะพยายามเปิดใช้บริการเบื้องหน้าเพื่อความเสถียร แต่จำเป็นต้องขออนุญาตการแจ้งเตือนจากคุณ โปรดช่วยเปิดการอนุญาตการแจ้งเตือนเพื่อป้องกันไม่ให้การติดตั้งหยุดชะงักครับ</string>
@@ -304,7 +310,7 @@
     <string name="download_addon_show_only_mc_release">แสดงเฉพาะเวอร์ชันเต็ม Minecraft</string>
     <string name="download_addon_search_mc_versions">ค้นหาเวอร์ชัน MC</string>
     <string name="download_addon_dependency_projects">โปรเจกต์ที่จำเป็น</string>
-    <string name="download_addon_optional_projects">โปรเจกต์ที่จำเป็น</string>
+    <string name="download_addon_optional_projects">โปรเจกต์ที่เป็นทางเลือก</string>
     <string name="download_addon_loading_page_data">กำลังเริ่มโหลดข้อมูลหน้านี้</string>
     <string name="download_addon_loaded_chunk_page">โหลดข้อมูลแบบแบ่งหน้าเสร็จแล้ว, ชุดข้อมูลที่ %1$d, หน้า %2$d</string>
     <string name="download_addon_loading_dep_project">กำลังโหลดและแคชโปรเจกต์ที่จำเป็น, ID: %s</string>
@@ -349,7 +355,7 @@
     <string name="game_launch_no_version">ไม่ได้เลือกเวอร์ชันเกม!</string>
     <string name="game_launch_no_account">ยังไม่ได้เข้าสู่ระบบบัญชี!</string>
     <string name="game_auto_pick_runtime_failed">ไม่พบรันไทม์ที่เข้ากันได้ กำลังใช้รันไทม์ของเวอร์ชันที่เลือก</string>
-    <string name="game_button_input">อินพุต</string>
+    <string name="game_button_input">วิธีป้อนข้อมูล</string>
     <string name="game_button_force_close">บังคับปิด</string>
     <string name="game_button_log_output">เอาต์พุตLog</string>
     <string name="game_button_mouse_left">คลิกซ้าย</string>
@@ -384,6 +390,9 @@
     <string name="guide_main_welcome_text">มาดูฟีเจอร์ของหน้าหลักกันสั้น ๆ นะ</string>
     <string name="guide_main_account">แตะตรงนี้เพื่อเปิดหน้าจัดการบัญชี คุณสามารถเพิ่มหรือจัดการบัญชี Minecraft ได้</string>
     <string name="guide_main_version_list">แตะตรงนี้เพื่อเปิดรายการเวอร์ชัน ทุกเวอร์ชันของเกมที่คุณติดตั้งจะแสดงอยู่ที่นี่</string>
+    <string name="guide_main_version_icon_title">ไอคอนเวอร์ชันและจุดเข้าตั้งค่า</string>
+    <string name="guide_main_version_icon_text">แตะที่นี่เพื่อเปิดการตั้งค่าของเวอร์ชันปัจจุบันและปรับตัวเลือกเฉพาะสำหรับเวอร์ชันนี้</string>
+    <string name="guide_main_version_launch">ปุ่มเริ่มเกมทางขวาจะเริ่มเวอร์ชันปัจจุบันโดยตรง</string>
     <string name="guide_main_card_drag_title">ไม่ชอบตำแหน่งของแถบเมนูใช่ไหม</string>
     <string name="guide_main_card_drag_text">กดค้างที่การ์ดเพื่อยกขึ้น แล้วลากไปวางเพื่อหยุดพักที่อีกฝั่งได้เลย</string>
     <string name="guide_main_card_tip_title">รู้สึกว่าตรงนี้ว่างเปล่าไปหน่อยใช่ไหม</string>
@@ -423,5 +432,15 @@
     <string name="guide_editor_save">แก้ไขเสร็จแล้วอย่าลืมบันทึกเลย์เอาต์ปุ่มควบคุม!</string>
     <string name="guide_tip_blank">แตะบริเวณว่างเพื่อไปยังขั้นตอนถัดไป</string>
     <string name="guide_tip_finish">แตะบริเวณว่างเพื่อจบคำแนะนำ</string>
+    <string name="guide_joystick_events_welcome_title">คำแนะนำการแก้ไขอีเวนต์ทิศทางของจอยสติ๊ก</string>
+    <string name="guide_joystick_events_welcome_text">ทุกทิศทางของจอยสติ๊กสามารถตั้งค่าอีเวนต์ทริกเกอร์ได้แยกกัน</string>
+    <string name="guide_joystick_events_direction_title">จอยสติ๊กมี 8 ทิศทางที่สามารถทริกเกอร์ได้</string>
+    <string name="guide_joystick_events_direction_text">เมื่อดันจอยสติ๊กไปยังพื้นที่ที่กำหนด อีเวนต์ที่ผูกกับทิศทางนั้นจะทริกเกอร์</string>
+    <string name="guide_joystick_events_lock_text1">ด้านบนสุดของจอยสติ๊กมีพื้นที่ตรวจจับ: ขณะดันจอย ให้เลื่อนนิ้วไปยังพื้นที่ที่กำหนดเพื่อทริกเกอร์ “ล็อกเดินหน้า”</string>
+    <string name="guide_joystick_events_lock_text2">สามารถเปิด/ปิด “ล็อกเดินหน้า” ได้ใน “การตั้งค่าจอยสติ๊ก” ซึ่งควบคุมระยะของพื้นที่ทริกเกอร์นี้ด้วย</string>
+    <string name="guide_joystick_events_lock_text3">เมื่อนิ้วเข้าสู่พื้นที่ที่ล็อกได้ จอยสติ๊กจะทริกเกอร์ “อีเวนต์ล็อก”; หาก “ล็อกเดินหน้า” ปิดอยู่จะไม่มีผล</string>
+    <string name="guide_joystick_events_lock_text4">แตะปุ่มเพื่อแก้ไขอีเวนต์ทริกเกอร์</string>
+    <string name="guide_joystick_events_events_text1">อีเวนต์ที่ทริกเกอร์ได้จะเหมือนกับปุ่มปกติ ยืดหยุ่นสูงมาก</string>
+    <string name="guide_joystick_events_events_text2">หากต้องการเพียงควบคุมเกม แค่แก้ไขการผูกปุ่มจริงในส่วน “ปุ่ม” ก็พอ</string>
     <string name="about_acknowledgements_modrinth_text">%s พอร์ตพรีเซ็ตภาพเคลื่อนไหวโมเดลผู้เล่นจาก Modrinth</string>
 </resources>

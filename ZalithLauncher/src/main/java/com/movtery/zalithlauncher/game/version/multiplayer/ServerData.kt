@@ -27,6 +27,7 @@ import com.github.steveice10.opennbt.tag.builtin.CompoundTag
 import com.github.steveice10.opennbt.tag.builtin.StringTag
 import com.movtery.zalithlauncher.utils.logging.Logger
 import com.movtery.zalithlauncher.utils.network.ServerAddress
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.Base64
@@ -90,20 +91,21 @@ data class ServerData(
 
             val icon0 = result.status.favicon?.icon
             //检查远端返回的图标是否和本地保存的不同
-            val isDifferentIcon = icon0 != null && !icon0.contentEquals(icon)
-            //如果不同，则应用新的图标，并发起保存请求
+            val isDifferentIcon = !icon0.contentEquals(icon)
+            //如果不同，则应用新的图标或清空，并发起保存请求
             if (isDifferentIcon) {
                 icon = icon0
                 withContext(Dispatchers.Main) {
                     refreshUI++
                 }
-                requestSave("save new icon")
+                requestSave("save icon change")
             }
 
             withContext(Dispatchers.Main) {
                 operation = Operation.Loaded(result)
             }
         }.onFailure {
+            if (it is CancellationException) throw it
             Logger.warning(TAG, "Unable to load/connect to server: $originIp", it)
             withContext(Dispatchers.Main) {
                 operation = Operation.Failed

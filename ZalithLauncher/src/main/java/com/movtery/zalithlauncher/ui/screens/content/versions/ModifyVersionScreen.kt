@@ -19,7 +19,6 @@
 package com.movtery.zalithlauncher.ui.screens.content.versions
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -70,7 +69,7 @@ import com.movtery.zalithlauncher.game.download.game.GameDownloadInfo
 import com.movtery.zalithlauncher.game.download.game.models.LaunchFor
 import com.movtery.zalithlauncher.game.version.installed.Version
 import com.movtery.zalithlauncher.game.version.installed.VersionInfo
-import com.movtery.zalithlauncher.setting.AllSettings
+import com.movtery.zalithlauncher.setting.LauncherSettings
 import com.movtery.zalithlauncher.ui.base.BaseScreen
 import com.movtery.zalithlauncher.ui.components.AnimatedLazyColumn
 import com.movtery.zalithlauncher.ui.components.TextTransition
@@ -255,7 +254,7 @@ private fun ModifyVersionContent(
                     )
                 }
             }
-    
+
             animatedItem { ctx ->
                 OptiFineList(
                     modifier = Modifier.animated(ctx),
@@ -265,7 +264,7 @@ private fun ModifyVersionContent(
                     onReload = { addonsVM.reloadOptiFine() }
                 )
             }
-    
+
             animatedItem { ctx ->
                 ForgeList(
                     modifier = Modifier.animated(ctx),
@@ -275,7 +274,7 @@ private fun ModifyVersionContent(
                     onReload = { addonsVM.reloadForge() }
                 )
             }
-    
+
             if (loaderSupports.isNeoForgeSupports) {
                 animatedItem { ctx ->
                     NeoForgeList(
@@ -287,7 +286,7 @@ private fun ModifyVersionContent(
                     )
                 }
             }
-    
+
             if (loaderSupports.isFabricSupports) {
                 animatedItem { ctx ->
                     FabricList(
@@ -299,7 +298,7 @@ private fun ModifyVersionContent(
                     )
                 }
             }
-    
+
             if (loaderSupports.isLegacyFabricSupports) {
                 animatedItem { ctx ->
                     LegacyFabricList(
@@ -311,7 +310,7 @@ private fun ModifyVersionContent(
                     )
                 }
             }
-    
+
             if (loaderSupports.isQuiltSupports) {
                 animatedItem { ctx ->
                     QuiltList(
@@ -323,7 +322,7 @@ private fun ModifyVersionContent(
                     )
                 }
             }
-    
+
             animatedItem { ctx ->
                 Row(
                     modifier = Modifier
@@ -751,12 +750,16 @@ private fun MCVersionRow(
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
+        onClick = onClick,
         color = cardColor(),
         contentColor = onCardColor()
     ) {
         Row(
             modifier = Modifier
-                .clickable(onClick = onClick)
+                .backgroundGlass(
+                    blur = LauncherSettings.backgroundBlur.state,
+                    color = cardColor()
+                )
                 .padding(vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -820,7 +823,7 @@ private fun ModifyTipItem(
     ) {
         Row(
             modifier = Modifier
-                .backgroundGlass(AllSettings.backgroundBlur.state, color)
+                .backgroundGlass(LauncherSettings.backgroundBlur.state, color)
                 .padding(horizontal = 16.dp, vertical = 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {

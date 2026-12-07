@@ -22,7 +22,6 @@ import androidx.annotation.DrawableRes
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -34,7 +33,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -63,7 +61,6 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.DefaultAlpha
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -72,7 +69,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import coil3.compose.AsyncImage
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.game.addons.modloader.ModLoader
 import com.movtery.zalithlauncher.game.path.GamePath
@@ -82,9 +78,11 @@ import com.movtery.zalithlauncher.game.version.installed.VersionsManager
 import com.movtery.zalithlauncher.game.version.installed.cleanup.CleanFailedException
 import com.movtery.zalithlauncher.game.version.installed.cleanup.GameAssetCleaner
 import com.movtery.zalithlauncher.game.versioninfo.MinecraftVersion
-import com.movtery.zalithlauncher.setting.AllSettings
+import com.movtery.zalithlauncher.setting.LauncherSettings
 import com.movtery.zalithlauncher.ui.androidText
+import com.movtery.zalithlauncher.ui.components.AppAlertDialog
 import com.movtery.zalithlauncher.ui.components.LittleTextLabel
+import com.movtery.zalithlauncher.ui.components.LocalImage
 import com.movtery.zalithlauncher.ui.components.MarqueeText
 import com.movtery.zalithlauncher.ui.components.SimpleAlertDialog
 import com.movtery.zalithlauncher.ui.components.SimpleCheckEditDialog
@@ -92,6 +90,7 @@ import com.movtery.zalithlauncher.ui.components.SimpleEditDialog
 import com.movtery.zalithlauncher.ui.components.SimpleTaskDialog
 import com.movtery.zalithlauncher.ui.components.TextRailItem
 import com.movtery.zalithlauncher.ui.components.fadeEdge
+import com.movtery.zalithlauncher.ui.components.rememberLocalImageModel
 import com.movtery.zalithlauncher.ui.components.verticalScrollWithBar
 import com.movtery.zalithlauncher.ui.screens.content.home.version.VersionCardDir
 import com.movtery.zalithlauncher.ui.screens.content.home.version.VersionCardManager
@@ -166,17 +165,13 @@ fun GamePathItemLayout(
                     .padding(top = 4.dp, bottom = 4.dp)
                     .alpha(if (enabled) 1f else DisabledAlpha)
             ) {
-                Text(
-                    modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
+                MarqueeText(
                     text = if (notDefault) item.title else stringResource(R.string.versions_manage_game_path_default),
                     style = MaterialTheme.typography.labelMedium,
-                    maxLines = 1
                 )
-                Text(
-                    modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
+                MarqueeText(
                     text = item.path,
                     style = MaterialTheme.typography.labelSmall,
-                    maxLines = 1
                 )
             }
         },
@@ -628,7 +623,7 @@ fun CleanupOperation(
         is CleanupOperation.Error -> {
             val error = operation.error
             if (error is CleanFailedException) {
-                AlertDialog(
+                AppAlertDialog(
                     onDismissRequest = {},
                     title = {
                         Text(
@@ -685,7 +680,7 @@ fun VersionItemLayout(
     influencedByBackground: Boolean = true,
     color: Color = cardColor(influencedByBackground),
     contentColor: Color = onCardColor(),
-    blur: Int = AllSettings.backgroundBlur.state,
+    blur: Int = LauncherSettings.backgroundBlur.state,
     onSelected: () -> Unit = {},
     onSettingsClick: () -> Unit = {},
     onRenameClick: () -> Unit = {},
@@ -884,6 +879,8 @@ fun CommonVersionInfoLayout(
     version: Version,
     modifier: Modifier = Modifier,
     iconSize: Dp = 34.dp,
+    horizontalSpacer: Dp = 16.dp,
+    appendContent: (@Composable () -> Unit)? = null,
 ) {
     val isValid = remember(version) { version.isValid() }
     val versionName = remember(version) { version.getVersionName() }
@@ -893,7 +890,7 @@ fun CommonVersionInfoLayout(
     Row(
         modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
+        horizontalArrangement = Arrangement.spacedBy(horizontalSpacer)
     ) {
         VersionIconImage(
             modifier = Modifier.size(iconSize),
@@ -903,9 +900,7 @@ fun CommonVersionInfoLayout(
             modifier = Modifier.weight(1f)
         ) {
             //版本名称
-            Text(
-                modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
-                maxLines = 1,
+            MarqueeText(
                 text = versionName,
                 style = MaterialTheme.typography.labelLarge
             )
@@ -915,9 +910,7 @@ fun CommonVersionInfoLayout(
                     version.getVersionSummary()
                 }
 
-                Text(
-                    modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
-                    maxLines = 1,
+                MarqueeText(
                     text = versionSummary,
                     style = MaterialTheme.typography.labelMedium
                 )
@@ -941,18 +934,22 @@ fun CommonVersionInfoLayout(
                             style = MaterialTheme.typography.labelSmall,
                         )
                         versionInfo.loaderInfos.forEach { loaderInfo ->
-                            Text(
-                                text = loaderInfo.loader.displayName,
-                                style = MaterialTheme.typography.labelSmall
-                            )
-                            Text(
-                                text = loaderInfo.version,
-                                style = MaterialTheme.typography.labelSmall
-                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(
+                                    text = loaderInfo.loader.displayName,
+                                    style = MaterialTheme.typography.labelSmall
+                                )
+                                Text(
+                                    text = loaderInfo.version,
+                                    style = MaterialTheme.typography.labelSmall
+                                )
+                            }
                         }
                     }
                 }
             }
+
+            appendContent?.invoke()
         }
     }
 }
@@ -960,8 +957,7 @@ fun CommonVersionInfoLayout(
 @Composable
 fun VersionIconImage(
     version: Version?,
-    modifier: Modifier = Modifier,
-    refreshKey: Any? = null
+    modifier: Modifier = Modifier
 ) {
     val defaultIconRes = remember(version) {
         version?.getVersionInfo()?.let { info ->
@@ -972,34 +968,16 @@ fun VersionIconImage(
             }
         } ?: R.drawable.img_minecraft
     }
-    val defaultIcon = painterResource(defaultIconRes)
 
-    val model = remember(version, refreshKey) {
-        version?.let {
-            val iconFile = it.getVersionIconFile()
-            if (iconFile.exists()) iconFile
-            else null
-        } ?: defaultIcon
-    }
+    val iconFile = remember(version) { version?.getVersionIconFile() }
+    val iconModel = rememberLocalImageModel(iconFile)
 
-    when (model) {
-        is Painter -> {
-            Image(
-                painter = model,
-                contentDescription = null,
-                contentScale = ContentScale.Fit,
-                modifier = modifier
-            )
-        }
-        else -> {
-            AsyncImage(
-                model = model,
-                contentDescription = null,
-                contentScale = ContentScale.Fit,
-                modifier = modifier
-            )
-        }
-    }
+    LocalImage(
+        model = iconModel,
+        modifier = modifier,
+        fallback = painterResource(defaultIconRes),
+        contentScale = ContentScale.Fit
+    )
 }
 
 /**

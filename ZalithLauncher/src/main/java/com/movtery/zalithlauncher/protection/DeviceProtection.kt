@@ -1,5 +1,7 @@
 package com.movtery.zalithlauncher.protection
 
+import com.movtery.zalithlauncher.setting.BLauncherSettings
+
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
@@ -7,7 +9,6 @@ import android.os.BatteryManager
 import android.os.Build
 import android.os.PowerManager
 import android.os.SystemClock
-import com.movtery.zalithlauncher.setting.AllSettings
 import java.io.File
 import java.io.IOException
 
@@ -41,10 +42,10 @@ object DeviceProtection {
 
     /** Check the actual target filesystem, not just the app's internal storage. */
     fun requireSafeWrite(target: File, incoming: Long = 0) {
-        if (context == null || !AllSettings.phoneProtection.getValue()) return
+        if (context == null || !BLauncherSettings.phoneProtection.getValue()) return
         var parent = target.absoluteFile
         while (!parent.exists()) parent = parent.parentFile ?: throw IOException("Storage path is unavailable")
-        val reserve = AllSettings.storageReserveMb.getValue()
+        val reserve = BLauncherSettings.storageReserveMb.getValue()
         if (ProtectionPolicy.storageBlocked(parent.usableSpace, incoming, reserve)) {
             throw ProtectionBlockedException("Storage protection stopped this operation. Keep at least $reserve MiB free on ${parent.path}.")
         }
@@ -52,7 +53,7 @@ object DeviceProtection {
     }
 
     fun requireSafeWorkload() {
-        if (context == null || !AllSettings.phoneProtection.getValue()) return
+        if (context == null || !BLauncherSettings.phoneProtection.getValue()) return
         status()?.let {
             ProtectionPolicy.workloadWarning(it.batteryPercent, it.plugged, it.temperatureC, it.thermalStatus)?.let { warning ->
                 throw ProtectionBlockedException(warning)

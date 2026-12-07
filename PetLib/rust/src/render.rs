@@ -1,17 +1,27 @@
-//! 软件光栅化：盒体部件 → 投影 → 三角形覆盖 → z-buffer 逐像素混合，
-//! 末端经盒式降采样输出预乘 RGBA（Android Bitmap 原生格式）。
+//! 软件光栅化：glTF 网格 → 节点树姿态合成 → 投影 → 三角形覆盖 →
+//! z-buffer 逐像素混合，末端经盒式降采样输出预乘 RGBA（Android Bitmap 原生格式）。
 
 use glam::{Mat4, Vec2, Vec3};
-use std::sync::OnceLock;
+#[cfg(target_os = "android")]
+use glam::Vec4;
+use std::sync::{Arc, OnceLock};
 
 use crate::lighting::Lighting;
+use crate::model::{DrawItem, ModelData};
 use crate::pool;
-use crate::pose::{self, flip_quat, flip_vec, Skeleton};
-use crate::skin::{ArmModel, Skin, Texture};
+use crate::pose::{self, Skeleton};
+use crate::skin::Texture;
+
+/// 视线方向（project 与法线剔除共用）：(30, 23, 70) 的归一化。
+const VIEW_FORWARD: Vec3 = Vec3::new(
+    30. / 79.55501241279521,
+    23. / 79.55501241279521,
+    70. / 79.55501241279521,
+);
 
 /// 投影：弱透视（z 仅用于深度排序），模型竖直居中于视图。
 pub fn project(v: Vec3, width: f32, height: f32) -> Vec3 {
-    let forward = Vec3::new(30., 23., 70.).normalize();
+    let forward = VIEW_FORWARD;
     let right = Vec3::Y.cross(forward).normalize();
     let up = forward.cross(right);
     let v = v - Vec3::new(0., 15., 0.);
@@ -23,226 +33,700 @@ pub fn project(v: Vec3, width: f32, height: f32) -> Vec3 {
     )
 }
 
-#[derive(Clone, Copy, PartialEq)]
-pub enum Tex {
-    Skin,
-    Cape,
+/// 视图基：世界坐标 → 屏幕坐标的投影参数。旧固定机位与场景相机
+/// 都投影为同一组基，光栅化端只有一条代码路径。
+#[derive(Clone, Copy)]
+pub(crate) struct ViewBasis {
+    right: Vec3,
+    up: Vec3,
+    dir: Vec3,
+    /// 被减去的视点（与顶点同单位）
+    origin: Vec3,
+    /// 顶点单位 → 屏幕像素（正交取景系数；透视模式为注视解算用的
+    /// 目标深度处等效系数）
+    pub(crate) scale: f32,
+    width: f32,
+    height: f32,
+    /// 焦距（像素，垂直 FOV 折算）；正交模式未用
+    focal: f32,
+    /// 相机距离（与顶点同单位）；正交模式未用
+    distance: f32,
+    /// 透视模式：投影带 1/w 除法，深度为 -1/w
+    perspective: bool,
 }
 
-#[derive(Clone)]
-pub(crate) struct BoxPart {
-    pub size: Vec3,
-    pub uv: Vec2,
-    pub transform: Mat4,
-    pub inflate: f32,
-    pub mirror: bool,
-    pub tex: Tex,
-}
-
-pub struct SceneParams<'a> {
-    pub skin: &'a Skin,
-    pub cape: Option<&'a Texture>,
-    pub outer_layer: bool,
-}
-
-pub(crate) fn parts(pose: &Skeleton, scene: &SceneParams) -> Vec<BoxPart> {
-    let mut v = Vec::with_capacity(13);
-    parts_into(pose, scene, &mut v);
-    v
-}
-
-/// 把部件列表写入调用方缓冲,供逐帧渲染跨帧复用分配
-pub(crate) fn parts_into(pose: &Skeleton, scene: &SceneParams, v: &mut Vec<BoxPart>) {
-    v.clear();
-    let skin = scene.skin;
-    let slim = skin.arm == ArmModel::Slim && !skin.legacy;
-    let aw = if slim { 3. } else { 4. };
-    // 姿态数据为原始 GLTF 基(模型面向 −Z)，经 180°Y 根共轭
-    // (blockbench_export 节点) 换入渲染基，盒体几何与相机保持在渲染基。
-    // 躯干链是头/臂/披风的父节点，位置增量与旋转以髋部（模型 12px）为枢轴带动；
-    // 腿挂在静态髋部下，不随躯干位移/旋转，枢轴由剪辑平移通道驱动以钉住脚底。
-    // 各部件平移均为相对髋部的局部偏移，几何偏移以模型像素为单位。
-    let body_chain = Mat4::from_translation(Vec3::new(0., 12., 0.) + flip_vec(pose.body_pos))
-        * Mat4::from_quat(flip_quat(pose.body_rot))
-        * Mat4::from_rotation_y(pose.body_yaw);
-    let hip = Mat4::from_translation(Vec3::new(0., 12., 0.));
-    {
-        let mut part = |parent: Mat4,
-                        transform: Mat4,
-                        size: Vec3,
-                        u: f32,
-                        w: f32,
-                        outer: Vec2,
-                        mirror: bool,
-                        hat: bool| {
-            v.push(BoxPart {
-                size,
-                uv: Vec2::new(u, w),
-                transform: parent * transform,
-                inflate: 0.,
-                mirror,
-                tex: Tex::Skin,
-            });
-            if scene.outer_layer && (!skin.legacy || hat) {
-                v.push(BoxPart {
-                    size,
-                    uv: outer,
-                    transform: parent * transform,
-                    inflate: if hat { 1. } else { 0.5 },
-                    mirror,
-                    tex: Tex::Skin,
-                });
-            }
-        };
-        // 躯干：部件原点即盒心（skin 0,-6,0 → 模型 0,18,0），旋转绕髋部。
-        part(
-            body_chain,
-            Mat4::from_translation(Vec3::Y * 6.),
-            Vec3::new(8., 12., 4.),
-            16.,
-            16.,
-            Vec2::new(16., 32.),
-            false,
-            false,
-        );
-        // 头部：枢轴在颈部（髋部上方 12，模型 0,24,0），盒心上移 4。
-        part(
-            body_chain,
-            Mat4::from_translation(Vec3::new(0., 12. + pose.head_pos, 0.))
-                * Mat4::from_quat(flip_quat(pose.head))
-                * Mat4::from_translation(Vec3::Y * 4.),
-            Vec3::splat(8.),
-            0.,
-            0.,
-            Vec2::new(32., 0.),
-            false,
-            true,
-        );
-        for side in 0..2 {
-            let left = side == 0;
-            let sign = if left { 1. } else { -1. };
-            // 臂：枢轴来自剪辑平移通道（无通道时为肩点），枢轴组内偏移
-            // (∓1,−4,0)（纤细 ∓0.5），盒心挂在枢轴上。
-            let pivot_x = if slim { 0.5 } else { 1. };
-            let tr = Mat4::from_translation(flip_vec(pose.arm_pivots[side]))
-                * Mat4::from_quat(flip_quat(pose.arms[side]))
-                * Mat4::from_translation(Vec3::new(sign * pivot_x, -4., 0.));
-            let (u, w, outer) = if left && !skin.legacy {
-                (32., 48., Vec2::new(48., 48.))
-            } else {
-                (40., 16., Vec2::new(40., 32.))
-            };
-            part(
-                body_chain,
-                tr,
-                Vec3::new(aw, 12., 4.),
-                u,
-                w,
-                outer,
-                left && skin.legacy,
-                false,
-            );
-        }
-        for side in 0..2 {
-            let left = side == 0;
-            // 腿：枢轴来自剪辑平移通道（无通道时为髋点），枢轴组内偏移 (0,−6,0)。
-            let tr = Mat4::from_translation(flip_vec(pose.leg_pivots[side]))
-                * Mat4::from_quat(flip_quat(pose.legs[side]))
-                * Mat4::from_translation(Vec3::new(0., -6., 0.));
-            let (u, w, outer) = if left && !skin.legacy {
-                (16., 48., Vec2::new(0., 48.))
-            } else {
-                (0., 16., Vec2::new(0., 32.))
-            };
-            part(
-                hip,
-                tr,
-                Vec3::new(4., 12., 4.),
-                u,
-                w,
-                outer,
-                left && skin.legacy,
-                false,
-            );
+impl ViewBasis {
+    /// 由相机的正交基参数构造（正交模式）。
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn new(
+        right: Vec3,
+        up: Vec3,
+        dir: Vec3,
+        origin: Vec3,
+        scale: f32,
+        width: f32,
+        height: f32,
+    ) -> Self {
+        Self {
+            right,
+            up,
+            dir,
+            origin,
+            scale,
+            width,
+            height,
+            focal: 0.,
+            distance: 0.,
+            perspective: false,
         }
     }
-    // 披风：部件原点 (0,12,−2)（模型 0,24,−2），mesh 偏移 (0,−8,+0.5)；rotation.y 恒为 π
-    if scene.cape.is_some() {
-        v.push(BoxPart {
-            size: Vec3::new(10., 16., 1.),
-            uv: Vec2::ZERO,
-            transform: body_chain
-                * Mat4::from_translation(Vec3::new(0., 12., -2.))
-                * Mat4::from_quat(pose::rotation(
-                    pose.cape.x,
-                    std::f32::consts::PI,
-                    pose.cape.y,
-                ))
-                * Mat4::from_translation(Vec3::new(0., -8., 0.5)),
-            inflate: 0.,
-            mirror: false,
-            tex: Tex::Cape,
-        });
+
+    /// 透视模式构造：`focal` 为垂直 FOV 折算的焦距（像素）。
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn new_perspective(
+        right: Vec3,
+        up: Vec3,
+        dir: Vec3,
+        origin: Vec3,
+        focal: f32,
+        distance: f32,
+        width: f32,
+        height: f32,
+    ) -> Self {
+        // 注视解算的屏幕差换算系数：目标深度处的世界单位 → 像素。
+        let scale = focal / distance.max(1e-3);
+        Self {
+            right,
+            up,
+            dir,
+            origin,
+            scale,
+            width,
+            height,
+            focal,
+            distance,
+            perspective: true,
+        }
     }
-    // 压扁以脚底为锚，双脚下沉为零，头顶随脉冲下压。
-    let anchor = Mat4::from_translation(Vec3::Y * -12.)
+
+    /// 是否透视模式。
+    pub(crate) fn perspective(&self) -> bool {
+        self.perspective
+    }
+
+    /// 视深 w（沿视线到相机的距离，顶点像素单位，未夹取）。
+    pub(crate) fn raw_depth(&self, v: Vec3) -> f32 {
+        self.distance - (v - self.origin).dot(self.dir)
+    }
+
+    /// 投影。返回 (屏幕坐标, 视深 w)；正交模式 w 恒为 0（仿射路径）。
+    pub(crate) fn project_view(&self, v: Vec3) -> (Vec3, f32) {
+        let rel = v - self.origin;
+        if !self.perspective {
+            let z = -rel.dot(self.dir);
+            let xy = Vec3::new(
+                self.width / 2. + rel.dot(self.right) * self.scale,
+                self.height / 2. - rel.dot(self.up) * self.scale,
+                z,
+            );
+            return (xy, 0.);
+        }
+        // 透视：w 为沿视线到相机的距离；z 存 -1/w（屏幕线性插值
+        // 自动透视正确）。w 过小视为贴住近平面。
+        let w = (self.distance - rel.dot(self.dir)).max(1e-3);
+        let inv = 1. / w;
+        let xy = Vec3::new(
+            self.width / 2. + rel.dot(self.right) * self.focal * inv,
+            self.height / 2. - rel.dot(self.up) * self.focal * inv,
+            -inv,
+        );
+        (xy, w)
+    }
+}
+
+/// 旧固定机位基（顶点为模型像素单位）：与 project() 逐位一致。
+pub(crate) fn legacy_basis(view: Vec2) -> ViewBasis {
+    let forward = VIEW_FORWARD;
+    let right = Vec3::Y.cross(forward).normalize();
+    let up = forward.cross(right);
+    ViewBasis::new(
+        right,
+        up,
+        forward,
+        Vec3::new(0., 15., 0.),
+        view.x / 44.,
+        view.x,
+        view.y,
+    )
+}
+
+/// 旧固定机位的相对距离缩放：1 保持原取景，值越大模型越小。
+/// 正交投影不改变视角，仅按距离比例调整取景系数。
+pub(crate) fn legacy_basis_with_distance(view: Vec2, distance: f32) -> ViewBasis {
+    let mut basis = legacy_basis(view);
+    basis.scale /= distance.max(1e-3);
+    basis
+}
+
+/// legacy 正交投影矩阵，深度保持 CPU 光栅的“越小越近”约定。
+#[cfg(target_os = "android")]
+pub(crate) fn legacy_view_projection(width: f32, height: f32, distance: f32) -> Mat4 {
+    let basis = legacy_basis_with_distance(Vec2::new(width, height), distance);
+    let sx = 2. * basis.scale / width;
+    let sy = 2. * basis.scale / height;
+    // 模型范围远小于 256 个顶点单位，线性映射不会触碰近远裁剪面。
+    let depth = 1. / 256.;
+    let (right, up, dir, origin) = (basis.right, basis.up, basis.dir, basis.origin);
+    Mat4::from_cols(
+        Vec4::new(right.x * sx, up.x * sy, -dir.x * depth, 0.),
+        Vec4::new(right.y * sx, up.y * sy, -dir.y * depth, 0.),
+        Vec4::new(right.z * sx, up.z * sy, -dir.z * depth, 0.),
+        Vec4::new(
+            -right.dot(origin) * sx,
+            -up.dot(origin) * sy,
+            dir.dot(origin) * depth,
+            1.,
+        ),
+    )
+}
+
+/// 无纹理槽位哨兵：该材质本帧不绘制。
+const NO_TEXTURE: u32 = u32::MAX;
+
+pub(crate) struct SceneParams<'a> {
+    /// 臂型对应的模型数据（骨架绑定同一结构的节点树）
+    pub(crate) data: &'a ModelData,
+    /// 材质索引 → 纹理；None 的材质跳过绘制
+    pub(crate) textures: &'a [Option<Arc<Texture>>],
+    pub(crate) outer_layer: bool,
+}
+
+/// 单个模型组装三角形时使用的临时缓冲，由帧或场景持有并跨帧复用。
+#[derive(Default)]
+pub(crate) struct CollectScratch {
+    world: Vec<Option<Mat4>>,
+    chain: Vec<usize>,
+    slots: Vec<u32>,
+    vertices: Vec<TransformedVertex>,
+}
+
+/// 光栅化三角形：投影后屏幕坐标、纹理像素坐标与光照明暗系数。
+pub(crate) struct Tri {
+    pub(crate) p: [Vec3; 3],
+    /// 每顶点视深 w；全零 = 正交（仿射插值路径），非零 = 透视校正路径
+    pub(crate) w: [f32; 3],
+    pub(crate) uv: [Vec2; 3],
+    pub(crate) shade: f32,
+    /// 纹理槽位（本帧纹理表下标）
+    pub(crate) tex: u32,
+    /// 所属实例 id（拾取缓冲写入；0 = 无拾取）
+    pub(crate) instance: u32,
+}
+
+#[derive(Clone, Copy)]
+struct TransformedVertex {
+    position: Vec3,
+    uv: Vec2,
+}
+
+/// 调试用部件变换快照：类型、包围盒尺寸与列主序世界矩阵
+/// （平移列为包围盒中心的变换结果）。
+pub(crate) struct PartTransform {
+    pub(crate) kind: &'static str,
+    pub(crate) size: [f32; 3],
+    pub(crate) matrix: [f32; 16],
+}
+
+/// 压扁以脚底为锚，双脚下沉为零，头顶随脉冲下压；叠加整体偏航。
+pub(crate) fn global_transform(pose: &Skeleton) -> Mat4 {
+    Mat4::from_rotation_y(pose.model_yaw() + pose::front_yaw())
+        * Mat4::from_translation(Vec3::Y * -12.)
         * Mat4::from_scale(Vec3::new(1., pose.squash, 1.))
-        * Mat4::from_translation(Vec3::Y * 12.);
-    for part in v.iter_mut() {
-        part.transform = anchor * part.transform;
+        * Mat4::from_translation(Vec3::Y * 12.)
+}
+
+/// 节点局部矩阵：驱动节点取姿态值，未驱动节点回退静止 TRS。
+fn local_matrix(data: &ModelData, pose: &Skeleton, node: usize) -> Mat4 {
+    let n = &data.nodes[node];
+    let (t, r) = if data.driven[node] {
+        (pose.translations[node], pose.rotations[node])
+    } else {
+        (n.rest_translation, n.rest_rotation)
+    };
+    Mat4::from_translation(t) * Mat4::from_quat(r) * Mat4::from_scale(n.rest_scale)
+}
+
+/// 沿父链上溯并自顶向下 memoize 节点世界矩阵。
+pub(crate) fn node_world(
+    data: &ModelData,
+    pose: &Skeleton,
+    global: Mat4,
+    node: usize,
+    world: &mut [Option<Mat4>],
+    chain: &mut Vec<usize>,
+) -> Mat4 {
+    chain.clear();
+    let mut cur = node;
+    while world[cur].is_none() {
+        chain.push(cur);
+        match data.nodes[cur].parent {
+            Some(p) => cur = p,
+            None => break,
+        }
     }
-    let global = Mat4::from_rotation_y(pose.model_yaw() + pose::front_yaw());
-    for part in v.iter_mut() {
-        part.transform = global * part.transform;
+    while let Some(&n) = chain.last() {
+        let parent = data.nodes[n]
+            .parent
+            .map(|p| world[p].unwrap_or(Mat4::IDENTITY))
+            .unwrap_or(global);
+        world[n] = Some(parent * local_matrix(data, pose, n));
+        chain.pop();
     }
-    // 半透明外层最后绘制，并按相机空间深度排序（对齐 three.js 行为）。
-    v.sort_by(|a, b| {
-        (a.inflate > 0.).cmp(&(b.inflate > 0.)).then_with(|| {
-            if a.inflate > 0. {
-                let az = project(a.transform.transform_point3(Vec3::ZERO), 1., 1.).z;
-                let bz = project(b.transform.transform_point3(Vec3::ZERO), 1., 1.).z;
-                bz.total_cmp(&az)
-            } else {
-                std::cmp::Ordering::Equal
+    world[node].unwrap_or(Mat4::IDENTITY)
+}
+
+/// 组装一个模型实例的全部三角形（追加式：table/out 可跨实例累积，
+/// 供场景把多个实例汇进同一张纹理表与同一趟光栅化）。
+pub(crate) fn collect_tris(
+    skeleton: &Skeleton,
+    scene: &SceneParams,
+    light: &Lighting,
+    width: usize,
+    height: usize,
+    camera_distance: f32,
+    scratch: &mut CollectScratch,
+    table: &mut Vec<Arc<Texture>>,
+    out: &mut Vec<Tri>,
+) {
+    let view = legacy_basis_with_distance(Vec2::new(width as f32, height as f32), camera_distance);
+    collect_tris_view(
+        skeleton,
+        scene,
+        light,
+        &view,
+        Mat4::IDENTITY,
+        0,
+        scratch,
+        table,
+        out,
+    );
+}
+
+/// 视图基 + 实例矩阵版本：场景渲染入口（instance_id 写入拾取缓冲）。
+/// 纹理表按 Arc 克隆累积（场景跨实例共享所有权）。
+pub(crate) fn collect_tris_view(
+    skeleton: &Skeleton,
+    scene: &SceneParams,
+    light: &Lighting,
+    view: &ViewBasis,
+    instance_matrix: Mat4,
+    instance_id: u32,
+    scratch: &mut CollectScratch,
+    table: &mut Vec<Arc<Texture>>,
+    out: &mut Vec<Tri>,
+) {
+    collect_tris_view_impl::<false>(
+        skeleton,
+        scene,
+        light,
+        view,
+        instance_matrix,
+        instance_id,
+        scratch,
+        table,
+        out,
+    );
+}
+
+#[cfg(test)]
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn collect_tris_with_duplicate_layers(
+    skeleton: &Skeleton,
+    scene: &SceneParams,
+    light: &Lighting,
+    width: usize,
+    height: usize,
+    camera_distance: f32,
+    scratch: &mut CollectScratch,
+    table: &mut Vec<Arc<Texture>>,
+    out: &mut Vec<Tri>,
+) {
+    let view = legacy_basis_with_distance(Vec2::new(width as f32, height as f32), camera_distance);
+    collect_tris_view_impl::<true>(
+        skeleton,
+        scene,
+        light,
+        &view,
+        Mat4::IDENTITY,
+        0,
+        scratch,
+        table,
+        out,
+    );
+}
+
+#[allow(clippy::too_many_arguments)]
+fn collect_tris_view_impl<const DUPLICATE_LAYERS: bool>(
+    skeleton: &Skeleton,
+    scene: &SceneParams,
+    light: &Lighting,
+    view: &ViewBasis,
+    instance_matrix: Mat4,
+    instance_id: u32,
+    scratch: &mut CollectScratch,
+    table: &mut Vec<Arc<Texture>>,
+    out: &mut Vec<Tri>,
+) {
+    let data = scene.data;
+    let global = instance_matrix * global_transform(skeleton);
+    let CollectScratch {
+        world,
+        chain,
+        slots,
+        vertices,
+    } = scratch;
+    world.clear();
+    world.resize(data.nodes.len(), None);
+    chain.clear();
+    let mut world_of = |node: usize| node_world(data, skeleton, global, node, world, chain);
+
+    // 将本实例的材质映射到帧级纹理槽，跳过无纹理材质。
+    slots.clear();
+    for texture in scene.textures {
+        match texture {
+            Some(t) => {
+                slots.push(table.len() as u32);
+                table.push(Arc::clone(t));
             }
-        })
+            None => slots.push(NO_TEXTURE),
+        }
+    }
+    let slot_of = |item: &DrawItem| slots.get(item.material).copied().unwrap_or(NO_TEXTURE);
+
+    // 保持树先序；外层与基础层共用同一趟组装，避免重复提交相同三角形。
+    for item in &data.draw_list {
+        if item.layer && !scene.outer_layer {
+            continue;
+        }
+        if slot_of(item) == NO_TEXTURE {
+            continue;
+        }
+        emit_item(
+            data,
+            scene,
+            light,
+            view,
+            item,
+            slot_of(item),
+            instance_id,
+            world_of(item.node),
+            vertices,
+            out,
+        );
+    }
+    // 仅供回归测试复现旧实现：重复的外层会被相同深度拦截，不改变输出。
+    if DUPLICATE_LAYERS && scene.outer_layer {
+        let mut layers = Vec::new();
+        for (index, item) in data.draw_list.iter().enumerate() {
+            if !item.layer || slot_of(item) == NO_TEXTURE {
+                continue;
+            }
+            let w = world_of(item.node);
+            let z = view.project_view(w.transform_point3(item.center)).0.z;
+            layers.push((index, z));
+        }
+        layers.sort_unstable_by(|a, b| b.1.total_cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+        for &(index, _) in layers.iter() {
+            let item = &data.draw_list[index];
+            emit_item(
+                data,
+                scene,
+                light,
+                view,
+                item,
+                slot_of(item),
+                instance_id,
+                world_of(item.node),
+                vertices,
+                out,
+            );
+        }
+    }
+}
+
+/// 透视近平面（顶点像素单位）：越过相机平面的三角形按此裁剪。
+const NEAR_EPS: f32 = 0.05;
+
+/// 把一个绘制项的三角形写入输出（顶点变换、投影、近平面裁剪、剔除、明暗）。
+fn emit_item(
+    data: &ModelData,
+    scene: &SceneParams,
+    light: &Lighting,
+    view: &ViewBasis,
+    item: &DrawItem,
+    slot: u32,
+    instance_id: u32,
+    world: Mat4,
+    vertices: &mut Vec<TransformedVertex>,
+    out: &mut Vec<Tri>,
+) {
+    let primitive = data.primitive(item);
+    let texture = scene.textures[item.material]
+        .as_deref()
+        .expect("emitting item without texture");
+    let (tw, th) = (texture.width as f32, texture.height as f32);
+
+    // 索引共享的顶点只变换和换算 UV 一次。
+    vertices.clear();
+    vertices.extend(
+        (0..primitive.positions.len()).map(|index| TransformedVertex {
+            position: world.transform_point3(Vec3::from(primitive.positions[index])),
+            uv: Vec2::new(primitive.uvs[index][0] * tw, primitive.uvs[index][1] * th),
+        }),
+    );
+    for idx in primitive.indices.chunks_exact(3) {
+        let i = [idx[0] as usize, idx[1] as usize, idx[2] as usize];
+        let positions = i.map(|index| vertices[index].position);
+        let uvs = i.map(|index| vertices[index].uv);
+        // 法线随世界旋转（压扁为轴向对齐缩放，归一化后方向不变）
+        let normal = world
+            .transform_vector3(Vec3::from(primitive.normals[i[0]]))
+            .normalize();
+        let shade = light.shade(normal);
+
+        if !view.perspective() {
+            let p: [Vec3; 3] = positions.map(|v| view.project_view(v).0);
+            // 背面剔除：屏幕坐标系 y 向下，正面三角形面积为负（缠绕已在
+            // 加载时统一为外向）；外层保持双面绘制，对齐盒体路径行为。
+            let area = edge(p[0], p[1], p[2]);
+            if !item.layer && area >= 0. {
+                continue;
+            }
+            out.push(Tri {
+                p,
+                w: [0.; 3],
+                uv: uvs,
+                shade,
+                tex: slot,
+                instance: instance_id,
+            });
+            continue;
+        }
+
+        // 透视：w 全部在近平面前 → 直投影；否则按近平面裁剪成
+        // 凸多边形再扇形拆分（最多四顶点、两个三角形）。
+        let ws: [f32; 3] = positions.map(|v| view.raw_depth(v));
+        if ws.iter().all(|&w| w >= NEAR_EPS) {
+            push_perspective_tri(
+                view,
+                positions,
+                uvs,
+                shade,
+                item.layer,
+                slot,
+                instance_id,
+                out,
+            );
+            continue;
+        }
+        let mut poly: [(Vec3, Vec2, f32); 4] = [
+            (positions[0], uvs[0], ws[0]),
+            (positions[1], uvs[1], ws[1]),
+            (positions[2], uvs[2], ws[2]),
+            (positions[2], uvs[2], ws[2]),
+        ];
+        let mut count = 0usize;
+        for k in 0..3 {
+            let (cv, cu, cw) = poly[k];
+            let n = (k + 1) % 3;
+            let (nv, nu, nw) = (positions[n], uvs[n], ws[n]);
+            let (cur_in, nxt_in) = (cw >= NEAR_EPS, nw >= NEAR_EPS);
+            if cur_in {
+                poly[count] = (cv, cu, cw);
+                count += 1;
+            }
+            if cur_in != nxt_in {
+                let t = (NEAR_EPS - cw) / (nw - cw);
+                poly[count] = (cv.lerp(nv, t), cu.lerp(nu, t), NEAR_EPS);
+                count += 1;
+            }
+        }
+        if count < 3 {
+            continue;
+        }
+        for k in 1..(count - 1) {
+            let (a, b, c) = (poly[0], poly[k], poly[k + 1]);
+            push_perspective_tri(
+                view,
+                [a.0, b.0, c.0],
+                [a.1, b.1, c.1],
+                shade,
+                item.layer,
+                slot,
+                instance_id,
+                out,
+            );
+        }
+    }
+}
+
+/// 投影并剔除一个透视三角形，写入输出。
+#[allow(clippy::too_many_arguments)]
+fn push_perspective_tri(
+    view: &ViewBasis,
+    positions: [Vec3; 3],
+    uvs: [Vec2; 3],
+    shade: f32,
+    layer: bool,
+    slot: u32,
+    instance_id: u32,
+    out: &mut Vec<Tri>,
+) {
+    let pw: [(Vec3, f32); 3] = positions.map(|v| view.project_view(v));
+    let p = pw.map(|e| e.0);
+    let area = edge(p[0], p[1], p[2]);
+    if !layer && area >= 0. {
+        return;
+    }
+    let w = pw.map(|e| e.1);
+    out.push(Tri {
+        p,
+        w,
+        uv: uvs,
+        shade,
+        tex: slot,
+        instance: instance_id,
     });
 }
 
+/// 调试：当前帧各部件的类型、包围盒尺寸与列主序世界矩阵。
+pub(crate) fn part_transforms(skeleton: &Skeleton, scene: &SceneParams) -> Vec<PartTransform> {
+    let data = scene.data;
+    let global = global_transform(skeleton);
+    let mut world: Vec<Option<Mat4>> = vec![None; data.nodes.len()];
+    let mut chain: Vec<usize> = Vec::new();
+    let mut parts = Vec::new();
+    for item in &data.draw_list {
+        let w = node_world(data, skeleton, global, item.node, &mut world, &mut chain);
+        let mut matrix = w;
+        matrix.w_axis = w.transform_point3(item.center).extend(1.);
+        parts.push(PartTransform {
+            kind: if crate::model::material_is_cape(data.materials[item.material].name.as_deref()) {
+                "cape"
+            } else {
+                "skin"
+            },
+            size: item.extents.to_array(),
+            matrix: matrix.to_cols_array(),
+        });
+    }
+    parts
+}
+
+/// 帧缓冲：预乘 RGBA 像素、深度、逐像素实例 id 与跨帧复用的三角形缓冲。
 pub struct Frame {
     pub width: usize,
     pub height: usize,
     /// 预乘 RGBA。
     pub pixels: Vec<u8>,
     depth: Vec<f32>,
+    /// 每像素实例 id（拾取用；0 = 空）
+    pub(crate) instances: Vec<u32>,
     pub bounds: [i32; 4],
     resample: Option<Resample>,
-    /// 跨帧复用的部件缓冲
-    parts: Vec<BoxPart>,
+    /// 跨帧复用的组装缓冲与纹理表。
+    tris: Vec<Tri>,
+    scratch: CollectScratch,
+    table: Vec<Arc<Texture>>,
+    /// 光栅准备与条带分箱同样跨帧复用容量。
+    prepared: Vec<PreparedTri>,
+    band_tris: Vec<Vec<u32>>,
+    raster_jobs: Vec<RasterJob>,
+    jobs: Vec<pool::Job>,
 }
 
 impl Frame {
     pub fn new(w: usize, h: usize) -> Self {
+        Self::with_instances(w, h, true)
+    }
+
+    /// 单人物路径不需要实例拾取，避免分配并清理整幅实例缓冲。
+    pub fn new_without_instances(w: usize, h: usize) -> Self {
+        Self::with_instances(w, h, false)
+    }
+
+    fn with_instances(w: usize, h: usize, with_instances: bool) -> Self {
         Self {
             width: w,
             height: h,
             pixels: vec![0; w * h * 4],
             depth: vec![f32::INFINITY; w * h],
+            instances: if with_instances {
+                vec![0; w * h]
+            } else {
+                Vec::new()
+            },
             bounds: [0; 4],
             resample: None,
-            parts: Vec::new(),
+            tris: Vec::new(),
+            scratch: CollectScratch::default(),
+            table: Vec::new(),
+            prepared: Vec::new(),
+            band_tris: Vec::new(),
+            raster_jobs: Vec::new(),
+            jobs: Vec::new(),
         }
     }
 
-    /// 组装场景并绘制一帧。
-    pub fn draw_scene(&mut self, pose: &Skeleton, scene: &SceneParams, light: &Lighting) {
-        let mut parts = std::mem::take(&mut self.parts);
-        parts_into(pose, scene, &mut parts);
-        self.draw(&parts, scene.skin, scene.cape, light);
-        self.parts = parts;
+    /// 测试探针：当前缓冲内的三角形数量（累积检测）。
+    #[cfg(test)]
+    pub(crate) fn tri_count(&self) -> usize {
+        self.tris.len()
     }
 
-    fn draw(&mut self, parts: &[BoxPart], skin: &Skin, cape: Option<&Texture>, light: &Lighting) {
+    /// 组装场景并绘制一帧。
+    pub(crate) fn draw_scene(
+        &mut self,
+        skeleton: &Skeleton,
+        scene: &SceneParams,
+        light: &Lighting,
+        camera_distance: f32,
+    ) {
+        let mut tris = std::mem::take(&mut self.tris);
+        let mut scratch = std::mem::take(&mut self.scratch);
+        let mut table = std::mem::take(&mut self.table);
+        tris.clear();
+        table.clear();
+        collect_tris(
+            skeleton,
+            scene,
+            light,
+            self.width,
+            self.height,
+            camera_distance,
+            &mut scratch,
+            &mut table,
+            &mut tris,
+        );
+        self.draw(&tris, &table, light, false);
+        self.tris = tris;
+        self.scratch = scratch;
+        self.table = table;
+    }
+
+    /// 多模型共用入口（场景路径）：tris 已含全部实例、table 为共享纹理表，
+    /// `pick` 时把胜利像素的实例 id 写入拾取缓冲。
+    pub(crate) fn draw_collected(
+        &mut self,
+        tris: &[Tri],
+        table: &[Arc<Texture>],
+        light: &Lighting,
+        pick: bool,
+    ) {
+        self.draw(tris, table, light, pick);
+    }
+
+    fn draw(&mut self, tris: &[Tri], textures: &[Arc<Texture>], light: &Lighting, pick: bool) {
         // 只清上一帧写入过的矩形：每帧写入都落在当帧 bounds 内，
         // 逐帧接力清除即覆盖全部历史写入，区域外像素从未被触碰、保持为零。
         let left = self.bounds[0].clamp(0, self.width as i32) as usize;
@@ -254,87 +738,128 @@ impl Frame {
                 let row = y * self.width;
                 self.pixels[(row + left) * 4..(row + right) * 4].fill(0);
                 self.depth[row + left..row + right].fill(f32::INFINITY);
+                if !self.instances.is_empty() {
+                    self.instances[row + left..row + right].fill(0);
+                }
             }
         }
         let empty = [self.width as i32, self.height as i32, 0, 0];
         self.bounds = empty;
 
-        let threads = if parts.is_empty() {
+        let mut prepared = std::mem::take(&mut self.prepared);
+        prepared.clear();
+        prepared.extend(
+            tris.iter()
+                .filter_map(|tri| PreparedTri::new(tri, self.width, self.height)),
+        );
+        let threads = if prepared.is_empty() {
             1
         } else {
             raster_threads(self.width, self.height)
         };
         if threads <= 1 {
+            let mut instances = None;
+            if pick {
+                instances = Some(self.instances.as_mut_slice());
+            }
             let mut band = Band {
                 pixels: &mut self.pixels[..],
                 depth: &mut self.depth[..],
+                instances,
                 width: self.width,
-                height: self.height,
                 start_row: 0,
                 end_row: self.height,
                 bounds: empty,
             };
-            for part in parts {
-                let tex = match part.tex {
-                    Tex::Skin => &skin.texture,
-                    Tex::Cape => cape.expect("cape part without cape texture"),
-                };
-                draw_box(&mut band, part, tex, light);
+            for tri in &prepared {
+                let tex = textures[tri.tex as usize].as_ref();
+                triangle(&mut band, tri, tex, light.lut(tri.shade));
             }
             self.bounds = band.bounds;
+            self.prepared = prepared;
             return;
         }
 
         let width = self.width;
         let height = self.height;
-        let band_count = threads * 4;
-        let rows_per_band = height.div_ceil(band_count);
-        let mut raster_jobs: Vec<RasterJob> = Vec::with_capacity(band_count);
-        let mut start_row = 0;
-        while start_row < height {
+        let rows_per_band = height.div_ceil(threads * 4);
+        let band_count = height.div_ceil(rows_per_band);
+        let mut band_tris = std::mem::take(&mut self.band_tris);
+        band_tris.resize_with(band_count, Vec::new);
+        for indices in &mut band_tris {
+            indices.clear();
+        }
+        // 按原顺序向相交条带写入索引，保持同一像素上的三角形绘制顺序。
+        for (index, tri) in prepared.iter().enumerate() {
+            let first_band = tri.min_y / rows_per_band;
+            let last_band = (tri.max_y - 1) / rows_per_band;
+            for band in &mut band_tris[first_band..=last_band] {
+                band.push(index as u32);
+            }
+        }
+
+        let instances_ptr = if pick {
+            self.instances.as_mut_ptr()
+        } else {
+            std::ptr::null_mut()
+        };
+        let mut raster_jobs = std::mem::take(&mut self.raster_jobs);
+        raster_jobs.clear();
+        for (band_index, indices) in band_tris.iter().enumerate() {
+            if indices.is_empty() {
+                continue;
+            }
+            let start_row = band_index * rows_per_band;
             let end_row = (start_row + rows_per_band).min(height);
             raster_jobs.push(RasterJob {
-                parts: parts.as_ptr(),
-                parts_len: parts.len(),
-                skin: &skin.texture,
-                cape: cape.map_or(std::ptr::null(), |t| t as *const Texture),
-                light,
+                tris: prepared.as_ptr(),
+                tris_len: prepared.len(),
+                indices: indices.as_ptr(),
+                indices_len: indices.len(),
+                textures: textures as *const [Arc<Texture>],
+                light: light as *const Lighting,
                 pixels: self.pixels.as_mut_ptr(),
                 depth: self.depth.as_mut_ptr(),
+                instances: instances_ptr,
                 width,
                 height,
                 start_row,
                 end_row,
                 bounds: empty,
             });
-            start_row = end_row;
         }
-        let jobs: Vec<pool::Job> = raster_jobs
-            .iter_mut()
-            .map(|job| pool::Job {
-                run: run_raster_job,
-                arg: (job as *mut RasterJob).cast(),
-            })
-            .collect();
+        let mut jobs = std::mem::take(&mut self.jobs);
+        jobs.clear();
+        jobs.extend(raster_jobs.iter_mut().map(|job| pool::Job {
+            run: run_raster_job,
+            arg: (job as *mut RasterJob).cast(),
+        }));
         pool::run_jobs(&jobs, threads - 1);
         self.bounds = raster_jobs
             .iter()
             .map(|job| job.bounds)
             .reduce(merge_bounds)
             .unwrap_or(empty);
+        self.prepared = prepared;
+        self.band_tris = band_tris;
+        self.raster_jobs = raster_jobs;
+        self.jobs = jobs;
     }
 }
 
 /// 并行光栅任务的共享上下文。
 struct RasterJob {
-    parts: *const BoxPart,
-    parts_len: usize,
-    skin: *const Texture,
-    /// 空指针表示无披风
-    cape: *const Texture,
+    tris: *const PreparedTri,
+    tris_len: usize,
+    indices: *const u32,
+    indices_len: usize,
+    /// 帧级纹理表（槽位 = Tri.tex）
+    textures: *const [Arc<Texture>],
     light: *const Lighting,
     pixels: *mut u8,
     depth: *mut f32,
+    /// 每像素实例 id；空指针表示不拾取
+    instances: *mut u32,
     width: usize,
     height: usize,
     start_row: usize,
@@ -345,6 +870,15 @@ struct RasterJob {
 unsafe fn run_raster_job(arg: *mut ()) {
     let job = &mut *(arg as *mut RasterJob);
     let rows = job.end_row - job.start_row;
+    let instances = if job.instances.is_null() {
+        None
+    } else {
+        // SAFETY: instances 与 pixels/depth 同长同行划分，区间互不重叠。
+        Some(std::slice::from_raw_parts_mut(
+            job.instances.add(job.start_row * job.width),
+            rows * job.width,
+        ))
+    };
     let mut band = Band {
         // SAFETY: 行区间由提交方划分互不重叠，帧缓冲覆盖全部行。
         pixels: std::slice::from_raw_parts_mut(
@@ -355,33 +889,32 @@ unsafe fn run_raster_job(arg: *mut ()) {
             job.depth.add(job.start_row * job.width),
             rows * job.width,
         ),
+        instances,
         width: job.width,
-        height: job.height,
         start_row: job.start_row,
         end_row: job.end_row,
         bounds: [job.width as i32, job.height as i32, 0, 0],
     };
-    // SAFETY: parts/skin/light/cape 来自提交方调用栈，任务期间有效；
-    // cape 仅在披风纹理存在时非空，而披风部件只在存在披风时入列。
-    let parts = std::slice::from_raw_parts(job.parts, job.parts_len);
-    let skin = &*job.skin;
+    // SAFETY: tris/indices/textures/light 来自提交方调用栈，任务期间有效；
+    // 索引来自分箱阶段，三角形的槽位必指向表内存在的纹理。
+    let tris = std::slice::from_raw_parts(job.tris, job.tris_len);
+    let indices = std::slice::from_raw_parts(job.indices, job.indices_len);
+    let textures = &*job.textures;
     let light = &*job.light;
-    for part in parts {
-        let tex = match part.tex {
-            Tex::Skin => skin,
-            Tex::Cape => job.cape.as_ref().expect("cape part without cape texture"),
-        };
-        draw_box(&mut band, part, tex, light);
+    for &index in indices {
+        let tri = &tris[index as usize];
+        let tex = textures[tri.tex as usize].as_ref();
+        triangle(&mut band, tri, tex, light.lut(tri.shade));
     }
     job.bounds = band.bounds;
 }
 
-/// 一段行区间及其独占的颜色/深度切片
+/// 一段行区间及其独占的颜色/深度/拾取切片
 struct Band<'a> {
     pixels: &'a mut [u8],
     depth: &'a mut [f32],
+    instances: Option<&'a mut [u32]>,
     width: usize,
-    height: usize,
     start_row: usize,
     end_row: usize,
     /// 区间内的写入包围盒
@@ -389,7 +922,12 @@ struct Band<'a> {
 }
 
 fn merge_bounds(a: [i32; 4], b: [i32; 4]) -> [i32; 4] {
-    [a[0].min(b[0]), a[1].min(b[1]), a[2].max(b[2]), a[3].max(b[3])]
+    [
+        a[0].min(b[0]),
+        a[1].min(b[1]),
+        a[2].max(b[2]),
+        a[3].max(b[3]),
+    ]
 }
 
 #[cfg(test)]
@@ -409,7 +947,9 @@ fn raster_threads(width: usize, height: usize) -> usize {
         return 1;
     }
     static BIG_CORES: OnceLock<Option<usize>> = OnceLock::new();
-    let available = std::thread::available_parallelism().map_or(1, |n| n.get()).min(8);
+    let available = std::thread::available_parallelism()
+        .map_or(1, |n| n.get())
+        .min(8);
     match *BIG_CORES.get_or_init(detect_big_cores) {
         Some(big) if big >= 2 => big.min(available),
         _ => available,
@@ -423,14 +963,12 @@ fn detect_big_cores() -> Option<usize> {
     let mut capacities = Vec::new();
     let mut freqs = Vec::new();
     for cpu in 0..16u32 {
-        if let Some(v) =
-            read_sysfs_f32(format!("/sys/devices/system/cpu/cpu{cpu}/cpu_capacity"))
-        {
+        if let Some(v) = read_sysfs_f32(format!("/sys/devices/system/cpu/cpu{cpu}/cpu_capacity")) {
             capacities.push(v);
         }
-        if let Some(v) =
-            read_sysfs_u32(format!("/sys/devices/system/cpu/cpu{cpu}/cpufreq/cpuinfo_max_freq"))
-        {
+        if let Some(v) = read_sysfs_u32(format!(
+            "/sys/devices/system/cpu/cpu{cpu}/cpufreq/cpuinfo_max_freq"
+        )) {
             freqs.push(v);
         }
     }
@@ -440,7 +978,12 @@ fn detect_big_cores() -> Option<usize> {
     }
     if freqs.len() >= 4 {
         let max = *freqs.iter().max()?;
-        return Some(freqs.iter().filter(|&&f| u64::from(f) * 4 >= u64::from(max) * 3).count());
+        return Some(
+            freqs
+                .iter()
+                .filter(|&&f| u64::from(f) * 4 >= u64::from(max) * 3)
+                .count(),
+        );
     }
     None
 }
@@ -453,128 +996,88 @@ fn read_sysfs_f32(path: String) -> Option<f32> {
     std::fs::read_to_string(path).ok()?.trim().parse().ok()
 }
 
-fn draw_box(band: &mut Band, b: &BoxPart, tex: &Texture, light: &Lighting) {
-        let Vec3 { x: w, y: h, z: d } = b.size;
-        let u = b.uv.x;
-        let v = b.uv.y;
-        let regions = [
-            // +X 为角色左侧。展开条带顺序为 角色-右 / 前 / 角色-左 / 后。
-            (u + d + w, v + d, d, h),
-            (u, v + d, d, h),
-            (u + d, v, w, d),
-            (u + d + w, v, w, d),
-            (u + d, v + d, w, h),
-            (u + 2. * d + w, v + d, w, h),
-        ];
-        let sz = b.size + Vec3::splat(b.inflate);
-        let planes = [
-            (2, 1, 0, -1., -1., sz.z, sz.y, sz.x),
-            (2, 1, 0, 1., -1., sz.z, sz.y, -sz.x),
-            (0, 2, 1, 1., 1., sz.x, sz.z, sz.y),
-            (0, 2, 1, 1., -1., sz.x, sz.z, -sz.y),
-            (0, 1, 2, 1., -1., sz.x, sz.y, sz.z),
-            (0, 1, 2, -1., -1., sz.x, sz.y, -sz.z),
-        ];
-        let normals = [Vec3::X, -Vec3::X, Vec3::Y, -Vec3::Y, Vec3::Z, -Vec3::Z];
-        for (f, &(uax, vax, wax, ud, vd, ww, hh, dd)) in planes.iter().enumerate() {
-            let mut lit = normals[f];
-            if b.mirror {
-                lit.x = -lit.x;
-            }
-            let shade = light.shade(b.transform.transform_vector3(lit).normalize());
-            let lut = light.lut(shade);
-            let mut pos = [Vec3::ZERO; 4];
-            let mut uv = [Vec2::ZERO; 4];
-            let (x, y, tw, th) = regions[f];
-            for iy in 0..2 {
-                for ix in 0..2 {
-                    let i = iy * 2 + ix;
-                    let mut a = Vec3::ZERO;
-                    a[uax] = (ix as f32 * ww - ww / 2.) * ud;
-                    a[vax] = (iy as f32 * hh - hh / 2.) * vd;
-                    a[wax] = dd / 2.;
-                    if b.mirror {
-                        a.x = -a.x;
-                    }
-                    pos[i] = project(
-                        b.transform.transform_point3(a),
-                        band.width as f32,
-                        band.height as f32,
-                    );
-                    uv[i] = Vec2::new(
-                        x + ix as f32 * tw,
-                        y + if f == 3 {
-                            (1 - iy) as f32 * th
-                        } else {
-                            iy as f32 * th
-                        },
-                    );
-                }
-            }
-            for ids in [[0, 2, 1], [2, 3, 1]] {
-                let area = edge(pos[ids[0]], pos[ids[1]], pos[ids[2]]);
-                if b.inflate == 0. && ((area >= 0.) != b.mirror) {
-                    continue;
-                }
-                triangle(
-                    band,
-                    [pos[ids[0]], pos[ids[1]], pos[ids[2]]],
-                    [uv[ids[0]], uv[ids[1]], uv[ids[2]]],
-                    tex,
-                    lut,
-                );
-            }
-        }
+/// 与条带无关的三角形数据只准备一次；条带只重复与自身起点有关的初始化。
+struct PreparedTri {
+    p: [Vec3; 3],
+    shade: f32,
+    tex: u32,
+    instance: u32,
+    min_x: usize,
+    max_x: usize,
+    min_y: usize,
+    max_y: usize,
+    inv_area: f32,
+    ax: f32,
+    ay: f32,
+    cx: f32,
+    cy: f32,
+    za: f32,
+    zc: f32,
+    iw1: f32,
+    iwa: f32,
+    iwc: f32,
+    uw1: Vec2,
+    tuw_a: Vec2,
+    tuw_c: Vec2,
+    edges: [(i64, i64, i64); 3],
+    steps: [i64; 3],
 }
 
-fn triangle(band: &mut Band, p: [Vec3; 3], uv: [Vec2; 3], tex: &Texture, lut: &[[u8; 256]; 3]) {
+impl PreparedTri {
+    fn new(tri: &Tri, width: usize, height: usize) -> Option<Self> {
+        let p = tri.p;
+        let w = tri.w;
+        let uv = tri.uv;
         let area = edge(p[0], p[1], p[2]);
         if area.abs() < 0.0001 {
-            return;
+            return None;
         }
-        let minx = p
+        let min_x = p
             .iter()
             .map(|p| p.x)
             .fold(f32::INFINITY, f32::min)
             .floor()
             .max(0.) as usize;
-        let maxx = p
+        let max_x = p
             .iter()
             .map(|p| p.x)
             .fold(f32::NEG_INFINITY, f32::max)
             .ceil()
-            .min(band.width as f32) as usize;
-        let miny = p
+            .min(width as f32) as usize;
+        let min_y = p
             .iter()
             .map(|p| p.y)
             .fold(f32::INFINITY, f32::min)
             .floor()
-            .max(0.)
-            .max(band.start_row as f32) as usize;
-        let maxy = p
+            .max(0.) as usize;
+        let max_y = p
             .iter()
             .map(|p| p.y)
             .fold(f32::NEG_INFINITY, f32::max)
             .ceil()
-            .min(band.height as f32)
-            .min(band.end_row as f32) as usize;
-        if minx >= maxx || miny >= maxy {
-            return;
+            .min(height as f32) as usize;
+        if min_x >= max_x || min_y >= max_y {
+            return None;
         }
-        let texscale = tex.width as f32 / 64.;
         let inv_area = area.recip();
         let ax = -(p[2].y - p[1].y) * inv_area;
         let ay = (p[2].x - p[1].x) * inv_area;
         let cx = -(p[1].y - p[0].y) * inv_area;
         let cy = (p[1].x - p[0].x) * inv_area;
-        let origin = Vec3::new(minx as f32 + 0.5, miny as f32 + 0.5, 0.);
-        let a0 = edge(p[1], p[2], origin) * inv_area;
-        let c0 = edge(p[0], p[1], origin) * inv_area;
         let za = p[0].z - p[1].z;
         let zc = p[2].z - p[1].z;
-        let t = uv.map(|t| t * texscale);
-        let ta = t[0] - t[1];
-        let tc = t[2] - t[1];
+        // 透视校正插值 (u/w, v/w, 1/w)；仿射路径退化为直通。
+        let persp = w[0] != 0.;
+        let (iw0, iw1, iw2) = if persp {
+            (1. / w[0], 1. / w[1], 1. / w[2])
+        } else {
+            (1., 1., 1.)
+        };
+        let iwa = iw0 - iw1;
+        let iwc = iw2 - iw1;
+        let uw1 = Vec2::new(uv[1].x * iw1, uv[1].y * iw1);
+        let tuw_a = Vec2::new(uv[0].x * iw0 - uw1.x, uv[0].y * iw0 - uw1.y);
+        let tuw_c = Vec2::new(uv[2].x * iw2 - uw1.x, uv[2].y * iw2 - uw1.y);
         // 定点、半开覆盖：共享边恰有一个归属者，外层斜边不重复混合。
         let points = p.map(|v| {
             (
@@ -594,85 +1097,156 @@ fn triangle(band: &mut Band, p: [Vec3; 3], uv: [Vec2; 3], tex: &Texture, lut: &[
             (
                 dx,
                 dy,
-                dx * (miny as i64 * 256 + 128 - s.1) - dy * (minx as i64 * 256 + 128 - s.0) + bias,
+                dx * (min_y as i64 * 256 + 128 - s.1) - dy * (min_x as i64 * 256 + 128 - s.0)
+                    + bias,
             )
         });
-        // 逐像素 x 步进的覆盖增量（dy·256 为移位常量乘），纯整数增量免乘法
         let steps = edges.map(|(_, dy, _)| dy * 256);
-        let tex_w = tex.width as usize;
-        for y in miny..maxy {
-            let row = (y - band.start_row) * band.width;
-            let depth_row = &mut band.depth[row + minx..row + maxx];
-            let pixel_row = &mut band.pixels[(row + minx) * 4..(row + maxx) * 4];
-            let step_y = (y - miny) as i64 * 256;
-            let mut coverage = edges.map(|(dx, _, start)| start + dx * step_y);
-            let row_a = a0 + (y - miny) as f32 * ay;
-            let row_c = c0 + (y - miny) as f32 * cy;
-            // 行级写入区间，行末并回包围盒，免逐像素四次 min/max
-            let mut wrote = false;
-            let mut row_lo = 0usize;
-            let mut row_hi = 0usize;
-            for (i, (depth, px)) in depth_row
-                .iter_mut()
-                .zip(pixel_row.chunks_exact_mut(4))
-                .enumerate()
-            {
-                let covered = coverage[0] >= 0 && coverage[1] >= 0 && coverage[2] >= 0;
-                coverage = [
-                    coverage[0] - steps[0],
-                    coverage[1] - steps[1],
-                    coverage[2] - steps[2],
-                ];
-                if !covered {
-                    continue;
-                }
-                let a = row_a + i as f32 * ax;
-                let c = row_c + i as f32 * cx;
-                let z = p[1].z + za * a + zc * c;
-                if z >= *depth {
-                    continue;
-                }
-                let tx = t[1].x + ta.x * a + tc.x * c;
-                let ty = t[1].y + ta.y * a + tc.y * c;
-                let xx = (tx as u32).min(tex.width - 1) as usize;
-                let yy = (ty as u32).min(tex.height - 1) as usize;
-                let base = tex.pixels[yy * tex_w + xx];
-                if base[3] < 16 {
-                    continue;
-                }
-                let alpha = base[3];
-                if alpha == 255 {
-                    px.copy_from_slice(&[
-                        lut[0][base[0] as usize],
-                        lut[1][base[1] as usize],
-                        lut[2][base[2] as usize],
-                        255,
-                    ]);
-                } else {
-                    let aa = alpha as u32;
-                    let inv = 255 - aa;
-                    for ch in 0..3 {
-                        px[ch] = ((u32::from(lut[ch][base[ch] as usize]) * aa
-                            + u32::from(px[ch]) * inv
-                            + 127)
-                            / 255) as u8;
-                    }
-                    px[3] = (aa + (u32::from(px[3]) * inv + 127) / 255) as u8;
-                }
-                *depth = z;
-                if !wrote {
-                    row_lo = i;
-                    wrote = true;
-                }
-                row_hi = i;
+        Some(Self {
+            p,
+            shade: tri.shade,
+            tex: tri.tex,
+            instance: tri.instance,
+            min_x,
+            max_x,
+            min_y,
+            max_y,
+            inv_area,
+            ax,
+            ay,
+            cx,
+            cy,
+            za,
+            zc,
+            iw1,
+            iwa,
+            iwc,
+            uw1,
+            tuw_a,
+            tuw_c,
+            edges,
+            steps,
+        })
+    }
+}
+
+/// 光栅化一个已准备的三角形。
+fn triangle(
+    band: &mut Band,
+    prepared: &PreparedTri,
+    tex: &Texture,
+    lut: &[[u8; 256]; 3],
+) {
+    let p = prepared.p;
+    let minx = prepared.min_x;
+    let maxx = prepared.max_x;
+    let miny = prepared.min_y.max(band.start_row);
+    let maxy = prepared.max_y.min(band.end_row);
+    if minx >= maxx || miny >= maxy {
+        return;
+    }
+    // 保留原实现的条带起点浮点初始化，避免改变插值舍入。
+    let origin = Vec3::new(minx as f32 + 0.5, miny as f32 + 0.5, 0.);
+    let a0 = edge(p[1], p[2], origin) * prepared.inv_area;
+    let c0 = edge(p[0], p[1], origin) * prepared.inv_area;
+    let tex_w = tex.width as usize;
+    let edges = prepared.edges;
+    let steps = prepared.steps;
+    let ax = prepared.ax;
+    let ay = prepared.ay;
+    let cx = prepared.cx;
+    let cy = prepared.cy;
+    let za = prepared.za;
+    let zc = prepared.zc;
+    let iw1 = prepared.iw1;
+    let iwa = prepared.iwa;
+    let iwc = prepared.iwc;
+    let uw1 = prepared.uw1;
+    let tuw_a = prepared.tuw_a;
+    let tuw_c = prepared.tuw_c;
+    let instance = prepared.instance;
+    for y in miny..maxy {
+        let row = (y - band.start_row) * band.width;
+        let depth_row = &mut band.depth[row + minx..row + maxx];
+        let pixel_row = &mut band.pixels[(row + minx) * 4..(row + maxx) * 4];
+        let mut instances_row = band
+            .instances
+            .as_deref_mut()
+            .map(|s| &mut s[row + minx..row + maxx]);
+        let step_y = (y - prepared.min_y) as i64 * 256;
+        let mut coverage = edges.map(|(dx, _, start)| start + dx * step_y);
+        let row_a = a0 + (y - miny) as f32 * ay;
+        let row_c = c0 + (y - miny) as f32 * cy;
+        // 行级写入区间，行末并回包围盒，免逐像素四次 min/max
+        let mut wrote = false;
+        let mut row_lo = 0usize;
+        let mut row_hi = 0usize;
+        for (i, (depth, px)) in depth_row
+            .iter_mut()
+            .zip(pixel_row.chunks_exact_mut(4))
+            .enumerate()
+        {
+            let covered = coverage[0] >= 0 && coverage[1] >= 0 && coverage[2] >= 0;
+            coverage = [
+                coverage[0] - steps[0],
+                coverage[1] - steps[1],
+                coverage[2] - steps[2],
+            ];
+            if !covered {
+                continue;
             }
-            if wrote {
-                band.bounds[0] = band.bounds[0].min((minx + row_lo) as i32);
-                band.bounds[1] = band.bounds[1].min(y as i32);
-                band.bounds[2] = band.bounds[2].max((minx + row_hi + 1) as i32);
-                band.bounds[3] = band.bounds[3].max(y as i32 + 1);
+            let a = row_a + i as f32 * ax;
+            let c = row_c + i as f32 * cx;
+            let z = p[1].z + za * a + zc * c;
+            if z >= *depth {
+                continue;
             }
+            let inv_iw = 1. / (iw1 + iwa * a + iwc * c);
+            let tx = (uw1.x + tuw_a.x * a + tuw_c.x * c) * inv_iw;
+            let ty = (uw1.y + tuw_a.y * a + tuw_c.y * c) * inv_iw;
+
+            let xx = (tx as u32).min(tex.width - 1) as usize;
+            let yy = (ty as u32).min(tex.height - 1) as usize;
+            let base = tex.pixels[yy * tex_w + xx];
+            if base[3] < 16 {
+                continue;
+            }
+            let alpha = base[3];
+            if alpha == 255 {
+                px.copy_from_slice(&[
+                    lut[0][base[0] as usize],
+                    lut[1][base[1] as usize],
+                    lut[2][base[2] as usize],
+                    255,
+                ]);
+            } else {
+                let aa = alpha as u32;
+                let inv = 255 - aa;
+                for ch in 0..3 {
+                    px[ch] = ((u32::from(lut[ch][base[ch] as usize]) * aa
+                        + u32::from(px[ch]) * inv
+                        + 127)
+                        / 255) as u8;
+                }
+                px[3] = (aa + (u32::from(px[3]) * inv + 127) / 255) as u8;
+            }
+            *depth = z;
+            if let Some(inst) = instances_row.as_deref_mut() {
+                inst[i] = instance;
+            }
+            if !wrote {
+                row_lo = i;
+                wrote = true;
+            }
+            row_hi = i;
         }
+        if wrote {
+            band.bounds[0] = band.bounds[0].min((minx + row_lo) as i32);
+            band.bounds[1] = band.bounds[1].min(y as i32);
+            band.bounds[2] = band.bounds[2].max((minx + row_hi + 1) as i32);
+            band.bounds[3] = band.bounds[3].max(y as i32 + 1);
+        }
+    }
 }
 
 impl Frame {
@@ -963,7 +1537,6 @@ mod tests {
         let mut png = Vec::new();
         img.write_to(&mut Cursor::new(&mut png), image::ImageFormat::Png)
             .unwrap();
-        let skin = Skin::load(&png, None).unwrap();
         let light = Lighting::new(&crate::api::LightingParams::default());
 
         let mut frame = Frame::new(8, 8);
@@ -976,7 +1549,7 @@ mod tests {
             }
         }
         frame.bounds = [2, 1, 5, 3];
-        frame.draw(&[], &skin, None, &light);
+        frame.draw_collected(&[], &[], &light, false);
         assert!(frame.pixels.iter().all(|&v| v == 0));
         assert!(frame.depth.iter().all(|d| d.is_infinite()));
     }
@@ -997,19 +1570,20 @@ mod tests {
             png
         }
 
-        fn stream(threads: usize) -> Vec<u8> {
+        fn stream(threads: usize) -> Vec<Vec<u8>> {
             TEST_THREADS.store(threads, Ordering::Relaxed);
-            let mut model =
-                crate::api::PetModel::new(&skin_png(), None).expect("model");
+            let mut model = crate::api::PetModel::new(&skin_png(), None).expect("model");
             model.play_animation(crate::animation::AnimationId::Walking, 1., true);
             let (w, h) = (150usize, 170usize);
-            let mut out = vec![0u8; w * h * 4];
+            let mut frames = Vec::new();
             for i in 0..40 {
+                let mut out = vec![0u8; w * h * 4];
                 model
                     .render(w, h, i as f32 / 60., 1. / 60., &mut out)
                     .unwrap();
+                frames.push(out);
             }
-            out
+            frames
         }
 
         let serial = stream(1);

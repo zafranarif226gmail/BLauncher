@@ -18,7 +18,7 @@
 
 package com.movtery.zalithlauncher.game.addons.mirror
 
-import com.movtery.zalithlauncher.setting.AllSettings
+import com.movtery.zalithlauncher.setting.LauncherSettings
 import com.movtery.zalithlauncher.utils.isChinaMainland
 
 private const val ROOT = "https://bmclapi2.bangbang93.com"
@@ -46,8 +46,7 @@ private val REPLACE_MIRROR_HOLDERS = mapOf(
     Pair("http://files.minecraftforge.net/maven", BMCLAPI.MAVEN.url),
     Pair("https://files.minecraftforge.net/maven", BMCLAPI.MAVEN.url),
     Pair("https://maven.minecraftforge.net", BMCLAPI.MAVEN.url),
-    Pair("https://maven.neoforged.net/releases/net/neoforged/forge", BMCLAPI.MAVEN.url + "/net/neoforged/forge"),
-    Pair("https://maven.neoforged.net/releases/net/neoforged/neoforge", BMCLAPI.MAVEN.url + "/net/neoforged/neoforge"),
+    Pair("https://maven.neoforged.net/releases", BMCLAPI.MAVEN.url),
     Pair("http://dl.liteloader.com/versions/versions.json", BMCLAPI.MAVEN.url + "/com/mumfrey/liteloader/versions.json"),
     Pair("http://dl.liteloader.com/versions", BMCLAPI.MAVEN.url),
     Pair("https://meta.fabricmc.net", BMCLAPI.BASE_URL.url + "/fabric-meta"),
@@ -65,7 +64,7 @@ fun String.mapBMCLMirrorUrls(): List<String> {
     return mapBMCLMirrorUrls(
         mainland = mainland,
         priority = resolveMirrorPriority(
-            source = AllSettings.gameDownloadSource.getValue(),
+            source = LauncherSettings.gameDownloadSource.getValue(),
             mainland = mainland
         )
     )
@@ -85,6 +84,14 @@ fun String.mapBMCLMirrorUrls(
         this.startsWith(origin)
     }?.let { (origin, mirror) ->
         replaceFirst(origin, mirror)
+    }
+
+    //assets 在镜像策略下仍以官方源优先，连不通再回退镜像
+    if (priority == MirrorPriority.MIRROR_FIRST &&
+        mirrorUrl != null && mirrorUrl != this &&
+        mirrorUrl.startsWith(BMCLAPI.ASSETS.url)
+    ) {
+        return listOf(this, mirrorUrl) + listOfNotNull(neoForgeCDNUrl)
     }
 
     return orderCandidates(

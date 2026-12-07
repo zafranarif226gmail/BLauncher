@@ -1,5 +1,7 @@
 package com.movtery.zalithlauncher.ui.components
 
+import com.movtery.zalithlauncher.setting.BLauncherSettings
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -23,7 +25,6 @@ import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
 import com.movtery.zalithlauncher.R
-import com.movtery.zalithlauncher.setting.AllSettings
 import kotlinx.coroutines.delay
 
 /** Offline, non-looping, skippable. Errors/timeouts never block navigation. */
@@ -85,7 +86,7 @@ fun IntroVideo(asset: String, onFinished: () -> Unit) {
 /** The bundled startup video is optional; finishing it goes straight to the launcher. */
 @Composable
 fun StartupIntro() {
-    val enabled = rememberSaveable { AllSettings.startupIntro.state }
+    val enabled = rememberSaveable { BLauncherSettings.startupIntro.state }
     var finished by rememberSaveable { mutableStateOf(false) }
     if (enabled && !finished) {
         IntroVideo("blauncher.mp4") { finished = true }

@@ -56,16 +56,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.bridge.CursorShape
 import com.movtery.zalithlauncher.setting.unit.ParcelableSettingUnit
+import com.movtery.zalithlauncher.ui.components.AppDialog
 import com.movtery.zalithlauncher.ui.components.rememberDialogMaxHeight
 import com.movtery.zalithlauncher.ui.screens.main.control_editor.InfoLayoutSliderItem
 import com.movtery.zalithlauncher.ui.theme.cardColor
 import com.movtery.zalithlauncher.ui.theme.onCardColor
-import com.movtery.zalithlauncher.utils.file.ifExists
 
 /**
  * 鼠标热点位置编辑对话框，编辑热点X、Y坐标百分比位置值
@@ -78,7 +77,7 @@ fun MouseHotspotEditorDialog(
     cursorShape: CursorShape,
     onClose: () -> Unit
 ) {
-    Dialog(
+    AppDialog(
         onDismissRequest = onClose,
         properties = DialogProperties(
             usePlatformDefaultWidth = false
@@ -131,11 +130,11 @@ fun MouseHotspotEditorDialog(
                             value = hotspot.state.xPercent.toFloat(),
                             onValueChange = { value ->
                                 hotspot.updateState(
-                                    hotspot.state.copy(xPercent = value.toInt())
+                                    hotspot.flow.value.copy(xPercent = value.toInt())
                                 )
                             },
                             onValueChangeFinished = {
-                                hotspot.save(hotspot.state)
+                                hotspot.save(hotspot.flow.value)
                             },
                             decimalFormat = "#0",
                             suffix = "%",
@@ -149,11 +148,11 @@ fun MouseHotspotEditorDialog(
                             value = hotspot.state.yPercent.toFloat(),
                             onValueChange = { value ->
                                 hotspot.updateState(
-                                    hotspot.state.copy(yPercent = value.toInt())
+                                    hotspot.flow.value.copy(yPercent = value.toInt())
                                 )
                             },
                             onValueChangeFinished = {
-                                hotspot.save(hotspot.state)
+                                hotspot.save(hotspot.flow.value)
                             },
                             decimalFormat = "#0",
                             suffix = "%",
@@ -204,7 +203,7 @@ private fun MouseHotspotPreview(
             MousePointer(
                 cursorShape = cursorShape,
                 mouseSize = mouseSize,
-                mouseFile = getMouseFile(cursorShape).ifExists()
+                mouseFile = getMouseFile(cursorShape)
             )
 
             //坐标预览

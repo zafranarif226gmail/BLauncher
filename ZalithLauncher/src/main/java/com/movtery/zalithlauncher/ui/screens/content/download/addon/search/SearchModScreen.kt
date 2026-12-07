@@ -18,6 +18,8 @@
 
 package com.movtery.zalithlauncher.ui.screens.content.download.addon.search
 
+import com.movtery.zalithlauncher.setting.BLauncherSettings
+
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
@@ -27,13 +29,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import com.movtery.zalithlauncher.ui.components.IntroVideo
 import com.movtery.zalithlauncher.game.download.addon.platform.Platform
 import com.movtery.zalithlauncher.game.download.addon.platform.PlatformClasses
+import com.movtery.zalithlauncher.game.download.addon.platform.PlatformSearchData
 import com.movtery.zalithlauncher.game.download.addon.platform.curseforge.models.CurseForgeModCategory
 import com.movtery.zalithlauncher.game.download.addon.platform.curseforge.models.curseForgeModLoaderFilters
 import com.movtery.zalithlauncher.game.download.addon.platform.modrinth.models.ModrinthFeatures
 import com.movtery.zalithlauncher.game.download.addon.platform.modrinth.models.ModrinthModCategory
 import com.movtery.zalithlauncher.game.download.addon.platform.modrinth.models.modrinthModLoaderFilters
 import com.movtery.zalithlauncher.game.version.mod.InstalledMod
-import com.movtery.zalithlauncher.setting.AllSettings
+import com.movtery.zalithlauncher.setting.MiscSettings
 import com.movtery.zalithlauncher.ui.screens.NormalNavKey
 import com.movtery.zalithlauncher.ui.screens.TitledNavKey
 
@@ -45,17 +48,18 @@ fun SearchModScreen(
     downloadModScreenCurrentKey: TitledNavKey?,
     onPlatformChange: (Platform) -> Unit = {},
     installedInfo: ((Platform, projectId: String) -> InstalledMod?)? = null,
-    swapToDownload: (Platform, projectId: String, iconUrl: String?) -> Unit = { _, _, _ -> }
+    swapToDownload: (Platform, projectId: String, iconUrl: String?) -> Unit = { _, _, _ -> },
+    onQuickDownload: ((PlatformSearchData) -> Unit)? = null,
 ) {
     val initialPlatform = remember {
-        AllSettings.searchModPlatform.getValue()
+        MiscSettings.searchModPlatform.getValue()
     }
     var introAsset by rememberSaveable { mutableStateOf<String?>(
-        if (AllSettings.providerIntros.getValue()) {
+        if (BLauncherSettings.providerIntros.getValue()) {
             if (initialPlatform == Platform.CURSEFORGE) "curseforge.mp4" else "modrinth.mp4"
         } else null
     ) }
-    if (AllSettings.providerIntros.state) introAsset?.let { asset ->
+    if (BLauncherSettings.providerIntros.state) introAsset?.let { asset ->
         IntroVideo(asset) { introAsset = null }
     }
     SearchAddonScreen(
@@ -67,9 +71,9 @@ fun SearchModScreen(
         platformClasses = PlatformClasses.MOD,
         initialPlatform = initialPlatform,
         onPlatformChange = {
-            AllSettings.searchModPlatform.save(it)
+            MiscSettings.searchModPlatform.save(it)
             onPlatformChange(it)
-            if (AllSettings.providerIntros.state) {
+            if (BLauncherSettings.providerIntros.state) {
                 introAsset = if (it == Platform.CURSEFORGE) "curseforge.mp4" else "modrinth.mp4"
             }
         },
@@ -98,6 +102,7 @@ fun SearchModScreen(
             }
         },
         swapToDownload = swapToDownload,
-        installedInfo = installedInfo
+        installedInfo = installedInfo,
+        onQuickDownload = onQuickDownload,
     )
 }

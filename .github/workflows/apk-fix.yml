@@ -17,6 +17,14 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v6
+      - name: Verify upstream merge and asset-loader fixtures
+        run: |
+          python3 -m unittest discover -s .github/scripts -p test_upstream_assets.py -v
+          python3 .github/scripts/verify_upstream_update.py
+      - name: Stage exact pinned Zalith 2.9.2 build inputs (not game instances)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/prepare_zalith_assets.py --download
       - name: Test credential probe without real credentials
         run: python3 -m unittest discover -s .github/scripts -p 'test_curseforge_access_probe.py' -v
       - name: Diagnose official CurseForge API access without exposing credentials
@@ -65,6 +73,7 @@ jobs:
         run: |
           set -euo pipefail
           cargo test --manifest-path BLauncherCore/rust/Cargo.toml --locked
+          cargo test --manifest-path PetLib/rust/Cargo.toml --locked
           cargo clippy --manifest-path BLauncherCore/rust/Cargo.toml --locked --all-targets -- -D warnings
       - name: Verify staged Rust integration and preserved app features
         run: python3 .github/scripts/verify_rust_migration.py
@@ -90,7 +99,7 @@ jobs:
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: |
           set -o pipefail
-          ./gradlew :ZalithLauncher:testDebugUnitTest --tests '*ProtectionPolicyTest' --tests '*SafeDestinationTest' --tests '*CurseForgeAccessTest' --tests '*GameFpsOptionsTest' --tests '*MeasuredFpsHistoryTest' --tests '*RustLauncherCoreTest' --tests '*HeavyModpackOptionsTest' --tests '*CredentialCipherTest' --tests '*CreatorCreditTest' --tests '*BackupArchiveTest' --tests '*BackupDirectoryTransactionTest' --tests '*OfflinePolicyTest' --tests '*OfflineModeInterceptorTest' :ZalithLauncher:assembleDebug --stacktrace --no-daemon --max-workers=2 2>&1 | tee build-log.txt
+          ./gradlew :ZalithLauncher:testDebugUnitTest --tests '*ProtectionPolicyTest' --tests '*SafeDestinationTest' --tests '*CurseForgeAccessTest' --tests '*GameFpsOptionsTest' --tests '*MeasuredFpsHistoryTest' --tests '*RustLauncherCoreTest' --tests '*HeavyModpackOptionsTest' --tests '*CredentialCipherTest' --tests '*CreatorCreditTest' --tests '*BackupArchiveTest' --tests '*BackupDirectoryTransactionTest' --tests '*OfflinePolicyTest' --tests '*OfflineModeInterceptorTest' --tests '*ArchitectureTest' --tests '*PetCameraFitTest' --tests '*PackagedGlfwEventWaitTest' --tests '*FetchJsonFromSourcesTest' --tests '*BackgroundBlur*Test' --tests '*TripleBoxBlurTest' :ZalithLauncher:assembleDebug --stacktrace --no-daemon --max-workers=2 2>&1 | tee build-log.txt
       - name: Summarize build failure
         if: failure()
         run: |
@@ -170,4 +179,4 @@ jobs:
           tag="fix-preview-${GITHUB_SHA:0:8}"
           gh release create "$tag" BLauncher-fix-preview-universal-debug.apk SHA256SUMS.txt \
             --target "$GITHUB_SHA" --prerelease --title 'BLauncher fixes and features — test preview' \
-            --notes 'Universal debug-signed test APK, Android 8+. Includes offline CurseForge/Modrinth intro videos, skippable BLauncher startup video, Other settings, FPS limit controls, wallpaper/colour settings, storage/battery-temperature/thermal checks. The wow automatic setup feature and added server-hosting pages have been removed at the user request; existing Minecraft multiplayer and saved join-server cards remain. Device protection is advisory and cannot guarantee hardware safety or 900 FPS. Button-crash resolution still needs confirmation on the affected phone. This preview uses a separate debug application ID; it is not a production-signed update. Build and automated policy/path tests passed; physical-device playback, navigation, and game performance require testing.'
+            --notes 'Universal debug-signed test APK, Android 8+, updated to the pinned Zalith Launcher 2.9.2 source with BLauncher customizations retained. Includes offline CurseForge/Modrinth intro videos, skippable BLauncher startup video, Other settings, FPS limit controls, wallpaper/colour settings, storage/battery-temperature/thermal checks. The wow automatic setup feature and added server-hosting pages have been removed at the user request; existing Minecraft multiplayer and saved join-server cards remain. Device protection is advisory and cannot guarantee hardware safety or 900 FPS. Button-crash resolution still needs confirmation on the affected phone. This preview uses a separate debug application ID; it is not a production-signed update. Build and automated policy/path tests passed; physical-device playback, navigation, and game performance require testing.'

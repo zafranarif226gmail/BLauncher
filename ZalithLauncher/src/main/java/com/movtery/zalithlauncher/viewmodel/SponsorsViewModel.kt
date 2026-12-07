@@ -63,7 +63,6 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -71,16 +70,17 @@ import androidx.lifecycle.viewModelScope
 import coil3.compose.AsyncImage
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.launcherName
-import com.movtery.zalithlauncher.path.GLOBAL_CLIENT
 import com.movtery.zalithlauncher.path.GLOBAL_JSON
 import com.movtery.zalithlauncher.path.PathManager
-import com.movtery.zalithlauncher.setting.AllSettings
+import com.movtery.zalithlauncher.projectInfoSources
 import com.movtery.zalithlauncher.sponsor.LastMonthSponsors
 import com.movtery.zalithlauncher.sponsor.MonthlySponsors
 import com.movtery.zalithlauncher.sponsor.Sponsor
 import com.movtery.zalithlauncher.sponsor.SponsorPlan
 import com.movtery.zalithlauncher.sponsor.SponsorPlanEffect
+import com.movtery.zalithlauncher.sponsor.SponsorPrefs
 import com.movtery.zalithlauncher.sponsor.SponsorUser
+import com.movtery.zalithlauncher.ui.components.AppDialog
 import com.movtery.zalithlauncher.ui.components.SponsorEffectBox
 import com.movtery.zalithlauncher.ui.components.SponsorEffectClock
 import com.movtery.zalithlauncher.ui.components.SponsorText
@@ -89,12 +89,9 @@ import com.movtery.zalithlauncher.ui.components.rememberDialogMaxHeight
 import com.movtery.zalithlauncher.ui.components.rememberSponsorEffectClock
 import com.movtery.zalithlauncher.ui.theme.cardColor
 import com.movtery.zalithlauncher.ui.theme.onCardColor
-import com.movtery.zalithlauncher.upgrade.GithubContentApi
 import com.movtery.zalithlauncher.utils.logging.Logger
-import com.movtery.zalithlauncher.utils.network.safeBodyAsJson
-import com.movtery.zalithlauncher.utils.network.withRetry
-import com.movtery.zalithlauncher.utils.string.decodeBase64
-import io.ktor.client.request.get
+import com.movtery.zalithlauncher.utils.network.fetchJsonFromSources
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -106,14 +103,10 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import java.util.Locale
+import java.util.*
 import java.util.concurrent.TimeUnit
 
 private const val TAG = "SponsorsVM"
-
-private const val SPONSORS_FILE = "monthly_sponsors.json"
-private const val SPONSORS_API_URL =
-    "https://api.github.com/repos/ZalithLauncher/Zalith-Info/contents/$SPONSORS_FILE"
 
 /** 赞助者数据的缓存有效期 */
 private val CACHE_TTL = TimeUnit.DAYS.toMillis(1L)
@@ -223,16 +216,16 @@ class SponsorsViewModel : ViewModel() {
      * 关闭上月赞助者结算报告对话框，并写入已结算月份标记
      */
     fun closeLastMonthDialog(settledMonth: String) {
-        AllSettings.lastSponsorReportMonth.save(settledMonth)
+        SponsorPrefs.lastReportMonth = settledMonth
         _ui.update { SponsorsOperation.None }
     }
 
     private fun checkLastMonthReport(operation: DataOperation) {
         val lastMonth = operation.dataOrNull()?.lastMonth ?: return
-        if (lastMonth.month == AllSettings.lastSponsorReportMonth.getValue()) return
+        if (lastMonth.month == SponsorPrefs.lastReportMonth) return
 
         if (lastMonth.list.isEmpty()) {
-            AllSettings.lastSponsorReportMonth.save(lastMonth.month)
+            SponsorPrefs.lastReportMonth = lastMonth.month
         } else {
             _ui.update { SponsorsOperation.LastMonth }
         }
@@ -299,13 +292,12 @@ class SponsorsViewModel : ViewModel() {
     private suspend fun fetchRemote(): MonthlySponsors? {
         return withContext(Dispatchers.IO) {
             runCatching {
-                withRetry(logTag = "Sponsors", maxRetries = 2) {
-                    val api = GLOBAL_CLIENT.get(SPONSORS_API_URL).safeBodyAsJson<GithubContentApi>()
-                    //需要Base64解密
-                    val contentString = decodeBase64(api.content)
-                    GLOBAL_JSON.decodeFromString(MonthlySponsors.serializer(), contentString)
-                }
+                fetchJsonFromSources(
+                    sources = projectInfoSources("monthly_sponsors.json"),
+                    deserializer = MonthlySponsors.serializer()
+                )
             }.getOrElse { e ->
+                if (e is CancellationException) throw e
                 Logger.warning(TAG, "Failed to fetch monthly sponsors!", e)
                 null
             }
@@ -348,7 +340,7 @@ fun SponsorsDialog(
             val dialogBackground = cardColor(false)
             val outsideColor = onCardColor()
 
-            Dialog(
+            AppDialog(
                 onDismissRequest = viewModel::closeDialog,
                 properties = DialogProperties(usePlatformDefaultWidth = false)
             ) {
@@ -465,7 +457,7 @@ private fun LastMonthReportDialog(
     onSupportClick: () -> Unit,
     onClose: () -> Unit
 ) {
-    Dialog(
+    AppDialog(
         onDismissRequest = onClose,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
@@ -681,7 +673,7 @@ private fun sponsorAmountText(plan: SponsorPlan): AnnotatedString {
 }
 
 private fun formatAmount(value: Double): String {
-    return String.format(Locale.ROOT, "¥%.2f", value)
+    return String.format(Locale.ROOT, "CNY %.2f", value)
 }
 
 private val sponsorPreviewItems = listOf(
