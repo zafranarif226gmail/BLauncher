@@ -96,9 +96,6 @@ object HomeCards {
             shape = MaterialTheme.shapes.extraLarge
         ) {
             DeveloperCredit(modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp))
-            androidx.compose.foundation.layout.Box(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                com.movtery.zalithlauncher.ui.components.WowInstallButton()
-            }
         }
     }
 }

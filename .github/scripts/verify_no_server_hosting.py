@@ -20,7 +20,7 @@ for path in root.rglob('*'):
             assert marker not in text, f'Removed hosting reference {marker} in {path}'
 home = (app / 'ui/screens/content/home/HomeCards.kt').read_text()
 assert 'fun systemCards(): List<SystemCard> = listOf(creatorCreditCard())' in home
-assert home.index('DeveloperCredit(modifier') < home.index('WowInstallButton()')
+assert 'DeveloperCredit(modifier' in home
 assert 'ServerCardContent(cardId)' in home and 'listOf(versionCardType, serverCardType)' in home
 main = (app / 'ui/screens/main/MainScreen.kt').read_text()
 assert 'entry<NormalNavKey.Multiplayer>' in main and 'EventViewModel.Event.Launch.PlayServer(target, address)' in main
@@ -30,4 +30,4 @@ for name in ('ServerCardContent.kt', 'ServerCardManager.kt', 'ServerCardModels.k
 assert (app / 'ui/screens/content/MultiplayerScreen.kt').is_file()
 workflow = Path('.github/workflows/apk-fix.yml').read_text()
 assert "--tests '*ServerHostsTest'" not in workflow and "--tests '*ServerHostingPolicyTest'" not in workflow
-print('Added hosting section/providers/WebView route/resources removed; original multiplayer, saved join-card wiring, generic web pages, creator credit and wow! preserved. No user-data migration/deletion added.')
+print('Added hosting section/providers/WebView route/resources removed; original multiplayer, saved join-card wiring, generic web pages, creator credit preserved. No user-data migration/deletion added.')

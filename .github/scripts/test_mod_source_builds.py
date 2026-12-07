@@ -6,6 +6,7 @@ from pathlib import Path
 import struct
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
 from package_mod_download import package
@@ -63,9 +64,15 @@ versionRange="[2.4.11,)"
             self.assertEqual(target["minimum_android_api"], 30)
             self.assertEqual(target["java"], 17)
             self.assertNotIn("publish", " ".join(spec["tasks"]))
-        policy = (build.ROOT / "ZalithLauncher/src/main/java/com/movtery/zalithlauncher/game/download/wow/WowCatalog.kt").read_text()
-        self.assertIn("require(sdk >= 30)", policy)
-        self.assertIn("require(process64)", policy)
+        # This standalone source-build contract must not depend on the removed app preset.
+        for field, invalid in (("minimum_android_api", 29), ("java", 21)):
+            with self.subTest(field=field), tempfile.TemporaryDirectory() as root:
+                changed = json.loads(build.MANIFEST.read_text())
+                changed["target"][field] = invalid
+                manifest = Path(root) / "source-builds.json"
+                manifest.write_text(json.dumps(changed))
+                with patch.object(build, "MANIFEST", manifest), self.assertRaisesRegex(ValueError, "Unexpected Android"):
+                    build.load_spec("clockwork")
 
     def test_download_packaging_preserves_identity_not_android_claim(self):
         _, spec = build.load_spec("eureka")

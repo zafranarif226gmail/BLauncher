@@ -68,8 +68,10 @@ jobs:
           cargo clippy --manifest-path BLauncherCore/rust/Cargo.toml --locked --all-targets -- -D warnings
       - name: Verify staged Rust integration and preserved app features
         run: python3 .github/scripts/verify_rust_migration.py
-      - name: Verify wow setup placement and actual install wiring
-        run: python3 .github/scripts/verify_wow_setup.py
+      - name: Verify wow automatic setup is removed
+        run: |
+          python3 -m unittest discover -s .github/scripts -p test_removed_setup.py -v
+          python3 .github/scripts/verify_no_wow.py
       - name: Verify added server hosting feature is removed
         run: python3 .github/scripts/verify_no_server_hosting.py
       - name: Verify private backup backend denies unauthenticated access
@@ -84,31 +86,11 @@ jobs:
           "$RUNNER_TEMP/fps-test"
       - name: Test and assemble universal APK
         env:
-          BLAUNCHER_WOW_LIVE: "1"
           OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: |
           set -o pipefail
-          ./gradlew :ZalithLauncher:testDebugUnitTest --tests '*ProtectionPolicyTest' --tests '*SafeDestinationTest' --tests '*CurseForgeAccessTest' --tests '*GameFpsOptionsTest' --tests '*MeasuredFpsHistoryTest' --tests '*RustLauncherCoreTest' --tests '*HeavyModpackOptionsTest' --tests '*Wow*Test' --tests '*CredentialCipherTest' --tests '*CreatorCreditTest' --tests '*BackupArchiveTest' --tests '*BackupDirectoryTransactionTest' --tests '*OfflinePolicyTest' --tests '*OfflineModeInterceptorTest' :ZalithLauncher:assembleDebug --stacktrace --no-daemon --max-workers=2 2>&1 | tee build-log.txt
-      - name: Report wow installer test results
-        if: always()
-        run: |
-          python3 - <<'PYREPORT'
-          from pathlib import Path
-          import xml.etree.ElementTree as ET
-          def annotation(kind, title, text):
-              text=text[:20000].replace('%','%25').replace('\r','%0D').replace('\n','%0A')
-              print(f'::{kind} title={title}::{text}')
-          for path in Path('ZalithLauncher/build/test-results/testDebugUnitTest').glob('TEST-*Wow*.xml'):
-              suite=ET.parse(path).getroot()
-              for case in suite.findall('testcase'):
-                  for failure in case.findall('failure'):
-                      annotation('error', case.get('name','wow test'), failure.text or failure.get('message','Test failed'))
-          for name in ('wow-live-install.txt', 'wow-forge-installer.txt', 'wow-create-install.txt', 'wow-four-mod-preparation.txt'):
-              report=Path('ZalithLauncher/build/reports')/name
-              if report.exists():
-                  annotation('notice', name, report.read_text())
-          PYREPORT
+          ./gradlew :ZalithLauncher:testDebugUnitTest --tests '*ProtectionPolicyTest' --tests '*SafeDestinationTest' --tests '*CurseForgeAccessTest' --tests '*GameFpsOptionsTest' --tests '*MeasuredFpsHistoryTest' --tests '*RustLauncherCoreTest' --tests '*HeavyModpackOptionsTest' --tests '*CredentialCipherTest' --tests '*CreatorCreditTest' --tests '*BackupArchiveTest' --tests '*BackupDirectoryTransactionTest' --tests '*OfflinePolicyTest' --tests '*OfflineModeInterceptorTest' :ZalithLauncher:assembleDebug --stacktrace --no-daemon --max-workers=2 2>&1 | tee build-log.txt
       - name: Summarize build failure
         if: failure()
         run: |
@@ -148,6 +130,7 @@ jobs:
         run: |
           set -euo pipefail
           apk=$(find ZalithLauncher/build/outputs/apk/debug -name '*.apk' -print -quit)
+          python3 .github/scripts/verify_no_wow.py --apk "$apk"
           python3 .github/scripts/verify_apk_lifecycle_class.py --diagnose-linkage "$apk"
           signer=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
           "$signer" verify --verbose "$apk"
@@ -158,10 +141,6 @@ jobs:
           path: |
             ZalithLauncher/build/outputs/apk/debug/*.apk
             ZalithLauncher/build/reports/tests/
-            ZalithLauncher/build/reports/wow-live-install.txt
-            ZalithLauncher/build/reports/wow-forge-installer.txt
-            ZalithLauncher/build/reports/wow-create-install.txt
-            ZalithLauncher/build/reports/wow-four-mod-preparation.txt
             build-log.txt
             curseforge-access-report.json
             backup-backend-report.json
@@ -191,4 +170,4 @@ jobs:
           tag="fix-preview-${GITHUB_SHA:0:8}"
           gh release create "$tag" BLauncher-fix-preview-universal-debug.apk SHA256SUMS.txt \
             --target "$GITHUB_SHA" --prerelease --title 'BLauncher fixes and features — test preview' \
-            --notes 'Universal debug-signed test APK, Android 8+. Includes offline CurseForge/Modrinth intro videos, skippable BLauncher startup video, Other settings, FPS limit controls, wallpaper/colour settings, storage/battery-temperature/thermal checks. The added server-hosting home section and its embedded provider pages have been removed at the user request; existing Minecraft multiplayer and saved join-server cards remain. Device protection is advisory and cannot guarantee hardware safety or 900 FPS. Button-crash resolution still needs confirmation on the affected phone. This preview uses a separate debug application ID; it is not a production-signed update. Build and automated policy/path tests passed; physical-device playback, navigation, and game performance require testing.'
+            --notes 'Universal debug-signed test APK, Android 8+. Includes offline CurseForge/Modrinth intro videos, skippable BLauncher startup video, Other settings, FPS limit controls, wallpaper/colour settings, storage/battery-temperature/thermal checks. The wow automatic setup feature and added server-hosting pages have been removed at the user request; existing Minecraft multiplayer and saved join-server cards remain. Device protection is advisory and cannot guarantee hardware safety or 900 FPS. Button-crash resolution still needs confirmation on the affected phone. This preview uses a separate debug application ID; it is not a production-signed update. Build and automated policy/path tests passed; physical-device playback, navigation, and game performance require testing.'
