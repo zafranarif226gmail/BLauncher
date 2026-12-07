@@ -72,9 +72,19 @@ jobs:
       - name: Test and lint real Rust launcher core
         run: |
           set -euo pipefail
-          cargo test --manifest-path BLauncherCore/rust/Cargo.toml --locked
-          cargo test --manifest-path PetLib/rust/Cargo.toml --locked
-          cargo clippy --manifest-path BLauncherCore/rust/Cargo.toml --locked --all-targets -- -D warnings
+          cargo test --manifest-path BLauncherCore/rust/Cargo.toml --locked 2>&1 | tee rust-check.log
+          cargo test --manifest-path PetLib/rust/Cargo.toml --locked 2>&1 | tee -a rust-check.log
+          cargo clippy --manifest-path BLauncherCore/rust/Cargo.toml --locked --all-targets -- -D warnings 2>&1 | tee -a rust-check.log
+      - name: Expose concise Rust failure evidence
+        if: failure()
+        run: |
+          python3 - <<'PYRUST'
+          from pathlib import Path
+          p = Path('rust-check.log')
+          if p.exists():
+              text = '\n'.join(p.read_text(errors='replace').splitlines()[-140:])[:14000]
+              print('::error title=Rust validation details::' + text.replace('%','%25').replace('\r','%0D').replace('\n','%0A'))
+          PYRUST
       - name: Verify staged Rust integration and preserved app features
         run: python3 .github/scripts/verify_rust_migration.py
       - name: Verify wow automatic setup is removed
@@ -151,6 +161,7 @@ jobs:
             ZalithLauncher/build/outputs/apk/debug/*.apk
             ZalithLauncher/build/reports/tests/
             build-log.txt
+            rust-check.log
             curseforge-access-report.json
             backup-backend-report.json
           if-no-files-found: error
