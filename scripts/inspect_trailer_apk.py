@@ -80,8 +80,9 @@ def main():
             sdk = next(attrs for tag, attrs in elements if tag == 'uses-sdk')
             main_activity = next(attrs for tag, attrs in elements if tag == 'activity' and attrs.get('name', '').endswith('.MainActivity'))
             assert manifest['package'] == 'com.movtery.zalithlauncher.v2.debug'
-            assert manifest['versionCode'] == 200077 and manifest['versionName'] == release['version']
-            assert sdk['minSdkVersion'] == 26
+            assert int(manifest['versionCode']) == 200077, manifest
+            assert manifest['versionName'] == release['version'] + '-debug', manifest
+            assert int(sdk['minSdkVersion']) == 26, sdk
             assert main_activity['screenOrientation'] in (6, 'sensorLandscape')
             artwork = ROOT / 'ZalithLauncher/src/main/res/drawable/ic_launcher_foreground.png'
             icon_hash = hashlib.sha256(artwork.read_bytes()).hexdigest()
