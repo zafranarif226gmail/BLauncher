@@ -27,3 +27,11 @@ Target: **2.11.11-rust-stage1-clean-home-preview**, code **200076**.
 - The existing selected JVM/Rust/native FPS regression suite, universal build, native ABI packaging, navigation linkage and APK signature checks remain required before publishing a separate preview. Previous releases are not overwritten.
 
 Physical-device installation/upgrade and normal gameplay remain untested by this change. Nothing here claims completion of the Rust rewrite or a native Android physics port.
+
+## Published removal preview
+
+- Version **2.11.11**, code **200076**, build commit `1ab3608c9b411adfafb50b9ec9e2ce38ad2903ff`.
+- [Run 47730347721](https://github.com/zafranarif226gmail/BLauncher/actions/runs/47730347721): **success**. APK/test job `146338050458` and publish job `146340542689` passed, including removal fixtures/source checks, selected remaining JVM regressions, Rust/native checks, compilation, actual packaged-APK marker absence, native ABI packaging, navigation linkage and APK signature verification.
+- [New universal debug-signed test APK](https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-1ab3608c/BLauncher-fix-preview-universal-debug.apk): **459,996,539 bytes** (about 460 MB). Separate preview; no prior release was overwritten.
+- GitHub release API reports state `uploaded`, SHA-256 `8b7dcc6184005e2914088b9e1c487457afb0e63332991363080696960fb92a24`. [Checksum file](https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-1ab3608c/SHA256SUMS.txt). Evidence is hosted checks and release metadata, not a sandbox re-download or physical-device upgrade test.
+- Games, mods, worlds and previously created instances were not deleted. Physical-device upgrade/navigation/gameplay still require testing.

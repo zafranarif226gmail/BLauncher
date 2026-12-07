@@ -4,6 +4,8 @@
 **Plan status:** proposal before risky modifications. No production native/launcher patch, installation migration or release is authorized or implied by this document.  
 **Basis:** [technical feasibility report](VS-ANDROID-FEASIBILITY.md), [structured evidence](VS-ANDROID-FEASIBILITY-EVIDENCE.json).
 
+**App feature update:** the user later requested removal of wow! automatic setup; see [removal and preservation details](WOW-REMOVAL.md). The app installer and its feature-specific native preflight are no longer shipped. Standalone audits/contracts remain; this roadmap does not imply a replacement activation path or completed Android port.
+
 ## 1. Workstreams and decision gates
 
 ```text
@@ -297,7 +299,7 @@ python3 -m unittest discover -s .github/scripts -p test_vs_binary_inspection.py 
 python3 -m unittest discover -s .github/scripts -p test_mod_source_builds.py -v
 python3 -m unittest discover -s .github/scripts -p test_official_mod_downloads.py -v
 python3 -m unittest discover -s .github/scripts -p test_vs_feasibility_tools.py -v
-python3 .github/scripts/verify_wow_setup.py
+python3 .github/scripts/verify_no_wow.py
 python3 .github/scripts/verify_rust_migration.py
 python3 .github/scripts/verify_no_google_login.py
 ```
