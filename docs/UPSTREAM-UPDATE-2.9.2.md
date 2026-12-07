@@ -33,10 +33,27 @@ This command is for a **source/build checkout**, not a Minecraft installation. I
 
 ## Validation and limits
 
-Target fork version: **2.12.0-rust-stage1-zalith-2.9.2-preview**, code **200077**. This version distinguishes BLauncher from upstream 2.9.2.
+Published fork version: **2.12.0-rust-stage1-zalith-2.9.2-preview**, code **200077**. This version distinguishes BLauncher from upstream 2.9.2.
 
 - **42 offline Python fixture tests passed**, including atomic loader/checksum/path/unknown-file negative cases. Standalone pinned mod-source tests/audits remain separate from the removed wow! installer.
 - Upstream provenance/source checks, wow/hosting absence, Google-login removal, Backup placement and Rust integration checks passed locally.
 - The first hosted run exposed two upstream PetLib tests requiring an ignored generated Blender rig-export fixture (99/101 tests passed; the two rig-export tests failed because that fixture was missing). CI now generates the fixture using upstream export/reference/merge/validate tools with Blender Python 5.0.1 rather than skipping the tests or substituting the built-in model.
 - Hosted pipeline stages all exact binary inputs, tests both Rust cores, runs selected preserved/new upstream JVM regressions, assembles all supported native ABIs, verifies packaged videos and removed-wow markers, and checks navigation linkage and APK signature before a separate preview publication.
 - APK compilation/automated tests are not physical-device evidence. GPU rendering, high-resolution skins, startup/backup recovery, controls, downloads, game launch, performance and upgrade behavior still require phone tests. No FPS, compatibility or crash-resolution guarantee is made.
+
+## Published build receipt
+
+- Source: `b077b1be1` (full source SHA in the linked run); provenance and source patch first committed in `8abbf806e`.
+- Validation/publication: https://github.com/zafranarif226gmail/BLauncher/actions/runs/47752577794 — **SUCCESS**.
+- APK/test job: `146408583948`; publication job: `146412724422`; both successful.
+- Release: https://github.com/zafranarif226gmail/BLauncher/releases/tag/fix-preview-b077b1be
+- APK: https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-b077b1be/BLauncher-fix-preview-universal-debug.apk
+- Published size: **455,274,116 bytes** (GitHub release asset `843978459`).
+- Published SHA-256: `15ef6bd72512e8c7b35949603bb39edbc1c095849362965aa187eea706e5f698` (GitHub asset digest; downloadable `SHA256SUMS.txt` accompanies the APK).
+- The successful hosted run passed the Blender fixture generation/validation, both Rust test suites and BLauncherCore clippy, exact 23-input staging and Gradle verification, selected JVM regressions, universal APK build, all-four-ABI native/video inclusion, no-wow packaged scan, navigation-linkage policy and APK signature checks. Local 42 Python fixtures and source-preservation checks also passed after the callback fix.
+- During integration, the Kotlin compiler found three fork callbacks accessing the new composable-only setting accessor outside composition. Fixed with non-composable `getValue()` in intro callbacks/initialization and a composition-level colour snapshot; no intro/colour feature was removed to make the build pass.
+- AndroidX diagnostic policy reported no invoked missing classes or missing-owner/static/direct suspects. Some exact virtual/interface definitions were not local to their invocation owner and may be inherited; this static result is not proof that every navigation path works on-device.
+
+### Installing this test build
+
+Back up launcher settings and valuable worlds first. This is a debug-signed test preview, not a production-signed Zalith update. It retains the existing BLauncher preview application/signing configuration and raises its version code; it does not contain a user-data deletion/migration step. Android still enforces signing/application-ID compatibility. **Do not uninstall an existing launcher just to overcome a signing mismatch**: keep the old app/data and use its backup/export flow. Verify startup, restore, settings, intro playback, renderer/player preview, downloads and a normal game launch on your phone before relying on the build. No device was connected and no games/worlds/mods were removed or rewritten by this integration session.
