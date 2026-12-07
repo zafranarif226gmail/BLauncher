@@ -120,4 +120,10 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except Exception:
+        import traceback
+        detail = traceback.format_exc()[-3500:]
+        print('::error title=Published APK inspection::' + detail.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A'), flush=True)
+        raise
