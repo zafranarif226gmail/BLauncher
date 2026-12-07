@@ -1,68 +1,29 @@
 # BLauncher download website
 
-A standalone, responsive static website for the BLauncher Android launcher. It has
-no runtime dependencies, analytics, external fonts, authentication, or build step.
-`View source` opens https://github.com/zafranarif226gmail/BLauncher.
+Dependency-free, responsive static site. Production URL: https://blauncher-beta-download.vercel.app/
 
-## Run locally
+The download points to the exact tested **2.12.0-rust-stage1-zalith-2.9.2-preview** universal debug APK, internally code **200077**, published as **Blauncher_latest.1.0.apk**. This is a filename change, not an app version downgrade. `release.json` is mirrored in `release.js`; the UI fails closed on malformed metadata and lets visitors copy the exact binary SHA-256.
 
-```sh
-python3 -m http.server 8080 --bind 0.0.0.0 --directory .
-```
+## Refresh
 
-Open http://localhost:8080. The site also opens directly from index.html because
-its pinned release manifest is a local script, not a cross-origin API request.
-Clipboard copy needs HTTPS or localhost; manual selection is the fallback.
+The cream/forest/lime editorial redesign retains both exact red linked creator credits, removes the obsolete Google-login FAQ and related marketing text, explains target versus measured FPS without promises, and keeps practical installation/backup/signing information. It adds a 75-second captioned trailer link, a narration script for the creator to record and a directly scannable/downloadable website QR.
 
-## Publish
+The trailer is original procedural motion graphics, not footage of gameplay or a fabricated benchmark. It is intentionally silent pending the creator's own voice recording. It summarizes key features; it is not an exhaustive manual. No external music, footage, generated speech or voice imitation is used. The MP4, SRT and script are published alongside the APK on GitHub Releases. The QR uses the known working vercel.app URL, not the unverified custom domain.
 
-Upload the contents of this directory to any static host. On Vercel choose
-Framework **Other**, no install command, no build command, output directory `.`.
-The included `vercel.json` adds security and release-cache headers. On other
-hosts configure equivalent headers if desired. Do not deploy node_modules/tests.
+## Local verification
 
-APK binaries are too large for this website ZIP and are intentionally not bundled.
-The button links directly to an immutable binary on the project's release CDN;
-it does not open a GitHub release page. Binary storage still uses GitHub. No
-claim is made that the APK is stored on this static site's origin.
-
-## Release metadata
-
-`release.json` and `release.js` must describe the **same** successfully built APK.
-Both are generated from a published release's asset and successful CI run, never
-from a guessed filename, size or checksum. The app script disables download if
-required metadata is absent/invalid or checksPassed is not true. This is input
-validation, not cryptographic certification of the website's own claims.
-
-After verifying a new build, replace both files with its exact URL, SHA-256,
-size, version, commit, publication timestamp and build link. Retain an explicit
-test-preview label until production signing and physical-device testing are done.
-
-## Verification
-
-```sh
+```bash
+cd download-site
 npm ci
 npm test
 ```
 
-Tests run in Chromium through Playwright. They exercise navigation, APK anchor
-routing (intercepted test payload, not a real APK transfer), View source, FAQ,
-clipboard, reduced motion, invalid release metadata and four viewport widths:
-360, 390, 768 and 1440 pixels. An axe check rejects serious/critical WCAG A/AA
-findings. This isn't a complete manual accessibility audit.
+Tests cover four viewport widths, exact credit links/text/colour, pinned APK filename/version/hash/route, absence of obsolete FAQ copy, trailer and QR wiring, all eight FAQ disclosures, clipboard, reduced motion, serious/critical axe WCAG findings, and fail-closed invalid metadata. System Chromium libraries are needed. `SITE_URL=https://blauncher-beta-download.vercel.app npm test` checks the deployed site.
 
-A Chromium-compatible Linux environment with NSS/NSPR libraries is needed.
-The GitHub-hosted Ubuntu runner includes them. For a different Linux setup,
-install those OS libraries or use Playwright's documented browser dependencies.
+From the repository root, `scripts/make_trailer.py` reproducibly creates the QR, script and 75-second H.264 export with a QR decoding check from the actual compressed final frame. Dependencies/limitations are documented in the script. `scripts/package_website.py` creates a deterministic website ZIP. Generated MP4/ZIP output in `promotional-media/` is ignored by Git and published by the explicitly dispatched website workflow. The source graphics/code and small QR assets remain tracked.
 
-`SITE_URL=https://your-site.example npm test` runs the same checks against a
-hosted copy. `SCREENSHOT_DIR=/tmp/shots npm test` saves full-page desktop/mobile
-screenshots. Live binary transport and its SHA-256 must be verified separately.
+## Deploy
 
-See VERIFICATION.md for the actual verification record for this archive.
+Deploy this directory to the existing Vercel `blauncher-beta-download` project. No API, environment secret or download proxy is required. The APK and trailer come directly from pinned GitHub release assets. Keep `vercel.json` headers and the explicit runtime-file allowlist. Do not include dependencies, caches, Android inputs, user data or credentials in a website deployment.
 
-## Licensing
-
-Website code and original SVG artwork are distributed under the repository's
-GPL-3.0 license (LICENSE included). Minecraft is a separate product. BLauncher
-is not affiliated with Mojang, Microsoft, Modrinth or CurseForge.
+BLauncher is an unofficial modified version of Zalith Launcher. The source and site are GPL-3.0; original credits and licensing are retained. Minecraft is a separate product with its own ownership/account requirements.

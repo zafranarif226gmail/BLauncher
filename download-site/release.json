@@ -1,10 +1,11 @@
 {
-  "version": "2.11.0-rust-stage1-preview",
-  "apkUrl": "https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-1499656d/BLauncher-fix-preview-universal-debug.apk",
-  "size": 459627103,
-  "sha256": "9f8cabd67efdbe4db48da5b21dd2eb229f087a3095af9e8b14f38616fec5e6e8",
-  "publishedAt": "2026-12-04T13:53:18Z",
-  "commit": "1499656da834ee5ff9774fa2b06db3170293a5d4",
+  "version": "2.12.0-rust-stage1-zalith-2.9.2-preview",
+  "filename": "Blauncher_latest.1.0.apk",
+  "apkUrl": "https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-b077b1be/Blauncher_latest.1.0.apk",
+  "size": 455274116,
+  "sha256": "15ef6bd72512e8c7b35949603bb39edbc1c095849362965aa187eea706e5f698",
+  "publishedAt": "2026-12-07T05:07:26Z",
+  "commit": "b077b1be1087139bd0f5ca1b75962a72d9abeb6b",
   "checksPassed": true,
-  "buildUrl": "https://github.com/zafranarif226gmail/BLauncher/actions/runs/47346731374"
+  "buildUrl": "https://github.com/zafranarif226gmail/BLauncher/actions/runs/47752577794"
 }

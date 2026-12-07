@@ -1,6 +1,15 @@
 name: Verify live BLauncher website and downloads
 on:
   workflow_dispatch:
+    inputs:
+      publish_media:
+        description: Publish trailer, renamed-APK checksum, website ZIP and QR to the existing preview release
+        type: boolean
+        default: false
+      verify_live:
+        description: Verify the deployed website and full APK transfer
+        type: boolean
+        default: true
   push:
     branches: [arena/3d10ec35-blauncher]
     paths:
@@ -10,7 +19,54 @@ on:
 permissions:
   contents: read
 jobs:
+  media:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_media
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pillow==11.3.0 qrcode==8.2 imageio-ffmpeg==0.6.0 zxing-cpp==2.3.0
+      - name: Render genuine voice-ready trailer and verify QR from encoded video
+        run: |
+          python scripts/make_trailer.py
+          python scripts/package_website.py
+      - name: Publish media and checksum without rebuilding or downgrading the tested APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh api repos/$GH_REPO/releases/tags/fix-preview-b077b1be > promotional-media/release-receipt.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          release = json.loads(Path('download-site/release.json').read_text())
+          receipt = json.loads(Path('promotional-media/release-receipt.json').read_text())
+          asset = next(a for a in receipt['assets'] if a['name'] == release['filename'])
+          assert asset['digest'] == 'sha256:' + release['sha256']
+          assert asset['size'] == release['size'] and asset['browser_download_url'] == release['apkUrl']
+          Path('promotional-media/SHA256SUMS.txt').write_text(release['sha256'] + '  ' + release['filename'] + '\n')
+          PY
+          cp download-site/assets/website-qr.png promotional-media/BLauncher-website-QR.png
+          cp download-site/assets/website-qr.svg promotional-media/BLauncher-website-QR.svg
+          gh release upload fix-preview-b077b1be \
+            promotional-media/SHA256SUMS.txt promotional-media/BLauncher-trailer-75s.mp4 \
+            promotional-media/BLauncher-trailer-script.txt promotional-media/BLauncher-trailer-captions.srt \
+            promotional-media/BLauncher-website-QR.png promotional-media/BLauncher-website-QR.svg \
+            promotional-media/BLauncher-website-2.12.0.zip promotional-media/trailer-verification.json --clobber
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: trailer-publication-evidence
+          path: promotional-media/
   verify:
+    needs: media
+    if: always() && (needs.media.result == 'success' || needs.media.result == 'skipped') && (github.event_name != 'workflow_dispatch' || inputs.verify_live)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -20,9 +76,13 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: download-site/package-lock.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pillow==11.3.0 qrcode==8.2 imageio-ffmpeg==0.6.0 zxing-cpp==2.3.0
       - run: npm ci --no-audit --no-fund
         working-directory: download-site
-      - name: Check complete real APK, website ZIP and live site source
+      - name: Check complete real APK, trailer, website ZIP, QR and live site source
         run: |
           set -o pipefail
           python3 .github/scripts/verify_website_delivery.py 2>&1 | tee website-delivery.log
@@ -43,7 +103,7 @@ jobs:
           for name in ['website-delivery.log','website-browser.log']:
               p=Path(name)
               if p.exists():
-                  msg=p.read_text(errors='replace')[-15000:]
+                  msg=p.read_text(errors='replace')[-3500:]
                   print('::error title=Website verification::'+msg.replace('%','%25').replace('\r','%0D').replace('\n','%0A'))
           PY
       - uses: actions/upload-artifact@v7

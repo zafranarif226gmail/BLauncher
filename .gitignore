@@ -43,3 +43,6 @@ __pycache__/
 # Website tooling and downloadable build artifacts
 node_modules/
 artifacts/
+
+# Reproducible promotional exports are published as release assets.
+/promotional-media/

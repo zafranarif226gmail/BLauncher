@@ -11,11 +11,11 @@ import io
 import struct
 
 SITE = 'https://blauncher-beta-download.vercel.app'
-ARCHIVE = 'https://www.dropbox.com/scl/fi/vwh2ib1t4g9owpigx4dpj/BLauncher-website-2.11.0.zip?rlkey=igh5gbpe00decgxk8ngav24q4&dl=1'
-ARCHIVE_SHA256 = 'd5c983efd7b52865cb7a9f9244b723f33371da3dd8f36afc3e2a0c7a8ac98acb'
+ARCHIVE = 'https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-b077b1be/BLauncher-website-2.12.0.zip'
+ARCHIVE_SHA256 = '2801d126399a4e149a6aa785f2bdd57990cd8605e17387fc9611b7c9768c94af'
 root = Path('download-site')
 release = json.loads((root / 'release.json').read_text())
-files = ['index.html', 'styles.css', 'app.js', 'release.js', 'release.json', 'robots.txt', 'assets/logo.svg', 'assets/world.svg']
+files = ['index.html', 'styles.css', 'app.js', 'release.js', 'release.json', 'robots.txt', 'assets/logo.svg', 'assets/world.svg', 'assets/website-qr.svg', 'assets/website-qr.png', 'trailer-script.txt']
 
 def get(url):
     request = urllib.request.Request(url, headers={'User-Agent': 'BLauncher-Delivery-Verification/1.0'})
@@ -27,7 +27,7 @@ for name in files:
         assert response.status == 200, name
         assert response.url.startswith(SITE), f'Unexpected website redirect: {response.url}'
         assert data == (root / name).read_bytes(), f'Deployed source mismatch: {name}'
-print('::notice title=Live website delivery::All 8 runtime files matched the tested source byte-for-byte over anonymous HTTPS.')
+print('::notice title=Live website delivery::All 11 runtime files matched the tested source byte-for-byte over anonymous HTTPS.')
 
 with get(ARCHIVE) as response:
     data = response.read()
@@ -36,7 +36,36 @@ with zipfile.ZipFile(io.BytesIO(data)) as archive:
     assert archive.testzip() is None
     for name in files:
         assert archive.read(name) == (root / name).read_bytes(), f'ZIP source mismatch: {name}'
-print('::notice title=Public website ZIP::Dropbox direct link downloaded without authentication; ZIP CRC and SHA-256 passed and runtime files match.')
+print('::notice title=Public website ZIP::Pinned GitHub release archive downloaded without authentication; ZIP CRC and SHA-256 passed and runtime files match.')
+
+# Verify the real trailer rather than merely asserting its link is present.
+import imageio_ffmpeg
+import subprocess
+from PIL import Image
+import zxingcpp
+from io import BytesIO
+qr = Image.open(root / 'assets/website-qr.png')
+assert zxingcpp.read_barcode(qr).text == SITE + '/'
+trailer_url = 'https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-b077b1be/BLauncher-trailer-75s.mp4'
+with get(trailer_url) as response:
+    trailer = response.read()
+assert b'ftyp' in trailer[:32] and len(trailer) > 100000
+with tempfile.NamedTemporaryFile(suffix='.mp4') as video:
+    video.write(trailer)
+    video.flush()
+    import struct as binary
+    # Read ISO-BMFF movie duration from mvhd, accepting 32/64-bit creation times.
+    marker = trailer.index(b'mvhd')
+    version = trailer[marker + 4]
+    offset = marker + (24 if version == 1 else 16)
+    scale = binary.unpack_from('>I', trailer, offset)[0]
+    ticks = binary.unpack_from('>Q' if version == 1 else '>I', trailer, offset + 4)[0]
+    assert abs(ticks / scale - 75) < 0.1, 'Unexpected trailer duration'
+    raw = subprocess.check_output([imageio_ffmpeg.get_ffmpeg_exe(), '-v', 'error', '-ss', '69',
+        '-i', video.name, '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
+    image = Image.frombytes('RGB', (1280, 720), raw)
+    assert zxingcpp.read_barcode(image).text == SITE + '/', 'Trailer QR destination mismatch'
+print('::notice title=Trailer and QR::Real 75-second H.264 trailer downloaded anonymously; website QR decoded from the compressed final card. Intentionally silent for creator recording.')
 
 with tempfile.NamedTemporaryFile(suffix='.apk') as temp:
     digest = hashlib.sha256()
@@ -74,6 +103,7 @@ report = dict(site=SITE, result='passed', runtimeFilesMatched=len(files), apkSiz
               rustCoreAbisVerified=list(rust_abis),
               apkSha256=digest.hexdigest(), websiteZipSha256=ARCHIVE_SHA256,
               videosMatched=['blauncher.mp4', 'curseforge.mp4', 'modrinth.mp4'],
+              trailerSeconds=75, trailerQrDecoded=True, trailerSha256=hashlib.sha256(trailer).hexdigest(),
               limitations='No physical-phone or game-performance verification.')
 Path('website-delivery-report.json').write_text(json.dumps(report, indent=2) + '\n')
 print('::notice title=Real APK download verified::Complete anonymous APK transfer passed: byte count, SHA-256, ZIP CRC and all three packaged video hashes match. ' + str(size) + ' bytes.')

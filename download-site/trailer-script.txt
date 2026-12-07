@@ -1,0 +1,30 @@
+BLAUNCHER — 75-SECOND TRAILER / CREATOR VOICE SCRIPT
+Record in your own voice. Suggested pace: about 165 words/minute.
+The MP4 is intentionally silent and captioned, ready for your recording.
+This is a motion-graphics explainer, not gameplay footage or a performance benchmark.
+
+Website: https://blauncher-beta-download.vercel.app/
+
+00s–07s | BLAUNCHER / ANDROID
+Small screen. Big worlds. Meet BLauncher, an open-source Minecraft Java launcher for Android.
+
+07s–15s | 01 / A FRESH FOUNDATION
+Updated with Zalith Launcher two point nine point two, while keeping BLauncher settings, controls, and creator credit.
+
+15s–23s | 02 / FIND YOUR NEXT OBSESSION
+Discover mods through Modrinth and CurseForge integrations. Downloads depend on connectivity, provider access, and project permissions.
+
+23s–35s | 03 / KNOW THE DIFFERENCE
+Choose an FPS limit, then observe measured output. The target does not create extra frames. The overlay measures renderer submissions, not your screen refresh rate.
+
+35s–45s | 04 / MORE INFORMATION. FEWER PROMISES.
+Performance depends on hardware, renderer, mods, VSync, and heat. Start conservatively. Protection is advisory, and Rust stage one is not a guaranteed speed boost.
+
+45s–54s | 05 / YOUR SETUP. YOUR WAY.
+Personalize colours, wallpapers, and controls. Offline mode can use games already installed, when required files and account conditions are satisfied.
+
+54s–63s | 06 / KEEP WHAT MATTERS
+Protect your worlds with encrypted ZIP backups in Settings, Other, Backup. Keep your password and a separate copy before testing an update.
+
+63s–75s | YOUR NEXT ADVENTURE STARTS HERE
+Scan the code or follow the website link for BLauncher. Android eight and newer. This is a test preview: back up first, then explore.

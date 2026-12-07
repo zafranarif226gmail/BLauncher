@@ -1,43 +1,19 @@
-# Verification record — website update for BLauncher 2.11.0 Rust stage 1
+# Website refresh verification
 
-## Pinned release
+## Locally checked
 
-- Version: 2.11.0-rust-stage1-preview; Android 8+, universal debug-signed preview.
-- Source commit: 1499656da834ee5ff9774fa2b06db3170293a5d4.
-- Successful Android build: https://github.com/zafranarif226gmail/BLauncher/actions/runs/47346731374.
-- APK size: 459,627,103 bytes.
-- APK SHA-256 (GitHub published asset digest): 9f8cabd67efdbe4db48da5b21dd2eb229f087a3095af9e8b14f38616fec5e6e8.
-- Includes bundled intros, encrypted ZIP backups, automatic offline mode and no Google login.
-- Backup is under Settings → Other directly below the creator credit.
-- Native CurseForge search still requires an authorized API key; one is not bundled.
-- The APK offers an explicit official-website browser fallback, not native API results.
+- 53 Chromium assertions at 360/390/768/1440 widths, including no horizontal overflow and no serious/critical axe WCAG A/AA findings.
+- Exact creator-credit wording, links and red colour in both locations.
+- Removed obsolete Google-login FAQ/marketing text; eight remaining disclosures.
+- Correct internal app version 2.12.0, renamed APK, SHA-256, build URL and download route; malformed metadata disables downloading.
+- QR bitmap decodes to https://blauncher-beta-download.vercel.app/.
+- Trailer generator exports 75 seconds / 1800 frames / 24 fps / 1280×720 H.264. The QR is decoded again from a frame extracted from the encoded movie. The export is intentionally silent, ready for the creator's own voice recording.
+- Screenshots inspected at desktop/mobile; procedural trailer title/FPS/end cards inspected.
 
-- Measured FPS counts successful submissions over real capture intervals. It is not
-  the configured target, physical screen scanout or a guaranteed speed increase.
-- Failed swaps are excluded; full stalled windows are zero; unverifiable renderer
-  data (including direct Vulkan and VirGL) displays FPS: —.
-- Native sampling and Kotlin history tests passed in the hosted APK build.
+## Hosted checks
 
-- Rust migration stage 1: FPS options planning and measured history run in the
-  real Rust core. UI, filesystem adapter, rendering hooks and other domains have
-  not yet been rewritten in Rust. No FPS boost is claimed.
-- Rust unit tests, Clippy and host JNI/legacy-backup/history regressions passed;
-  the APK includes libblauncher_core.so for all four ABIs.
+The explicitly dispatched `.github/workflows/website-verify.yml` publishes the small media/checksum/source-ZIP assets without rebuilding or changing the APK, and separately verifies the live website and full APK transfer. The exact run/deployment receipt is recorded in `docs/WEBSITE-REFRESH-2.12.0.md` after completion. Publishing and verification are separate options so an old live site is never used as evidence for a new source tree.
 
-## Website checks
+## Not claimed
 
-Local Chromium: **52 checks passed**, including four responsive widths (360, 390,
-768 and 1440 px) and no serious/critical axe findings. Desktop and mobile
-screenshots were generated for review.
-
-The included browser suite checks release metadata, version-derived download filename,
-APK request routing, source links, top/bottom exact creator text and red linked name,
-feature text, nine FAQ disclosures,
-clipboard, invalid metadata, reduced motion, four responsive widths and serious/critical
-axe WCAG A/AA findings. The APK click is intercepted in browser tests; it is not proof
-of real binary transfer. The separate hosted delivery workflow checks the complete
-APK size/hash/ZIP CRC/video assets, public ZIP, and eight live runtime files.
-
-See docs/WEBSITE-DELIVERY.md in the repository for deployment and live verification
-results after this update is published. A READY deployment alone is not a browser test.
-Physical-phone navigation, game performance and backup restore remain unverified.
+No physical Android device tests, gameplay FPS results, guaranteed performance/heat protection, exhaustive manual accessibility audit, complete Rust rewrite or user-voice recording. Browser download routing uses an intercepted request; complete binary transport is checked separately. The QR destination is not the custom domain previously observed serving a parking page.
