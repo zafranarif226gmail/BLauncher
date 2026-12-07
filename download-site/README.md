@@ -8,7 +8,7 @@ The download points to the exact tested **2.12.0-rust-stage1-zalith-2.9.2-previe
 
 The cream/forest/lime editorial redesign retains both exact red linked creator credits, removes the obsolete Google-login FAQ and related marketing text, explains target versus measured FPS without promises, and keeps practical installation/backup/signing information. It adds a 75-second captioned trailer link, a narration script for the creator to record and a directly scannable/downloadable website QR.
 
-The trailer is original procedural motion graphics, not footage of gameplay or a fabricated benchmark. It is intentionally silent pending the creator's own voice recording. It summarizes key features; it is not an exhaustive manual. No external music, footage, generated speech or voice imitation is used. The MP4, SRT and script are published alongside the APK on GitHub Releases. The QR uses the known working vercel.app URL, not the unverified custom domain.
+The trailer now includes a glossy phone model, animated screen power-on, a BLauncher reveal, landscape UI illustrations, touch ripples, colour changes and a target-slider example across twelve brisk chapters. It is original procedural motion graphics, not device/gameplay footage or a fabricated benchmark. The narration script is about 232 words in 75 seconds, versus 161 words in the first edition, for a faster future voiceover. It is intentionally silent pending the creator's own voice recording. It summarizes key features; it is not an exhaustive manual. No external music, footage, generated speech or voice imitation is used. The MP4, SRT and script are published alongside the APK on GitHub Releases. The QR uses the known working vercel.app URL, not the unverified custom domain.
 
 ## Local verification
 

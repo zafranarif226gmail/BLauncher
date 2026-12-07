@@ -31,7 +31,11 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install pillow==11.3.0 qrcode==8.2 imageio-ffmpeg==0.6.0 zxing-cpp==2.3.0
-      - name: Render genuine voice-ready trailer and verify QR from encoded video
+      - name: Inspect the exact published APK without executing it
+        run: |
+          python -m unittest discover -s .github/scripts -p test_trailer_manifest.py -v
+          python scripts/inspect_trailer_apk.py
+      - name: Render animated landscape-phone trailer and verify QR from encoded video
         run: |
           python scripts/make_trailer.py
           python scripts/package_website.py
@@ -55,10 +59,11 @@ jobs:
           cp download-site/assets/website-qr.png promotional-media/BLauncher-website-QR.png
           cp download-site/assets/website-qr.svg promotional-media/BLauncher-website-QR.svg
           gh release upload fix-preview-b077b1be \
-            promotional-media/SHA256SUMS.txt promotional-media/BLauncher-trailer-75s.mp4 \
+            promotional-media/SHA256SUMS.txt promotional-media/BLauncher-trailer-animated-75s.mp4 \
             promotional-media/BLauncher-trailer-script.txt promotional-media/BLauncher-trailer-captions.srt \
             promotional-media/BLauncher-website-QR.png promotional-media/BLauncher-website-QR.svg \
-            promotional-media/BLauncher-website-2.12.0.zip promotional-media/trailer-verification.json --clobber
+            promotional-media/BLauncher-website-2.12.0.zip promotional-media/trailer-verification.json \
+            promotional-media/apk-trailer-inspection.json --clobber
       - uses: actions/upload-artifact@v7
         if: always()
         with:

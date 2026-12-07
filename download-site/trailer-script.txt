@@ -1,30 +1,43 @@
-BLAUNCHER — 75-SECOND TRAILER / CREATOR VOICE SCRIPT
-Record in your own voice. Suggested pace: about 165 words/minute.
-The MP4 is intentionally silent and captioned, ready for your recording.
-This is a motion-graphics explainer, not gameplay footage or a performance benchmark.
+BLAUNCHER — ANIMATED 75-SECOND TRAILER / FAST CREATOR VOICE SCRIPT
+Record in your own voice. Brisk delivery: roughly 180–200 words/minute with short pauses.
+Shorter feature beats and a denser script than the first edition. No speech or sped-up audio is generated.
+The MP4 is intentionally silent. Add your voice recording in your editor.
+Phone screens are source-informed illustrations, not emulator/device captures or gameplay benchmarks.
 
 Website: https://blauncher-beta-download.vercel.app/
 
-00s–07s | BLAUNCHER / ANDROID
-Small screen. Big worlds. Meet BLauncher, an open-source Minecraft Java launcher for Android.
+00s–05s | BLAUNCHER / SCREEN ON
+Small screen, big worlds. This is BLauncher: Minecraft Java on Android, made for your next adventure.
 
-07s–15s | 01 / A FRESH FOUNDATION
-Updated with Zalith Launcher two point nine point two, while keeping BLauncher settings, controls, and creator credit.
+05s–11s | 01 / OPEN YOUR LAUNCHER
+Open the launcher, skip the optional intro, and find your version cards, account tools, and launch controls.
 
-15s–23s | 02 / FIND YOUR NEXT OBSESSION
-Discover mods through Modrinth and CurseForge integrations. Downloads depend on connectivity, provider access, and project permissions.
+11s–17s | 02 / BUILD YOUR SETUP
+Manage installed versions and choose your setup. Game files, runtimes, Minecraft ownership, and account requirements still matter.
 
-23s–35s | 03 / KNOW THE DIFFERENCE
-Choose an FPS limit, then observe measured output. The target does not create extra frames. The overlay measures renderer submissions, not your screen refresh rate.
+17s–23s | 03 / DISCOVER SOMETHING NEW
+Explore mods through Modrinth and CurseForge integrations. Search and downloads depend on connectivity, provider access, and project permissions.
 
-35s–45s | 04 / MORE INFORMATION. FEWER PROMISES.
-Performance depends on hardware, renderer, mods, VSync, and heat. Start conservatively. Protection is advisory, and Rust stage one is not a guaranteed speed boost.
+23s–30s | 04 / SET YOUR TARGET
+In Other settings, choose an FPS limit. The selected target changes a game option; it does not create frames or guarantee performance.
 
-45s–54s | 05 / YOUR SETUP. YOUR WAY.
-Personalize colours, wallpapers, and controls. Offline mode can use games already installed, when required files and account conditions are satisfied.
+30s–36s | 05 / READ WHAT IS MEASURED
+Measured output counts renderer submissions over time, not screen refresh. Unknown data stays blank. There are no invented benchmark results here.
 
-54s–63s | 06 / KEEP WHAT MATTERS
-Protect your worlds with encrypted ZIP backups in Settings, Other, Backup. Keep your password and a separate copy before testing an update.
+36s–42s | 06 / STAY IN CONTROL
+Hardware, renderer, mods, VSync, and heat all affect results. Start conservatively. Device protection is advisory, not a cooling system.
 
-63s–75s | YOUR NEXT ADVENTURE STARTS HERE
-Scan the code or follow the website link for BLauncher. Android eight and newer. This is a test preview: back up first, then explore.
+42s–48s | 07 / MAKE IT FEEL LIKE YOU
+Make the setup yours with colours, wallpapers, controls, and profiles. The updated Zalith foundation keeps BLauncher customizations and creator credit.
+
+48s–54s | 08 / PREPARE TO UNPLUG
+Offline mode handles lost connectivity. Installed games still need all required files and valid account conditions. Online servers need internet.
+
+54s–61s | 09 / KEEP WHAT MATTERS
+Find Backup below the creator credit in Other settings. Export encrypted ZIP files, keep your password, and protect a separate copy before testing.
+
+61s–65s | 10 / OPEN SOURCE. STILL EVOLVING.
+Android eight and newer. Open source. A test preview, not a completed Rust rewrite.
+
+65s–75s | SCAN IT. SAVE IT. MAKE IT YOURS.
+Scan the website code, download BLauncher, and make it yours. Back up first, check compatibility, and test on your phone before relying on this preview.

@@ -7,6 +7,7 @@
 - Removed obsolete Google-login FAQ/marketing text; eight remaining disclosures.
 - Correct internal app version 2.12.0, renamed APK, SHA-256, build URL and download route; malformed metadata disables downloading.
 - QR bitmap decodes to https://blauncher-beta-download.vercel.app/.
+- The revised trailer has 12 brisk chapters and a lit landscape phone, original packaged artwork and clearly labelled illustrated UI; its denser 232-word script supports faster future narration.
 - Trailer generator exports 75 seconds / 1800 frames / 24 fps / 1280×720 H.264. The QR is decoded again from a frame extracted from the encoded movie. The export is intentionally silent, ready for the creator's own voice recording.
 - Screenshots inspected at desktop/mobile; procedural trailer title/FPS/end cards inspected.
 
