@@ -69,6 +69,24 @@ jobs:
           fi
           test -f "$ndk/source.properties"
           echo "ANDROID_NDK_HOME=$ndk" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Generate upstream Blender rig export required by PetLib regression tests
+        run: |
+          python -m pip install 'bpy==5.0.1'
+          python - <<'PYRIG'
+          import bpy, runpy, sys
+          from pathlib import Path
+          root = Path.cwd()
+          rig = root / 'PetLib/tools/rig'
+          bpy.ops.wm.open_mainfile(filepath=str(rig / 'rig.blend'))
+          sys.argv = ['export_base.py', '--', str(root)]
+          runpy.run_path(str(rig / 'script/export_base.py'), run_name='__main__')
+          PYRIG
+          python PetLib/tools/rig/script/reference_clips.py "$PWD"
+          python PetLib/tools/rig/script/merge_channels.py "$PWD"
+          python PetLib/tools/rig/script/validate_glb.py PetLib/tools/rig/out/rig-export.glb
       - name: Test and lint real Rust launcher core
         run: |
           set -euo pipefail
@@ -82,7 +100,7 @@ jobs:
           from pathlib import Path
           p = Path('rust-check.log')
           if p.exists():
-              text = '\n'.join(p.read_text(errors='replace').splitlines()[-140:])[:14000]
+              text = '\n'.join(p.read_text(errors='replace').splitlines()[-36:])[-3700:]
               print('::error title=Rust validation details::' + text.replace('%','%25').replace('\r','%0D').replace('\n','%0A'))
           PYRUST
       - name: Verify staged Rust integration and preserved app features
