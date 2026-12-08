@@ -32,6 +32,17 @@ const mime = {'.html':'text/html','.css':'text/css','.js':'text/javascript','.js
     const base=process.env.SITE_URL||`http://127.0.0.1:${server.address().port}`;
     await page.goto(base,{waitUntil:'networkidle'});
     assert.match(await page.title(),/BLauncher/);checks++;
+    await page.waitForTimeout(2100);
+    assert.equal(await page.locator('.site-loader.active').count(),0);checks++;
+    const motion=page.locator('.motion-toggle');
+    assert.equal(await motion.isVisible(),true);checks++;
+    await motion.click();
+    assert.equal(await motion.getAttribute('aria-pressed'),'true');checks++;
+    assert.equal(await page.locator('.world').evaluate(el=>getComputedStyle(el).animationName),'none');checks++;
+    await motion.click();
+    assert.equal(await motion.getAttribute('aria-pressed'),'false');checks++;
+    assert.equal(await page.locator('.feature-card').first().evaluate(el=>getComputedStyle(el).opacity),'1');checks++;
+
     assert.equal(await page.locator('#apk-download').getAttribute('href'),release.apkUrl);checks++;
     assert.equal(await page.locator('#apk-download').getAttribute('aria-disabled'),null);checks++;
     assert.equal(await page.locator('#checksum').textContent(),release.sha256);checks++;
@@ -91,6 +102,12 @@ const mime = {'.html':'text/html','.css':'text/css','.js':'text/javascript','.js
     assert.deepEqual(missing,[]);checks++;
     await page.emulateMedia({reducedMotion:'reduce'});
     assert.equal(await page.locator('.world').evaluate(el=>getComputedStyle(el).animationName),'none');checks++;
+    assert.equal(await page.locator('.site-loader.active').count(),0);checks++;
+    const noJS=await browser.newContext({javaScriptEnabled:false});
+    const staticPage=await noJS.newPage();await staticPage.goto(base);
+    assert.equal(await staticPage.locator('.site-loader').isVisible(),false);checks++;
+    assert.equal(await staticPage.locator('.feature-card').first().isVisible(),true);checks++;
+    await noJS.close();
     const badContext=await browser.newContext();const badPage=await badContext.newPage();
     await badPage.route('**/release.js',r=>r.fulfill({contentType:'text/javascript',body:'window.BLAUNCHER_RELEASE = {apkUrl:"javascript:alert(1)"};'}));
     await badPage.goto(base,{waitUntil:'networkidle'});

@@ -27,3 +27,19 @@ From the repository root, `scripts/make_trailer.py` reproducibly creates the QR,
 Deploy this directory to the existing Vercel `blauncher-beta-download` project. No API, environment secret or download proxy is required. The APK and trailer come directly from pinned GitHub release assets. Keep `vercel.json` headers and the explicit runtime-file allowlist. Do not include dependencies, caches, Android inputs, user data or credentials in a website deployment.
 
 BLauncher is an unofficial modified version of Zalith Launcher. The source and site are GPL-3.0; original credits and licensing are retained. Minecraft is a separate product with its own ownership/account requirements.
+
+## Orbit motion redesign
+
+Dark violet / mint glass-like surfaces across every section, animated gradient headlines,
+floating world console, orbital background rings, hover lift, button sheen, FAQ entry,
+section entrances and a scroll progress line. First visit per tab has a short animated
+brand intro (under two seconds); it is a cosmetic website transition, not APK/game loading.
+It never captures pointer input or locks scrolling, auto-hides in CSS independently of JS,
+and is absent without JS or with reduced motion. A persistent Pause animations button
+and OS reduced-motion support disable continuous motion. The loader is skipped on deep
+links and repeat tab visits. Content is never dependent on animation completing.
+
+62 browser assertions cover responsive layouts, both exact creator credits, the pinned
+BlauncherBeta_1.0.apk route, metadata failure, loader dismissal, pause/resume,
+no-JavaScript fallback, accessibility and reduced motion. No new third-party runtime,
+tracking, network font, or app/APK change was added.

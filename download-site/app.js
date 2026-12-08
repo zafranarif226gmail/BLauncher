@@ -1,5 +1,58 @@
 'use strict';
 (() => {
+  // Cosmetic initialization is independent of release validation; failures never
+  // trap the visitor in a loading overlay or unlock an unverified download.
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const toggle = document.querySelector('.motion-toggle');
+  const loader = document.querySelector('.site-loader');
+  let paused = false;
+  try { paused = localStorage.getItem('blauncher-motion') === 'paused'; } catch {}
+  const applyMotion = () => {
+    document.documentElement.classList.toggle('motion-paused', paused || reduced.matches);
+    toggle.textContent = paused || reduced.matches ? 'Enable animations' : 'Pause animations';
+    toggle.setAttribute('aria-pressed', String(paused || reduced.matches));
+  };
+  toggle.hidden = false;
+  applyMotion();
+  toggle.addEventListener('click', () => {
+    paused = !document.documentElement.classList.contains('motion-paused');
+    if (reduced.matches && !paused) {
+      toggle.textContent = 'Reduced motion enabled on device';
+      return;
+    }
+    try { localStorage.setItem('blauncher-motion', paused ? 'paused' : 'enabled'); } catch {}
+    applyMotion();
+  });
+  reduced.addEventListener('change', applyMotion);
+  let seen = false;
+  try { seen = sessionStorage.getItem('blauncher-intro') === 'seen'; sessionStorage.setItem('blauncher-intro', 'seen'); } catch {}
+  if (!seen && !paused && !reduced.matches && !location.hash) {
+    loader.classList.add('active');
+    // CSS also dismisses the noninteractive overlay if timers/JS fail later.
+    setTimeout(() => loader.remove(), 2000);
+  } else loader.remove();
+  const targets = document.querySelectorAll('.feature-card, .section-heading, .fps-diagram, .trailer-panel, .qr-card, .download-card, .steps article, .verification');
+  if ('IntersectionObserver' in window && !reduced.matches && !paused) {
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    }), {threshold: 0.06});
+    targets.forEach(el => { el.classList.add('reveal-ready'); observer.observe(el); });
+    // Never leave informational content permanently hidden on observer failure.
+    setTimeout(() => targets.forEach(el => el.classList.add('is-visible')), 8000);
+  }
+  const meter = document.querySelector('.scroll-meter');
+  let ticking = false;
+  const updateScroll = () => {
+    const range = document.documentElement.scrollHeight - innerHeight;
+    meter.style.transform = `scaleX(${range > 0 ? Math.max(0, Math.min(1, scrollY / range)) : 0})`;
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(updateScroll); } }, {passive:true});
+  addEventListener('resize', updateScroll);
+  updateScroll();
   const release = window.BLAUNCHER_RELEASE;
   const status = document.getElementById('download-status');
   const download = document.getElementById('apk-download');
