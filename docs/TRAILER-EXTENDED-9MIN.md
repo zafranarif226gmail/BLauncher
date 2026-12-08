@@ -109,3 +109,12 @@ Both local/hosted runs verified complete decode, exact nine-minute duration, no 
 User direction: make the trailer feel deliberately edited rather than an automated slideshow. `scripts/redesign_extended_trailer.py` replaces the prior orbital template with ink/paper/vermilion art direction, oversized typographic openings, alternating left/right product compositions, wide detail cards and quiet text-only cuts. Landscape UI illustrations are fitted inside their composition bounds. Restrained camera drift and short solid wipes replace the constant tilted phone and decorative starfield. Full-frame loading remains unnumbered; actual content starts at step 1. No AI narration corner badge.
 
 Preserves exactly 540 seconds, existing acoustic subtitle timestamps, exact creator credit, final-minute website QR, and the approved louder/ducked soundtrack. Audio is stream-copied (AAC packet hash checked) rather than recomposed or re-encoded. It remains programmatic animation and AI narration, not human-shot footage. No website/APK modifications or gameplay/performance claims. Prior movies retained under their original names. A new `publish_editorial` workflow input publishes the fresh filename after full decode, duration, AAC integrity and compressed-frame QR checks.
+
+### Editorial publication receipt
+
+Final workflow https://github.com/zafranarif226gmail/BLauncher/actions/runs/48036583785 **SUCCESS**, source `eb9d8e4e6`. First draft run `48036027505` was cancelled to correct low-contrast body copy before final publication. Five redesign tests and eight existing trailer tests passed locally. Final export verified by full decode, exact 540-second duration, final QR at 485/510/537 seconds and byte-identical AAC packets to the approved louder soundtrack (packet SHA-256 `14d26eec4fd8701727f215c081a269af3c4d1a72ac12e1a1373b078d27d906ef`). Representative loading, light/dark feature, reversed device and QR frames visually inspected; landscape illustrations stay inside their composition bounds.
+
+Published asset **849871656**, **20,010,917 bytes**, SHA-256 **abad3ef5ea5674d9d93133ac5bfa7e5ad0e40d49b4d97889f55ef82313abc282**:
+https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-b077b1be/BLauncher-9min-editorial-redesign.mp4
+
+Local export is separately encoded: 20,005,501 bytes / SHA-256 `f0e27dc606a0bc4a21e1fd8017add43739fc252538b15d4d002faea1f3db6981`. The published asset/report are the hosted verification authority; do not substitute the local movie hash for the release hash. No website or APK changes.
