@@ -26,6 +26,10 @@ on:
         description: Render and publish the nine-minute narrated animated trailer
         type: boolean
         default: false
+      publish_animated:
+        description: Publish the Aurora redesign with more animation and the approved clear soundtrack
+        type: boolean
+        default: false
       publish_editorial:
         description: Render and publish the editorial trailer redesign with the approved soundtrack
         type: boolean
@@ -47,6 +51,42 @@ on:
 permissions:
   contents: read
 jobs:
+  animated:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_animated
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==2.3.3 pillow==11.3.0 qrcode==8.2 imageio-ffmpeg==0.6.0 zxing-cpp==2.3.0
+      - name: Fetch approved soundtrack edition with pinned SHA-256
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p promotional-media/extended
+          gh release download fix-preview-b077b1be -p BLauncher-extended-trailer-9min-new-music.mp4 -D promotional-media/extended
+          echo '57279c5d12c8261b81813cfc33621a5d66c32f5cbe9d1f6a6cebd0f09ee88445  promotional-media/extended/BLauncher-extended-trailer-9min-new-music.mp4' | sha256sum -c -
+      - name: Test and render Aurora motion compositions
+        run: |
+          python -m unittest discover -s .github/scripts -p test_animated_trailer.py -v
+          python scripts/animate_extended_trailer.py --workers 2
+      - name: Publish redesigned trailer, keeping earlier editions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload fix-preview-b077b1be promotional-media/aurora/BLauncher-9min-animated-redesign.mp4 promotional-media/aurora/BLauncher-animated-verification.json --clobber
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: animated-trailer-evidence
+          path: |
+            promotional-media/aurora/*verification.json
+            promotional-media/aurora/preview-*.png
+            promotional-media/aurora/qr-check-*.png
   editorial:
     if: github.event_name == 'workflow_dispatch' && inputs.publish_editorial
     runs-on: ubuntu-latest

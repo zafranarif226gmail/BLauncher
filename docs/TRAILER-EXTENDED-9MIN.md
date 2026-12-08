@@ -118,3 +118,13 @@ Published asset **849871656**, **20,010,917 bytes**, SHA-256 **abad3ef5ea5674d9d
 https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-b077b1be/BLauncher-9min-editorial-redesign.mp4
 
 Local export is separately encoded: 20,005,501 bytes / SHA-256 `f0e27dc606a0bc4a21e1fd8017add43739fc252538b15d4d002faea1f3db6981`. The published asset/report are the hosted verification authority; do not substitute the local movie hash for the release hash. No website or APK changes.
+
+## Aurora redesign — more animation
+
+User rejected the plain editorial style ("tak cantik") and requested another redesign with more animation. `scripts/animate_extended_trailer.py` is a separate edition; previous movies/scripts remain unchanged.
+
+New dark cyan/violet chapter palettes, luminous layered stages, assembling isometric-voxel B loading ident, staggered/eased title entrances, moving perspective lattice, particles, travelling spline highlights, independent floating device/platform/cube motion and animated feature badges. Each content beat now changes its hero/diagram shot every four seconds rather than holding a slide. Chapter-specific sequences animate version/provider cards, configured-limit slider (separate from unknown measured FPS), advisory device rings, colour swatches and backup flow. They are illustrations, not device recordings or benchmarks. Full-screen loading remains separate from numbering; 44 numbered content beats remain.
+
+Speech, approved louder ducked music and acoustic subtitle timestamps stay unchanged. AAC is stream-copied and packet-hash checked at export; exactly 540 seconds. QR pixels stay stationary with their quiet zone while the surrounding scene animates. Exact creator credit retained in a protected footer; no top-corner AI message. Website/APK untouched.
+
+Six new regression tests check motion across all 44 beats, animation in all eight feature diagrams, stationary/decodable final QR, unnumbered loading, text-panel fit/contrast, and caption/credit separation. Initial raw-frame measurement: minimum 2.9% changed pixels over half a second in the sampled hero regions across all content beats. Publication additionally requires complete video/audio decode, exact duration, compressed-frame QR at 485/510/537 seconds and exact approved AAC packet identity.
