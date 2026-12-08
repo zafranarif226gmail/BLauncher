@@ -22,6 +22,10 @@ on:
         description: Publish downloadable APK and website logo images
         type: boolean
         default: false
+      publish_extended:
+        description: Render and publish the nine-minute narrated animated trailer
+        type: boolean
+        default: false
       verify_live:
         description: Verify the deployed website and full APK transfer
         type: boolean
@@ -35,6 +39,37 @@ on:
 permissions:
   contents: read
 jobs:
+  extended:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_extended
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==2.3.3 pillow==11.3.0 qrcode==8.2 imageio-ffmpeg==0.6.0 zxing-cpp==2.3.0
+      - name: Validate chapter structure, subtitles, loading animation and QR
+        run: python -m unittest discover -s .github/scripts -p test_extended_trailer.py -v
+      - name: Render nine-minute original tour with AI narration and instrumental
+        run: python scripts/make_extended_trailer.py --workers 2
+      - name: Publish new long-form trailer without changing the website or APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload fix-preview-b077b1be promotional-media/extended/BLauncher-extended-trailer-9min.mp4 promotional-media/extended/BLauncher-9min-English.srt promotional-media/extended/BLauncher-9min-script.txt promotional-media/extended/BLauncher-9min-website-QR.png promotional-media/extended/BLauncher-9min-verification.json --clobber
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: nine-minute-trailer-evidence
+          path: |
+            promotional-media/extended/*verification.json
+            promotional-media/extended/voice-timing.json
+            promotional-media/extended/preview-*.png
+            promotional-media/extended/*.srt
+            promotional-media/extended/*script.txt
   logos:
     if: github.event_name == 'workflow_dispatch' && inputs.publish_logos
     runs-on: ubuntu-latest
