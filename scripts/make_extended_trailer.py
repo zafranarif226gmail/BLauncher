@@ -26,13 +26,12 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'promotional-media/extended'
 FF=imageio_ffmpeg.get_ffmpeg_exe()
 SITE='https://blauncher-beta-download.vercel.app/'
-NAME='BLauncher-extended-trailer-9min.mp4'
+NAME='BLauncher-extended-trailer-9min-loading-fix.mp4'
 W,H,FPS,SECONDS,RATE=1280,720,24,540,32000
 BG,WHITE,ACCENT,MUTED='#090d1d','#f2efff','#bfb0ff','#b9c4dd'
 # Each minute has five distinct twelve-second visual beats, not a stretched 75s loop.
 CHAPTERS=[
  ('WELCOME TO YOUR LAUNCHPAD','Small screen. / Big worlds.', 'boot',[
-  ('A NEW BEGINNING','A custom loading sequence. An original extended tour.'),
   ('SCREEN ON','BLauncher artwork appears on an illustrated phone.'),
   ('YOUR LAUNCHPAD','Versions, accounts, discovery and launch controls.'),
   ('KNOW WHAT YOU SEE','Illustrated UI, not Android gameplay footage.'),
@@ -197,24 +196,48 @@ def phone_cached(kind,tick):
     return phone_frame(10+tick/12,tick/12,kind)
 
 
-def loading_art(image,time,chapter):
-    d=ImageDraw.Draw(image);cx,cy=970,308
-    for j,r in enumerate((82,111,144)):
-        angle=int(time*(45+j*20))%360
-        d.arc((cx-r,cy-r,cx+r,cy+r),angle,angle+245,fill=['#c5afff','#75e6d4','#756a9c'][j],width=3)
-        a=math.radians(angle);x=cx+r*math.cos(a);y=cy+r*math.sin(a)
-        d.ellipse((x-5,y-5,x+5,y+5),fill=WHITE)
-    # Kinetic B built from offset tiles, settled on the loading screen.
+def visual_state(t):
+    chapter=min(8,int(t//60));local=t-chapter*60
+    intro=6.0 if chapter<8 else 0.0
+    if local<intro:return chapter,True,None,local,intro
+    count=len(CHAPTERS[chapter][3]);length=(60-intro)/count
+    elapsed=local-intro;step=min(count-1,int(elapsed/length))
+    return chapter,False,step,elapsed-step*length,length
+
+
+def loading_frame(t,captions):
+    """Dedicated full-frame interstitial: deliberately no chapter/step labels."""
+    im=base_image(1).copy();d=ImageDraw.Draw(im);cx,cy=640,298
+    local=t%60
+    for i in range(38):
+        angle=i*.7+t*.25;radius=240+(i%5)*16
+        x=cx+math.cos(angle)*radius*1.6;y=cy+math.sin(angle)*radius*.7
+        d.ellipse((x-1,y-1,x+1,y+1),fill='#4c5779')
+    for j,r in enumerate((151,191,229)):
+        angle=int(t*(38+j*19))%360
+        d.arc((cx-r,cy-r,cx+r,cy+r),angle,angle+245,fill=['#c5afff','#75e6d4','#756a9c'][j],width=4)
+        rad=math.radians(angle);x=cx+r*math.cos(rad);y=cy+r*math.sin(rad)
+        d.ellipse((x-7,y-7,x+7,y+7),fill=WHITE)
     for row,col in [(0,0),(0,1),(1,0),(1,2),(2,0),(2,1),(3,0),(3,2),(4,0),(4,1)]:
-        off=8*math.sin(time*2+row*.7+col)
-        x=cx-37+col*25;y=cy-60+row*25+off
-        d.rounded_rectangle((x,y,x+21,y+21),radius=4,fill=ACCENT)
-    d.text((818,478),'CUSTOM LOADING ANIMATION',font=font(16,True),fill=WHITE)
-    d.text((804,509),'Illustration — not actual startup timing',font=font(13),fill=MUTED)
-    for n in range(12):
-        x=819+n*25
-        color='#81dfd5' if (n+int(time*5))%12<5 else '#37334e'
-        d.rounded_rectangle((x,549,x+17,554),radius=2,fill=color)
+        off=5*math.sin(t*2+row*.7+col)
+        x=cx-55+col*38;y=cy-92+row*38+off
+        d.rounded_rectangle((x,y,x+31,y+31),radius=6,fill=ACCENT)
+    title='BLAUNCHER'
+    d.text(((W-d.textlength(title,font=font(38,True)))/2,30),title,font=font(38,True),fill=WHITE)
+    title='LOADING YOUR NEXT ADVENTURE'
+    d.text(((W-d.textlength(title,font=font(17,True)))/2,540),title,font=font(17,True),fill=WHITE)
+    for n in range(24):
+        x=354+n*24
+        color='#81dfd5' if (n+int(t*7))%24<9 else '#37334e'
+        d.rounded_rectangle((x,510,x+16,515),radius=2,fill=color)
+    label='Custom animation · not actual app loading time'
+    d.text(((W-d.textlength(label,font=font(13)))/2,570),label,font=font(13),fill=MUTED)
+    for a,b,tile in captions:
+        if a<=t<b:im.paste(tile,(0,0),tile);break
+    d=ImageDraw.Draw(im);x=48
+    for text,color in [('Made by ',WHITE),('Arif the gamer','#ff8282'),(' and other developer',WHITE)]:
+        d.text((x,667),text,font=font(13,True),fill=color);x+=d.textlength(text,font=font(13,True))
+    return im
 
 
 def caption_tile(text):
@@ -232,9 +255,10 @@ def caption_tile(text):
 
 
 def render_frame(t,captions):
-    chapter=min(8,int(t//60));local=t-chapter*60
+    chapter,loading,beat,bt,beat_length=visual_state(t)
+    if loading:return loading_frame(t,captions)
+    local=t-chapter*60
     title,head,kind,beats=CHAPTERS[chapter]
-    beat=min(4,int(local//12));bt=local-beat*12
     label,detail=beats[beat]
     im=base_image(chapter%3).copy();d=ImageDraw.Draw(im)
     for i in range(32):
@@ -256,8 +280,8 @@ def render_frame(t,captions):
     for j,line in enumerate(lines):d.text((46+offset,170+j*(size+10)),line,font=font(size,True),fill=WHITE if j==0 else ACCENT)
     d.text((50,329),f'{beat+1:02d}  {label}',font=font(17,True),fill='#8ee9dc')
     wrapped(d,detail,50,369,515,font(22),leading=1.5)
-    # An animated step ladder connects five distinct explanatory beats.
-    for n in range(5):
+    # Loading is separate; only actual content appears in the step ladder.
+    for n in range(len(beats)):
         x=50+n*99
         d.rounded_rectangle((x,489,x+80,494),radius=2,fill=ACCENT if n<=beat else '#3a3653')
         d.text((x,509),f'STEP {n+1}',font=font(10,mono=True),fill=MUTED)
@@ -266,14 +290,12 @@ def render_frame(t,captions):
         im.paste(qr,(831,178));d=ImageDraw.Draw(im)
         d.text((840,513),'SCAN TO OPEN THE WEBSITE',font=font(16,True),fill='#9be9d9')
         d.text((50,552),'blauncher-beta-download.vercel.app',font=font(20,True),fill=WHITE)
-    elif local<6:
-        loading_art(im,t,chapter)
     else:
         active=kind
-        if chapter==0:active='boot' if local<12 else ('home' if beat%2 else 'versions')
+        if chapter==0:active='boot' if beat==0 else ('home' if beat%2 else 'versions')
         if chapter==4 and beat>=2:active='measure'
         if chapter==7:active='offline' if beat<2 else 'backup'
-        tick=int((local%12)*12)
+        tick=int((bt%12)*12)
         p=phone_cached(active,tick)
         # A new camera move: lateral dolly + gentle scale + tilt on beat transitions.
         scale=.90+.045*math.sin(t*.5)
@@ -285,7 +307,7 @@ def render_frame(t,captions):
         d=ImageDraw.Draw(im)
         d.text((716,552),'ILLUSTRATED UI · NOT A DEVICE RECORDING',font=font(11,mono=True),fill=MUTED)
         # A scan sweep stops outside subtitles and never obscures screen text.
-        d.line((714,567,714+int(485*(bt/12)),567),fill='#7de8d5',width=2)
+        d.line((714,567,714+int(485*(bt/beat_length)),567),fill='#7de8d5',width=2)
     # Captions are pre-rendered and keep clear of QR and permanent credits.
     for a,b,tile in captions:
         if a<=t<b:im.paste(tile,(0,0),tile);break
@@ -336,7 +358,7 @@ def verify():
     probe=subprocess.run([FF,'-i',str(path)],capture_output=True,text=True).stderr
     assert 'Audio: aac' in probe and 'Video: h264' in probe
     report={'file':NAME,'durationSeconds':540,'fps':FPS,'frames':12960,'width':W,'height':H,
-        'chapters':9,'distinctVisualBeats':45,'audio':'selected AI narrator + original synthesized 108-BPM score',
+        'chapters':9,'distinctVisualBeats':sum(len(c[3]) for c in CHAPTERS),'loadingIsANumberedStep':False,'loadingPresentation':'dedicated full-screen interstitial; first content step follows loading','audio':'selected AI narrator + original synthesized 108-BPM score',
         'captions':'burned-in English + SRT; estimated phrase timing, not forced word alignment',
         'qr':SITE,'qrDecodedFromCompressedFramesAtSeconds':decodes,'qrHeldForSeconds':60,
         'size':len(data),'sha256':hashlib.sha256(data).hexdigest(),
@@ -354,7 +376,7 @@ def main():
     args=parser.parse_args()
     OUT.mkdir(parents=True,exist_ok=True)
     if args.previews:
-        for t in (2,18,78,198,258,378,462,498,537):render_frame(t,[]).save(OUT/f'preview-{t:03d}.png')
+        for t in (2,6,18,62,78,198,258,378,462,498,537):render_frame(t,[]).save(OUT/f'preview-{t:03d}.png')
         return
     audio_and_captions()
     with ProcessPoolExecutor(max_workers=max(1,min(3,args.workers))) as pool:list(pool.map(render_chapter,range(9)))

@@ -54,3 +54,11 @@ Publication receipts are appended after success; a source commit or completed lo
 - New narration clips run about 37–44 seconds per chapter without needing acceleration; the remaining chapter time includes loading/transition and instrumental space. This is a nine-minute narrated feature tour, not nine minutes of continuous speech. Soundtrack sample peak before encoding was about 0.6365, below clipping.
 - Representative final captioned loading/home/FPS/QR artwork inspected. Five offline structure/rendering/QR/caption tests passed in both local and hosted execution.
 - No website, APK, prior media, QR-removal website policy or creator credit changed. This does not claim actual phone gameplay testing, benchmark measurements, speech forced alignment or complete app feature coverage.
+
+## Requested correction: full-screen loading, not Step 1
+
+Loading now occupies its own full-frame six-second interstitial, centered at 640×298 with three large orbital rings and a large kinetic B, heading and animated loading track. There is **no step number or step ladder during loading**. Subtitles/creator credit remain clear. Content steps start only after that interstitial, each numbered from one.
+
+The first chapter's former `A NEW BEGINNING` loading pseudo-step is removed: former Step 2 **SCREEN ON → Step 1**, former Step 3 **YOUR LAUNCHPAD → Step 2**, former Step 4 **KNOW WHAT YOU SEE → Step 3**, former Step 5 **READY TO EXPLORE → Step 4**. Other chapters' actual content steps remain intact and begin after their own full-screen loading interstitial. The last chapter keeps its uninterrupted sixty-second QR hold. Total duration stays exactly 540 seconds; all nine original narration clips, music and subtitles are retained without new speech generation. There are now 44 actual content beats, plus separate unnumbered loading interstitials.
+
+A sixth regression test explicitly checks the absence of a step during loading and the corrected first-four-step mapping. Representative full-screen loader and first-content-step frames visually inspected. New target filename `BLauncher-extended-trailer-9min-loading-fix.mp4` avoids the old video's cached URL; old published edition is not deleted. Final render/publication receipts follow after verification.
