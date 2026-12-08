@@ -26,6 +26,10 @@ on:
         description: Render and publish the nine-minute narrated animated trailer
         type: boolean
         default: false
+      publish_brand_apk:
+        description: Publish the already-tested code-200078 branded APK artifact (no rebuild)
+        type: boolean
+        default: false
       publish_premium:
         description: Publish selected premium branding and cinematic wilderness trailer
         type: boolean
@@ -55,6 +59,51 @@ on:
 permissions:
   contents: read
 jobs:
+  brand_apk:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_brand_apk
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Require successful validation job at the pinned branding commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/actions/runs/48050429578 > run.json
+          gh api repos/${{ github.repository }}/actions/runs/48050429578/jobs > jobs.json
+          python - <<'PYGUARD'
+          import json
+          r=json.load(open('run.json'));j=json.load(open('jobs.json'))
+          assert r['head_sha']=='dc4e979127b87cdfe20fb9999fe0ac4ebbb3e5f0'
+          assert any(x['name']=='Build / apk' and x['conclusion']=='success' for x in j['jobs'])
+          PYGUARD
+      - uses: actions/download-artifact@v8
+        with:
+          name: BLauncher-fix-build-results
+          run-id: 48050429578
+          github-token: ${{ github.token }}
+          path: tested-build
+      - name: Publish tested APK to the source-specific release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          apk=$(find tested-build -type f -name '*.apk' -print -quit)
+          test -n "$apk"
+          cp "$apk" BlauncherBeta_1.0.apk
+          sha256sum BlauncherBeta_1.0.apk > SHA256SUMS.txt
+          gh release upload fix-preview-dc4e9791 BlauncherBeta_1.0.apk SHA256SUMS.txt --clobber 2>&1 | tee publish.log
+      - name: Expose concise publication error
+        if: failure()
+        run: |
+          python - <<'PYERR'
+          from pathlib import Path
+          p=Path('publish.log')
+          text=p.read_text()[-2500:] if p.exists() else 'No publication output; inspect prior guard/artifact step.'
+          print('::error title=Brand APK publication::'+text.replace('%','%25').replace('\n','%0A'))
+          PYERR
   premium:
     if: github.event_name == 'workflow_dispatch' && inputs.publish_premium
     runs-on: ubuntu-latest
