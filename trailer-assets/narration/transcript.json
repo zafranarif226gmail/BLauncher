@@ -1,0 +1,8 @@
+[
+  {"start":0,"end":11,"text":"Small screen, big worlds. Meet BLauncher, Minecraft Java on Android. Open your launcher, skip the optional intro, and explore version cards, account tools, and launch controls."},
+  {"start":11,"end":23,"text":"Manage installed versions and choose your setup. Minecraft ownership and account requirements still apply. Discover mods through Modrinth and CurseForge integrations. Downloads depend on internet access, provider availability, and project permissions."},
+  {"start":23,"end":36,"text":"In Other settings, choose your FPS limit. A target changes a game option. It does not create frames or guarantee performance. Measured FPS counts renderer submissions over time, not screen refresh. Unknown data stays blank."},
+  {"start":36,"end":48,"text":"Hardware, renderer, mods, VSync, and heat all affect results. Start conservatively. Protection is advisory, not a cooling system. Make your setup yours with colours, wallpapers, controls, and profiles. Your BLauncher customizations and creator credit stay."},
+  {"start":48,"end":61,"text":"Offline mode handles lost connectivity. Installed games still need required files and valid account conditions. Find Backup below the creator credit in Other settings. Export encrypted ZIP files. Keep your password and a separate backup before testing."},
+  {"start":61,"end":75,"text":"Android eight and newer. Open source. A test preview, not a completed Rust rewrite or a proven speed boost. Scan the website code and get BLauncher. Back up first, check compatibility, and test on your phone. Your next adventure starts here."}
+]

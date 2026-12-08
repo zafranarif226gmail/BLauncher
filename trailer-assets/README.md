@@ -13,3 +13,7 @@ python scripts/score_trailer.py
 ```
 
 Place the existing `BLauncher-trailer-animated-75s.mp4` in ignored `promotional-media/` first. The explicit `publish_narrated` option of the website workflow downloads it from the existing GitHub release and publishes a separate `BLauncher-trailer-voice-and-music-75s.mp4`. It does not deploy the website or overwrite the APK.
+
+## English subtitles
+
+`transcript.json` preserves the actual generated narration wording. `scripts/subtitle_trailer.py` splits it into readable English phrases, estimates their timing inside the six known voice windows, exports an editable `BLauncher-narration-English.srt`, and burns high-contrast subtitles into a separate `BLauncher-trailer-subtitled-75s.mp4`. Timing is estimated, not word-level speech alignment. The caption band sits below the QR bitmap and above the creator credit. Narration/music audio is stream-copied and decoded sample hashes are checked for equality; no new speech is synthesized. Previous editions remain available. Publish using the registered website workflow's explicit `publish_subtitled=true`, with other publication/live-verification inputs false.
