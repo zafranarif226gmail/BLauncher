@@ -32,6 +32,8 @@ const mime = {'.html':'text/html','.css':'text/css','.js':'text/javascript','.js
     const base=process.env.SITE_URL||`http://127.0.0.1:${server.address().port}`;
     await page.goto(base,{waitUntil:'networkidle'});
     assert.match(await page.title(),/BLauncher/);checks++;
+    assert.equal(await page.locator('.download-warning').count(),0);checks++;
+    assert.doesNotMatch(await page.locator('body').textContent(),/Before you install|The filename “1.0” does not change app version/);checks++;
     await page.waitForTimeout(2100);
     assert.equal(await page.locator('.site-loader.active').count(),0);checks++;
     const motion=page.locator('.motion-toggle');
