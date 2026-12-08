@@ -26,3 +26,5 @@ html.motion-paused{scroll-behavior:auto}html.motion-paused *,html.motion-paused 
 @keyframes section-arrive{from{opacity:.55;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.reveal-ready.is-visible{animation:none!important}}
 #checksum{background:#0b1020;color:#ddd2ff;border:1px solid #45405d;border-radius:10px}.checksum-label button{background:#c8b8ff;color:#171128;border-color:#b1a0d8;border-radius:8px}
+
+.share-section>.qr-card{width:min(100%,480px);margin-inline:auto}
