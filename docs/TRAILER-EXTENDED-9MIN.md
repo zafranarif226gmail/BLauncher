@@ -96,3 +96,10 @@ A separate remixed edition keeps the synchronized nine-minute picture/caption ti
 Only the former **EXTENDED TOUR / AI VOICE + ORIGINAL SCORE** top-right on-screen message is removed. It is not replaced with a false claim of human-recorded narration; source documentation/container metadata continue to describe the synthetic voice accurately. Main captions, unnumbered full-screen loading, corrected steps, credits and final QR stay unchanged. No speech delay/speed change or fresh synthesis occurs.
 
 `scripts/remix_extended_trailer.py` mixes the new audio, clears only the top-right rectangle, verifies full decode/exact 540-second duration, confirms that corner is free of letters in sampled compressed frames, checks decoded audio peaks, and decodes the final website QR. The `publish_remix` workflow downloads and SHA-pins the actual published synchronized source before remixing, then publishes a new filename rather than deleting prior editions. No website/APK change.
+
+### New-music edition published
+
+Workflow https://github.com/zafranarif226gmail/BLauncher/actions/runs/48033716607 **SUCCESS** (source `ca37c14ca`). Published asset `849809849`, **40,190,695 bytes**, SHA-256 **57279c5d12c8261b81813cfc33621a5d66c32f5cbe9d1f6a6cebd0f09ee88445**:
+https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-b077b1be/BLauncher-extended-trailer-9min-new-music.mp4
+
+Both local/hosted runs verified complete decode, exact nine-minute duration, no clipping, blank former top-corner message region in sampled compressed frames and website QR decode. Local mix measured **14 dB voice-over-music RMS separation in every narration clip**, sample peak ~0.6564 before AAC and ~0.6578 after AAC, safely below full scale. Opening compressed preview visually inspected: top-right text removed, welcome heading/subtitles and credits intact. Existing synchronized English SRT applies unchanged because no voice/video timing was changed. Website, APK and earlier trailer editions untouched.
