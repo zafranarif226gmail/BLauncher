@@ -2,7 +2,7 @@
 
 Dependency-free, responsive static site. Production URL: https://blauncher-beta-download.vercel.app/
 
-The download points to the exact tested **2.12.0-rust-stage1-zalith-2.9.2-preview** universal debug APK, internally code **200077**, published as **BlauncherBeta_1.0.apk**. This is a filename change, not an app version downgrade. `release.json` is mirrored in `release.js`; the UI fails closed on malformed metadata and lets visitors copy the exact binary SHA-256.
+The download points to the exact tested **2.12.0-rust-stage1-zalith-2.9.2-preview** universal debug APK, internally code **200078**, published as **BlauncherBeta_1.0.apk**. This is the rebuilt selected premium-icon preview, with unchanged app ID/signing configuration and a higher version code. The earlier code-200077 binary remains on its original release. `release.json` is mirrored in `release.js`; the UI fails closed on malformed metadata and lets visitors copy the exact binary SHA-256.
 
 ## Refresh
 

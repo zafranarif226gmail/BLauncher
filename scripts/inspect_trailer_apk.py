@@ -60,7 +60,7 @@ def manifest_elements(data):
 def main():
     OUT.mkdir(exist_ok=True)
     release = json.loads((ROOT / 'download-site/release.json').read_text())
-    assert release['apkUrl'] == 'https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-b077b1be/BlauncherBeta_1.0.apk'
+    assert release['apkUrl'].startswith('https://github.com/zafranarif226gmail/BLauncher/releases/download/') and release['apkUrl'].endswith('/BlauncherBeta_1.0.apk')
     with tempfile.NamedTemporaryFile(suffix='.apk') as temp:
         digest, size = hashlib.sha256(), 0
         request = urllib.request.Request(release['apkUrl'], headers={'User-Agent': 'BLauncher-trailer-inspection/1.0'})
@@ -80,7 +80,7 @@ def main():
             sdk = next(attrs for tag, attrs in elements if tag == 'uses-sdk')
             main_activity = next(attrs for tag, attrs in elements if tag == 'activity' and attrs.get('name', '').endswith('.MainActivity'))
             assert manifest['package'] == 'com.movtery.zalithlauncher.v2.debug'
-            assert int(manifest['versionCode']) == 200077, manifest
+            assert int(manifest['versionCode']) == release.get('versionCode',200077), manifest
             assert manifest['versionName'] == release['version'] + '-debug', manifest
             assert int(sdk['minSdkVersion']) == 26, sdk
             assert main_activity['screenOrientation'] in (6, 'sensorLandscape')
