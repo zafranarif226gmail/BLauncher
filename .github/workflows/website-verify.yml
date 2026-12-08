@@ -30,6 +30,10 @@ on:
         description: Publish the already-tested code-200078 branded APK artifact (no rebuild)
         type: boolean
         default: false
+      publish_editor_intro:
+        description: Add eight-second illustrative editor and zoom intro before the full premium trailer
+        type: boolean
+        default: false
       publish_premium:
         description: Publish selected premium branding and cinematic wilderness trailer
         type: boolean
@@ -59,6 +63,41 @@ on:
 permissions:
   contents: read
 jobs:
+  editor_intro:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_editor_intro
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==2.3.3 pillow==11.3.0 qrcode==8.2 imageio-ffmpeg==0.6.0 zxing-cpp==2.3.0
+      - name: Fetch exact published premium film
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p promotional-media/premium
+          gh release download fix-preview-b077b1be -p BLauncher-9min-premium-cinematic.mp4 -D promotional-media/premium
+          echo 'acf8a2a587537ef923642b1916592606c67a3e1fa77a33a64df3bc7601d33e2a  promotional-media/premium/BLauncher-9min-premium-cinematic.mp4' | sha256sum -c -
+      - name: Test, render editor intro and verify all 548 seconds
+        run: |
+          python -m unittest discover -s .github/scripts -p test_editor_intro.py -v
+          python scripts/add_editor_intro.py
+      - name: Publish new edition without replacing the original nine-minute film
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload fix-preview-b077b1be promotional-media/editor-intro/BLauncher-premium-editor-intro-9m08s.mp4 promotional-media/editor-intro/BLauncher-premium-editor-intro-English.srt promotional-media/editor-intro/BLauncher-editor-intro-verification.json --clobber
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: editor-intro-trailer-evidence
+          path: |
+            promotional-media/editor-intro/*verification.json
+            promotional-media/editor-intro/preview-*.png
   brand_apk:
     if: github.event_name == 'workflow_dispatch' && inputs.publish_brand_apk
     runs-on: ubuntu-latest
