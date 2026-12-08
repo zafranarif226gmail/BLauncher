@@ -41,7 +41,7 @@ def thumb(width,height):
     return Image.open(ROOT/'trailer-assets/premium/sunrise-valley.jpg').convert('RGB').resize((width,height),Image.Resampling.LANCZOS)
 
 
-def editor_frame(t,opening):
+def editor_frame(t,opening,*,motion=True):
     im=Image.new('RGB',(W,H),'#111215');d=ImageDraw.Draw(im)
     # Original illustrative desktop-editor layout, not a purported software screenshot.
     d.rectangle((0,0,W,49),fill='#202125')
@@ -104,7 +104,7 @@ def editor_frame(t,opening):
         d.text((18,yy),label,font=font(11),fill=MUTED)
     trim=round(20*ease((t-2.9)/.6))
     # First clip appears when the animated media drop lands at two seconds.
-    if t>=2:
+    if motion and t>=2:
         d.rounded_rectangle((233,541,517-trim,585),radius=4,fill='#226757',outline=CYAN,width=2)
         for n in range(4):im.paste(thumb(55,31),(242+n*58,547))
         d=ImageDraw.Draw(im)
@@ -120,10 +120,11 @@ def editor_frame(t,opening):
             hh=(4+14*abs(math.sin(n*.71)*math.cos(n*.21))) if yy==594 else (3+18*abs(math.sin(n*.45)) if n%31>7 else 2)
             x=238+n*4;d.line((x,yy+height/2-hh/2,x,yy+height/2+hh/2),fill=color,width=1)
     play=248+min(t,4.9)*43
-    d.line((play,531,play,660),fill=WHITE,width=1)
-    d.polygon([(play-5,530),(play+5,530),(play+5,537),(play,542),(play-5,537)],fill=WHITE)
+    if motion:
+        d.line((play,531,play,660),fill=WHITE,width=1)
+        d.polygon([(play-5,530),(play+5,530),(play+5,537),(play,542),(play-5,537)],fill=WHITE)
     # Clip dragged from the media bin to V1, visibly dropping into place.
-    if .6<t<2:
+    if motion and .6<t<2:
         u=ease((t-.6)/1.4);x=round(32+(242-32)*u);y=round(165+(547-165)*u)
         tile=thumb(140,79);im.paste(tile,(x,y));d=ImageDraw.Draw(im)
         d.rectangle((x,y,x+140,y+79),outline=CYAN,width=2)
@@ -131,7 +132,7 @@ def editor_frame(t,opening):
     stops=[(85,182),(296,562),(492,563),(1253,159),(576,473),(752,335)]
     q=min(4,int(t));f=ease(t-q);x=stops[q][0]*(1-f)+stops[q+1][0]*f;y=stops[q][1]*(1-f)+stops[q+1][1]*f
     d=ImageDraw.Draw(im)
-    if t<4.9:
+    if motion and t<4.9:
         if t%1<.22:
             r=7+(t%1)*35;d.ellipse((x-r,y-r,x+r,y+r),outline=CYAN,width=2)
         d.polygon([(x,y),(x+2,y+20),(x+7,y+14),(x+15,y+14)],fill=WHITE,outline='#08090a')
@@ -144,8 +145,8 @@ def editor_frame(t,opening):
     return im
 
 
-def render_intro(t,opening):
-    im=editor_frame(min(t,5),opening)
+def render_intro(t,opening,editor_renderer=None):
+    im=(editor_renderer or editor_frame)(min(t,5),opening)
     if t>=5:
         u=ease((t-5)/2.85)
         box=tuple(a+(b-a)*u for a,b in zip((0,0,W,H),PREVIEW))
