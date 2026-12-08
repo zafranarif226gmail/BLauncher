@@ -320,7 +320,14 @@ jobs:
           r=json.loads(Path('download-site/release.json').read_text())
           Path('promotional-media/SHA256SUMS.txt').write_text(r['sha256']+'  '+r['filename']+'\n')
           PYMETA
-          gh release upload fix-preview-b077b1be promotional-media/BLauncher-website-2.12.0.zip promotional-media/SHA256SUMS.txt --clobber
+          gh release upload fix-preview-b077b1be promotional-media/BLauncher-website-2.12.0.zip --clobber
+          apk_tag=$(python -c "import json; print(json.load(open('download-site/release.json'))['apkUrl'].split('/')[-2])")
+          gh release upload "$apk_tag" promotional-media/SHA256SUMS.txt --clobber
+          if [ "$apk_tag" != fix-preview-b077b1be ]; then
+            mkdir -p legacy-checksum
+            printf '%s  %s\n' '15ef6bd72512e8c7b35949603bb39edbc1c095849362965aa187eea706e5f698' 'BlauncherBeta_1.0.apk' > legacy-checksum/SHA256SUMS.txt
+            gh release upload fix-preview-b077b1be legacy-checksum/SHA256SUMS.txt --clobber
+          fi
   subtitled:
     if: github.event_name == 'workflow_dispatch' && inputs.publish_subtitled
     runs-on: ubuntu-latest
