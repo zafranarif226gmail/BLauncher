@@ -34,3 +34,9 @@ Source `49ae0dc98`; ZIP SHA-256 `595456a2ccfe11f6ff4145dd0086f9e15ea69893b74e4dc
 ## Follow-up: remove requested before-install box
 
 Removed the exact `Before you install` download-card callout and its paragraph; all other content, credits, APK, animation and verification stay unchanged. Source `62668fbc2`, archive SHA-256 `c194d1696f5e4a2e4b2a270fa3ef47159ec9e9ef4c6f7269e5b37ea158d585ae`. Site publication `47992160385` succeeded; production deployment `dpl_4TxVwD2hrAoCKLK5GAwbpXsHsBNV` created. Live verification https://github.com/zafranarif226gmail/BLauncher/actions/runs/47992280855 **SUCCESS** with **65 browser assertions**, including absence of this box/copy, production source matching and complete real APK delivery checks. No APK rebuild or claim of production signing was introduced.
+
+## Follow-up: remove website QR sharing
+
+Removed the entire QR/share section, scan/save copy, image and download link; verified no watch-trailer button or trailer promotion remains in the page. Re-numbered the download section. Credits, verified APK URL, animations and the release media are unchanged. Static production assets retained for historical media generation are not linked or displayed.
+
+Source `d07a61af1`; site ZIP SHA-256 `65fd3e2f1d99556bda30267851b4eb9f895fa5a755c7d09c1eaded642eec8ebc`. Publication `47992776356` succeeded; deployed through existing SHA-pinned bootstrap as `dpl_Ho8WG4KMpatxLYL6x8S7VFna8hHG`. Live verification https://github.com/zafranarif226gmail/BLauncher/actions/runs/47992900888 **SUCCESS**: **66 browser assertions**, including absent QR/share/trailer UI and all existing layout/accessibility/download tests, plus complete runtime-file/ZIP/full-APK transport checks. Loader test now waits for actual removal with a bounded timeout instead of a fixed sleep to avoid timing flakiness under runner load.
