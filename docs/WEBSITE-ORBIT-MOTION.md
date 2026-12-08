@@ -24,3 +24,9 @@ Source: `0f301be34` on `arena/3d10ec35-blauncher`.
 - Live checks also transferred the full actual APK, verified SHA/size/CRC, packaged video hashes and four native Rust ABIs; downloaded the subtitled film and decoded its final QR; matched all 11 website runtime files byte-for-byte and checked the security headers and published ZIP.
 
 No network fonts, animation framework, tracking, new hosting feature in the APK, fake FPS claims or gameplay/device certification were introduced. Unrelated untracked configuration/cache files remain untouched.
+
+## Follow-up: remove website trailer promotion
+
+Removed the feature-trailer panel, its headline/description, watch/download link and narration-script link per request. Replaced the hero trailer anchor with Explore features so no dead navigation remains. Retained the website QR as a standalone sharing section, APK, credits, theme and motion. Published trailer files remain in Releases; no release media deletion was requested.
+
+Source `49ae0dc98`; ZIP SHA-256 `595456a2ccfe11f6ff4145dd0086f9e15ea69893b74e4dcd53a139ee923411fb`. Publication run `47991468133` succeeded; production deployment `dpl_FQkKWxQSpPj5F2xydCFSKpdWz3oi` created. Live verification run https://github.com/zafranarif226gmail/BLauncher/actions/runs/47991587021 **SUCCESS**, including **63 browser assertions** with explicit removed-panel/text/dead-anchor checks, all 11 production runtime files and full APK delivery verification.
