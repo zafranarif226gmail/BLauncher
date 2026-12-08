@@ -34,7 +34,7 @@ const mime = {'.html':'text/html','.css':'text/css','.js':'text/javascript','.js
     assert.match(await page.title(),/BLauncher/);checks++;
     assert.equal(await page.locator('.download-warning').count(),0);checks++;
     assert.doesNotMatch(await page.locator('body').textContent(),/Before you install|The filename “1.0” does not change app version/);checks++;
-    await page.waitForTimeout(2100);
+    await page.locator('.site-loader.active').waitFor({state:'detached',timeout:6000});
     assert.equal(await page.locator('.site-loader.active').count(),0);checks++;
     const motion=page.locator('.motion-toggle');
     assert.equal(await motion.isVisible(),true);checks++;
@@ -66,7 +66,8 @@ const mime = {'.html':'text/html','.css':'text/css','.js':'text/javascript','.js
     assert.doesNotMatch(await page.locator('body').textContent(),/Google (?:login|sign-in)|2\.10\.6|2\.11\.0/);checks++;
     assert.equal(await page.locator('#trailer-link, .trailer-panel, a[href="#trailer"]').count(),0);checks++;
     assert.doesNotMatch(await page.locator('body').textContent(),/THE BLAUNCHER FEATURE TRAILER|PRESS PLAY|THINK BIG|Watch \/ download trailer|Read the narration script/);checks++;
-    assert.equal(await page.locator('.qr-card img').getAttribute('src'),'assets/website-qr.svg');checks++;
+    assert.equal(await page.locator('.qr-card, #share, img[src*="website-qr"], a[href*="website-qr"]').count(),0);checks++;
+    assert.doesNotMatch(await page.locator('body').textContent(),/Watch.*trailer|Save the website QR|One scan away|Scan to open/i);checks++;
     for(const link of await page.getByRole('link',{name:/View source/}).all()) {
       assert.equal(await link.getAttribute('href'),'https://github.com/zafranarif226gmail/BLauncher');checks++;
     }
