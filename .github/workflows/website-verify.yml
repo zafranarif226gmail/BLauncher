@@ -18,6 +18,10 @@ on:
         description: Publish website ZIP and update renamed APK checksum only
         type: boolean
         default: false
+      publish_logos:
+        description: Publish downloadable APK and website logo images
+        type: boolean
+        default: false
       verify_live:
         description: Verify the deployed website and full APK transfer
         type: boolean
@@ -31,6 +35,24 @@ on:
 permissions:
   contents: read
 jobs:
+  logos:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_logos
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pillow==11.3.0
+      - run: python scripts/export_logos.py
+      - name: Publish logo images and ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload fix-preview-b077b1be promotional-media/logos/BLauncher-APK-logo.png promotional-media/logos/BLauncher-website-logo.png promotional-media/logos/BLauncher-website-logo.svg promotional-media/logos/BLauncher-logos.zip --clobber
   site:
     if: github.event_name == 'workflow_dispatch' && inputs.publish_site
     runs-on: ubuntu-latest
