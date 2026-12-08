@@ -12,7 +12,7 @@ import struct
 
 SITE = 'https://blauncher-beta-download.vercel.app'
 ARCHIVE = 'https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-b077b1be/BLauncher-website-2.12.0.zip'
-ARCHIVE_SHA256 = '65842c5eb7c5ffeca816054d8f3d7eb48b91903d3a8e8569a9269dc2b44b99de'
+ARCHIVE_SHA256 = '0184d7214b3f451653d53b8800e1914ed2ad0b48b0998bb3e477377c120ae712'
 root = Path('download-site')
 release = json.loads((root / 'release.json').read_text())
 files = ['index.html', 'styles.css', 'app.js', 'release.js', 'release.json', 'robots.txt', 'assets/logo.svg', 'assets/world.svg', 'assets/website-qr.svg', 'assets/website-qr.png', 'trailer-script.txt']

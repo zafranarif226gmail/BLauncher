@@ -82,7 +82,7 @@
   download.setAttribute('download', release.filename);
   download.removeAttribute('aria-disabled');
   status.textContent = 'Direct APK download · No sign-in required';
-  if (typeof release.buildUrl === 'string' && /^https:\/\/github\.com\/zafranarif226gmail\/BLauncher\/actions\/runs\/\d+$/.test(release.buildUrl)) {
+  if (typeof release.buildUrl === 'string' && /^https:\/\/github\.com\/zafranarif226gmail\/BLauncher\/actions\/runs\/\d+(?:\/job\/\d+)?$/.test(release.buildUrl)) {
     document.getElementById('build-link').href = release.buildUrl;
   }
   setText('#verification-summary', `Built from commit ${release.commit.slice(0, 8)}. Automated build, regression tests, packaged video checks, signature verification and targeted navigation-linkage checks passed.`);
