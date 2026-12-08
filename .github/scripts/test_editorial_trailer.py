@@ -27,6 +27,12 @@ class EditorialTests(unittest.TestCase):
                 signatures.add(image.tobytes())
         self.assertEqual(len(signatures),44)
 
+    def test_light_scene_body_text_has_ink_contrast(self):
+        image=np.asarray(film.render_frame(78,[]))
+        body=image[411:500,56:1136]
+        ink=np.all(body<80,axis=2)
+        self.assertGreater(int(ink.sum()),1500)
+
     def test_final_qr(self):
         for t in (485,510,537):
             code=film.base.zxingcpp.read_barcode(film.render_frame(t,[]))

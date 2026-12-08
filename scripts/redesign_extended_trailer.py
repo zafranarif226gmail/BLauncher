@@ -14,7 +14,7 @@ import subprocess
 import numpy as np
 from PIL import Image, ImageDraw
 import make_extended_trailer as base
-from make_trailer import font, ease, wrapped
+from make_trailer import font, ease
 
 ROOT=base.ROOT
 OUT=ROOT/'promotional-media/editorial'
@@ -40,6 +40,18 @@ def lines(d,text,x,y,size,color,width=1100,leading=1.02):
         f=fit(d,line,size,width)
         d.text((x,y),line,font=f,fill=color)
         y+=int(size*leading)
+    return y
+
+
+def paragraph(d,text,x,y,width,f,leading=1.3,fill=INK):
+    rows=['']
+    for word in text.split():
+        trial=(rows[-1]+' '+word).strip()
+        if d.textlength(trial,font=f)>width and rows[-1]:rows.append(word)
+        else:rows[-1]=trial
+    for row in rows:
+        d.text((x,y),row,font=f,fill=fill)
+        y+=round(f.size*leading)
     return y
 
 
@@ -104,11 +116,11 @@ def render_frame(t,captions):
         lines(d,TITLES[chapter],44,153,105,fg,width=1180)
         d.rectangle((52,430,148,438),fill=ORANGE)
         d.text((52,477),label,font=font(21,True),fill=fg)
-        wrapped(d,detail,52,520,1110,font(24),leading=1.2)
+        paragraph(d,detail,52,520,1110,font(24),leading=1.2,fill=fg)
     elif chapter==8:
         lines(d,'Your next\nadventure.',44,140,76,fg,width=680)
         d.text((52,326),f'{beat+1:02d} / {label}',font=fit(d,label,20,650),fill=ORANGE)
-        wrapped(d,detail,52,370,650,font(24),leading=1.3)
+        paragraph(d,detail,52,370,650,font(24),leading=1.3,fill=fg)
         d.text((52,528),'blauncher-beta-download.vercel.app',font=font(22,True),fill=fg)
         qr=base.qr_image().resize((336,336),Image.Resampling.NEAREST)
         im.paste(qr,(866,163));d=ImageDraw.Draw(im)
@@ -117,27 +129,27 @@ def render_frame(t,captions):
         # Product hero: type and device have different visual weights.
         lines(d,TITLES[chapter],44,153,74,fg,width=760)
         d.text((52,348),f'{beat+1:02d} / {label}',font=fit(d,label,22,720),fill=ORANGE if bg==INK else '#b83417')
-        wrapped(d,detail,52,395,675,font(27),leading=1.3)
+        paragraph(d,detail,52,395,675,font(27),leading=1.3,fill=fg)
         device(im,active,bt,1020,345,455)
     elif mode==1:
         # Reverse composition with a solid colour stage.
         d.rectangle((48,133,478,572),fill=ORANGE)
         device(im,active,bt,260,355,423)
         lines(d,label.replace(' / ','\n'),527,158,52,fg,width=690)
-        wrapped(d,detail,534,320,640,font(31),leading=1.35)
+        paragraph(d,detail,534,320,640,font(31),leading=1.35,fill=fg)
         d.text((534,524),f'STEP {beat+1:02d}',font=font(14,mono=True),fill=muted)
     elif mode==2:
         # Editorial text-only cut: a deliberate respite from the phone mockup.
         d.text((43,111),f'{beat+1:02d}',font=font(145,True),fill=ORANGE)
         lines(d,label,50,290,64,fg,width=1150)
-        wrapped(d,detail,56,411,1080,font(35),leading=1.3)
+        paragraph(d,detail,56,411,1080,font(35),leading=1.3,fill=fg)
         d.line((56,558,1210,558),fill=muted,width=2)
     else:
         # Wide feature card, with compact device detail on the opposing side.
         d.rectangle((48,140,1232,564),fill=fg)
         d.text((78,166),'A CLOSER LOOK',font=font(13,mono=True),fill=bg)
         lines(d,label,76,218,46,bg,width=760)
-        wrapped(d,detail,80,333,730,font(28),leading=1.35)
+        paragraph(d,detail,80,333,730,font(28),leading=1.35,fill=bg)
         d.text((80,510),f'{EYEBROWS[chapter]} / STEP {beat+1:02d}',font=font(13,mono=True),fill=bg)
         device(im,active,bt,1045,365,384,330)
     # Short solid wipe at edit boundaries; most of each shot stays quiet and readable.
