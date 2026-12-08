@@ -62,3 +62,10 @@ Loading now occupies its own full-frame six-second interstitial, centered at 640
 The first chapter's former `A NEW BEGINNING` loading pseudo-step is removed: former Step 2 **SCREEN ON → Step 1**, former Step 3 **YOUR LAUNCHPAD → Step 2**, former Step 4 **KNOW WHAT YOU SEE → Step 3**, former Step 5 **READY TO EXPLORE → Step 4**. Other chapters' actual content steps remain intact and begin after their own full-screen loading interstitial. The last chapter keeps its uninterrupted sixty-second QR hold. Total duration stays exactly 540 seconds; all nine original narration clips, music and subtitles are retained without new speech generation. There are now 44 actual content beats, plus separate unnumbered loading interstitials.
 
 A sixth regression test explicitly checks the absence of a step during loading and the corrected first-four-step mapping. Representative full-screen loader and first-content-step frames visually inspected. New target filename `BLauncher-extended-trailer-9min-loading-fix.mp4` avoids the old video's cached URL; old published edition is not deleted. Final render/publication receipts follow after verification.
+
+### Corrected edition published
+
+Workflow https://github.com/zafranarif226gmail/BLauncher/actions/runs/48026639512 **SUCCESS**. Corrected movie asset `849678660`, **34,534,324 bytes**, SHA-256 **2b5a7510cc6bad013408b5f48f83501438cc24a243a3fb196ea53cc146cc19c9**:
+https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-b077b1be/BLauncher-extended-trailer-9min-loading-fix.mp4
+
+Both local and hosted exports passed all six offline tests, exact 540-second duration, full stream decode and encoded QR checks at 485/510/537 seconds. The report explicitly records `loadingIsANumberedStep: false`, 44 content beats and separate full-screen loading. Unchanged narration/music source inputs were reused. Website/APK untouched.
