@@ -64,6 +64,27 @@ class ExtendedTrailerTest(unittest.TestCase):
         self.assertNotEqual(film.render_frame(1,[]).tobytes(),film.render_frame(2,[]).tobytes())
         self.assertEqual(film.render_frame(1,[]).size,(1280,720))
 
+    def test_audio_export_uses_aligned_cues(self):
+        import json
+        import tempfile
+        import wave
+        original=film.OUT
+        with tempfile.TemporaryDirectory() as directory:
+            try:
+                film.OUT=Path(directory)
+                film.audio_and_captions()
+                expected=json.loads((ROOT/'trailer-assets/extended-narration/alignment.json').read_text())['cues']
+                self.assertEqual(json.loads((film.OUT/'cues.json').read_text()),expected)
+                self.assertTrue((film.OUT/'BLauncher-9min-English-synced.srt').is_file())
+                with wave.open(str(film.OUT/'soundtrack.wav'),'rb') as audio:
+                    self.assertEqual(audio.getnframes(),540*film.RATE)
+                    self.assertEqual(audio.getnchannels(),2)
+                timing=json.loads((film.OUT/'voice-timing.json').read_text())
+                self.assertEqual(len(timing['clips']),9)
+                self.assertLess(timing['peak'],.95)
+            finally:
+                film.OUT=original
+
     def test_captions_fit(self):
         for text in film.TEXTS:
             import re
