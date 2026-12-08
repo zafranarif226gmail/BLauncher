@@ -60,7 +60,7 @@ def manifest_elements(data):
 def main():
     OUT.mkdir(exist_ok=True)
     release = json.loads((ROOT / 'download-site/release.json').read_text())
-    assert release['apkUrl'] == 'https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-b077b1be/Blauncher_latest.1.0.apk'
+    assert release['apkUrl'] == 'https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-b077b1be/BlauncherBeta_1.0.apk'
     with tempfile.NamedTemporaryFile(suffix='.apk') as temp:
         digest, size = hashlib.sha256(), 0
         request = urllib.request.Request(release['apkUrl'], headers={'User-Agent': 'BLauncher-trailer-inspection/1.0'})

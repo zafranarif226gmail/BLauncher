@@ -51,7 +51,7 @@ const mime = {'.html':'text/html','.css':'text/css','.js':'text/javascript','.js
       assert.equal(await credit.locator('a').evaluate(el=>getComputedStyle(el).color),'rgb(255, 130, 130)');checks++;
     }
     assert.doesNotMatch(await page.locator('body').textContent(),/Google (?:login|sign-in)|2\.10\.6|2\.11\.0/);checks++;
-    assert.equal(await page.locator('#trailer-link').getAttribute('href'),'https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-b077b1be/BLauncher-trailer-animated-75s.mp4');checks++;
+    assert.equal(await page.locator('#trailer-link').getAttribute('href'),'https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-b077b1be/BLauncher-trailer-subtitled-75s.mp4');checks++;
     assert.equal(await page.locator('.qr-card img').getAttribute('src'),'assets/website-qr.svg');checks++;
     for(const link of await page.getByRole('link',{name:/View source/}).all()) {
       assert.equal(await link.getAttribute('href'),'https://github.com/zafranarif226gmail/BLauncher');checks++;

@@ -14,6 +14,10 @@ on:
         description: Add burned-in English narration subtitles and publish SRT
         type: boolean
         default: false
+      publish_site:
+        description: Publish website ZIP and update renamed APK checksum only
+        type: boolean
+        default: false
       verify_live:
         description: Verify the deployed website and full APK transfer
         type: boolean
@@ -27,6 +31,25 @@ on:
 permissions:
   contents: read
 jobs:
+  site:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_site
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Package verified static source and renamed-APK checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/package_website.py
+          python - <<'PYMETA'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('download-site/release.json').read_text())
+          Path('promotional-media/SHA256SUMS.txt').write_text(r['sha256']+'  '+r['filename']+'\n')
+          PYMETA
+          gh release upload fix-preview-b077b1be promotional-media/BLauncher-website-2.12.0.zip promotional-media/SHA256SUMS.txt --clobber
   subtitled:
     if: github.event_name == 'workflow_dispatch' && inputs.publish_subtitled
     runs-on: ubuntu-latest

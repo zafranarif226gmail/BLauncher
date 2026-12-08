@@ -12,7 +12,7 @@ import struct
 
 SITE = 'https://blauncher-beta-download.vercel.app'
 ARCHIVE = 'https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-b077b1be/BLauncher-website-2.12.0.zip'
-ARCHIVE_SHA256 = '44e5c768019c05256a906a4720b3d1cc941d031b464113475586f89ef2b47709'
+ARCHIVE_SHA256 = 'eb9f5b908aa8b7c0b89109250c55134324533b8bb23f15950d9198b84eb2a3c4'
 root = Path('download-site')
 release = json.loads((root / 'release.json').read_text())
 files = ['index.html', 'styles.css', 'app.js', 'release.js', 'release.json', 'robots.txt', 'assets/logo.svg', 'assets/world.svg', 'assets/website-qr.svg', 'assets/website-qr.png', 'trailer-script.txt']
@@ -46,7 +46,7 @@ import zxingcpp
 from io import BytesIO
 qr = Image.open(root / 'assets/website-qr.png')
 assert zxingcpp.read_barcode(qr).text == SITE + '/'
-trailer_url = 'https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-b077b1be/BLauncher-trailer-animated-75s.mp4'
+trailer_url = 'https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-b077b1be/BLauncher-trailer-subtitled-75s.mp4'
 with get(trailer_url) as response:
     trailer = response.read()
 assert b'ftyp' in trailer[:32] and len(trailer) > 100000
@@ -65,7 +65,7 @@ with tempfile.NamedTemporaryFile(suffix='.mp4') as video:
         '-i', video.name, '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
     image = Image.frombytes('RGB', (1280, 720), raw)
     assert zxingcpp.read_barcode(image).text == SITE + '/', 'Trailer QR destination mismatch'
-print('::notice title=Trailer and QR::Real 75-second H.264 trailer downloaded anonymously; website QR decoded from the compressed final card. Intentionally silent for creator recording.')
+print('::notice title=Trailer and QR::Real 75-second H.264 trailer downloaded anonymously; website QR decoded from the compressed final card. AI narration, original instrumental and English subtitles.')
 
 with tempfile.NamedTemporaryFile(suffix='.apk') as temp:
     digest = hashlib.sha256()

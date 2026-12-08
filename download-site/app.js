@@ -11,7 +11,7 @@
         u.pathname.startsWith('/zafranarif226gmail/BLauncher/releases/download/') && u.pathname.endsWith('.apk');
     } catch { return false; }
   };
-  if (!release || typeof release.version !== 'string' || !/^\d+\.\d+\.\d+(?:-[a-z0-9]+(?:[.-][a-z0-9]+)*)?$/.test(release.version) || typeof release.commit !== 'string' || !/^[a-f0-9]{40}$/.test(release.commit) || !allowedBinary(release.apkUrl) || release.filename !== 'Blauncher_latest.1.0.apk' || !release.apkUrl.endsWith('/' + release.filename) || !/^[a-f0-9]{64}$/.test(release.sha256) || !Number.isSafeInteger(release.size) || release.size <= 0 || release.checksPassed !== true) {
+  if (!release || typeof release.version !== 'string' || !/^\d+\.\d+\.\d+(?:-[a-z0-9]+(?:[.-][a-z0-9]+)*)?$/.test(release.version) || typeof release.commit !== 'string' || !/^[a-f0-9]{40}$/.test(release.commit) || !allowedBinary(release.apkUrl) || release.filename !== 'BlauncherBeta_1.0.apk' || !release.apkUrl.endsWith('/' + release.filename) || !/^[a-f0-9]{64}$/.test(release.sha256) || !Number.isSafeInteger(release.size) || release.size <= 0 || release.checksPassed !== true) {
     status.textContent = 'Release information could not be verified. Download is disabled.';
     setText('[data-size]', 'Unavailable');
     setText('#verification-summary', 'Release metadata unavailable. No verified APK is currently offered by this copy of the website.');
