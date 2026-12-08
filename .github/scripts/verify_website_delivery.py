@@ -25,6 +25,10 @@ for name in files:
     with get(f'{SITE}/{name}' if name != 'index.html' else SITE + '/') as response:
         data = response.read()
         assert response.status == 200, name
+        if name == 'index.html':
+            assert response.headers.get('X-Content-Type-Options') == 'nosniff'
+            assert response.headers.get('X-Frame-Options') == 'DENY'
+            assert "default-src 'self'" in response.headers.get('Content-Security-Policy', '')
         assert response.url.startswith(SITE), f'Unexpected website redirect: {response.url}'
         assert data == (root / name).read_bytes(), f'Deployed source mismatch: {name}'
 print('::notice title=Live website delivery::All 11 runtime files matched the tested source byte-for-byte over anonymous HTTPS.')
