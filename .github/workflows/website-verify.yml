@@ -6,6 +6,10 @@ on:
         description: Publish trailer, renamed-APK checksum, website ZIP and QR to the existing preview release
         type: boolean
         default: false
+      publish_narrated:
+        description: Publish the AI-narrated trailer with an original instrumental score
+        type: boolean
+        default: false
       verify_live:
         description: Verify the deployed website and full APK transfer
         type: boolean
@@ -19,6 +23,37 @@ on:
 permissions:
   contents: read
 jobs:
+  narrated:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_narrated
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==2.3.3 pillow==11.3.0 imageio-ffmpeg==0.6.0
+      - name: Download existing animated cut and mix AI narration with original music
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p promotional-media
+          gh release download fix-preview-b077b1be -p BLauncher-trailer-animated-75s.mp4 -D promotional-media
+          python scripts/score_trailer.py
+      - name: Publish narrated trailer separately without replacing the silent editions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload fix-preview-b077b1be promotional-media/BLauncher-trailer-voice-and-music-75s.mp4 promotional-media/narrated-trailer-verification.json --clobber
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: narrated-trailer-evidence
+          path: |
+            promotional-media/*verification.json
+            promotional-media/BLauncher-trailer-voice-and-music-75s.mp4
   media:
     if: github.event_name == 'workflow_dispatch' && inputs.publish_media
     runs-on: ubuntu-latest
