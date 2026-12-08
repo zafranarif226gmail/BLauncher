@@ -30,6 +30,23 @@ class ExtendedTrailerTest(unittest.TestCase):
         self.assertEqual(film.CHAPTERS[0][3][2][0],'KNOW WHAT YOU SEE')
         self.assertEqual(film.CHAPTERS[0][3][3][0],'READY TO EXPLORE')
 
+    def test_acoustic_captions_not_sentence_length_estimates(self):
+        import json
+        alignment=json.loads((ROOT/'trailer-assets/extended-narration/alignment.json').read_text())
+        self.assertEqual(len(alignment['chapters']),9)
+        self.assertIn('forced alignment',alignment['method'])
+        for chapter,text in zip(alignment['chapters'],film.TEXTS):
+            self.assertEqual(' '.join(w['text'] for w in chapter['words']),text)
+            self.assertTrue(all(w['end']>w['start']>=chapter['voiceStart'] for w in chapter['words']))
+        cues=alignment['cues']
+        self.assertTrue(all(a[1]<=b[0] for a,b in zip(cues,cues[1:])))
+        self.assertTrue(all(len(t.split())<=6 for a,b,t in cues))
+        self.assertEqual(cues[0][2],'Small screen.')
+        self.assertEqual(cues[1][2],'Big worlds.')
+        welcome=next(c for c in cues if c[2].startswith('Welcome to BLauncher'))
+        self.assertGreater(welcome[0],cues[1][1])
+        self.assertAlmostEqual(welcome[0],6.99,places=2)
+
     def test_nine_narration_inputs_and_words(self):
         self.assertEqual(len(film.TEXTS),9)
         for i,text in enumerate(film.TEXTS,1):

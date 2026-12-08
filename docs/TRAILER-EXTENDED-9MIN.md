@@ -69,3 +69,13 @@ Workflow https://github.com/zafranarif226gmail/BLauncher/actions/runs/4802663951
 https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-b077b1be/BLauncher-extended-trailer-9min-loading-fix.mp4
 
 Both local and hosted exports passed all six offline tests, exact 540-second duration, full stream decode and encoded QR checks at 485/510/537 seconds. The report explicitly records `loadingIsANumberedStep: false`, 44 content beats and separate full-screen loading. Unchanged narration/music source inputs were reused. Website/APK untouched.
+
+## Requested correction: speech/subtitle synchronization
+
+The previous edition used word-count-based phrase timing. That can run ahead of a spoken sentence even when the clip as a whole has the right start/end. This revision replaces those estimates with **offline acoustic forced alignment of every actual narration clip**, using PocketSphinx 5.1.0's bundled English acoustic model. No speech is uploaded to another service; the exact generated transcript stays unchanged. Explicit pronunciation entries cover BLauncher, Arif, Modrinth, CurseForge, FPS, APK, QR, VSync and other out-of-vocabulary terms.
+
+`scripts/align_extended_narration.py` applies the same tempo/high-pass policy as the final soundtrack, aligns the known words to that audio at 10ms frame resolution, validates complete word coverage/order and writes `trailer-assets/extended-narration/alignment.json`. The film uses these measured word boundaries for **197 short caption cues / 957 words**, no more than six words per cue, starting at the acoustic first-word time and ending around the last-word boundary. Local acoustic boundaries can still be imperfect; this is not a claim of manual phoneme-perfect editing.
+
+The first spoken `Small screen.` cue is 04.28–05.47, `Big worlds.` is 05.66–06.69, and `Welcome to BLauncher, an open source` begins 06.99. The main first-chapter heading also switches to **Welcome to / BLauncher** at that welcome point rather than leaving **Big worlds** on screen during the welcome. Static main text is explicitly labelled **CHAPTER OVERVIEW** so it cannot be mistaken for the black-band verbatim subtitles. Representative loading and welcome frames inspected.
+
+The giant unnumbered loading interstitial, corrected Step 1 onward, nine-minute duration, original voice/music, English captions and final-minute QR are retained. Seven regression tests now cover complete acoustic transcript coverage, short cue limits, monotonic timestamps and the exact opening order in addition to prior loading/step/QR checks. The new output `BLauncher-extended-trailer-9min-synced.mp4` and `BLauncher-9min-English-synced.srt` use fresh URLs to avoid stale player/file caches. No website or APK changes.

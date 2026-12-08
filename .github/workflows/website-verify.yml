@@ -59,7 +59,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release upload fix-preview-b077b1be promotional-media/extended/BLauncher-extended-trailer-9min-loading-fix.mp4 promotional-media/extended/BLauncher-9min-English.srt promotional-media/extended/BLauncher-9min-script.txt promotional-media/extended/BLauncher-9min-website-QR.png promotional-media/extended/BLauncher-9min-verification.json --clobber
+          gh release upload fix-preview-b077b1be promotional-media/extended/BLauncher-extended-trailer-9min-synced.mp4 promotional-media/extended/BLauncher-9min-English-synced.srt promotional-media/extended/BLauncher-9min-script.txt promotional-media/extended/BLauncher-9min-website-QR.png promotional-media/extended/BLauncher-9min-verification.json promotional-media/extended/BLauncher-9min-caption-alignment.json --clobber
       - uses: actions/upload-artifact@v7
         if: always()
         with:

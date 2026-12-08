@@ -26,7 +26,7 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'promotional-media/extended'
 FF=imageio_ffmpeg.get_ffmpeg_exe()
 SITE='https://blauncher-beta-download.vercel.app/'
-NAME='BLauncher-extended-trailer-9min-loading-fix.mp4'
+NAME='BLauncher-extended-trailer-9min-synced.mp4'
 W,H,FPS,SECONDS,RATE=1280,720,24,540,32000
 BG,WHITE,ACCENT,MUTED='#090d1d','#f2efff','#bfb0ff','#b9c4dd'
 # Each minute has five distinct twelve-second visual beats, not a stretched 75s loop.
@@ -148,28 +148,24 @@ def audio_and_captions():
         music[lo:a]*=np.linspace(1,.34,a-lo)[:,None]
         music[a:b]*=.34
         music[b:hi]*=np.linspace(.34,1,hi-b)[:,None]
-        parts=[]
-        for sentence in re.split(r'(?<=[.!?])\s+',text):
-            words=sentence.split()
-            while len(words)>16:
-                parts.append(' '.join(words[:11]));words=words[11:]
-            parts.append(' '.join(words))
-        total=sum(len(t.split()) for t in parts);at=begin
-        spoken=len(samples)/RATE
-        for part in parts:
-            end=at+spoken*len(part.split())/total
-            cues.append((at,end,part));at=end
         clips.append({'chapter':index+1,'start':begin,'spokenSeconds':spoken,'tempo':speed,'sourceSeconds':duration})
     music+=voice[:,None]
     peak=float(np.max(np.abs(music)));assert peak<.95
     with wave.open(str(OUT/'soundtrack.wav'),'wb') as w:
         w.setnchannels(2);w.setsampwidth(2);w.setframerate(RATE)
         w.writeframes((np.clip(music,-1,1)*32767).astype('<i2').tobytes())
+    alignment=json.loads((ROOT/'trailer-assets/extended-narration/alignment.json').read_text())
+    cues=alignment['cues']
+    assert len(alignment['chapters'])==len(TEXTS)
+    for actual,aligned in zip(clips,alignment['chapters']):
+        assert actual['start']==aligned['voiceStart'] and abs(actual['tempo']-aligned['tempo'])<1e-6
+    assert all(a[1]<=b[0] for a,b in zip(cues,cues[1:]))
     (OUT/'cues.json').write_text(json.dumps(cues))
+    (OUT/'BLauncher-9min-caption-alignment.json').write_text(json.dumps(alignment,indent=2)+'\n')
     (OUT/'voice-timing.json').write_text(json.dumps({'clips':clips,'peak':peak},indent=2)+'\n')
     def stamp(t):
         ms=round(t*1000);return f'{ms//3600000:02d}:{ms//60000%60:02d}:{ms//1000%60:02d},{ms%1000:03d}'
-    (OUT/'BLauncher-9min-English.srt').write_text('\n\n'.join(f'{i}\n{stamp(a)} --> {stamp(b)}\n{t}' for i,(a,b,t) in enumerate(cues,1))+'\n')
+    (OUT/'BLauncher-9min-English-synced.srt').write_text('\n\n'.join(f'{i}\n{stamp(a)} --> {stamp(b)}\n{t}' for i,(a,b,t) in enumerate(cues,1))+'\n')
     (OUT/'BLauncher-9min-script.txt').write_text('BLAUNCHER — NINE-MINUTE EXTENDED TOUR\nAI narration + original score. Illustrated UI, not actual app footage.\nWebsite: '+SITE+'\n\n'+'\n\n'.join(f'{i:02d}:00 — {CHAPTERS[i][0]}\n{text}' for i,text in enumerate(TEXTS))+'\n')
 
 
@@ -275,6 +271,9 @@ def render_frame(t,captions):
     d.text((48,101),f'{chapter+1:02d} / {title}',font=font(12,mono=True),fill='#83e6d4')
     # Every chapter and every beat has a fresh eased title/step transition.
     offset=int((1-ease(bt/.6))*22)
+    # Main headings are explicitly marked as section titles, not subtitles.
+    d.text((50,145),'CHAPTER OVERVIEW',font=font(10,mono=True),fill=MUTED)
+    if chapter==0 and t>=6.99:head='Welcome to / BLauncher.'
     lines=head.split(' / ');size=48
     while any(d.textlength(line,font=font(size,True))>570 for line in lines):size-=1
     for j,line in enumerate(lines):d.text((46+offset,170+j*(size+10)),line,font=font(size,True),fill=WHITE if j==0 else ACCENT)
@@ -359,7 +358,8 @@ def verify():
     assert 'Audio: aac' in probe and 'Video: h264' in probe
     report={'file':NAME,'durationSeconds':540,'fps':FPS,'frames':12960,'width':W,'height':H,
         'chapters':9,'distinctVisualBeats':sum(len(c[3]) for c in CHAPTERS),'loadingIsANumberedStep':False,'loadingPresentation':'dedicated full-screen interstitial; first content step follows loading','audio':'selected AI narrator + original synthesized 108-BPM score',
-        'captions':'burned-in English + SRT; estimated phrase timing, not forced word alignment',
+        'captions':'burned-in English + SRT; acoustic forced alignment of actual narration, short spoken phrases',
+        'captionTimingMethod':'PocketSphinx 5.1.0, 10ms acoustic frames; local word boundaries can still be imperfect',
         'qr':SITE,'qrDecodedFromCompressedFramesAtSeconds':decodes,'qrHeldForSeconds':60,
         'size':len(data),'sha256':hashlib.sha256(data).hexdigest(),
         'limitations':['source-informed illustrated UI, not app/device footage','loading animation is simulated, not a timing benchmark',

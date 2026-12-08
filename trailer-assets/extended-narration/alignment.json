@@ -1,0 +1,6808 @@
+{
+  "method": "PocketSphinx 5.1.0 acoustic forced alignment against exact filtered voice clips",
+  "timeResolutionSeconds": 0.01,
+  "timingLimit": "Acoustic word estimates; not manually corrected phoneme timestamps",
+  "chapters": [
+    {
+      "chapter": 1,
+      "clip": "chapter-01.mp3",
+      "voiceStart": 4,
+      "tempo": 1.0,
+      "words": [
+        {
+          "text": "Small",
+          "word": "small",
+          "start": 4.28,
+          "end": 4.73
+        },
+        {
+          "text": "screen.",
+          "word": "screen",
+          "start": 4.73,
+          "end": 5.38
+        },
+        {
+          "text": "Big",
+          "word": "big",
+          "start": 5.66,
+          "end": 5.92
+        },
+        {
+          "text": "worlds.",
+          "word": "worlds",
+          "start": 5.92,
+          "end": 6.6
+        },
+        {
+          "text": "Welcome",
+          "word": "welcome",
+          "start": 6.99,
+          "end": 7.47
+        },
+        {
+          "text": "to",
+          "word": "to",
+          "start": 7.47,
+          "end": 7.6
+        },
+        {
+          "text": "BLauncher,",
+          "word": "blauncher",
+          "start": 7.6,
+          "end": 8.45
+        },
+        {
+          "text": "an",
+          "word": "an",
+          "start": 8.67,
+          "end": 8.8
+        },
+        {
+          "text": "open",
+          "word": "open",
+          "start": 8.8,
+          "end": 9.14
+        },
+        {
+          "text": "source",
+          "word": "source",
+          "start": 9.14,
+          "end": 9.49
+        },
+        {
+          "text": "Minecraft",
+          "word": "minecraft",
+          "start": 9.49,
+          "end": 10.15
+        },
+        {
+          "text": "Java",
+          "word": "java",
+          "start": 10.15,
+          "end": 10.45
+        },
+        {
+          "text": "launcher",
+          "word": "launcher",
+          "start": 10.45,
+          "end": 10.88
+        },
+        {
+          "text": "for",
+          "word": "for",
+          "start": 10.88,
+          "end": 11.1
+        },
+        {
+          "text": "Android.",
+          "word": "android",
+          "start": 11.1,
+          "end": 11.67
+        },
+        {
+          "text": "This",
+          "word": "this",
+          "start": 12.32,
+          "end": 12.5
+        },
+        {
+          "text": "extended",
+          "word": "extended",
+          "start": 12.5,
+          "end": 13.03
+        },
+        {
+          "text": "tour",
+          "word": "tour",
+          "start": 13.03,
+          "end": 13.32
+        },
+        {
+          "text": "starts",
+          "word": "starts",
+          "start": 13.32,
+          "end": 13.73
+        },
+        {
+          "text": "with",
+          "word": "with",
+          "start": 13.73,
+          "end": 13.89
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 13.89,
+          "end": 13.93
+        },
+        {
+          "text": "new",
+          "word": "new",
+          "start": 13.93,
+          "end": 14.34
+        },
+        {
+          "text": "animated",
+          "word": "animated",
+          "start": 14.34,
+          "end": 14.97
+        },
+        {
+          "text": "loading",
+          "word": "loading",
+          "start": 14.97,
+          "end": 15.37
+        },
+        {
+          "text": "sequence,",
+          "word": "sequence",
+          "start": 15.37,
+          "end": 15.91
+        },
+        {
+          "text": "then",
+          "word": "then",
+          "start": 15.91,
+          "end": 16.4
+        },
+        {
+          "text": "explores",
+          "word": "explores",
+          "start": 16.4,
+          "end": 16.91
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 16.91,
+          "end": 16.98
+        },
+        {
+          "text": "tools",
+          "word": "tools",
+          "start": 16.98,
+          "end": 17.48
+        },
+        {
+          "text": "behind",
+          "word": "behind",
+          "start": 17.48,
+          "end": 17.81
+        },
+        {
+          "text": "your",
+          "word": "your",
+          "start": 17.81,
+          "end": 17.92
+        },
+        {
+          "text": "next",
+          "word": "next",
+          "start": 17.92,
+          "end": 18.21
+        },
+        {
+          "text": "adventure.",
+          "word": "adventure",
+          "start": 18.21,
+          "end": 18.68
+        },
+        {
+          "text": "The",
+          "word": "the",
+          "start": 19.4,
+          "end": 19.54
+        },
+        {
+          "text": "phone",
+          "word": "phone",
+          "start": 19.54,
+          "end": 19.95
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 19.95,
+          "end": 20.06
+        },
+        {
+          "text": "screens",
+          "word": "screens",
+          "start": 20.06,
+          "end": 20.54
+        },
+        {
+          "text": "you",
+          "word": "you",
+          "start": 20.54,
+          "end": 20.63
+        },
+        {
+          "text": "see",
+          "word": "see",
+          "start": 20.63,
+          "end": 21.01
+        },
+        {
+          "text": "are",
+          "word": "are",
+          "start": 21.01,
+          "end": 21.14
+        },
+        {
+          "text": "illustrations",
+          "word": "illustrations",
+          "start": 21.14,
+          "end": 22.03
+        },
+        {
+          "text": "based",
+          "word": "based",
+          "start": 22.03,
+          "end": 22.32
+        },
+        {
+          "text": "on",
+          "word": "on",
+          "start": 22.32,
+          "end": 22.42
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 22.42,
+          "end": 22.48
+        },
+        {
+          "text": "launcher",
+          "word": "launcher",
+          "start": 22.48,
+          "end": 22.89
+        },
+        {
+          "text": "source,",
+          "word": "source",
+          "start": 22.89,
+          "end": 23.37
+        },
+        {
+          "text": "not",
+          "word": "not",
+          "start": 23.5,
+          "end": 23.73
+        },
+        {
+          "text": "recordings",
+          "word": "recordings",
+          "start": 23.73,
+          "end": 24.23
+        },
+        {
+          "text": "of",
+          "word": "of",
+          "start": 24.23,
+          "end": 24.31
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 24.31,
+          "end": 24.34
+        },
+        {
+          "text": "real",
+          "word": "real",
+          "start": 24.34,
+          "end": 24.59
+        },
+        {
+          "text": "device.",
+          "word": "device",
+          "start": 24.59,
+          "end": 25.06
+        },
+        {
+          "text": "No",
+          "word": "no",
+          "start": 25.38,
+          "end": 25.6
+        },
+        {
+          "text": "gameplay",
+          "word": "gameplay",
+          "start": 25.6,
+          "end": 26.02
+        },
+        {
+          "text": "performance",
+          "word": "performance",
+          "start": 26.02,
+          "end": 26.52
+        },
+        {
+          "text": "is",
+          "word": "is",
+          "start": 26.52,
+          "end": 26.62
+        },
+        {
+          "text": "being",
+          "word": "being",
+          "start": 26.62,
+          "end": 26.81
+        },
+        {
+          "text": "measured",
+          "word": "measured",
+          "start": 26.81,
+          "end": 27.1
+        },
+        {
+          "text": "here.",
+          "word": "here",
+          "start": 27.1,
+          "end": 27.39
+        },
+        {
+          "text": "Think",
+          "word": "think",
+          "start": 28.17,
+          "end": 28.48
+        },
+        {
+          "text": "of",
+          "word": "of",
+          "start": 28.48,
+          "end": 28.61
+        },
+        {
+          "text": "BLauncher",
+          "word": "blauncher",
+          "start": 28.61,
+          "end": 29.34
+        },
+        {
+          "text": "as",
+          "word": "as",
+          "start": 29.34,
+          "end": 29.57
+        },
+        {
+          "text": "your",
+          "word": "your",
+          "start": 29.57,
+          "end": 29.7
+        },
+        {
+          "text": "launchpad:",
+          "word": "launchpad",
+          "start": 29.7,
+          "end": 30.46
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 30.77,
+          "end": 30.83
+        },
+        {
+          "text": "place",
+          "word": "place",
+          "start": 30.83,
+          "end": 31.14
+        },
+        {
+          "text": "to",
+          "word": "to",
+          "start": 31.14,
+          "end": 31.23
+        },
+        {
+          "text": "choose",
+          "word": "choose",
+          "start": 31.23,
+          "end": 31.6
+        },
+        {
+          "text": "versions,",
+          "word": "versions",
+          "start": 31.6,
+          "end": 32.36
+        },
+        {
+          "text": "organize",
+          "word": "organize",
+          "start": 32.36,
+          "end": 32.87
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 32.87,
+          "end": 32.92
+        },
+        {
+          "text": "setup,",
+          "word": "setup",
+          "start": 32.92,
+          "end": 33.75
+        },
+        {
+          "text": "discover",
+          "word": "discover",
+          "start": 33.75,
+          "end": 34.17
+        },
+        {
+          "text": "compatible",
+          "word": "compatible",
+          "start": 34.17,
+          "end": 34.73
+        },
+        {
+          "text": "additions,",
+          "word": "additions",
+          "start": 34.73,
+          "end": 35.3
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 35.52,
+          "end": 35.72
+        },
+        {
+          "text": "make",
+          "word": "make",
+          "start": 35.72,
+          "end": 35.9
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 35.9,
+          "end": 35.97
+        },
+        {
+          "text": "controls",
+          "word": "controls",
+          "start": 35.97,
+          "end": 36.57
+        },
+        {
+          "text": "feel",
+          "word": "feel",
+          "start": 36.57,
+          "end": 37.06
+        },
+        {
+          "text": "right",
+          "word": "right",
+          "start": 37.06,
+          "end": 37.29
+        },
+        {
+          "text": "for",
+          "word": "for",
+          "start": 37.29,
+          "end": 37.48
+        },
+        {
+          "text": "you.",
+          "word": "you",
+          "start": 37.48,
+          "end": 37.88
+        },
+        {
+          "text": "Minecraft",
+          "word": "minecraft",
+          "start": 38.38,
+          "end": 38.97
+        },
+        {
+          "text": "itself",
+          "word": "itself",
+          "start": 38.97,
+          "end": 39.42
+        },
+        {
+          "text": "still",
+          "word": "still",
+          "start": 39.42,
+          "end": 39.71
+        },
+        {
+          "text": "has",
+          "word": "has",
+          "start": 39.71,
+          "end": 39.89
+        },
+        {
+          "text": "its",
+          "word": "its",
+          "start": 39.89,
+          "end": 40.01
+        },
+        {
+          "text": "own",
+          "word": "own",
+          "start": 40.01,
+          "end": 40.31
+        },
+        {
+          "text": "ownership",
+          "word": "ownership",
+          "start": 40.31,
+          "end": 40.86
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 40.86,
+          "end": 41.01
+        },
+        {
+          "text": "account",
+          "word": "account",
+          "start": 41.01,
+          "end": 41.28
+        },
+        {
+          "text": "requirements.",
+          "word": "requirements",
+          "start": 41.28,
+          "end": 41.86
+        },
+        {
+          "text": "Ready",
+          "word": "ready",
+          "start": 42.42,
+          "end": 42.61
+        },
+        {
+          "text": "to",
+          "word": "to",
+          "start": 42.61,
+          "end": 42.75
+        },
+        {
+          "text": "explore?",
+          "word": "explore",
+          "start": 42.75,
+          "end": 43.24
+        },
+        {
+          "text": "Let's",
+          "word": "let's",
+          "start": 43.71,
+          "end": 43.91
+        },
+        {
+          "text": "start",
+          "word": "start",
+          "start": 43.91,
+          "end": 44.14
+        },
+        {
+          "text": "at",
+          "word": "at",
+          "start": 44.14,
+          "end": 44.23
+        },
+        {
+          "text": "home.",
+          "word": "home",
+          "start": 44.23,
+          "end": 44.57
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "clip": "chapter-02.mp3",
+      "voiceStart": 64,
+      "tempo": 1.0,
+      "words": [
+        {
+          "text": "Start",
+          "word": "start",
+          "start": 64.24,
+          "end": 64.7
+        },
+        {
+          "text": "with",
+          "word": "with",
+          "start": 64.7,
+          "end": 64.84
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 64.84,
+          "end": 64.93
+        },
+        {
+          "text": "launcher",
+          "word": "launcher",
+          "start": 64.93,
+          "end": 65.41
+        },
+        {
+          "text": "home.",
+          "word": "home",
+          "start": 65.41,
+          "end": 65.88
+        },
+        {
+          "text": "Your",
+          "word": "your",
+          "start": 66.32,
+          "end": 66.56
+        },
+        {
+          "text": "version",
+          "word": "version",
+          "start": 66.56,
+          "end": 66.96
+        },
+        {
+          "text": "cards",
+          "word": "cards",
+          "start": 66.96,
+          "end": 67.35
+        },
+        {
+          "text": "help",
+          "word": "help",
+          "start": 67.35,
+          "end": 67.59
+        },
+        {
+          "text": "organize",
+          "word": "organize",
+          "start": 67.59,
+          "end": 68.16
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 68.16,
+          "end": 68.25
+        },
+        {
+          "text": "games",
+          "word": "games",
+          "start": 68.25,
+          "end": 68.62
+        },
+        {
+          "text": "you",
+          "word": "you",
+          "start": 68.62,
+          "end": 68.7
+        },
+        {
+          "text": "have",
+          "word": "have",
+          "start": 68.7,
+          "end": 68.89
+        },
+        {
+          "text": "installed,",
+          "word": "installed",
+          "start": 68.89,
+          "end": 69.49
+        },
+        {
+          "text": "while",
+          "word": "while",
+          "start": 69.49,
+          "end": 69.94
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 69.94,
+          "end": 70.07
+        },
+        {
+          "text": "action",
+          "word": "action",
+          "start": 70.07,
+          "end": 70.51
+        },
+        {
+          "text": "menu",
+          "word": "menu",
+          "start": 70.51,
+          "end": 70.86
+        },
+        {
+          "text": "brings",
+          "word": "brings",
+          "start": 70.86,
+          "end": 71.22
+        },
+        {
+          "text": "account",
+          "word": "account",
+          "start": 71.22,
+          "end": 71.6
+        },
+        {
+          "text": "tools,",
+          "word": "tools",
+          "start": 71.6,
+          "end": 72.09
+        },
+        {
+          "text": "version",
+          "word": "version",
+          "start": 72.22,
+          "end": 72.61
+        },
+        {
+          "text": "selection,",
+          "word": "selection",
+          "start": 72.61,
+          "end": 73.19
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 73.19,
+          "end": 73.43
+        },
+        {
+          "text": "launch",
+          "word": "launch",
+          "start": 73.43,
+          "end": 73.78
+        },
+        {
+          "text": "controls",
+          "word": "controls",
+          "start": 73.78,
+          "end": 74.25
+        },
+        {
+          "text": "together.",
+          "word": "together",
+          "start": 74.25,
+          "end": 74.7
+        },
+        {
+          "text": "Optional",
+          "word": "optional",
+          "start": 75.34,
+          "end": 75.8
+        },
+        {
+          "text": "intro",
+          "word": "intro",
+          "start": 75.8,
+          "end": 76.17
+        },
+        {
+          "text": "videos",
+          "word": "videos",
+          "start": 76.17,
+          "end": 76.63
+        },
+        {
+          "text": "are",
+          "word": "are",
+          "start": 76.63,
+          "end": 76.77
+        },
+        {
+          "text": "bundled",
+          "word": "bundled",
+          "start": 76.77,
+          "end": 77.18
+        },
+        {
+          "text": "with",
+          "word": "with",
+          "start": 77.18,
+          "end": 77.33
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 77.33,
+          "end": 77.49
+        },
+        {
+          "text": "app",
+          "word": "app",
+          "start": 77.49,
+          "end": 77.85
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 77.85,
+          "end": 78.0
+        },
+        {
+          "text": "can",
+          "word": "can",
+          "start": 78.0,
+          "end": 78.13
+        },
+        {
+          "text": "be",
+          "word": "be",
+          "start": 78.13,
+          "end": 78.23
+        },
+        {
+          "text": "skipped.",
+          "word": "skipped",
+          "start": 78.23,
+          "end": 78.66
+        },
+        {
+          "text": "A",
+          "word": "a",
+          "start": 79.4,
+          "end": 79.44
+        },
+        {
+          "text": "launch",
+          "word": "launch",
+          "start": 79.44,
+          "end": 79.84
+        },
+        {
+          "text": "button",
+          "word": "button",
+          "start": 79.84,
+          "end": 80.17
+        },
+        {
+          "text": "is",
+          "word": "is",
+          "start": 80.17,
+          "end": 80.47
+        },
+        {
+          "text": "only",
+          "word": "only",
+          "start": 80.47,
+          "end": 80.81
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 80.81,
+          "end": 80.9
+        },
+        {
+          "text": "beginning:",
+          "word": "beginning",
+          "start": 80.9,
+          "end": 81.39
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 81.39,
+          "end": 81.45
+        },
+        {
+          "text": "game",
+          "word": "game",
+          "start": 81.91,
+          "end": 82.23
+        },
+        {
+          "text": "still",
+          "word": "still",
+          "start": 82.23,
+          "end": 82.56
+        },
+        {
+          "text": "needs",
+          "word": "needs",
+          "start": 82.56,
+          "end": 82.78
+        },
+        {
+          "text": "its",
+          "word": "its",
+          "start": 82.78,
+          "end": 82.94
+        },
+        {
+          "text": "files,",
+          "word": "files",
+          "start": 82.94,
+          "end": 83.69
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 83.69,
+          "end": 83.74
+        },
+        {
+          "text": "compatible",
+          "word": "compatible",
+          "start": 83.74,
+          "end": 84.35
+        },
+        {
+          "text": "runtime,",
+          "word": "runtime",
+          "start": 84.35,
+          "end": 84.94
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 85.1,
+          "end": 85.31
+        },
+        {
+          "text": "an",
+          "word": "an",
+          "start": 85.31,
+          "end": 85.39
+        },
+        {
+          "text": "appropriate",
+          "word": "appropriate",
+          "start": 85.39,
+          "end": 85.95
+        },
+        {
+          "text": "account.",
+          "word": "account",
+          "start": 85.95,
+          "end": 86.41
+        },
+        {
+          "text": "The",
+          "word": "the",
+          "start": 87.1,
+          "end": 87.26
+        },
+        {
+          "text": "illustrated",
+          "word": "illustrated",
+          "start": 87.26,
+          "end": 87.81
+        },
+        {
+          "text": "loading",
+          "word": "loading",
+          "start": 87.81,
+          "end": 88.17
+        },
+        {
+          "text": "bars",
+          "word": "bars",
+          "start": 88.17,
+          "end": 88.47
+        },
+        {
+          "text": "in",
+          "word": "in",
+          "start": 88.47,
+          "end": 88.55
+        },
+        {
+          "text": "this",
+          "word": "this",
+          "start": 88.55,
+          "end": 88.73
+        },
+        {
+          "text": "film",
+          "word": "film",
+          "start": 88.73,
+          "end": 88.99
+        },
+        {
+          "text": "are",
+          "word": "are",
+          "start": 88.99,
+          "end": 89.14
+        },
+        {
+          "text": "visual",
+          "word": "visual",
+          "start": 89.14,
+          "end": 89.59
+        },
+        {
+          "text": "transitions,",
+          "word": "transitions",
+          "start": 89.59,
+          "end": 90.5
+        },
+        {
+          "text": "not",
+          "word": "not",
+          "start": 90.5,
+          "end": 90.76
+        },
+        {
+          "text": "measurements",
+          "word": "measurements",
+          "start": 90.76,
+          "end": 91.26
+        },
+        {
+          "text": "of",
+          "word": "of",
+          "start": 91.26,
+          "end": 91.33
+        },
+        {
+          "text": "actual",
+          "word": "actual",
+          "start": 91.33,
+          "end": 91.85
+        },
+        {
+          "text": "download",
+          "word": "download",
+          "start": 91.85,
+          "end": 92.33
+        },
+        {
+          "text": "speed",
+          "word": "speed",
+          "start": 92.33,
+          "end": 92.68
+        },
+        {
+          "text": "or",
+          "word": "or",
+          "start": 92.68,
+          "end": 92.79
+        },
+        {
+          "text": "startup",
+          "word": "startup",
+          "start": 92.79,
+          "end": 93.22
+        },
+        {
+          "text": "time.",
+          "word": "time",
+          "start": 93.22,
+          "end": 93.52
+        },
+        {
+          "text": "Take",
+          "word": "take",
+          "start": 94.19,
+          "end": 94.4
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 94.4,
+          "end": 94.45
+        },
+        {
+          "text": "moment",
+          "word": "moment",
+          "start": 94.45,
+          "end": 94.74
+        },
+        {
+          "text": "to",
+          "word": "to",
+          "start": 94.74,
+          "end": 94.85
+        },
+        {
+          "text": "check",
+          "word": "check",
+          "start": 94.85,
+          "end": 95.2
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 95.2,
+          "end": 95.28
+        },
+        {
+          "text": "selected",
+          "word": "selected",
+          "start": 95.28,
+          "end": 95.74
+        },
+        {
+          "text": "version",
+          "word": "version",
+          "start": 95.74,
+          "end": 96.14
+        },
+        {
+          "text": "before",
+          "word": "before",
+          "start": 96.14,
+          "end": 96.43
+        },
+        {
+          "text": "launching.",
+          "word": "launching",
+          "start": 96.43,
+          "end": 96.9
+        },
+        {
+          "text": "The",
+          "word": "the",
+          "start": 97.62,
+          "end": 97.72
+        },
+        {
+          "text": "creator",
+          "word": "creator",
+          "start": 97.72,
+          "end": 98.21
+        },
+        {
+          "text": "credit",
+          "word": "credit",
+          "start": 98.21,
+          "end": 98.64
+        },
+        {
+          "text": "remains",
+          "word": "remains",
+          "start": 98.64,
+          "end": 98.96
+        },
+        {
+          "text": "part",
+          "word": "part",
+          "start": 98.96,
+          "end": 99.34
+        },
+        {
+          "text": "of",
+          "word": "of",
+          "start": 99.34,
+          "end": 99.44
+        },
+        {
+          "text": "BLauncher:",
+          "word": "blauncher",
+          "start": 99.44,
+          "end": 100.12
+        },
+        {
+          "text": "made",
+          "word": "made",
+          "start": 100.52,
+          "end": 100.77
+        },
+        {
+          "text": "by",
+          "word": "by",
+          "start": 100.77,
+          "end": 100.96
+        },
+        {
+          "text": "Arif",
+          "word": "arif",
+          "start": 100.96,
+          "end": 101.34
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 101.34,
+          "end": 101.43
+        },
+        {
+          "text": "gamer",
+          "word": "gamer",
+          "start": 101.43,
+          "end": 101.81
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 101.81,
+          "end": 102.09
+        },
+        {
+          "text": "other",
+          "word": "other",
+          "start": 102.09,
+          "end": 102.29
+        },
+        {
+          "text": "developer.",
+          "word": "developer",
+          "start": 102.29,
+          "end": 102.66
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "clip": "chapter-03.mp3",
+      "voiceStart": 124,
+      "tempo": 1.0,
+      "words": [
+        {
+          "text": "Build",
+          "word": "build",
+          "start": 124.28,
+          "end": 124.61
+        },
+        {
+          "text": "your",
+          "word": "your",
+          "start": 124.61,
+          "end": 124.76
+        },
+        {
+          "text": "setup",
+          "word": "setup",
+          "start": 124.76,
+          "end": 125.22
+        },
+        {
+          "text": "one",
+          "word": "one",
+          "start": 125.22,
+          "end": 125.68
+        },
+        {
+          "text": "step",
+          "word": "step",
+          "start": 125.68,
+          "end": 126.02
+        },
+        {
+          "text": "at",
+          "word": "at",
+          "start": 126.02,
+          "end": 126.09
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 126.09,
+          "end": 126.15
+        },
+        {
+          "text": "time.",
+          "word": "time",
+          "start": 126.15,
+          "end": 126.59
+        },
+        {
+          "text": "Use",
+          "word": "use",
+          "start": 126.95,
+          "end": 127.25
+        },
+        {
+          "text": "version",
+          "word": "version",
+          "start": 127.25,
+          "end": 127.65
+        },
+        {
+          "text": "management",
+          "word": "management",
+          "start": 127.65,
+          "end": 128.14
+        },
+        {
+          "text": "to",
+          "word": "to",
+          "start": 128.14,
+          "end": 128.25
+        },
+        {
+          "text": "work",
+          "word": "work",
+          "start": 128.25,
+          "end": 128.55
+        },
+        {
+          "text": "with",
+          "word": "with",
+          "start": 128.55,
+          "end": 128.67
+        },
+        {
+          "text": "installed",
+          "word": "installed",
+          "start": 128.67,
+          "end": 129.13
+        },
+        {
+          "text": "games",
+          "word": "games",
+          "start": 129.13,
+          "end": 129.69
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 129.69,
+          "end": 129.84
+        },
+        {
+          "text": "install",
+          "word": "install",
+          "start": 129.84,
+          "end": 130.27
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 130.27,
+          "end": 130.35
+        },
+        {
+          "text": "version",
+          "word": "version",
+          "start": 130.35,
+          "end": 130.77
+        },
+        {
+          "text": "you",
+          "word": "you",
+          "start": 130.77,
+          "end": 130.88
+        },
+        {
+          "text": "need.",
+          "word": "need",
+          "start": 130.88,
+          "end": 131.33
+        },
+        {
+          "text": "Keep",
+          "word": "keep",
+          "start": 131.81,
+          "end": 132.06
+        },
+        {
+          "text": "profiles",
+          "word": "profiles",
+          "start": 132.06,
+          "end": 132.59
+        },
+        {
+          "text": "organized",
+          "word": "organized",
+          "start": 132.59,
+          "end": 133.31
+        },
+        {
+          "text": "so",
+          "word": "so",
+          "start": 133.31,
+          "end": 133.41
+        },
+        {
+          "text": "you",
+          "word": "you",
+          "start": 133.41,
+          "end": 133.56
+        },
+        {
+          "text": "know",
+          "word": "know",
+          "start": 133.56,
+          "end": 133.7
+        },
+        {
+          "text": "which",
+          "word": "which",
+          "start": 133.7,
+          "end": 134.04
+        },
+        {
+          "text": "setup",
+          "word": "setup",
+          "start": 134.04,
+          "end": 134.4
+        },
+        {
+          "text": "belongs",
+          "word": "belongs",
+          "start": 134.4,
+          "end": 134.81
+        },
+        {
+          "text": "to",
+          "word": "to",
+          "start": 134.81,
+          "end": 134.89
+        },
+        {
+          "text": "which",
+          "word": "which",
+          "start": 134.89,
+          "end": 135.16
+        },
+        {
+          "text": "world.",
+          "word": "world",
+          "start": 135.16,
+          "end": 135.63
+        },
+        {
+          "text": "If",
+          "word": "if",
+          "start": 136.24,
+          "end": 136.35
+        },
+        {
+          "text": "you",
+          "word": "you",
+          "start": 136.35,
+          "end": 136.43
+        },
+        {
+          "text": "plan",
+          "word": "plan",
+          "start": 136.43,
+          "end": 136.7
+        },
+        {
+          "text": "to",
+          "word": "to",
+          "start": 136.7,
+          "end": 136.77
+        },
+        {
+          "text": "add",
+          "word": "add",
+          "start": 136.77,
+          "end": 137.0
+        },
+        {
+          "text": "mods,",
+          "word": "mods",
+          "start": 137.0,
+          "end": 137.5
+        },
+        {
+          "text": "check",
+          "word": "check",
+          "start": 137.59,
+          "end": 137.92
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 137.92,
+          "end": 138.01
+        },
+        {
+          "text": "Minecraft",
+          "word": "minecraft",
+          "start": 138.01,
+          "end": 138.65
+        },
+        {
+          "text": "version",
+          "word": "version",
+          "start": 138.65,
+          "end": 139.04
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 139.04,
+          "end": 139.34
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 139.34,
+          "end": 139.4
+        },
+        {
+          "text": "loader",
+          "word": "loader",
+          "start": 139.4,
+          "end": 139.89
+        },
+        {
+          "text": "each",
+          "word": "each",
+          "start": 139.89,
+          "end": 140.17
+        },
+        {
+          "text": "project",
+          "word": "project",
+          "start": 140.17,
+          "end": 140.62
+        },
+        {
+          "text": "requires.",
+          "word": "requires",
+          "start": 140.62,
+          "end": 141.2
+        },
+        {
+          "text": "A",
+          "word": "a",
+          "start": 141.64,
+          "end": 141.7
+        },
+        {
+          "text": "mod",
+          "word": "mod",
+          "start": 141.7,
+          "end": 141.99
+        },
+        {
+          "text": "made",
+          "word": "made",
+          "start": 141.99,
+          "end": 142.21
+        },
+        {
+          "text": "for",
+          "word": "for",
+          "start": 142.21,
+          "end": 142.36
+        },
+        {
+          "text": "one",
+          "word": "one",
+          "start": 142.36,
+          "end": 142.58
+        },
+        {
+          "text": "combination",
+          "word": "combination",
+          "start": 142.58,
+          "end": 143.39
+        },
+        {
+          "text": "may",
+          "word": "may",
+          "start": 143.39,
+          "end": 143.57
+        },
+        {
+          "text": "not",
+          "word": "not",
+          "start": 143.57,
+          "end": 143.79
+        },
+        {
+          "text": "work",
+          "word": "work",
+          "start": 143.79,
+          "end": 144.04
+        },
+        {
+          "text": "with",
+          "word": "with",
+          "start": 144.04,
+          "end": 144.17
+        },
+        {
+          "text": "another.",
+          "word": "another",
+          "start": 144.17,
+          "end": 144.56
+        },
+        {
+          "text": "Test",
+          "word": "test",
+          "start": 145.3,
+          "end": 145.58
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 145.58,
+          "end": 145.61
+        },
+        {
+          "text": "simple",
+          "word": "simple",
+          "start": 145.61,
+          "end": 146.04
+        },
+        {
+          "text": "setup",
+          "word": "setup",
+          "start": 146.04,
+          "end": 146.41
+        },
+        {
+          "text": "first,",
+          "word": "first",
+          "start": 146.41,
+          "end": 146.87
+        },
+        {
+          "text": "then",
+          "word": "then",
+          "start": 147.04,
+          "end": 147.33
+        },
+        {
+          "text": "add",
+          "word": "add",
+          "start": 147.33,
+          "end": 147.6
+        },
+        {
+          "text": "changes",
+          "word": "changes",
+          "start": 147.6,
+          "end": 148.03
+        },
+        {
+          "text": "gradually.",
+          "word": "gradually",
+          "start": 148.03,
+          "end": 148.71
+        },
+        {
+          "text": "This",
+          "word": "this",
+          "start": 149.06,
+          "end": 149.24
+        },
+        {
+          "text": "makes",
+          "word": "makes",
+          "start": 149.24,
+          "end": 149.46
+        },
+        {
+          "text": "problems",
+          "word": "problems",
+          "start": 149.46,
+          "end": 149.96
+        },
+        {
+          "text": "easier",
+          "word": "easier",
+          "start": 149.96,
+          "end": 150.32
+        },
+        {
+          "text": "to",
+          "word": "to",
+          "start": 150.32,
+          "end": 150.44
+        },
+        {
+          "text": "isolate",
+          "word": "isolate",
+          "start": 150.44,
+          "end": 150.96
+        },
+        {
+          "text": "without",
+          "word": "without",
+          "start": 150.96,
+          "end": 151.26
+        },
+        {
+          "text": "guessing.",
+          "word": "guessing",
+          "start": 151.26,
+          "end": 151.75
+        },
+        {
+          "text": "Installing",
+          "word": "installing",
+          "start": 152.6,
+          "end": 153.09
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 153.09,
+          "end": 153.13
+        },
+        {
+          "text": "launcher",
+          "word": "launcher",
+          "start": 153.13,
+          "end": 153.57
+        },
+        {
+          "text": "does",
+          "word": "does",
+          "start": 153.57,
+          "end": 153.77
+        },
+        {
+          "text": "not",
+          "word": "not",
+          "start": 153.77,
+          "end": 154.05
+        },
+        {
+          "text": "mean",
+          "word": "mean",
+          "start": 154.05,
+          "end": 154.25
+        },
+        {
+          "text": "every",
+          "word": "every",
+          "start": 154.37,
+          "end": 154.72
+        },
+        {
+          "text": "game",
+          "word": "game",
+          "start": 154.72,
+          "end": 154.98
+        },
+        {
+          "text": "file",
+          "word": "file",
+          "start": 154.98,
+          "end": 155.33
+        },
+        {
+          "text": "or",
+          "word": "or",
+          "start": 155.33,
+          "end": 155.51
+        },
+        {
+          "text": "runtime",
+          "word": "runtime",
+          "start": 155.51,
+          "end": 155.99
+        },
+        {
+          "text": "is",
+          "word": "is",
+          "start": 155.99,
+          "end": 156.11
+        },
+        {
+          "text": "already",
+          "word": "already",
+          "start": 156.11,
+          "end": 156.56
+        },
+        {
+          "text": "installed.",
+          "word": "installed",
+          "start": 156.56,
+          "end": 157.1
+        },
+        {
+          "text": "Allow",
+          "word": "allow",
+          "start": 157.5,
+          "end": 157.78
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 157.78,
+          "end": 157.86
+        },
+        {
+          "text": "required",
+          "word": "required",
+          "start": 157.86,
+          "end": 158.36
+        },
+        {
+          "text": "downloads",
+          "word": "downloads",
+          "start": 158.36,
+          "end": 158.8
+        },
+        {
+          "text": "to",
+          "word": "to",
+          "start": 158.8,
+          "end": 158.88
+        },
+        {
+          "text": "finish,",
+          "word": "finish",
+          "start": 158.88,
+          "end": 159.47
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 159.47,
+          "end": 159.67
+        },
+        {
+          "text": "check",
+          "word": "check",
+          "start": 159.67,
+          "end": 160.0
+        },
+        {
+          "text": "errors",
+          "word": "errors",
+          "start": 160.0,
+          "end": 160.59
+        },
+        {
+          "text": "rather",
+          "word": "rather",
+          "start": 160.59,
+          "end": 160.89
+        },
+        {
+          "text": "than",
+          "word": "than",
+          "start": 160.89,
+          "end": 161.07
+        },
+        {
+          "text": "repeatedly",
+          "word": "repeatedly",
+          "start": 161.07,
+          "end": 161.63
+        },
+        {
+          "text": "pressing",
+          "word": "pressing",
+          "start": 161.63,
+          "end": 162.04
+        },
+        {
+          "text": "launch.",
+          "word": "launch",
+          "start": 162.04,
+          "end": 162.42
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "clip": "chapter-04.mp3",
+      "voiceStart": 184,
+      "tempo": 1.0,
+      "words": [
+        {
+          "text": "Discover",
+          "word": "discover",
+          "start": 184.24,
+          "end": 184.73
+        },
+        {
+          "text": "something",
+          "word": "something",
+          "start": 184.73,
+          "end": 185.21
+        },
+        {
+          "text": "new",
+          "word": "new",
+          "start": 185.21,
+          "end": 185.58
+        },
+        {
+          "text": "through",
+          "word": "through",
+          "start": 185.58,
+          "end": 185.8
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 185.8,
+          "end": 185.86
+        },
+        {
+          "text": "Modrinth",
+          "word": "modrinth",
+          "start": 185.86,
+          "end": 186.53
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 186.53,
+          "end": 186.7
+        },
+        {
+          "text": "CurseForge",
+          "word": "curseforge",
+          "start": 186.7,
+          "end": 187.36
+        },
+        {
+          "text": "integrations.",
+          "word": "integrations",
+          "start": 187.36,
+          "end": 188.09
+        },
+        {
+          "text": "Look",
+          "word": "look",
+          "start": 188.49,
+          "end": 188.66
+        },
+        {
+          "text": "for",
+          "word": "for",
+          "start": 188.66,
+          "end": 188.8
+        },
+        {
+          "text": "mods,",
+          "word": "mods",
+          "start": 188.8,
+          "end": 189.49
+        },
+        {
+          "text": "modpacks,",
+          "word": "modpacks",
+          "start": 189.49,
+          "end": 190.37
+        },
+        {
+          "text": "resource",
+          "word": "resource",
+          "start": 190.37,
+          "end": 190.92
+        },
+        {
+          "text": "packs,",
+          "word": "packs",
+          "start": 190.92,
+          "end": 191.37
+        },
+        {
+          "text": "or",
+          "word": "or",
+          "start": 191.37,
+          "end": 191.58
+        },
+        {
+          "text": "other",
+          "word": "other",
+          "start": 191.58,
+          "end": 191.82
+        },
+        {
+          "text": "supported",
+          "word": "supported",
+          "start": 191.82,
+          "end": 192.26
+        },
+        {
+          "text": "project",
+          "word": "project",
+          "start": 192.26,
+          "end": 192.65
+        },
+        {
+          "text": "types,",
+          "word": "types",
+          "start": 192.65,
+          "end": 192.98
+        },
+        {
+          "text": "then",
+          "word": "then",
+          "start": 192.98,
+          "end": 193.57
+        },
+        {
+          "text": "read",
+          "word": "read",
+          "start": 193.57,
+          "end": 193.88
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 193.88,
+          "end": 193.94
+        },
+        {
+          "text": "project",
+          "word": "project",
+          "start": 193.94,
+          "end": 194.41
+        },
+        {
+          "text": "requirements",
+          "word": "requirements",
+          "start": 194.41,
+          "end": 195.0
+        },
+        {
+          "text": "before",
+          "word": "before",
+          "start": 195.0,
+          "end": 195.42
+        },
+        {
+          "text": "adding",
+          "word": "adding",
+          "start": 195.42,
+          "end": 195.69
+        },
+        {
+          "text": "them.",
+          "word": "them",
+          "start": 195.69,
+          "end": 195.84
+        },
+        {
+          "text": "Search",
+          "word": "search",
+          "start": 196.39,
+          "end": 196.71
+        },
+        {
+          "text": "availability",
+          "word": "availability",
+          "start": 196.71,
+          "end": 197.48
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 197.48,
+          "end": 197.61
+        },
+        {
+          "text": "downloads",
+          "word": "downloads",
+          "start": 197.61,
+          "end": 198.17
+        },
+        {
+          "text": "depend",
+          "word": "depend",
+          "start": 198.17,
+          "end": 198.5
+        },
+        {
+          "text": "on",
+          "word": "on",
+          "start": 198.5,
+          "end": 198.6
+        },
+        {
+          "text": "your",
+          "word": "your",
+          "start": 198.6,
+          "end": 198.72
+        },
+        {
+          "text": "internet",
+          "word": "internet",
+          "start": 198.72,
+          "end": 199.07
+        },
+        {
+          "text": "connection,",
+          "word": "connection",
+          "start": 199.07,
+          "end": 199.63
+        },
+        {
+          "text": "provider",
+          "word": "provider",
+          "start": 199.63,
+          "end": 200.08
+        },
+        {
+          "text": "access,",
+          "word": "access",
+          "start": 200.08,
+          "end": 200.59
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 200.59,
+          "end": 200.76
+        },
+        {
+          "text": "project",
+          "word": "project",
+          "start": 200.76,
+          "end": 201.14
+        },
+        {
+          "text": "permissions.",
+          "word": "permissions",
+          "start": 201.14,
+          "end": 201.6
+        },
+        {
+          "text": "An",
+          "word": "an",
+          "start": 202.13,
+          "end": 202.21
+        },
+        {
+          "text": "integration",
+          "word": "integration",
+          "start": 202.21,
+          "end": 202.8
+        },
+        {
+          "text": "is",
+          "word": "is",
+          "start": 202.8,
+          "end": 202.95
+        },
+        {
+          "text": "not",
+          "word": "not",
+          "start": 202.95,
+          "end": 203.19
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 203.19,
+          "end": 203.22
+        },
+        {
+          "text": "promise",
+          "word": "promise",
+          "start": 203.22,
+          "end": 203.72
+        },
+        {
+          "text": "that",
+          "word": "that",
+          "start": 203.72,
+          "end": 203.95
+        },
+        {
+          "text": "every",
+          "word": "every",
+          "start": 203.95,
+          "end": 204.24
+        },
+        {
+          "text": "file",
+          "word": "file",
+          "start": 204.24,
+          "end": 204.59
+        },
+        {
+          "text": "can",
+          "word": "can",
+          "start": 204.59,
+          "end": 204.71
+        },
+        {
+          "text": "be",
+          "word": "be",
+          "start": 204.71,
+          "end": 204.81
+        },
+        {
+          "text": "downloaded",
+          "word": "downloaded",
+          "start": 204.81,
+          "end": 205.26
+        },
+        {
+          "text": "automatically.",
+          "word": "automatically",
+          "start": 205.26,
+          "end": 205.9
+        },
+        {
+          "text": "Keep",
+          "word": "keep",
+          "start": 206.38,
+          "end": 206.62
+        },
+        {
+          "text": "your",
+          "word": "your",
+          "start": 206.62,
+          "end": 206.72
+        },
+        {
+          "text": "game",
+          "word": "game",
+          "start": 206.72,
+          "end": 207.0
+        },
+        {
+          "text": "version",
+          "word": "version",
+          "start": 207.0,
+          "end": 207.35
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 207.35,
+          "end": 207.47
+        },
+        {
+          "text": "loader",
+          "word": "loader",
+          "start": 207.47,
+          "end": 207.8
+        },
+        {
+          "text": "in",
+          "word": "in",
+          "start": 207.8,
+          "end": 207.86
+        },
+        {
+          "text": "mind,",
+          "word": "mind",
+          "start": 207.86,
+          "end": 208.18
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 208.43,
+          "end": 208.55
+        },
+        {
+          "text": "avoid",
+          "word": "avoid",
+          "start": 208.55,
+          "end": 208.82
+        },
+        {
+          "text": "assuming",
+          "word": "assuming",
+          "start": 208.82,
+          "end": 209.19
+        },
+        {
+          "text": "that",
+          "word": "that",
+          "start": 209.19,
+          "end": 209.31
+        },
+        {
+          "text": "more",
+          "word": "more",
+          "start": 209.31,
+          "end": 209.67
+        },
+        {
+          "text": "mods",
+          "word": "mods",
+          "start": 209.67,
+          "end": 210.1
+        },
+        {
+          "text": "always",
+          "word": "always",
+          "start": 210.1,
+          "end": 210.5
+        },
+        {
+          "text": "mean",
+          "word": "mean",
+          "start": 210.5,
+          "end": 210.67
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 210.67,
+          "end": 210.71
+        },
+        {
+          "text": "better",
+          "word": "better",
+          "start": 210.71,
+          "end": 211.02
+        },
+        {
+          "text": "experience",
+          "word": "experience",
+          "start": 211.02,
+          "end": 211.64
+        },
+        {
+          "text": "on",
+          "word": "on",
+          "start": 211.64,
+          "end": 211.72
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 211.72,
+          "end": 211.75
+        },
+        {
+          "text": "phone.",
+          "word": "phone",
+          "start": 211.75,
+          "end": 212.11
+        },
+        {
+          "text": "Start",
+          "word": "start",
+          "start": 212.64,
+          "end": 212.93
+        },
+        {
+          "text": "small,",
+          "word": "small",
+          "start": 212.93,
+          "end": 213.3
+        },
+        {
+          "text": "keep",
+          "word": "keep",
+          "start": 213.51,
+          "end": 213.68
+        },
+        {
+          "text": "track",
+          "word": "track",
+          "start": 213.68,
+          "end": 213.96
+        },
+        {
+          "text": "of",
+          "word": "of",
+          "start": 213.96,
+          "end": 214.05
+        },
+        {
+          "text": "what",
+          "word": "what",
+          "start": 214.05,
+          "end": 214.18
+        },
+        {
+          "text": "you",
+          "word": "you",
+          "start": 214.18,
+          "end": 214.25
+        },
+        {
+          "text": "change,",
+          "word": "change",
+          "start": 214.25,
+          "end": 214.65
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 214.91,
+          "end": 215.03
+        },
+        {
+          "text": "save",
+          "word": "save",
+          "start": 215.03,
+          "end": 215.3
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 215.3,
+          "end": 215.35
+        },
+        {
+          "text": "backup",
+          "word": "backup",
+          "start": 215.35,
+          "end": 215.8
+        },
+        {
+          "text": "of",
+          "word": "of",
+          "start": 215.8,
+          "end": 215.91
+        },
+        {
+          "text": "worlds",
+          "word": "worlds",
+          "start": 215.91,
+          "end": 216.19
+        },
+        {
+          "text": "that",
+          "word": "that",
+          "start": 216.19,
+          "end": 216.29
+        },
+        {
+          "text": "matter.",
+          "word": "matter",
+          "start": 216.29,
+          "end": 216.64
+        },
+        {
+          "text": "This",
+          "word": "this",
+          "start": 217.2,
+          "end": 217.41
+        },
+        {
+          "text": "animation",
+          "word": "animation",
+          "start": 217.41,
+          "end": 217.88
+        },
+        {
+          "text": "shows",
+          "word": "shows",
+          "start": 217.88,
+          "end": 218.16
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 218.16,
+          "end": 218.24
+        },
+        {
+          "text": "discovery",
+          "word": "discovery",
+          "start": 218.24,
+          "end": 218.77
+        },
+        {
+          "text": "flow,",
+          "word": "flow",
+          "start": 218.77,
+          "end": 219.09
+        },
+        {
+          "text": "not",
+          "word": "not",
+          "start": 219.27,
+          "end": 219.5
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 219.5,
+          "end": 219.53
+        },
+        {
+          "text": "live",
+          "word": "live",
+          "start": 219.53,
+          "end": 219.9
+        },
+        {
+          "text": "provider",
+          "word": "provider",
+          "start": 219.9,
+          "end": 220.32
+        },
+        {
+          "text": "search.",
+          "word": "search",
+          "start": 220.32,
+          "end": 220.65
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "clip": "chapter-05.mp3",
+      "voiceStart": 244,
+      "tempo": 1.0,
+      "words": [
+        {
+          "text": "Let's",
+          "word": "let's",
+          "start": 244.28,
+          "end": 244.58
+        },
+        {
+          "text": "talk",
+          "word": "talk",
+          "start": 244.58,
+          "end": 244.81
+        },
+        {
+          "text": "about",
+          "word": "about",
+          "start": 244.81,
+          "end": 245.15
+        },
+        {
+          "text": "FPS",
+          "word": "fps",
+          "start": 245.15,
+          "end": 245.9
+        },
+        {
+          "text": "without",
+          "word": "without",
+          "start": 245.9,
+          "end": 246.37
+        },
+        {
+          "text": "making",
+          "word": "making",
+          "start": 246.37,
+          "end": 246.69
+        },
+        {
+          "text": "impossible",
+          "word": "impossible",
+          "start": 246.69,
+          "end": 247.34
+        },
+        {
+          "text": "promises.",
+          "word": "promises",
+          "start": 247.34,
+          "end": 247.96
+        },
+        {
+          "text": "In",
+          "word": "in",
+          "start": 248.43,
+          "end": 248.6
+        },
+        {
+          "text": "Other",
+          "word": "other",
+          "start": 248.68,
+          "end": 248.92
+        },
+        {
+          "text": "settings,",
+          "word": "settings",
+          "start": 248.92,
+          "end": 249.43
+        },
+        {
+          "text": "you",
+          "word": "you",
+          "start": 249.43,
+          "end": 249.57
+        },
+        {
+          "text": "can",
+          "word": "can",
+          "start": 249.57,
+          "end": 249.73
+        },
+        {
+          "text": "choose",
+          "word": "choose",
+          "start": 249.73,
+          "end": 250.05
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 250.05,
+          "end": 250.1
+        },
+        {
+          "text": "frame",
+          "word": "frame",
+          "start": 250.1,
+          "end": 250.54
+        },
+        {
+          "text": "rate",
+          "word": "rate",
+          "start": 250.54,
+          "end": 250.74
+        },
+        {
+          "text": "limit.",
+          "word": "limit",
+          "start": 250.74,
+          "end": 251.07
+        },
+        {
+          "text": "That",
+          "word": "that",
+          "start": 251.44,
+          "end": 251.63
+        },
+        {
+          "text": "number",
+          "word": "number",
+          "start": 251.63,
+          "end": 251.92
+        },
+        {
+          "text": "is",
+          "word": "is",
+          "start": 251.92,
+          "end": 252.04
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 252.04,
+          "end": 252.08
+        },
+        {
+          "text": "configured",
+          "word": "configured",
+          "start": 252.08,
+          "end": 252.72
+        },
+        {
+          "text": "target,",
+          "word": "target",
+          "start": 252.72,
+          "end": 253.4
+        },
+        {
+          "text": "not",
+          "word": "not",
+          "start": 253.4,
+          "end": 253.64
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 253.64,
+          "end": 253.69
+        },
+        {
+          "text": "measured",
+          "word": "measured",
+          "start": 253.69,
+          "end": 254.2
+        },
+        {
+          "text": "result.",
+          "word": "result",
+          "start": 254.2,
+          "end": 254.68
+        },
+        {
+          "text": "Raising",
+          "word": "raising",
+          "start": 255.21,
+          "end": 255.66
+        },
+        {
+          "text": "it",
+          "word": "it",
+          "start": 255.66,
+          "end": 255.77
+        },
+        {
+          "text": "does",
+          "word": "does",
+          "start": 255.77,
+          "end": 255.97
+        },
+        {
+          "text": "not",
+          "word": "not",
+          "start": 255.97,
+          "end": 256.2
+        },
+        {
+          "text": "create",
+          "word": "create",
+          "start": 256.2,
+          "end": 256.65
+        },
+        {
+          "text": "extra",
+          "word": "extra",
+          "start": 256.65,
+          "end": 256.98
+        },
+        {
+          "text": "frames",
+          "word": "frames",
+          "start": 256.98,
+          "end": 257.57
+        },
+        {
+          "text": "or",
+          "word": "or",
+          "start": 257.57,
+          "end": 257.79
+        },
+        {
+          "text": "change",
+          "word": "change",
+          "start": 257.79,
+          "end": 258.12
+        },
+        {
+          "text": "your",
+          "word": "your",
+          "start": 258.12,
+          "end": 258.23
+        },
+        {
+          "text": "screen's",
+          "word": "screen's",
+          "start": 258.23,
+          "end": 258.73
+        },
+        {
+          "text": "physical",
+          "word": "physical",
+          "start": 258.73,
+          "end": 259.18
+        },
+        {
+          "text": "refresh",
+          "word": "refresh",
+          "start": 259.18,
+          "end": 259.66
+        },
+        {
+          "text": "rate.",
+          "word": "rate",
+          "start": 259.66,
+          "end": 259.93
+        },
+        {
+          "text": "The",
+          "word": "the",
+          "start": 260.52,
+          "end": 260.68
+        },
+        {
+          "text": "measured",
+          "word": "measured",
+          "start": 260.68,
+          "end": 261.1
+        },
+        {
+          "text": "overlay",
+          "word": "overlay",
+          "start": 261.1,
+          "end": 261.6
+        },
+        {
+          "text": "counts",
+          "word": "counts",
+          "start": 261.6,
+          "end": 262.08
+        },
+        {
+          "text": "successful",
+          "word": "successful",
+          "start": 262.08,
+          "end": 262.78
+        },
+        {
+          "text": "renderer",
+          "word": "renderer",
+          "start": 262.78,
+          "end": 263.19
+        },
+        {
+          "text": "submissions",
+          "word": "submissions",
+          "start": 263.19,
+          "end": 263.79
+        },
+        {
+          "text": "over",
+          "word": "over",
+          "start": 263.79,
+          "end": 264.15
+        },
+        {
+          "text": "elapsed",
+          "word": "elapsed",
+          "start": 264.15,
+          "end": 264.64
+        },
+        {
+          "text": "time.",
+          "word": "time",
+          "start": 264.64,
+          "end": 265.03
+        },
+        {
+          "text": "When",
+          "word": "when",
+          "start": 265.61,
+          "end": 265.73
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 265.73,
+          "end": 265.84
+        },
+        {
+          "text": "real",
+          "word": "real",
+          "start": 265.84,
+          "end": 266.1
+        },
+        {
+          "text": "measurement",
+          "word": "measurement",
+          "start": 266.1,
+          "end": 266.55
+        },
+        {
+          "text": "is",
+          "word": "is",
+          "start": 266.55,
+          "end": 266.68
+        },
+        {
+          "text": "not",
+          "word": "not",
+          "start": 266.68,
+          "end": 266.87
+        },
+        {
+          "text": "available,",
+          "word": "available",
+          "start": 266.87,
+          "end": 267.4
+        },
+        {
+          "text": "this",
+          "word": "this",
+          "start": 267.66,
+          "end": 267.87
+        },
+        {
+          "text": "film",
+          "word": "film",
+          "start": 267.87,
+          "end": 268.11
+        },
+        {
+          "text": "leaves",
+          "word": "leaves",
+          "start": 268.11,
+          "end": 268.36
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 268.36,
+          "end": 268.43
+        },
+        {
+          "text": "value",
+          "word": "value",
+          "start": 268.43,
+          "end": 268.82
+        },
+        {
+          "text": "blank.",
+          "word": "blank",
+          "start": 268.82,
+          "end": 269.23
+        },
+        {
+          "text": "Hardware,",
+          "word": "hardware",
+          "start": 269.88,
+          "end": 270.52
+        },
+        {
+          "text": "renderer,",
+          "word": "renderer",
+          "start": 270.73,
+          "end": 271.27
+        },
+        {
+          "text": "game",
+          "word": "game",
+          "start": 271.45,
+          "end": 271.74
+        },
+        {
+          "text": "version,",
+          "word": "version",
+          "start": 271.74,
+          "end": 272.19
+        },
+        {
+          "text": "mods,",
+          "word": "mods",
+          "start": 272.35,
+          "end": 272.94
+        },
+        {
+          "text": "VSync,",
+          "word": "vsync",
+          "start": 273.13,
+          "end": 273.73
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 273.73,
+          "end": 273.91
+        },
+        {
+          "text": "heat",
+          "word": "heat",
+          "start": 273.91,
+          "end": 274.51
+        },
+        {
+          "text": "all",
+          "word": "all",
+          "start": 274.51,
+          "end": 274.81
+        },
+        {
+          "text": "affect",
+          "word": "affect",
+          "start": 274.81,
+          "end": 275.15
+        },
+        {
+          "text": "what",
+          "word": "what",
+          "start": 275.15,
+          "end": 275.29
+        },
+        {
+          "text": "happens",
+          "word": "happens",
+          "start": 275.29,
+          "end": 275.64
+        },
+        {
+          "text": "in",
+          "word": "in",
+          "start": 275.64,
+          "end": 275.75
+        },
+        {
+          "text": "play.",
+          "word": "play",
+          "start": 275.75,
+          "end": 276.09
+        },
+        {
+          "text": "Change",
+          "word": "change",
+          "start": 276.64,
+          "end": 276.95
+        },
+        {
+          "text": "one",
+          "word": "one",
+          "start": 276.95,
+          "end": 277.31
+        },
+        {
+          "text": "setting",
+          "word": "setting",
+          "start": 277.31,
+          "end": 277.64
+        },
+        {
+          "text": "at",
+          "word": "at",
+          "start": 277.64,
+          "end": 277.72
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 277.72,
+          "end": 277.77
+        },
+        {
+          "text": "time",
+          "word": "time",
+          "start": 277.77,
+          "end": 278.18
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 278.18,
+          "end": 278.36
+        },
+        {
+          "text": "compare",
+          "word": "compare",
+          "start": 278.36,
+          "end": 278.71
+        },
+        {
+          "text": "your",
+          "word": "your",
+          "start": 278.71,
+          "end": 278.83
+        },
+        {
+          "text": "own",
+          "word": "own",
+          "start": 278.83,
+          "end": 279.14
+        },
+        {
+          "text": "results",
+          "word": "results",
+          "start": 279.14,
+          "end": 279.54
+        },
+        {
+          "text": "under",
+          "word": "under",
+          "start": 279.54,
+          "end": 279.8
+        },
+        {
+          "text": "similar",
+          "word": "similar",
+          "start": 279.8,
+          "end": 280.19
+        },
+        {
+          "text": "conditions.",
+          "word": "conditions",
+          "start": 280.19,
+          "end": 280.78
+        },
+        {
+          "text": "A",
+          "word": "a",
+          "start": 281.35,
+          "end": 281.42
+        },
+        {
+          "text": "target",
+          "word": "target",
+          "start": 281.42,
+          "end": 281.82
+        },
+        {
+          "text": "of",
+          "word": "of",
+          "start": 281.82,
+          "end": 281.96
+        },
+        {
+          "text": "one",
+          "word": "one",
+          "start": 281.96,
+          "end": 282.18
+        },
+        {
+          "text": "hundred",
+          "word": "hundred",
+          "start": 282.18,
+          "end": 282.48
+        },
+        {
+          "text": "twenty",
+          "word": "twenty",
+          "start": 282.48,
+          "end": 282.83
+        },
+        {
+          "text": "is",
+          "word": "is",
+          "start": 283.01,
+          "end": 283.17
+        },
+        {
+          "text": "not",
+          "word": "not",
+          "start": 283.17,
+          "end": 283.58
+        },
+        {
+          "text": "evidence",
+          "word": "evidence",
+          "start": 283.58,
+          "end": 284.0
+        },
+        {
+          "text": "that",
+          "word": "that",
+          "start": 284.0,
+          "end": 284.12
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 284.12,
+          "end": 284.15
+        },
+        {
+          "text": "phone",
+          "word": "phone",
+          "start": 284.15,
+          "end": 284.46
+        },
+        {
+          "text": "produced",
+          "word": "produced",
+          "start": 284.46,
+          "end": 284.98
+        },
+        {
+          "text": "one",
+          "word": "one",
+          "start": 284.98,
+          "end": 285.24
+        },
+        {
+          "text": "hundred",
+          "word": "hundred",
+          "start": 285.24,
+          "end": 285.5
+        },
+        {
+          "text": "twenty",
+          "word": "twenty",
+          "start": 285.5,
+          "end": 285.76
+        },
+        {
+          "text": "frames.",
+          "word": "frames",
+          "start": 285.76,
+          "end": 286.25
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "clip": "chapter-06.mp3",
+      "voiceStart": 304,
+      "tempo": 1.0,
+      "words": [
+        {
+          "text": "Your",
+          "word": "your",
+          "start": 304.23,
+          "end": 304.41
+        },
+        {
+          "text": "phone",
+          "word": "phone",
+          "start": 304.41,
+          "end": 304.81
+        },
+        {
+          "text": "has",
+          "word": "has",
+          "start": 304.81,
+          "end": 305.19
+        },
+        {
+          "text": "limits,",
+          "word": "limits",
+          "start": 305.19,
+          "end": 305.91
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 305.91,
+          "end": 306.16
+        },
+        {
+          "text": "good",
+          "word": "good",
+          "start": 306.16,
+          "end": 306.38
+        },
+        {
+          "text": "settings",
+          "word": "settings",
+          "start": 306.38,
+          "end": 306.84
+        },
+        {
+          "text": "work",
+          "word": "work",
+          "start": 306.84,
+          "end": 307.13
+        },
+        {
+          "text": "with",
+          "word": "with",
+          "start": 307.13,
+          "end": 307.36
+        },
+        {
+          "text": "them.",
+          "word": "them",
+          "start": 307.36,
+          "end": 307.62
+        },
+        {
+          "text": "Device",
+          "word": "device",
+          "start": 308.04,
+          "end": 308.45
+        },
+        {
+          "text": "protection",
+          "word": "protection",
+          "start": 308.45,
+          "end": 308.99
+        },
+        {
+          "text": "information",
+          "word": "information",
+          "start": 308.99,
+          "end": 309.54
+        },
+        {
+          "text": "can",
+          "word": "can",
+          "start": 309.54,
+          "end": 309.68
+        },
+        {
+          "text": "help",
+          "word": "help",
+          "start": 309.68,
+          "end": 309.92
+        },
+        {
+          "text": "you",
+          "word": "you",
+          "start": 309.92,
+          "end": 310.03
+        },
+        {
+          "text": "make",
+          "word": "make",
+          "start": 310.03,
+          "end": 310.24
+        },
+        {
+          "text": "decisions,",
+          "word": "decisions",
+          "start": 310.24,
+          "end": 310.94
+        },
+        {
+          "text": "but",
+          "word": "but",
+          "start": 310.94,
+          "end": 311.33
+        },
+        {
+          "text": "it",
+          "word": "it",
+          "start": 311.33,
+          "end": 311.49
+        },
+        {
+          "text": "is",
+          "word": "is",
+          "start": 311.49,
+          "end": 311.82
+        },
+        {
+          "text": "advisory.",
+          "word": "advisory",
+          "start": 311.82,
+          "end": 312.49
+        },
+        {
+          "text": "It",
+          "word": "it",
+          "start": 312.9,
+          "end": 313.04
+        },
+        {
+          "text": "cannot",
+          "word": "cannot",
+          "start": 313.04,
+          "end": 313.37
+        },
+        {
+          "text": "cool",
+          "word": "cool",
+          "start": 313.37,
+          "end": 313.93
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 313.93,
+          "end": 313.96
+        },
+        {
+          "text": "phone",
+          "word": "phone",
+          "start": 313.96,
+          "end": 314.38
+        },
+        {
+          "text": "or",
+          "word": "or",
+          "start": 314.38,
+          "end": 314.62
+        },
+        {
+          "text": "guarantee",
+          "word": "guarantee",
+          "start": 314.62,
+          "end": 315.33
+        },
+        {
+          "text": "hardware",
+          "word": "hardware",
+          "start": 315.33,
+          "end": 315.8
+        },
+        {
+          "text": "safety.",
+          "word": "safety",
+          "start": 315.8,
+          "end": 316.27
+        },
+        {
+          "text": "Android",
+          "word": "android",
+          "start": 316.98,
+          "end": 317.49
+        },
+        {
+          "text": "may",
+          "word": "may",
+          "start": 317.49,
+          "end": 317.64
+        },
+        {
+          "text": "provide",
+          "word": "provide",
+          "start": 317.64,
+          "end": 318.04
+        },
+        {
+          "text": "battery",
+          "word": "battery",
+          "start": 318.04,
+          "end": 318.6
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 318.6,
+          "end": 318.71
+        },
+        {
+          "text": "thermal",
+          "word": "thermal",
+          "start": 318.71,
+          "end": 319.13
+        },
+        {
+          "text": "information,",
+          "word": "information",
+          "start": 319.13,
+          "end": 319.69
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 320.01,
+          "end": 320.14
+        },
+        {
+          "text": "some",
+          "word": "some",
+          "start": 320.14,
+          "end": 320.4
+        },
+        {
+          "text": "values",
+          "word": "values",
+          "start": 320.4,
+          "end": 320.86
+        },
+        {
+          "text": "may",
+          "word": "may",
+          "start": 320.86,
+          "end": 321.06
+        },
+        {
+          "text": "be",
+          "word": "be",
+          "start": 321.06,
+          "end": 321.29
+        },
+        {
+          "text": "unavailable",
+          "word": "unavailable",
+          "start": 321.29,
+          "end": 321.89
+        },
+        {
+          "text": "on",
+          "word": "on",
+          "start": 321.89,
+          "end": 322.1
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 322.1,
+          "end": 322.14
+        },
+        {
+          "text": "particular",
+          "word": "particular",
+          "start": 322.14,
+          "end": 322.63
+        },
+        {
+          "text": "device.",
+          "word": "device",
+          "start": 322.63,
+          "end": 323.1
+        },
+        {
+          "text": "No",
+          "word": "no",
+          "start": 323.76,
+          "end": 324.06
+        },
+        {
+          "text": "battery",
+          "word": "battery",
+          "start": 324.06,
+          "end": 324.48
+        },
+        {
+          "text": "percentage",
+          "word": "percentage",
+          "start": 324.48,
+          "end": 325.02
+        },
+        {
+          "text": "or",
+          "word": "or",
+          "start": 325.02,
+          "end": 325.27
+        },
+        {
+          "text": "temperature",
+          "word": "temperature",
+          "start": 325.27,
+          "end": 325.81
+        },
+        {
+          "text": "in",
+          "word": "in",
+          "start": 325.81,
+          "end": 325.88
+        },
+        {
+          "text": "this",
+          "word": "this",
+          "start": 325.88,
+          "end": 326.06
+        },
+        {
+          "text": "animation",
+          "word": "animation",
+          "start": 326.06,
+          "end": 326.57
+        },
+        {
+          "text": "is",
+          "word": "is",
+          "start": 326.57,
+          "end": 326.78
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 326.78,
+          "end": 326.81
+        },
+        {
+          "text": "real",
+          "word": "real",
+          "start": 326.81,
+          "end": 327.31
+        },
+        {
+          "text": "reading.",
+          "word": "reading",
+          "start": 327.31,
+          "end": 327.72
+        },
+        {
+          "text": "Keep",
+          "word": "keep",
+          "start": 328.3,
+          "end": 328.53
+        },
+        {
+          "text": "storage",
+          "word": "storage",
+          "start": 328.53,
+          "end": 329.05
+        },
+        {
+          "text": "available",
+          "word": "available",
+          "start": 329.05,
+          "end": 329.45
+        },
+        {
+          "text": "for",
+          "word": "for",
+          "start": 329.45,
+          "end": 329.63
+        },
+        {
+          "text": "game",
+          "word": "game",
+          "start": 329.63,
+          "end": 329.95
+        },
+        {
+          "text": "files",
+          "word": "files",
+          "start": 329.95,
+          "end": 330.48
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 330.48,
+          "end": 330.58
+        },
+        {
+          "text": "backups.",
+          "word": "backups",
+          "start": 330.58,
+          "end": 331.13
+        },
+        {
+          "text": "If",
+          "word": "if",
+          "start": 331.68,
+          "end": 331.8
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 331.8,
+          "end": 331.89
+        },
+        {
+          "text": "device",
+          "word": "device",
+          "start": 331.89,
+          "end": 332.29
+        },
+        {
+          "text": "becomes",
+          "word": "becomes",
+          "start": 332.29,
+          "end": 332.74
+        },
+        {
+          "text": "uncomfortable",
+          "word": "uncomfortable",
+          "start": 332.74,
+          "end": 333.4
+        },
+        {
+          "text": "to",
+          "word": "to",
+          "start": 333.4,
+          "end": 333.48
+        },
+        {
+          "text": "hold",
+          "word": "hold",
+          "start": 333.48,
+          "end": 334.03
+        },
+        {
+          "text": "or",
+          "word": "or",
+          "start": 334.19,
+          "end": 334.3
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 334.3,
+          "end": 334.39
+        },
+        {
+          "text": "system",
+          "word": "system",
+          "start": 334.39,
+          "end": 334.88
+        },
+        {
+          "text": "warns",
+          "word": "warns",
+          "start": 334.88,
+          "end": 335.2
+        },
+        {
+          "text": "about",
+          "word": "about",
+          "start": 335.2,
+          "end": 335.45
+        },
+        {
+          "text": "heat,",
+          "word": "heat",
+          "start": 335.45,
+          "end": 335.75
+        },
+        {
+          "text": "pause",
+          "word": "pause",
+          "start": 336.1,
+          "end": 336.69
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 336.69,
+          "end": 336.89
+        },
+        {
+          "text": "let",
+          "word": "let",
+          "start": 336.89,
+          "end": 337.04
+        },
+        {
+          "text": "it",
+          "word": "it",
+          "start": 337.04,
+          "end": 337.13
+        },
+        {
+          "text": "recover.",
+          "word": "recover",
+          "start": 337.13,
+          "end": 337.59
+        },
+        {
+          "text": "Rust",
+          "word": "rust",
+          "start": 338.35,
+          "end": 338.6
+        },
+        {
+          "text": "migration",
+          "word": "migration",
+          "start": 338.6,
+          "end": 339.15
+        },
+        {
+          "text": "stage",
+          "word": "stage",
+          "start": 339.15,
+          "end": 339.51
+        },
+        {
+          "text": "one",
+          "word": "one",
+          "start": 339.51,
+          "end": 339.94
+        },
+        {
+          "text": "is",
+          "word": "is",
+          "start": 339.94,
+          "end": 340.18
+        },
+        {
+          "text": "partial",
+          "word": "partial",
+          "start": 340.18,
+          "end": 340.71
+        },
+        {
+          "text": "work,",
+          "word": "work",
+          "start": 340.71,
+          "end": 341.22
+        },
+        {
+          "text": "not",
+          "word": "not",
+          "start": 341.22,
+          "end": 341.49
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 341.49,
+          "end": 341.53
+        },
+        {
+          "text": "completed",
+          "word": "completed",
+          "start": 341.53,
+          "end": 342.11
+        },
+        {
+          "text": "launcher",
+          "word": "launcher",
+          "start": 342.11,
+          "end": 342.51
+        },
+        {
+          "text": "rewrite",
+          "word": "rewrite",
+          "start": 342.51,
+          "end": 343.05
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 343.29,
+          "end": 343.51
+        },
+        {
+          "text": "not",
+          "word": "not",
+          "start": 343.51,
+          "end": 343.72
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 343.72,
+          "end": 343.76
+        },
+        {
+          "text": "proven",
+          "word": "proven",
+          "start": 343.76,
+          "end": 344.18
+        },
+        {
+          "text": "FPS",
+          "word": "fps",
+          "start": 344.18,
+          "end": 344.76
+        },
+        {
+          "text": "boost.",
+          "word": "boost",
+          "start": 344.76,
+          "end": 345.16
+        },
+        {
+          "text": "Choose",
+          "word": "choose",
+          "start": 345.62,
+          "end": 345.93
+        },
+        {
+          "text": "stability",
+          "word": "stability",
+          "start": 345.93,
+          "end": 346.69
+        },
+        {
+          "text": "over",
+          "word": "over",
+          "start": 346.84,
+          "end": 347.12
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 347.12,
+          "end": 347.15
+        },
+        {
+          "text": "bigger",
+          "word": "bigger",
+          "start": 347.15,
+          "end": 347.49
+        },
+        {
+          "text": "number.",
+          "word": "number",
+          "start": 347.49,
+          "end": 347.89
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "clip": "chapter-07.mp3",
+      "voiceStart": 364,
+      "tempo": 1.0,
+      "words": [
+        {
+          "text": "Make",
+          "word": "make",
+          "start": 364.24,
+          "end": 364.53
+        },
+        {
+          "text": "BLauncher",
+          "word": "blauncher",
+          "start": 364.53,
+          "end": 365.3
+        },
+        {
+          "text": "feel",
+          "word": "feel",
+          "start": 365.3,
+          "end": 365.64
+        },
+        {
+          "text": "like",
+          "word": "like",
+          "start": 365.64,
+          "end": 365.89
+        },
+        {
+          "text": "your",
+          "word": "your",
+          "start": 365.89,
+          "end": 366.19
+        },
+        {
+          "text": "setup.",
+          "word": "setup",
+          "start": 366.19,
+          "end": 366.67
+        },
+        {
+          "text": "Explore",
+          "word": "explore",
+          "start": 367.02,
+          "end": 367.42
+        },
+        {
+          "text": "colours,",
+          "word": "colours",
+          "start": 367.42,
+          "end": 368.12
+        },
+        {
+          "text": "wallpapers,",
+          "word": "wallpapers",
+          "start": 368.12,
+          "end": 369.05
+        },
+        {
+          "text": "controls,",
+          "word": "controls",
+          "start": 369.05,
+          "end": 369.81
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 369.81,
+          "end": 369.93
+        },
+        {
+          "text": "profiles,",
+          "word": "profiles",
+          "start": 369.93,
+          "end": 370.61
+        },
+        {
+          "text": "then",
+          "word": "then",
+          "start": 370.95,
+          "end": 371.22
+        },
+        {
+          "text": "choose",
+          "word": "choose",
+          "start": 371.22,
+          "end": 371.52
+        },
+        {
+          "text": "an",
+          "word": "an",
+          "start": 371.52,
+          "end": 371.59
+        },
+        {
+          "text": "arrangement",
+          "word": "arrangement",
+          "start": 371.59,
+          "end": 372.18
+        },
+        {
+          "text": "you",
+          "word": "you",
+          "start": 372.18,
+          "end": 372.28
+        },
+        {
+          "text": "can",
+          "word": "can",
+          "start": 372.28,
+          "end": 372.41
+        },
+        {
+          "text": "actually",
+          "word": "actually",
+          "start": 372.41,
+          "end": 372.93
+        },
+        {
+          "text": "use",
+          "word": "use",
+          "start": 372.93,
+          "end": 373.41
+        },
+        {
+          "text": "on",
+          "word": "on",
+          "start": 373.41,
+          "end": 373.49
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 373.49,
+          "end": 373.53
+        },
+        {
+          "text": "small",
+          "word": "small",
+          "start": 373.53,
+          "end": 373.85
+        },
+        {
+          "text": "screen.",
+          "word": "screen",
+          "start": 373.85,
+          "end": 374.33
+        },
+        {
+          "text": "Clear",
+          "word": "clear",
+          "start": 374.85,
+          "end": 375.15
+        },
+        {
+          "text": "controls",
+          "word": "controls",
+          "start": 375.15,
+          "end": 375.73
+        },
+        {
+          "text": "matter",
+          "word": "matter",
+          "start": 375.73,
+          "end": 376.01
+        },
+        {
+          "text": "more",
+          "word": "more",
+          "start": 376.01,
+          "end": 376.4
+        },
+        {
+          "text": "than",
+          "word": "than",
+          "start": 376.4,
+          "end": 376.55
+        },
+        {
+          "text": "filling",
+          "word": "filling",
+          "start": 376.55,
+          "end": 377.0
+        },
+        {
+          "text": "every",
+          "word": "every",
+          "start": 377.0,
+          "end": 377.27
+        },
+        {
+          "text": "corner.",
+          "word": "corner",
+          "start": 377.27,
+          "end": 377.71
+        },
+        {
+          "text": "Start",
+          "word": "start",
+          "start": 378.35,
+          "end": 378.65
+        },
+        {
+          "text": "from",
+          "word": "from",
+          "start": 378.65,
+          "end": 378.82
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 378.82,
+          "end": 378.85
+        },
+        {
+          "text": "layout",
+          "word": "layout",
+          "start": 378.85,
+          "end": 379.26
+        },
+        {
+          "text": "that",
+          "word": "that",
+          "start": 379.26,
+          "end": 379.4
+        },
+        {
+          "text": "works,",
+          "word": "works",
+          "start": 379.4,
+          "end": 379.9
+        },
+        {
+          "text": "make",
+          "word": "make",
+          "start": 380.15,
+          "end": 380.35
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 380.35,
+          "end": 380.39
+        },
+        {
+          "text": "few",
+          "word": "few",
+          "start": 380.39,
+          "end": 380.57
+        },
+        {
+          "text": "changes,",
+          "word": "changes",
+          "start": 380.57,
+          "end": 381.1
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 381.29,
+          "end": 381.53
+        },
+        {
+          "text": "test",
+          "word": "test",
+          "start": 381.53,
+          "end": 382.0
+        },
+        {
+          "text": "before",
+          "word": "before",
+          "start": 382.0,
+          "end": 382.3
+        },
+        {
+          "text": "replacing",
+          "word": "replacing",
+          "start": 382.3,
+          "end": 382.84
+        },
+        {
+          "text": "everything.",
+          "word": "everything",
+          "start": 382.84,
+          "end": 383.3
+        },
+        {
+          "text": "The",
+          "word": "the",
+          "start": 384.06,
+          "end": 384.13
+        },
+        {
+          "text": "colour",
+          "word": "colour",
+          "start": 384.13,
+          "end": 384.45
+        },
+        {
+          "text": "shifts",
+          "word": "shifts",
+          "start": 384.45,
+          "end": 384.9
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 384.9,
+          "end": 385.0
+        },
+        {
+          "text": "screen",
+          "word": "screen",
+          "start": 385.0,
+          "end": 385.35
+        },
+        {
+          "text": "transitions",
+          "word": "transitions",
+          "start": 385.35,
+          "end": 385.98
+        },
+        {
+          "text": "here",
+          "word": "here",
+          "start": 385.98,
+          "end": 386.33
+        },
+        {
+          "text": "are",
+          "word": "are",
+          "start": 386.33,
+          "end": 386.43
+        },
+        {
+          "text": "custom",
+          "word": "custom",
+          "start": 386.43,
+          "end": 386.92
+        },
+        {
+          "text": "illustrations,",
+          "word": "illustrations",
+          "start": 386.92,
+          "end": 387.69
+        },
+        {
+          "text": "not",
+          "word": "not",
+          "start": 387.95,
+          "end": 388.18
+        },
+        {
+          "text": "footage",
+          "word": "footage",
+          "start": 388.18,
+          "end": 388.62
+        },
+        {
+          "text": "of",
+          "word": "of",
+          "start": 388.62,
+          "end": 388.7
+        },
+        {
+          "text": "an",
+          "word": "an",
+          "start": 388.7,
+          "end": 388.8
+        },
+        {
+          "text": "Android",
+          "word": "android",
+          "start": 388.8,
+          "end": 389.27
+        },
+        {
+          "text": "theme",
+          "word": "theme",
+          "start": 389.27,
+          "end": 389.52
+        },
+        {
+          "text": "changing",
+          "word": "changing",
+          "start": 389.52,
+          "end": 389.92
+        },
+        {
+          "text": "in",
+          "word": "in",
+          "start": 389.92,
+          "end": 390.01
+        },
+        {
+          "text": "real",
+          "word": "real",
+          "start": 390.01,
+          "end": 390.21
+        },
+        {
+          "text": "time.",
+          "word": "time",
+          "start": 390.21,
+          "end": 390.6
+        },
+        {
+          "text": "The",
+          "word": "the",
+          "start": 391.37,
+          "end": 391.44
+        },
+        {
+          "text": "launcher",
+          "word": "launcher",
+          "start": 391.44,
+          "end": 391.83
+        },
+        {
+          "text": "uses",
+          "word": "uses",
+          "start": 391.83,
+          "end": 392.17
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 392.17,
+          "end": 392.34
+        },
+        {
+          "text": "updated",
+          "word": "updated",
+          "start": 392.34,
+          "end": 392.8
+        },
+        {
+          "text": "Zalith",
+          "word": "zalith",
+          "start": 392.8,
+          "end": 393.29
+        },
+        {
+          "text": "two",
+          "word": "two",
+          "start": 393.29,
+          "end": 393.52
+        },
+        {
+          "text": "point",
+          "word": "point",
+          "start": 393.52,
+          "end": 393.78
+        },
+        {
+          "text": "nine",
+          "word": "nine",
+          "start": 393.78,
+          "end": 394.06
+        },
+        {
+          "text": "point",
+          "word": "point",
+          "start": 394.06,
+          "end": 394.35
+        },
+        {
+          "text": "two",
+          "word": "two",
+          "start": 394.35,
+          "end": 394.56
+        },
+        {
+          "text": "foundation",
+          "word": "foundation",
+          "start": 394.56,
+          "end": 395.17
+        },
+        {
+          "text": "while",
+          "word": "while",
+          "start": 395.47,
+          "end": 395.58
+        },
+        {
+          "text": "keeping",
+          "word": "keeping",
+          "start": 395.58,
+          "end": 395.96
+        },
+        {
+          "text": "BLauncher",
+          "word": "blauncher",
+          "start": 395.96,
+          "end": 396.44
+        },
+        {
+          "text": "customizations",
+          "word": "customizations",
+          "start": 396.44,
+          "end": 397.38
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 397.38,
+          "end": 397.48
+        },
+        {
+          "text": "creator",
+          "word": "creator",
+          "start": 397.48,
+          "end": 397.86
+        },
+        {
+          "text": "credit.",
+          "word": "credit",
+          "start": 397.86,
+          "end": 398.25
+        },
+        {
+          "text": "Your",
+          "word": "your",
+          "start": 398.9,
+          "end": 399.38
+        },
+        {
+          "text": "worlds",
+          "word": "worlds",
+          "start": 399.38,
+          "end": 399.82
+        },
+        {
+          "text": "are",
+          "word": "are",
+          "start": 399.82,
+          "end": 399.92
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 399.92,
+          "end": 400.03
+        },
+        {
+          "text": "important",
+          "word": "important",
+          "start": 400.03,
+          "end": 400.5
+        },
+        {
+          "text": "part.",
+          "word": "part",
+          "start": 400.5,
+          "end": 400.81
+        },
+        {
+          "text": "Personalize",
+          "word": "personalize",
+          "start": 401.34,
+          "end": 402.02
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 402.02,
+          "end": 402.08
+        },
+        {
+          "text": "way",
+          "word": "way",
+          "start": 402.08,
+          "end": 402.23
+        },
+        {
+          "text": "you",
+          "word": "you",
+          "start": 402.23,
+          "end": 402.41
+        },
+        {
+          "text": "reach",
+          "word": "reach",
+          "start": 402.41,
+          "end": 402.72
+        },
+        {
+          "text": "them,",
+          "word": "them",
+          "start": 402.72,
+          "end": 403.08
+        },
+        {
+          "text": "without",
+          "word": "without",
+          "start": 403.08,
+          "end": 403.39
+        },
+        {
+          "text": "treating",
+          "word": "treating",
+          "start": 403.39,
+          "end": 403.75
+        },
+        {
+          "text": "visual",
+          "word": "visual",
+          "start": 403.75,
+          "end": 404.14
+        },
+        {
+          "text": "changes",
+          "word": "changes",
+          "start": 404.14,
+          "end": 404.65
+        },
+        {
+          "text": "as",
+          "word": "as",
+          "start": 404.65,
+          "end": 404.79
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 404.79,
+          "end": 404.83
+        },
+        {
+          "text": "performance",
+          "word": "performance",
+          "start": 404.83,
+          "end": 405.42
+        },
+        {
+          "text": "upgrade.",
+          "word": "upgrade",
+          "start": 405.42,
+          "end": 405.87
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "clip": "chapter-08.mp3",
+      "voiceStart": 424,
+      "tempo": 1.0,
+      "words": [
+        {
+          "text": "Prepare",
+          "word": "prepare",
+          "start": 424.22,
+          "end": 424.72
+        },
+        {
+          "text": "before",
+          "word": "before",
+          "start": 424.72,
+          "end": 425.28
+        },
+        {
+          "text": "going",
+          "word": "going",
+          "start": 425.28,
+          "end": 425.58
+        },
+        {
+          "text": "offline.",
+          "word": "offline",
+          "start": 425.58,
+          "end": 426.2
+        },
+        {
+          "text": "Offline",
+          "word": "offline",
+          "start": 426.62,
+          "end": 427.09
+        },
+        {
+          "text": "mode",
+          "word": "mode",
+          "start": 427.09,
+          "end": 427.36
+        },
+        {
+          "text": "can",
+          "word": "can",
+          "start": 427.36,
+          "end": 427.5
+        },
+        {
+          "text": "handle",
+          "word": "handle",
+          "start": 427.5,
+          "end": 427.94
+        },
+        {
+          "text": "lost",
+          "word": "lost",
+          "start": 427.94,
+          "end": 428.26
+        },
+        {
+          "text": "connectivity,",
+          "word": "connectivity",
+          "start": 428.26,
+          "end": 428.92
+        },
+        {
+          "text": "but",
+          "word": "but",
+          "start": 429.16,
+          "end": 429.35
+        },
+        {
+          "text": "an",
+          "word": "an",
+          "start": 429.35,
+          "end": 429.48
+        },
+        {
+          "text": "installed",
+          "word": "installed",
+          "start": 429.48,
+          "end": 430.01
+        },
+        {
+          "text": "game",
+          "word": "game",
+          "start": 430.01,
+          "end": 430.35
+        },
+        {
+          "text": "still",
+          "word": "still",
+          "start": 430.35,
+          "end": 430.71
+        },
+        {
+          "text": "needs",
+          "word": "needs",
+          "start": 430.71,
+          "end": 430.97
+        },
+        {
+          "text": "all",
+          "word": "all",
+          "start": 430.97,
+          "end": 431.25
+        },
+        {
+          "text": "required",
+          "word": "required",
+          "start": 431.25,
+          "end": 431.73
+        },
+        {
+          "text": "files",
+          "word": "files",
+          "start": 431.73,
+          "end": 432.32
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 432.32,
+          "end": 432.47
+        },
+        {
+          "text": "valid",
+          "word": "valid",
+          "start": 432.47,
+          "end": 432.82
+        },
+        {
+          "text": "account",
+          "word": "account",
+          "start": 432.82,
+          "end": 433.13
+        },
+        {
+          "text": "conditions.",
+          "word": "conditions",
+          "start": 433.13,
+          "end": 433.74
+        },
+        {
+          "text": "First",
+          "word": "first",
+          "start": 434.12,
+          "end": 434.43
+        },
+        {
+          "text": "time",
+          "word": "time",
+          "start": 434.43,
+          "end": 434.67
+        },
+        {
+          "text": "downloads",
+          "word": "downloads",
+          "start": 434.67,
+          "end": 435.27
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 435.27,
+          "end": 435.36
+        },
+        {
+          "text": "online",
+          "word": "online",
+          "start": 435.36,
+          "end": 435.85
+        },
+        {
+          "text": "servers",
+          "word": "servers",
+          "start": 435.85,
+          "end": 436.35
+        },
+        {
+          "text": "need",
+          "word": "need",
+          "start": 436.35,
+          "end": 436.56
+        },
+        {
+          "text": "internet.",
+          "word": "internet",
+          "start": 436.56,
+          "end": 437.04
+        },
+        {
+          "text": "Protect",
+          "word": "protect",
+          "start": 437.46,
+          "end": 437.93
+        },
+        {
+          "text": "your",
+          "word": "your",
+          "start": 437.93,
+          "end": 438.05
+        },
+        {
+          "text": "setup",
+          "word": "setup",
+          "start": 438.05,
+          "end": 438.45
+        },
+        {
+          "text": "before",
+          "word": "before",
+          "start": 438.45,
+          "end": 438.92
+        },
+        {
+          "text": "testing",
+          "word": "testing",
+          "start": 438.92,
+          "end": 439.33
+        },
+        {
+          "text": "changes.",
+          "word": "changes",
+          "start": 439.33,
+          "end": 439.87
+        },
+        {
+          "text": "In",
+          "word": "in",
+          "start": 440.29,
+          "end": 440.42
+        },
+        {
+          "text": "Settings,",
+          "word": "settings",
+          "start": 440.42,
+          "end": 440.98
+        },
+        {
+          "text": "open",
+          "word": "open",
+          "start": 441.12,
+          "end": 441.4
+        },
+        {
+          "text": "Other,",
+          "word": "other",
+          "start": 441.51,
+          "end": 441.84
+        },
+        {
+          "text": "then",
+          "word": "then",
+          "start": 442.02,
+          "end": 442.22
+        },
+        {
+          "text": "find",
+          "word": "find",
+          "start": 442.22,
+          "end": 442.51
+        },
+        {
+          "text": "Backup",
+          "word": "backup",
+          "start": 442.51,
+          "end": 443.03
+        },
+        {
+          "text": "below",
+          "word": "below",
+          "start": 443.03,
+          "end": 443.43
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 443.43,
+          "end": 443.51
+        },
+        {
+          "text": "creator",
+          "word": "creator",
+          "start": 443.51,
+          "end": 443.95
+        },
+        {
+          "text": "credit.",
+          "word": "credit",
+          "start": 443.95,
+          "end": 444.34
+        },
+        {
+          "text": "Encrypted",
+          "word": "encrypted",
+          "start": 444.79,
+          "end": 445.36
+        },
+        {
+          "text": "ZIP",
+          "word": "zip",
+          "start": 445.36,
+          "end": 445.59
+        },
+        {
+          "text": "backups",
+          "word": "backups",
+          "start": 445.59,
+          "end": 446.07
+        },
+        {
+          "text": "need",
+          "word": "need",
+          "start": 446.07,
+          "end": 446.3
+        },
+        {
+          "text": "their",
+          "word": "their",
+          "start": 446.3,
+          "end": 446.41
+        },
+        {
+          "text": "password,",
+          "word": "password",
+          "start": 446.41,
+          "end": 447.11
+        },
+        {
+          "text": "so",
+          "word": "so",
+          "start": 447.11,
+          "end": 447.28
+        },
+        {
+          "text": "keep",
+          "word": "keep",
+          "start": 447.28,
+          "end": 447.54
+        },
+        {
+          "text": "it",
+          "word": "it",
+          "start": 447.54,
+          "end": 447.64
+        },
+        {
+          "text": "somewhere",
+          "word": "somewhere",
+          "start": 447.64,
+          "end": 447.92
+        },
+        {
+          "text": "you",
+          "word": "you",
+          "start": 447.92,
+          "end": 448.03
+        },
+        {
+          "text": "can",
+          "word": "can",
+          "start": 448.03,
+          "end": 448.17
+        },
+        {
+          "text": "recover.",
+          "word": "recover",
+          "start": 448.17,
+          "end": 448.65
+        },
+        {
+          "text": "Save",
+          "word": "save",
+          "start": 449.14,
+          "end": 449.43
+        },
+        {
+          "text": "an",
+          "word": "an",
+          "start": 449.43,
+          "end": 449.51
+        },
+        {
+          "text": "independent",
+          "word": "independent",
+          "start": 449.51,
+          "end": 450.23
+        },
+        {
+          "text": "copy",
+          "word": "copy",
+          "start": 450.23,
+          "end": 450.71
+        },
+        {
+          "text": "rather",
+          "word": "rather",
+          "start": 450.71,
+          "end": 450.98
+        },
+        {
+          "text": "than",
+          "word": "than",
+          "start": 450.98,
+          "end": 451.1
+        },
+        {
+          "text": "relying",
+          "word": "relying",
+          "start": 451.1,
+          "end": 451.53
+        },
+        {
+          "text": "on",
+          "word": "on",
+          "start": 451.53,
+          "end": 451.65
+        },
+        {
+          "text": "one",
+          "word": "one",
+          "start": 451.65,
+          "end": 451.96
+        },
+        {
+          "text": "file",
+          "word": "file",
+          "start": 451.96,
+          "end": 452.32
+        },
+        {
+          "text": "on",
+          "word": "on",
+          "start": 452.32,
+          "end": 452.46
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 452.46,
+          "end": 452.52
+        },
+        {
+          "text": "same",
+          "word": "same",
+          "start": 452.52,
+          "end": 452.78
+        },
+        {
+          "text": "phone.",
+          "word": "phone",
+          "start": 452.78,
+          "end": 453.17
+        },
+        {
+          "text": "Restore",
+          "word": "restore",
+          "start": 453.63,
+          "end": 454.06
+        },
+        {
+          "text": "carefully,",
+          "word": "carefully",
+          "start": 454.06,
+          "end": 454.81
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 454.81,
+          "end": 454.97
+        },
+        {
+          "text": "do",
+          "word": "do",
+          "start": 454.97,
+          "end": 455.1
+        },
+        {
+          "text": "not",
+          "word": "not",
+          "start": 455.1,
+          "end": 455.34
+        },
+        {
+          "text": "delete",
+          "word": "delete",
+          "start": 455.34,
+          "end": 455.67
+        },
+        {
+          "text": "your",
+          "word": "your",
+          "start": 455.67,
+          "end": 455.79
+        },
+        {
+          "text": "only",
+          "word": "only",
+          "start": 455.9,
+          "end": 456.2
+        },
+        {
+          "text": "working",
+          "word": "working",
+          "start": 456.2,
+          "end": 456.56
+        },
+        {
+          "text": "copy",
+          "word": "copy",
+          "start": 456.56,
+          "end": 456.93
+        },
+        {
+          "text": "while",
+          "word": "while",
+          "start": 456.93,
+          "end": 457.14
+        },
+        {
+          "text": "experimenting.",
+          "word": "experimenting",
+          "start": 457.14,
+          "end": 457.87
+        },
+        {
+          "text": "The",
+          "word": "the",
+          "start": 458.37,
+          "end": 458.53
+        },
+        {
+          "text": "animated",
+          "word": "animated",
+          "start": 458.53,
+          "end": 459.02
+        },
+        {
+          "text": "backup",
+          "word": "backup",
+          "start": 459.02,
+          "end": 459.34
+        },
+        {
+          "text": "sequence",
+          "word": "sequence",
+          "start": 459.34,
+          "end": 459.78
+        },
+        {
+          "text": "is",
+          "word": "is",
+          "start": 459.78,
+          "end": 459.97
+        },
+        {
+          "text": "an",
+          "word": "an",
+          "start": 459.97,
+          "end": 460.04
+        },
+        {
+          "text": "explanation",
+          "word": "explanation",
+          "start": 460.04,
+          "end": 460.79
+        },
+        {
+          "text": "of",
+          "word": "of",
+          "start": 460.79,
+          "end": 460.87
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 460.87,
+          "end": 460.95
+        },
+        {
+          "text": "feature,",
+          "word": "feature",
+          "start": 460.95,
+          "end": 461.45
+        },
+        {
+          "text": "not",
+          "word": "not",
+          "start": 461.45,
+          "end": 461.64
+        },
+        {
+          "text": "a",
+          "word": "a",
+          "start": 461.64,
+          "end": 461.67
+        },
+        {
+          "text": "real",
+          "word": "real",
+          "start": 461.67,
+          "end": 461.98
+        },
+        {
+          "text": "export,",
+          "word": "export",
+          "start": 461.98,
+          "end": 462.56
+        },
+        {
+          "text": "restore,",
+          "word": "restore",
+          "start": 462.56,
+          "end": 463.15
+        },
+        {
+          "text": "or",
+          "word": "or",
+          "start": 463.15,
+          "end": 463.34
+        },
+        {
+          "text": "guarantee",
+          "word": "guarantee",
+          "start": 463.34,
+          "end": 463.92
+        },
+        {
+          "text": "against",
+          "word": "against",
+          "start": 463.92,
+          "end": 464.23
+        },
+        {
+          "text": "data",
+          "word": "data",
+          "start": 464.23,
+          "end": 464.4
+        },
+        {
+          "text": "loss.",
+          "word": "loss",
+          "start": 464.4,
+          "end": 464.8
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "clip": "chapter-09.mp3",
+      "voiceStart": 484,
+      "tempo": 1.0,
+      "words": [
+        {
+          "text": "Your",
+          "word": "your",
+          "start": 484.25,
+          "end": 484.44
+        },
+        {
+          "text": "next",
+          "word": "next",
+          "start": 484.44,
+          "end": 484.75
+        },
+        {
+          "text": "step",
+          "word": "step",
+          "start": 484.75,
+          "end": 485.06
+        },
+        {
+          "text": "is",
+          "word": "is",
+          "start": 485.06,
+          "end": 485.35
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 485.35,
+          "end": 485.83
+        },
+        {
+          "text": "BLauncher",
+          "word": "blauncher",
+          "start": 485.83,
+          "end": 486.3
+        },
+        {
+          "text": "website.",
+          "word": "website",
+          "start": 486.3,
+          "end": 486.97
+        },
+        {
+          "text": "Scan",
+          "word": "scan",
+          "start": 487.27,
+          "end": 487.7
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 487.7,
+          "end": 487.77
+        },
+        {
+          "text": "QR",
+          "word": "qr",
+          "start": 487.77,
+          "end": 488.26
+        },
+        {
+          "text": "code",
+          "word": "code",
+          "start": 488.26,
+          "end": 488.57
+        },
+        {
+          "text": "shown",
+          "word": "shown",
+          "start": 488.57,
+          "end": 488.85
+        },
+        {
+          "text": "on",
+          "word": "on",
+          "start": 488.85,
+          "end": 488.99
+        },
+        {
+          "text": "screen,",
+          "word": "screen",
+          "start": 488.99,
+          "end": 489.52
+        },
+        {
+          "text": "or",
+          "word": "or",
+          "start": 489.69,
+          "end": 489.91
+        },
+        {
+          "text": "type",
+          "word": "type",
+          "start": 489.91,
+          "end": 490.32
+        },
+        {
+          "text": "blauncher",
+          "word": "blauncher",
+          "start": 490.32,
+          "end": 491.12
+        },
+        {
+          "text": "beta",
+          "word": "beta",
+          "start": 491.12,
+          "end": 491.6
+        },
+        {
+          "text": "download",
+          "word": "download",
+          "start": 491.6,
+          "end": 492.33
+        },
+        {
+          "text": "dot",
+          "word": "dot",
+          "start": 492.33,
+          "end": 492.57
+        },
+        {
+          "text": "vercel",
+          "word": "vercel",
+          "start": 492.57,
+          "end": 493.16
+        },
+        {
+          "text": "dot",
+          "word": "dot",
+          "start": 493.16,
+          "end": 493.43
+        },
+        {
+          "text": "app",
+          "word": "app",
+          "start": 493.43,
+          "end": 493.85
+        },
+        {
+          "text": "into",
+          "word": "into",
+          "start": 493.85,
+          "end": 494.12
+        },
+        {
+          "text": "your",
+          "word": "your",
+          "start": 494.12,
+          "end": 494.24
+        },
+        {
+          "text": "browser.",
+          "word": "browser",
+          "start": 494.24,
+          "end": 494.71
+        },
+        {
+          "text": "The",
+          "word": "the",
+          "start": 495.2,
+          "end": 495.33
+        },
+        {
+          "text": "code",
+          "word": "code",
+          "start": 495.33,
+          "end": 495.79
+        },
+        {
+          "text": "opens",
+          "word": "opens",
+          "start": 495.79,
+          "end": 496.2
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 496.2,
+          "end": 496.29
+        },
+        {
+          "text": "website,",
+          "word": "website",
+          "start": 496.29,
+          "end": 496.96
+        },
+        {
+          "text": "not",
+          "word": "not",
+          "start": 496.96,
+          "end": 497.24
+        },
+        {
+          "text": "an",
+          "word": "an",
+          "start": 497.24,
+          "end": 497.37
+        },
+        {
+          "text": "automatic",
+          "word": "automatic",
+          "start": 497.37,
+          "end": 498.04
+        },
+        {
+          "text": "APK",
+          "word": "apk",
+          "start": 498.04,
+          "end": 498.56
+        },
+        {
+          "text": "installation.",
+          "word": "installation",
+          "start": 498.56,
+          "end": 499.21
+        },
+        {
+          "text": "On",
+          "word": "on",
+          "start": 499.85,
+          "end": 499.98
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 499.98,
+          "end": 500.05
+        },
+        {
+          "text": "page,",
+          "word": "page",
+          "start": 500.05,
+          "end": 500.44
+        },
+        {
+          "text": "look",
+          "word": "look",
+          "start": 500.69,
+          "end": 500.9
+        },
+        {
+          "text": "for",
+          "word": "for",
+          "start": 500.9,
+          "end": 501.13
+        },
+        {
+          "text": "Blauncher",
+          "word": "blauncher",
+          "start": 501.13,
+          "end": 501.8
+        },
+        {
+          "text": "Beta",
+          "word": "beta",
+          "start": 501.8,
+          "end": 502.19
+        },
+        {
+          "text": "one",
+          "word": "one",
+          "start": 502.19,
+          "end": 502.63
+        },
+        {
+          "text": "point",
+          "word": "point",
+          "start": 502.63,
+          "end": 502.97
+        },
+        {
+          "text": "zero",
+          "word": "zero",
+          "start": 502.97,
+          "end": 503.39
+        },
+        {
+          "text": "dot",
+          "word": "dot",
+          "start": 503.39,
+          "end": 503.72
+        },
+        {
+          "text": "APK",
+          "word": "apk",
+          "start": 503.72,
+          "end": 504.43
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 504.59,
+          "end": 504.77
+        },
+        {
+          "text": "compare",
+          "word": "compare",
+          "start": 504.77,
+          "end": 505.13
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 505.13,
+          "end": 505.23
+        },
+        {
+          "text": "published",
+          "word": "published",
+          "start": 505.23,
+          "end": 505.73
+        },
+        {
+          "text": "checksum",
+          "word": "checksum",
+          "start": 505.73,
+          "end": 506.26
+        },
+        {
+          "text": "if",
+          "word": "if",
+          "start": 506.26,
+          "end": 506.35
+        },
+        {
+          "text": "you",
+          "word": "you",
+          "start": 506.35,
+          "end": 506.48
+        },
+        {
+          "text": "want",
+          "word": "want",
+          "start": 506.48,
+          "end": 506.69
+        },
+        {
+          "text": "to",
+          "word": "to",
+          "start": 506.69,
+          "end": 506.75
+        },
+        {
+          "text": "verify",
+          "word": "verify",
+          "start": 506.75,
+          "end": 507.1
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 507.1,
+          "end": 507.19
+        },
+        {
+          "text": "download.",
+          "word": "download",
+          "start": 507.19,
+          "end": 507.67
+        },
+        {
+          "text": "The",
+          "word": "the",
+          "start": 508.21,
+          "end": 508.29
+        },
+        {
+          "text": "filename",
+          "word": "filename",
+          "start": 508.29,
+          "end": 508.9
+        },
+        {
+          "text": "is",
+          "word": "is",
+          "start": 508.9,
+          "end": 509.06
+        },
+        {
+          "text": "separate",
+          "word": "separate",
+          "start": 509.06,
+          "end": 509.53
+        },
+        {
+          "text": "from",
+          "word": "from",
+          "start": 509.53,
+          "end": 509.69
+        },
+        {
+          "text": "the",
+          "word": "the",
+          "start": 509.69,
+          "end": 509.81
+        },
+        {
+          "text": "app's",
+          "word": "app's",
+          "start": 509.81,
+          "end": 510.1
+        },
+        {
+          "text": "internal",
+          "word": "internal",
+          "start": 510.1,
+          "end": 510.63
+        },
+        {
+          "text": "version.",
+          "word": "version",
+          "start": 510.63,
+          "end": 511.05
+        },
+        {
+          "text": "This",
+          "word": "this",
+          "start": 511.76,
+          "end": 511.99
+        },
+        {
+          "text": "Android",
+          "word": "android",
+          "start": 511.99,
+          "end": 512.67
+        },
+        {
+          "text": "eight",
+          "word": "eight",
+          "start": 512.67,
+          "end": 512.92
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 512.92,
+          "end": 513.13
+        },
+        {
+          "text": "newer",
+          "word": "newer",
+          "start": 513.13,
+          "end": 513.43
+        },
+        {
+          "text": "preview",
+          "word": "preview",
+          "start": 513.43,
+          "end": 513.97
+        },
+        {
+          "text": "still",
+          "word": "still",
+          "start": 513.97,
+          "end": 514.38
+        },
+        {
+          "text": "needs",
+          "word": "needs",
+          "start": 514.38,
+          "end": 514.63
+        },
+        {
+          "text": "real",
+          "word": "real",
+          "start": 514.63,
+          "end": 515.0
+        },
+        {
+          "text": "device",
+          "word": "device",
+          "start": 515.0,
+          "end": 515.37
+        },
+        {
+          "text": "testing.",
+          "word": "testing",
+          "start": 515.37,
+          "end": 515.79
+        },
+        {
+          "text": "Save",
+          "word": "save",
+          "start": 516.25,
+          "end": 516.53
+        },
+        {
+          "text": "your",
+          "word": "your",
+          "start": 516.53,
+          "end": 516.63
+        },
+        {
+          "text": "worlds,",
+          "word": "worlds",
+          "start": 516.63,
+          "end": 517.18
+        },
+        {
+          "text": "check",
+          "word": "check",
+          "start": 517.18,
+          "end": 517.51
+        },
+        {
+          "text": "compatibility,",
+          "word": "compatibility",
+          "start": 517.51,
+          "end": 518.32
+        },
+        {
+          "text": "and",
+          "word": "and",
+          "start": 518.44,
+          "end": 518.56
+        },
+        {
+          "text": "explore",
+          "word": "explore",
+          "start": 518.56,
+          "end": 519.12
+        },
+        {
+          "text": "at",
+          "word": "at",
+          "start": 519.12,
+          "end": 519.26
+        },
+        {
+          "text": "your",
+          "word": "your",
+          "start": 519.26,
+          "end": 519.41
+        },
+        {
+          "text": "own",
+          "word": "own",
+          "start": 519.41,
+          "end": 519.68
+        },
+        {
+          "text": "pace.",
+          "word": "pace",
+          "start": 519.68,
+          "end": 520.05
+        },
+        {
+          "text": "Thanks",
+          "word": "thanks",
+          "start": 520.65,
+          "end": 520.91
+        },
+        {
+          "text": "for",
+          "word": "for",
+          "start": 520.91,
+          "end": 521.05
+        },
+        {
+          "text": "watching",
+          "word": "watching",
+          "start": 521.05,
+          "end": 521.4
+        },
+        {
+          "text": "this",
+          "word": "this",
+          "start": 521.4,
+          "end": 521.55
+        },
+        {
+          "text": "extended",
+          "word": "extended",
+          "start": 521.55,
+          "end": 522.26
+        },
+        {
+          "text": "BLauncher",
+          "word": "blauncher",
+          "start": 522.26,
+          "end": 522.9
+        },
+        {
+          "text": "tour.",
+          "word": "tour",
+          "start": 522.9,
+          "end": 523.26
+        },
+        {
+          "text": "Small",
+          "word": "small",
+          "start": 523.72,
+          "end": 524.05
+        },
+        {
+          "text": "screen.",
+          "word": "screen",
+          "start": 524.05,
+          "end": 524.52
+        },
+        {
+          "text": "Big",
+          "word": "big",
+          "start": 524.86,
+          "end": 525.09
+        },
+        {
+          "text": "worlds.",
+          "word": "worlds",
+          "start": 525.09,
+          "end": 525.57
+        },
+        {
+          "text": "Your",
+          "word": "your",
+          "start": 525.9,
+          "end": 526.1
+        },
+        {
+          "text": "next",
+          "word": "next",
+          "start": 526.1,
+          "end": 526.42
+        },
+        {
+          "text": "adventure",
+          "word": "adventure",
+          "start": 526.42,
+          "end": 526.86
+        },
+        {
+          "text": "starts",
+          "word": "starts",
+          "start": 526.97,
+          "end": 527.31
+        },
+        {
+          "text": "with",
+          "word": "with",
+          "start": 527.31,
+          "end": 527.45
+        },
+        {
+          "text": "your",
+          "word": "your",
+          "start": 527.45,
+          "end": 527.56
+        },
+        {
+          "text": "setup.",
+          "word": "setup",
+          "start": 527.56,
+          "end": 527.99
+        }
+      ]
+    }
+  ],
+  "cues": [
+    [
+      4.28,
+      5.47,
+      "Small screen."
+    ],
+    [
+      5.66,
+      6.69,
+      "Big worlds."
+    ],
+    [
+      6.99,
+      9.49,
+      "Welcome to BLauncher, an open source"
+    ],
+    [
+      9.49,
+      11.76,
+      "Minecraft Java launcher for Android."
+    ],
+    [
+      12.32,
+      13.93,
+      "This extended tour starts with a"
+    ],
+    [
+      13.93,
+      16.91,
+      "new animated loading sequence, then explores"
+    ],
+    [
+      16.91,
+      18.77,
+      "the tools behind your next adventure."
+    ],
+    [
+      19.4,
+      21.01,
+      "The phone and screens you see"
+    ],
+    [
+      21.01,
+      22.89,
+      "are illustrations based on the launcher"
+    ],
+    [
+      22.89,
+      24.59,
+      "source, not recordings of a real"
+    ],
+    [
+      24.59,
+      25.15,
+      "device."
+    ],
+    [
+      25.38,
+      27.1,
+      "No gameplay performance is being measured"
+    ],
+    [
+      27.1,
+      27.48,
+      "here."
+    ],
+    [
+      28.17,
+      30.55,
+      "Think of BLauncher as your launchpad:"
+    ],
+    [
+      30.77,
+      32.87,
+      "a place to choose versions, organize"
+    ],
+    [
+      32.87,
+      35.72,
+      "a setup, discover compatible additions, and"
+    ],
+    [
+      35.72,
+      37.48,
+      "make the controls feel right for"
+    ],
+    [
+      37.48,
+      37.97,
+      "you."
+    ],
+    [
+      38.38,
+      40.31,
+      "Minecraft itself still has its own"
+    ],
+    [
+      40.31,
+      41.95,
+      "ownership and account requirements."
+    ],
+    [
+      42.42,
+      43.33,
+      "Ready to explore?"
+    ],
+    [
+      43.71,
+      44.66,
+      "Let's start at home."
+    ],
+    [
+      64.24,
+      65.97,
+      "Start with the launcher home."
+    ],
+    [
+      66.32,
+      68.25,
+      "Your version cards help organize the"
+    ],
+    [
+      68.25,
+      70.07,
+      "games you have installed, while the"
+    ],
+    [
+      70.07,
+      72.61,
+      "action menu brings account tools, version"
+    ],
+    [
+      72.61,
+      74.79,
+      "selection, and launch controls together."
+    ],
+    [
+      75.34,
+      77.33,
+      "Optional intro videos are bundled with"
+    ],
+    [
+      77.33,
+      78.75,
+      "the app and can be skipped."
+    ],
+    [
+      79.4,
+      80.9,
+      "A launch button is only the"
+    ],
+    [
+      80.9,
+      81.39,
+      "beginning:"
+    ],
+    [
+      81.39,
+      83.69,
+      "a game still needs its files,"
+    ],
+    [
+      83.69,
+      85.95,
+      "a compatible runtime, and an appropriate"
+    ],
+    [
+      85.95,
+      86.5,
+      "account."
+    ],
+    [
+      87.1,
+      88.73,
+      "The illustrated loading bars in this"
+    ],
+    [
+      88.73,
+      91.26,
+      "film are visual transitions, not measurements"
+    ],
+    [
+      91.26,
+      93.22,
+      "of actual download speed or startup"
+    ],
+    [
+      93.22,
+      93.61,
+      "time."
+    ],
+    [
+      94.19,
+      95.28,
+      "Take a moment to check the"
+    ],
+    [
+      95.28,
+      96.99,
+      "selected version before launching."
+    ],
+    [
+      97.62,
+      99.44,
+      "The creator credit remains part of"
+    ],
+    [
+      99.44,
+      100.21,
+      "BLauncher:"
+    ],
+    [
+      100.52,
+      102.09,
+      "made by Arif the gamer and"
+    ],
+    [
+      102.09,
+      102.75,
+      "other developer."
+    ],
+    [
+      124.28,
+      126.09,
+      "Build your setup one step at"
+    ],
+    [
+      126.09,
+      126.68,
+      "a time."
+    ],
+    [
+      126.95,
+      128.67,
+      "Use version management to work with"
+    ],
+    [
+      128.67,
+      130.77,
+      "installed games and install the version"
+    ],
+    [
+      130.77,
+      131.42,
+      "you need."
+    ],
+    [
+      131.81,
+      133.7,
+      "Keep profiles organized so you know"
+    ],
+    [
+      133.7,
+      135.72,
+      "which setup belongs to which world."
+    ],
+    [
+      136.24,
+      137.59,
+      "If you plan to add mods,"
+    ],
+    [
+      137.59,
+      139.4,
+      "check the Minecraft version and the"
+    ],
+    [
+      139.4,
+      141.29,
+      "loader each project requires."
+    ],
+    [
+      141.64,
+      143.39,
+      "A mod made for one combination"
+    ],
+    [
+      143.39,
+      144.65,
+      "may not work with another."
+    ],
+    [
+      145.3,
+      147.33,
+      "Test a simple setup first, then"
+    ],
+    [
+      147.33,
+      148.8,
+      "add changes gradually."
+    ],
+    [
+      149.06,
+      150.96,
+      "This makes problems easier to isolate"
+    ],
+    [
+      150.96,
+      151.84,
+      "without guessing."
+    ],
+    [
+      152.6,
+      154.34,
+      "Installing a launcher does not mean"
+    ],
+    [
+      154.37,
+      156.11,
+      "every game file or runtime is"
+    ],
+    [
+      156.11,
+      157.19,
+      "already installed."
+    ],
+    [
+      157.5,
+      159.47,
+      "Allow the required downloads to finish,"
+    ],
+    [
+      159.47,
+      161.63,
+      "and check errors rather than repeatedly"
+    ],
+    [
+      161.63,
+      162.51,
+      "pressing launch."
+    ],
+    [
+      184.24,
+      186.53,
+      "Discover something new through the Modrinth"
+    ],
+    [
+      186.53,
+      188.18,
+      "and CurseForge integrations."
+    ],
+    [
+      188.49,
+      191.37,
+      "Look for mods, modpacks, resource packs,"
+    ],
+    [
+      191.37,
+      193.57,
+      "or other supported project types, then"
+    ],
+    [
+      193.57,
+      195.69,
+      "read the project requirements before adding"
+    ],
+    [
+      195.69,
+      195.93,
+      "them."
+    ],
+    [
+      196.39,
+      198.6,
+      "Search availability and downloads depend on"
+    ],
+    [
+      198.6,
+      200.76,
+      "your internet connection, provider access, and"
+    ],
+    [
+      200.76,
+      201.69,
+      "project permissions."
+    ],
+    [
+      202.13,
+      203.72,
+      "An integration is not a promise"
+    ],
+    [
+      203.72,
+      205.26,
+      "that every file can be downloaded"
+    ],
+    [
+      205.26,
+      205.99,
+      "automatically."
+    ],
+    [
+      206.38,
+      207.8,
+      "Keep your game version and loader"
+    ],
+    [
+      207.8,
+      209.31,
+      "in mind, and avoid assuming that"
+    ],
+    [
+      209.31,
+      211.02,
+      "more mods always mean a better"
+    ],
+    [
+      211.02,
+      212.2,
+      "experience on a phone."
+    ],
+    [
+      212.64,
+      214.18,
+      "Start small, keep track of what"
+    ],
+    [
+      214.18,
+      215.8,
+      "you change, and save a backup"
+    ],
+    [
+      215.8,
+      216.73,
+      "of worlds that matter."
+    ],
+    [
+      217.2,
+      219.18,
+      "This animation shows the discovery flow,"
+    ],
+    [
+      219.27,
+      220.74,
+      "not a live provider search."
+    ],
+    [
+      244.28,
+      246.69,
+      "Let's talk about FPS without making"
+    ],
+    [
+      246.69,
+      248.05,
+      "impossible promises."
+    ],
+    [
+      248.43,
+      250.05,
+      "In Other settings, you can choose"
+    ],
+    [
+      250.05,
+      251.16,
+      "a frame rate limit."
+    ],
+    [
+      251.44,
+      253.4,
+      "That number is a configured target,"
+    ],
+    [
+      253.4,
+      254.77,
+      "not a measured result."
+    ],
+    [
+      255.21,
+      256.98,
+      "Raising it does not create extra"
+    ],
+    [
+      256.98,
+      259.18,
+      "frames or change your screen's physical"
+    ],
+    [
+      259.18,
+      260.02,
+      "refresh rate."
+    ],
+    [
+      260.52,
+      263.19,
+      "The measured overlay counts successful renderer"
+    ],
+    [
+      263.19,
+      265.12,
+      "submissions over elapsed time."
+    ],
+    [
+      265.61,
+      266.87,
+      "When a real measurement is not"
+    ],
+    [
+      266.87,
+      268.82,
+      "available, this film leaves the value"
+    ],
+    [
+      268.82,
+      269.32,
+      "blank."
+    ],
+    [
+      269.88,
+      273.73,
+      "Hardware, renderer, game version, mods, VSync,"
+    ],
+    [
+      273.73,
+      275.64,
+      "and heat all affect what happens"
+    ],
+    [
+      275.64,
+      276.18,
+      "in play."
+    ],
+    [
+      276.64,
+      278.18,
+      "Change one setting at a time"
+    ],
+    [
+      278.18,
+      279.8,
+      "and compare your own results under"
+    ],
+    [
+      279.8,
+      280.87,
+      "similar conditions."
+    ],
+    [
+      281.35,
+      282.92,
+      "A target of one hundred twenty"
+    ],
+    [
+      283.01,
+      284.46,
+      "is not evidence that a phone"
+    ],
+    [
+      284.46,
+      286.34,
+      "produced one hundred twenty frames."
+    ],
+    [
+      304.23,
+      306.38,
+      "Your phone has limits, and good"
+    ],
+    [
+      306.38,
+      307.71,
+      "settings work with them."
+    ],
+    [
+      308.04,
+      310.03,
+      "Device protection information can help you"
+    ],
+    [
+      310.03,
+      312.58,
+      "make decisions, but it is advisory."
+    ],
+    [
+      312.9,
+      314.62,
+      "It cannot cool a phone or"
+    ],
+    [
+      314.62,
+      316.36,
+      "guarantee hardware safety."
+    ],
+    [
+      316.98,
+      319.13,
+      "Android may provide battery and thermal"
+    ],
+    [
+      319.13,
+      321.29,
+      "information, and some values may be"
+    ],
+    [
+      321.29,
+      323.19,
+      "unavailable on a particular device."
+    ],
+    [
+      323.76,
+      325.88,
+      "No battery percentage or temperature in"
+    ],
+    [
+      325.88,
+      327.81,
+      "this animation is a real reading."
+    ],
+    [
+      328.3,
+      330.48,
+      "Keep storage available for game files"
+    ],
+    [
+      330.48,
+      331.22,
+      "and backups."
+    ],
+    [
+      331.68,
+      333.48,
+      "If the device becomes uncomfortable to"
+    ],
+    [
+      333.48,
+      335.45,
+      "hold or the system warns about"
+    ],
+    [
+      335.45,
+      337.68,
+      "heat, pause and let it recover."
+    ],
+    [
+      338.35,
+      340.71,
+      "Rust migration stage one is partial"
+    ],
+    [
+      340.71,
+      343.14,
+      "work, not a completed launcher rewrite"
+    ],
+    [
+      343.29,
+      345.25,
+      "and not a proven FPS boost."
+    ],
+    [
+      345.62,
+      347.98,
+      "Choose stability over a bigger number."
+    ],
+    [
+      364.24,
+      366.76,
+      "Make BLauncher feel like your setup."
+    ],
+    [
+      367.02,
+      370.7,
+      "Explore colours, wallpapers, controls, and profiles,"
+    ],
+    [
+      370.95,
+      372.41,
+      "then choose an arrangement you can"
+    ],
+    [
+      372.41,
+      374.42,
+      "actually use on a small screen."
+    ],
+    [
+      374.85,
+      377.0,
+      "Clear controls matter more than filling"
+    ],
+    [
+      377.0,
+      377.8,
+      "every corner."
+    ],
+    [
+      378.35,
+      379.99,
+      "Start from a layout that works,"
+    ],
+    [
+      380.15,
+      382.0,
+      "make a few changes, and test"
+    ],
+    [
+      382.0,
+      383.39,
+      "before replacing everything."
+    ],
+    [
+      384.06,
+      385.98,
+      "The colour shifts and screen transitions"
+    ],
+    [
+      385.98,
+      388.62,
+      "here are custom illustrations, not footage"
+    ],
+    [
+      388.62,
+      390.01,
+      "of an Android theme changing in"
+    ],
+    [
+      390.01,
+      390.69,
+      "real time."
+    ],
+    [
+      391.37,
+      393.29,
+      "The launcher uses the updated Zalith"
+    ],
+    [
+      393.29,
+      395.26,
+      "two point nine point two foundation"
+    ],
+    [
+      395.47,
+      397.86,
+      "while keeping BLauncher customizations and creator"
+    ],
+    [
+      397.86,
+      398.34,
+      "credit."
+    ],
+    [
+      398.9,
+      400.9,
+      "Your worlds are the important part."
+    ],
+    [
+      401.34,
+      403.08,
+      "Personalize the way you reach them,"
+    ],
+    [
+      403.08,
+      404.83,
+      "without treating visual changes as a"
+    ],
+    [
+      404.83,
+      405.96,
+      "performance upgrade."
+    ],
+    [
+      424.22,
+      426.29,
+      "Prepare before going offline."
+    ],
+    [
+      426.62,
+      429.01,
+      "Offline mode can handle lost connectivity,"
+    ],
+    [
+      429.16,
+      430.97,
+      "but an installed game still needs"
+    ],
+    [
+      430.97,
+      433.13,
+      "all required files and valid account"
+    ],
+    [
+      433.13,
+      433.83,
+      "conditions."
+    ],
+    [
+      434.12,
+      436.35,
+      "First time downloads and online servers"
+    ],
+    [
+      436.35,
+      437.13,
+      "need internet."
+    ],
+    [
+      437.46,
+      439.96,
+      "Protect your setup before testing changes."
+    ],
+    [
+      440.29,
+      442.51,
+      "In Settings, open Other, then find"
+    ],
+    [
+      442.51,
+      444.43,
+      "Backup below the creator credit."
+    ],
+    [
+      444.79,
+      447.11,
+      "Encrypted ZIP backups need their password,"
+    ],
+    [
+      447.11,
+      448.17,
+      "so keep it somewhere you can"
+    ],
+    [
+      448.17,
+      448.74,
+      "recover."
+    ],
+    [
+      449.14,
+      451.1,
+      "Save an independent copy rather than"
+    ],
+    [
+      451.1,
+      452.52,
+      "relying on one file on the"
+    ],
+    [
+      452.52,
+      453.26,
+      "same phone."
+    ],
+    [
+      453.63,
+      455.67,
+      "Restore carefully, and do not delete"
+    ],
+    [
+      455.67,
+      457.96,
+      "your only working copy while experimenting."
+    ],
+    [
+      458.37,
+      460.04,
+      "The animated backup sequence is an"
+    ],
+    [
+      460.04,
+      461.67,
+      "explanation of the feature, not a"
+    ],
+    [
+      461.67,
+      464.23,
+      "real export, restore, or guarantee against"
+    ],
+    [
+      464.23,
+      464.89,
+      "data loss."
+    ],
+    [
+      484.25,
+      486.3,
+      "Your next step is the BLauncher"
+    ],
+    [
+      486.3,
+      487.06,
+      "website."
+    ],
+    [
+      487.27,
+      488.99,
+      "Scan the QR code shown on"
+    ],
+    [
+      488.99,
+      492.33,
+      "screen, or type blauncher beta download"
+    ],
+    [
+      492.33,
+      494.24,
+      "dot vercel dot app into your"
+    ],
+    [
+      494.24,
+      494.8,
+      "browser."
+    ],
+    [
+      495.2,
+      497.24,
+      "The code opens the website, not"
+    ],
+    [
+      497.24,
+      499.3,
+      "an automatic APK installation."
+    ],
+    [
+      499.85,
+      501.8,
+      "On the page, look for Blauncher"
+    ],
+    [
+      501.8,
+      504.52,
+      "Beta one point zero dot APK"
+    ],
+    [
+      504.59,
+      506.35,
+      "and compare the published checksum if"
+    ],
+    [
+      506.35,
+      507.76,
+      "you want to verify the download."
+    ],
+    [
+      508.21,
+      509.81,
+      "The filename is separate from the"
+    ],
+    [
+      509.81,
+      511.14,
+      "app's internal version."
+    ],
+    [
+      511.76,
+      513.97,
+      "This Android eight and newer preview"
+    ],
+    [
+      513.97,
+      515.88,
+      "still needs real device testing."
+    ],
+    [
+      516.25,
+      518.56,
+      "Save your worlds, check compatibility, and"
+    ],
+    [
+      518.56,
+      520.14,
+      "explore at your own pace."
+    ],
+    [
+      520.65,
+      522.9,
+      "Thanks for watching this extended BLauncher"
+    ],
+    [
+      522.9,
+      523.35,
+      "tour."
+    ],
+    [
+      523.72,
+      524.61,
+      "Small screen."
+    ],
+    [
+      524.86,
+      525.66,
+      "Big worlds."
+    ],
+    [
+      525.9,
+      527.56,
+      "Your next adventure starts with your"
+    ],
+    [
+      527.56,
+      528.08,
+      "setup."
+    ]
+  ]
+}
