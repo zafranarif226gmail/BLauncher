@@ -26,6 +26,10 @@ on:
         description: Render and publish the nine-minute narrated animated trailer
         type: boolean
         default: false
+      publish_remix:
+        description: Publish nine-minute trailer with new louder ducked score and no top-corner message
+        type: boolean
+        default: false
       verify_live:
         description: Verify the deployed website and full APK transfer
         type: boolean
@@ -39,6 +43,39 @@ on:
 permissions:
   contents: read
 jobs:
+  remix:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_remix
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==2.3.3 pillow==11.3.0 imageio-ffmpeg==0.6.0 zxing-cpp==2.3.0
+      - name: Fetch the actual synchronized trailer and verify pinned source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p promotional-media/extended
+          gh release download fix-preview-b077b1be -p BLauncher-extended-trailer-9min-synced.mp4 -D promotional-media/extended
+          echo '7286247db1ae342d47308b1ab584dfa6d8f262070b626e6bd3603d0892ed8b69  promotional-media/extended/BLauncher-extended-trailer-9min-synced.mp4' | sha256sum -c -
+      - name: Compose louder original music under speech, remove the corner message and verify
+        run: python scripts/remix_extended_trailer.py
+      - name: Publish remixed trailer without replacing earlier editions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload fix-preview-b077b1be promotional-media/extended/BLauncher-extended-trailer-9min-new-music.mp4 promotional-media/extended/BLauncher-9min-new-music-verification.json --clobber
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: new-music-trailer-evidence
+          path: |
+            promotional-media/extended/BLauncher-9min-new-music-verification.json
+            promotional-media/extended/new-music-preview-*.png
   extended:
     if: github.event_name == 'workflow_dispatch' && inputs.publish_extended
     runs-on: ubuntu-latest
