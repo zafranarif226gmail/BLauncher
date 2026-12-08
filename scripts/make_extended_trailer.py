@@ -148,6 +148,7 @@ def audio_and_captions():
         music[lo:a]*=np.linspace(1,.34,a-lo)[:,None]
         music[a:b]*=.34
         music[b:hi]*=np.linspace(.34,1,hi-b)[:,None]
+        spoken=len(samples)/RATE
         clips.append({'chapter':index+1,'start':begin,'spokenSeconds':spoken,'tempo':speed,'sourceSeconds':duration})
     music+=voice[:,None]
     peak=float(np.max(np.abs(music)));assert peak<.95
