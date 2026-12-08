@@ -43,3 +43,14 @@ python scripts/make_extended_trailer.py --workers 2
 The explicit `publish_extended` workflow input renders nine independent minute segments then concatenates/remuxes with one continuous music/narration track. It verifies exact container duration, full audio/video decode and QR in compressed frames, and publishes movie/SRT/script/QR/evidence to the existing release. Intermediate media remains ignored. No claim of exact byte reproducibility across font/OS/encoder environments is made.
 
 Publication receipts are appended after success; a source commit or completed local preview alone is not a published download.
+
+## Completed publication receipt
+
+- Source `90c686439` committed/pushed on the session branch.
+- Workflow https://github.com/zafranarif226gmail/BLauncher/actions/runs/48024189856 **SUCCESS**, extended job `147332569588`.
+- Published movie **34,830,361 bytes** (about 34.8 MB), GitHub asset `849621809`, SHA-256 **28b47aa7eb73b2306d13265ae4a0c68014faac062e3f2f3149026ab0fe13e909**.
+- Direct movie: https://github.com/zafranarif226gmail/BLauncher/releases/download/fix-preview-b077b1be/BLauncher-extended-trailer-9min.mp4
+- Script, English SRT, QR PNG and verification JSON were also confirmed as real release assets. The QR was decoded from compressed film frames at 485, 510 and 537 seconds; movie duration verified exactly 540 seconds, H.264 video and AAC audio, all streams decoded fully. Local independent render also passed; environment-dependent output bytes differ, so the digest above is specifically for the published hosted movie.
+- New narration clips run about 37–44 seconds per chapter without needing acceleration; the remaining chapter time includes loading/transition and instrumental space. This is a nine-minute narrated feature tour, not nine minutes of continuous speech. Soundtrack sample peak before encoding was about 0.6365, below clipping.
+- Representative final captioned loading/home/FPS/QR artwork inspected. Five offline structure/rendering/QR/caption tests passed in both local and hosted execution.
+- No website, APK, prior media, QR-removal website policy or creator credit changed. This does not claim actual phone gameplay testing, benchmark measurements, speech forced alignment or complete app feature coverage.
