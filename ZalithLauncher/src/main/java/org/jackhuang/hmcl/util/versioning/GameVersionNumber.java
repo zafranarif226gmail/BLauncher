@@ -356,16 +356,16 @@ public abstract sealed class GameVersionNumber implements Comparable<GameVersion
                 throw new IllegalArgumentException(value);
             }
 
-            int major = Integer.parseInt(matcher.group("major"));
+            int major = Integer.parseInt(matcher.group(2));
             if (major != 1 && major < MINIMUM_YEAR_MAJOR_VERSION)
                 throw new IllegalArgumentException(value);
 
-            int minor = Integer.parseInt(matcher.group("minor"));
+            int minor = Integer.parseInt(matcher.group(3));
 
-            String patchString = matcher.group("patch");
+            String patchString = matcher.group(5);
             int patch = patchString != null ? Integer.parseInt(patchString) : 0;
 
-            String suffix = matcher.group("suffix");
+            String suffix = matcher.group(6);
 
             boolean isLegacyRelease = major == 1;
 
@@ -437,7 +437,7 @@ public abstract sealed class GameVersionNumber implements Comparable<GameVersion
             String normalized;
             if (needNormalize) {
                 StringBuilder builder = new StringBuilder(value.length());
-                builder.append(matcher.group("prefix"));
+                builder.append(matcher.group(1));
                 if (releaseType != ReleaseType.GA) {
                     builder.append(isLegacyRelease ? releaseType.legacyInfix : releaseType.newInfix);
                     builder.append(eaVersion);

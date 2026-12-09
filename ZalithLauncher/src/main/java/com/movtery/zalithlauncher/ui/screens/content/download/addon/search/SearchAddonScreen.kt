@@ -23,10 +23,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -39,6 +41,7 @@ import com.movtery.zalithlauncher.game.download.addon.platform.PlatformClasses
 import com.movtery.zalithlauncher.game.download.addon.platform.PlatformDisplayLabel
 import com.movtery.zalithlauncher.game.download.addon.platform.PlatformFilterCode
 import com.movtery.zalithlauncher.game.download.addon.platform.PlatformSearchFilter
+import com.movtery.zalithlauncher.game.download.addon.platform.PlatformSearchData
 import com.movtery.zalithlauncher.game.download.addon.platform.PlatformSearchResult
 import com.movtery.zalithlauncher.game.download.addon.platform.navigatePage
 import com.movtery.zalithlauncher.game.download.addon.platform.nextPage
@@ -253,6 +256,7 @@ private fun rememberSearchAddonViewModel(
  * @param mapCategories 通过平台获取类别本地化信息
  * @param swapToDownload 跳转到下载详情页
  * @param installedInfo 查询项目本地是否已安装，键为平台与平台项目ID
+ * @param onQuickDownload 快捷下载，null 时不展示快捷下载入口
  * @param extraFilter 额外的过滤器UI
  */
 @Composable
@@ -272,6 +276,7 @@ fun SearchAddonScreen(
     mapCategories: (Platform, String) -> PlatformFilterCode?,
     swapToDownload: (Platform, projectId: String, iconUrl: String?) -> Unit = { _, _, _ -> },
     installedInfo: ((Platform, projectId: String) -> InstalledMod?)? = null,
+    onQuickDownload: ((PlatformSearchData) -> Unit)? = null,
     extraFilter: (LazyListScope.() -> Unit)? = null
 ) {
     val viewModel: SearchScreenViewModel = rememberSearchAddonViewModel(
@@ -279,6 +284,7 @@ fun SearchAddonScreen(
         initialPlatform = initialPlatform,
         platformClasses = platformClasses
     )
+    val currentOnPlatformChange by rememberUpdatedState(onPlatformChange)
 
     //跟随平台自动变更的内容
     val categories = remember(viewModel.searchPlatform) {
@@ -295,6 +301,10 @@ fun SearchAddonScreen(
         Triple(parentScreenKey, parentCurrentKey, false),
         Triple(screenKey, currentKey, false)
     ) { isVisible ->
+        LaunchedEffect(isVisible, viewModel.searchPlatform) {
+            if (isVisible) currentOnPlatformChange(viewModel.searchPlatform)
+        }
+
         Row {
             val resultCtx = rememberAnimatedContext(isVisible = isVisible)
             ResultListLayout(
@@ -309,6 +319,7 @@ fun SearchAddonScreen(
                 },
                 swapToDownload = swapToDownload,
                 installedInfo = installedInfo,
+                onQuickDownload = onQuickDownload,
                 onPreviousPage = { pageNumber ->
                     previousPage(
                         pageNumber = pageNumber,
@@ -372,7 +383,6 @@ fun SearchAddonScreen(
                     viewModel.researchWithFilter(
                         viewModel.searchFilter.copy(categories = emptyList(), modloader = null)
                     )
-                    onPlatformChange(it)
                 },
                 searchName = viewModel.searchFilter.searchName,
                 onSearchNameChange = {

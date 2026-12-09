@@ -26,6 +26,7 @@ import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
+import java.util.Locale
 
 @Serializable(with = PlatformDependencyType.Serializer::class)
 enum class PlatformDependencyType(val curseforgeCode: Int) {
@@ -55,12 +56,16 @@ enum class PlatformDependencyType(val curseforgeCode: Int) {
         override fun deserialize(decoder: Decoder): PlatformDependencyType {
             return when (val input = runCatching { decoder.decodeInt() }.getOrNull()) {
                 null -> {
-                    val name = decoder.decodeString().lowercase()
+                    val encoded = decoder.decodeString()
+                    encoded.toIntOrNull()?.let { return PlatformDependencyType.fromCurseForgeCode(it) }
+                    val name = encoded.lowercase(Locale.ROOT)
                     when (name) {
                         "required" -> REQUIRED
                         "optional" -> OPTIONAL
                         "incompatible" -> INCOMPATIBLE
                         "embedded" -> EMBEDDED
+                        "tool" -> TOOL
+                        "include" -> INCLUDE
                         else -> error("Unknown type name: $name")
                     }
                 }

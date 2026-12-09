@@ -72,6 +72,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation3.runtime.entry
 import androidx.navigation3.runtime.entryProvider
 import com.movtery.zalithlauncher.BuildKeys
 import com.movtery.zalithlauncher.R
@@ -79,12 +80,14 @@ import com.movtery.zalithlauncher.coroutine.TaskSystem
 import com.movtery.zalithlauncher.game.version.installed.Version
 import com.movtery.zalithlauncher.game.version.installed.VersionsManager
 import com.movtery.zalithlauncher.path.PathManager
-import com.movtery.zalithlauncher.setting.AllSettings
+import com.movtery.zalithlauncher.setting.LauncherSettings
 import com.movtery.zalithlauncher.ui.AndroidStringText
 import com.movtery.zalithlauncher.ui.androidText
 import com.movtery.zalithlauncher.ui.components.BackgroundCard
 import com.movtery.zalithlauncher.ui.components.CardTitleLayout
 import com.movtery.zalithlauncher.ui.components.TextRailItem
+import com.movtery.zalithlauncher.ui.guide.GuideKeys
+import com.movtery.zalithlauncher.ui.guide.sendStartGuide
 import com.movtery.zalithlauncher.ui.guide.sendStartGuideOnce
 import com.movtery.zalithlauncher.ui.screens.BackStackNavKey
 import com.movtery.zalithlauncher.ui.screens.NavStateHost
@@ -144,10 +147,10 @@ fun MainScreen(
         }
     }
 
-    val isTaskMenuExpanded = AllSettings.launcherTaskMenuExpanded.state
+    val isTaskMenuExpanded = LauncherSettings.launcherTaskMenuExpanded.state
 
     fun changeTasksExpandedState() {
-        AllSettings.launcherTaskMenuExpanded.save(!isTaskMenuExpanded)
+        LauncherSettings.launcherTaskMenuExpanded.save(!isTaskMenuExpanded)
     }
 
     /** 回到主页面通用函数 */
@@ -156,10 +159,17 @@ fun MainScreen(
     }
 
     val mainScreenKey = screenBackStackModel.mainScreen.currentKey
+    var replayMainGuideRequested by remember { mutableStateOf(false) }
+    LaunchedEffect(mainScreenKey, replayMainGuideRequested) {
+        if (replayMainGuideRequested && (mainScreenKey == null || mainScreenKey is NormalNavKey.LauncherMain)) {
+            replayMainGuideRequested = false
+            eventViewModel.sendStartGuide(GuideKeys.Main)
+        }
+    }
     val inLauncherScreen = mainScreenKey == null || mainScreenKey is NormalNavKey.LauncherMain
 
     val isBackgroundValid = LocalBackgroundViewModel.current?.isValid == true
-    val launcherBackgroundOpacity = AllSettings.launcherBackgroundOpacity.state.toFloat() / 100f
+    val launcherBackgroundOpacity = LauncherSettings.launcherBackgroundOpacity.state.toFloat() / 100f
 
     val backgroundColor = if (isBackgroundValid) {
         backgroundColor().copy(alpha = launcherBackgroundOpacity)
@@ -224,6 +234,10 @@ fun MainScreen(
                         modifier = Modifier.fillMaxSize(),
                         screenBackStackModel = screenBackStackModel,
                         toMainScreen = toMainScreen,
+                        replayLauncherGuide = {
+                            replayMainGuideRequested = true
+                            toMainScreen()
+                        },
                         eventViewModel = eventViewModel,
                         modpackImportViewModel = modpackImportViewModel,
                         modifyVersionViewModel = modifyVersionViewModel,
@@ -488,6 +502,7 @@ private fun NavigationUI(
     modifier: Modifier = Modifier,
     screenBackStackModel: ScreenBackStackViewModel,
     toMainScreen: () -> Unit,
+    replayLauncherGuide: () -> Unit,
     eventViewModel: EventViewModel,
     modpackImportViewModel: ModpackImportViewModel,
     modifyVersionViewModel: ModifyVersionViewModel,
@@ -559,8 +574,14 @@ private fun NavigationUI(
                     SettingsScreen(
                         key = key,
                         backStackViewModel = screenBackStackModel,
+                        replayLauncherGuide = replayLauncherGuide,
                         openLicenseScreen = { raw ->
                             backStack.navigateTo(NormalNavKey.License(raw))
+                        },
+                        openCurrentVersionFpsBoost = {
+                            val currentVersion = VersionsManager.currentVersion.value
+                            if (currentVersion != null) navigateToVersions(currentVersion)
+                            else screenBackStackModel.mainScreen.navigateTo(NormalNavKey.VersionsManager)
                         },
                         eventViewModel = eventViewModel,
                         submitError = submitError

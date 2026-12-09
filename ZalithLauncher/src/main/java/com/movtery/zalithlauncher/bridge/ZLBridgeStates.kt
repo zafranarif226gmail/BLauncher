@@ -22,7 +22,6 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
-import android.view.PointerIcon as NativePointerIcon
 
 object ZLBridgeStates {
 
@@ -66,6 +65,12 @@ const val CURSOR_ENABLED = 1
 /** 指针:禁用 */
 const val CURSOR_DISABLED = 0
 
+// Stable Android pointer-icon type values; using the integers avoids referencing API-24 fields.
+private const val TYPE_VERTICAL_DOUBLE_ARROW_COMPAT = 1015
+private const val TYPE_HORIZONTAL_DOUBLE_ARROW_COMPAT = 1014
+private const val TYPE_ALL_SCROLL_COMPAT = 1013
+private const val TYPE_NO_DROP_COMPAT = 1012
+
 /**
  * 指针形状（目前仅支持箭头、输入、手型）
  */
@@ -95,20 +100,20 @@ enum class CursorShape(
     /**
      * 调整大小（上下）
      */
-    ResizeNS(PointerIcon(NativePointerIcon.TYPE_VERTICAL_DOUBLE_ARROW)),
+    ResizeNS(PointerIcon(TYPE_VERTICAL_DOUBLE_ARROW_COMPAT)),
 
     /**
      * 调整大小（左右）
      */
-    ResizeEW(PointerIcon(NativePointerIcon.TYPE_HORIZONTAL_DOUBLE_ARROW)),
+    ResizeEW(PointerIcon(TYPE_HORIZONTAL_DOUBLE_ARROW_COMPAT)),
 
     /**
      * 调整大小（全部方向）
      */
-    ResizeAll(PointerIcon(NativePointerIcon.TYPE_ALL_SCROLL)),
+    ResizeAll(PointerIcon(TYPE_ALL_SCROLL_COMPAT)),
 
     /**
      * 禁止/无效操作
      */
-    NotAllowed(PointerIcon(NativePointerIcon.TYPE_NO_DROP))
+    NotAllowed(PointerIcon(TYPE_NO_DROP_COMPAT))
 }

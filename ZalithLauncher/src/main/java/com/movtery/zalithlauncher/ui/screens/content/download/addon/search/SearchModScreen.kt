@@ -19,16 +19,21 @@
 package com.movtery.zalithlauncher.ui.screens.content.download.addon.search
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import com.movtery.zalithlauncher.game.download.addon.platform.Platform
 import com.movtery.zalithlauncher.game.download.addon.platform.PlatformClasses
+import com.movtery.zalithlauncher.game.download.addon.platform.PlatformSearchData
 import com.movtery.zalithlauncher.game.download.addon.platform.curseforge.models.CurseForgeModCategory
 import com.movtery.zalithlauncher.game.download.addon.platform.curseforge.models.curseForgeModLoaderFilters
 import com.movtery.zalithlauncher.game.download.addon.platform.modrinth.models.ModrinthFeatures
 import com.movtery.zalithlauncher.game.download.addon.platform.modrinth.models.ModrinthModCategory
 import com.movtery.zalithlauncher.game.download.addon.platform.modrinth.models.modrinthModLoaderFilters
 import com.movtery.zalithlauncher.game.version.mod.InstalledMod
-import com.movtery.zalithlauncher.setting.AllSettings
+import com.movtery.zalithlauncher.setting.MiscSettings
+import com.movtery.zalithlauncher.ui.components.AddonPlatformIntroVideoDialog
 import com.movtery.zalithlauncher.ui.screens.NormalNavKey
 import com.movtery.zalithlauncher.ui.screens.TitledNavKey
 
@@ -40,11 +45,32 @@ fun SearchModScreen(
     downloadModScreenCurrentKey: TitledNavKey?,
     onPlatformChange: (Platform) -> Unit = {},
     installedInfo: ((Platform, projectId: String) -> InstalledMod?)? = null,
-    swapToDownload: (Platform, projectId: String, iconUrl: String?) -> Unit = { _, _, _ -> }
+    swapToDownload: (Platform, projectId: String, iconUrl: String?) -> Unit = { _, _, _ -> },
+    onQuickDownload: ((PlatformSearchData) -> Unit)? = null,
 ) {
     val initialPlatform = remember {
-        AllSettings.searchModPlatform.getValue()
+        MiscSettings.searchModPlatform.getValue()
     }
+    var introPlatform by remember { mutableStateOf<Platform?>(null) }
+
+    fun maybeShowPlatformIntro(platform: Platform) {
+        val autoShowEnabled = when (platform) {
+            Platform.MODRINTH -> MiscSettings.showModrinthIntroVideo.getValue()
+            Platform.CURSEFORGE -> MiscSettings.showCurseForgeIntroVideo.getValue()
+        }
+        val alreadyShown = when (platform) {
+            Platform.MODRINTH -> MiscSettings.hasShownModrinthIntroVideo.getValue()
+            Platform.CURSEFORGE -> MiscSettings.hasShownCurseForgeIntroVideo.getValue()
+        }
+        if (!autoShowEnabled || alreadyShown) return
+
+        when (platform) {
+            Platform.MODRINTH -> MiscSettings.hasShownModrinthIntroVideo.save(true)
+            Platform.CURSEFORGE -> MiscSettings.hasShownCurseForgeIntroVideo.save(true)
+        }
+        introPlatform = platform
+    }
+
     SearchAddonScreen(
         mainScreenKey = mainScreenKey,
         parentScreenKey = downloadModScreenKey,
@@ -53,9 +79,10 @@ fun SearchModScreen(
         currentKey = downloadModScreenCurrentKey,
         platformClasses = PlatformClasses.MOD,
         initialPlatform = initialPlatform,
-        onPlatformChange = {
-            AllSettings.searchModPlatform.save(it)
-            onPlatformChange(it)
+        onPlatformChange = { platform ->
+            MiscSettings.searchModPlatform.save(platform)
+            onPlatformChange(platform)
+            maybeShowPlatformIntro(platform)
         },
         getCategories = { platform ->
             when (platform) {
@@ -82,6 +109,21 @@ fun SearchModScreen(
             }
         },
         swapToDownload = swapToDownload,
-        installedInfo = installedInfo
+        installedInfo = installedInfo,
+        onQuickDownload = onQuickDownload,
     )
+
+    introPlatform?.let { platform ->
+        AddonPlatformIntroVideoDialog(
+            platform = platform,
+            onDismiss = { introPlatform = null },
+            onDisableFuturePlayback = {
+                when (platform) {
+                    Platform.MODRINTH -> MiscSettings.showModrinthIntroVideo.save(false)
+                    Platform.CURSEFORGE -> MiscSettings.showCurseForgeIntroVideo.save(false)
+                }
+                introPlatform = null
+            }
+        )
+    }
 }

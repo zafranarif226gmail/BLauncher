@@ -35,7 +35,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.nonInteractiveScrollbar
+import com.movtery.zalithlauncher.ui.components.nonInteractiveScrollbar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateListOf
@@ -45,11 +45,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import com.movtery.layer_controller.event.ClickEvent
 import com.movtery.layer_controller.observable.ObservableClickEventsProvider
 import com.movtery.layer_controller.observable.ObservableControlLayer
 import com.movtery.zalithlauncher.R
+import com.movtery.zalithlauncher.ui.components.AppDialog
 import com.movtery.zalithlauncher.ui.components.MarqueeText
 import com.movtery.zalithlauncher.ui.components.fadeEdge
 import com.movtery.zalithlauncher.ui.components.rememberDialogMaxHeight
@@ -104,7 +104,7 @@ fun EditSwitchLayersVisibilityDialog(
         layerSelected.addAll(selectedLayers)
     }
 
-    Dialog(
+    AppDialog(
         onDismissRequest = onDismissRequest
     ) {
         BoxWithConstraints(
@@ -146,7 +146,7 @@ fun EditSwitchLayersVisibilityDialog(
                             .weight(1f, fill = false)
                             .fillMaxWidth()
                             .nonInteractiveScrollbar(
-                                state = scrollState.scrollIndicatorState!!,
+                                state = scrollState,
                                 orientation = Orientation.Vertical,
                             ),
                         state = scrollState,

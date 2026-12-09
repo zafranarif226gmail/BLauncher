@@ -122,7 +122,7 @@ public abstract class AddonProjectInfoRegistry<I extends AddonProjectInfo> {
     private @Unmodifiable List<I> loadInfos() throws IOException {
         @Nullable InputStream inputStream = AddonProjectInfoRegistry.class.getResourceAsStream(assetsPath);
         if (inputStream == null) {
-            return List.of();
+            return Collections.emptyList();
         }
 
         try (var reader = new BufferedReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8))) {
@@ -424,7 +424,7 @@ public abstract class AddonProjectInfoRegistry<I extends AddonProjectInfo> {
                 if (!info.abbrName().isEmpty())
                     keywords.add(Pair.pair(info.abbrName(), info));
             }
-            cached = List.copyOf(keywords);
+            cached = Collections.unmodifiableList(new ArrayList<>(keywords));
             keywordsRef = new SoftReference<>(cached);
             return cached;
         } finally {
@@ -438,10 +438,19 @@ public abstract class AddonProjectInfoRegistry<I extends AddonProjectInfo> {
     /// Each matching name contributes a result, so projects may occur more than once.
     /// Ties preserve resource order, then primary name, secondary name and abbreviation order.
     public @Unmodifiable List<I> search(String query) {
-        query = query.chars().filter(ch -> !Character.isSpaceChar(ch))
-                .collect(StringBuilder::new, (sb, ch) -> sb.append((char) ch), StringBuilder::append).toString();
+        StringBuilder normalizedQuery = new StringBuilder(query.length());
+        for (int index = 0; index < query.length(); index++) {
+            char character = query.charAt(index);
+            if (!Character.isSpaceChar(character))
+                normalizedQuery.append(character);
+        }
+        query = normalizedQuery.toString();
+
         @Unmodifiable List<Pair<String, I>> keywords = getKeywords();
-        int maxLength = keywords.stream().mapToInt(keyword -> keyword.getKey().length()).max().orElse(0);
+        int maxLength = 0;
+        for (Pair<String, I> keyword : keywords)
+            maxLength = Math.max(maxLength, keyword.getKey().length());
+
         StringUtils.LongestCommonSubsequence lcs = new StringUtils.LongestCommonSubsequence(query.length(), maxLength);
         List<Pair<Integer, I>> matches = new ArrayList<>();
         for (Pair<String, I> keyword : keywords) {
@@ -449,8 +458,12 @@ public abstract class AddonProjectInfoRegistry<I extends AddonProjectInfo> {
             if (score >= Math.max(1, query.length() - 3))
                 matches.add(Pair.pair(score, keyword.getValue()));
         }
-        return matches.stream().sorted((a, b) -> Integer.compare(b.getKey(), a.getKey()))
-                .map(Pair::getValue).toList();
+
+        Collections.sort(matches, (a, b) -> Integer.compare(b.getKey(), a.getKey()));
+        List<I> results = new ArrayList<>(matches.size());
+        for (Pair<Integer, I> match : matches)
+            results.add(match.getValue());
+        return Collections.unmodifiableList(results);
     }
 
     /// Returns cached project metadata, loading it on demand. Missing resources and I/O failures
@@ -472,7 +485,7 @@ public abstract class AddonProjectInfoRegistry<I extends AddonProjectInfo> {
                 infos = loadInfos();
             } catch (IOException e) {
                 Logger.INSTANCE.warning("AddonProjectInfoRegistry", "Failed to load addon project info from " + assetsPath, e);
-                infos = List.of();
+                infos = Collections.emptyList();
             }
             this.infosRef = new SoftReference<>(infos);
             return infos;

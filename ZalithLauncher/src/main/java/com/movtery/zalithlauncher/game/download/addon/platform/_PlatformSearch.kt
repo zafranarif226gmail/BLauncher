@@ -19,6 +19,7 @@
 package com.movtery.zalithlauncher.game.download.addon.platform
 
 import android.util.Log
+import com.movtery.zalithlauncher.BuildKeys
 import com.movtery.zalithlauncher.game.addons.mirror.MirrorPriority
 import com.movtery.zalithlauncher.game.addons.mirror.resolveMirrorPriority
 import com.movtery.zalithlauncher.game.download.addon.mapExceptionToMessage
@@ -29,7 +30,7 @@ import com.movtery.zalithlauncher.game.download.addon.platform.modrinth.MCIM_MOD
 import com.movtery.zalithlauncher.game.download.addon.platform.modrinth.ModrinthSearcher
 import com.movtery.zalithlauncher.game.download.addon.platform.modrinth.models.ModrinthVersion
 import com.movtery.zalithlauncher.game.download.addon.utils.localizedModSearchKeywords
-import com.movtery.zalithlauncher.setting.AllSettings
+import com.movtery.zalithlauncher.setting.LauncherSettings
 import com.movtery.zalithlauncher.ui.screens.content.download.addon.elements.DownloadAddonState
 import com.movtery.zalithlauncher.ui.screens.content.download.addon.elements.SearchAddonState
 import com.movtery.zalithlauncher.utils.isChinaMainland
@@ -107,18 +108,37 @@ suspend fun <E: AbstractPlatformSearcher, T> mirroredPlatformSearcher(
 }
 
 /**
- * 镜像源只能在中国地区使用
+ * Mainland source selection respects the configured priority. Elsewhere, MCIM stays a fallback
+ * after the official CurseForge API when a key is configured, and is preferred when it is absent.
  */
 fun mirroredCurseForgeSource(
-    enabledMirror: Boolean = isChinaMainland()
+    mainland: Boolean = isChinaMainland()
 ): List<CurseForgeSearcher> {
-    val source = resolveMirrorPriority(AllSettings.addonPlatformSource.getValue(), mainland = enabledMirror)
-    val mirrorSource = mirrorCurseForgeSearcher.takeIf { enabledMirror }
-    return when (source) {
-        MirrorPriority.OFFICIAL -> listOf(curseForgeSearcher)
-        MirrorPriority.MIRROR_FIRST ->
-            listOfNotNull(mirrorSource, curseForgeSearcher)
-    }
+    val priority = resolveMirrorPriority(LauncherSettings.addonPlatformSource.getValue(), mainland = mainland)
+    return orderCurseForgeSources(
+        official = curseForgeSearcher,
+        mirror = mirrorCurseForgeSearcher,
+        priority = priority,
+        mainland = mainland,
+        hasOfficialApiKey = BuildKeys.CURSEFORGE_API.isNotBlank()
+    )
+}
+
+/**
+ * Outside mainland China, fall back to MCIM if the official API key is absent. With a key,
+ * attempt the official API first and retain MCIM as a fallback. Mainland settings control order.
+ */
+internal fun <T> orderCurseForgeSources(
+    official: T,
+    mirror: T,
+    priority: MirrorPriority,
+    mainland: Boolean,
+    hasOfficialApiKey: Boolean
+): List<T> = when {
+    !mainland && !hasOfficialApiKey -> listOf(mirror, official)
+    !mainland -> listOf(official, mirror)
+    priority == MirrorPriority.OFFICIAL -> listOf(official)
+    else -> listOf(mirror, official)
 }
 
 /**
@@ -127,7 +147,7 @@ fun mirroredCurseForgeSource(
 fun mirroredModrinthSource(
     enabledMirror: Boolean = isChinaMainland()
 ): List<ModrinthSearcher> {
-    val source = resolveMirrorPriority(AllSettings.addonPlatformSource.getValue(), mainland = enabledMirror)
+    val source = resolveMirrorPriority(LauncherSettings.addonPlatformSource.getValue(), mainland = enabledMirror)
     val mirrorSource = mirrorModrinthSearcher.takeIf { enabledMirror }
     return when (source) {
         MirrorPriority.OFFICIAL -> listOf(modrinthSearcher)

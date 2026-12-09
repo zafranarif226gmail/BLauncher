@@ -19,7 +19,6 @@
 package com.movtery.zalithlauncher.ui.screens.content.versions
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -37,7 +36,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.nonInteractiveScrollbar
+import com.movtery.zalithlauncher.ui.components.nonInteractiveScrollbar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
@@ -53,10 +52,12 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import com.movtery.zalithlauncher.ui.screens.rememberViewModelStoreNavEntryDecorator
+import com.movtery.zalithlauncher.ui.screens.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.runtime.entry
 import androidx.navigation3.runtime.entryProvider
-import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import androidx.navigation3.ui.rememberSceneSetupNavEntryDecorator
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.game.addons.modloader.AddonVersion
 import com.movtery.zalithlauncher.game.addons.modloader.ModLoader
@@ -70,7 +71,7 @@ import com.movtery.zalithlauncher.game.download.game.GameDownloadInfo
 import com.movtery.zalithlauncher.game.download.game.models.LaunchFor
 import com.movtery.zalithlauncher.game.version.installed.Version
 import com.movtery.zalithlauncher.game.version.installed.VersionInfo
-import com.movtery.zalithlauncher.setting.AllSettings
+import com.movtery.zalithlauncher.setting.LauncherSettings
 import com.movtery.zalithlauncher.ui.base.BaseScreen
 import com.movtery.zalithlauncher.ui.components.AnimatedLazyColumn
 import com.movtery.zalithlauncher.ui.components.TextTransition
@@ -134,8 +135,9 @@ fun ModifyVersionScreen(
     NavDisplay(
         backStack = backStack,
         modifier = Modifier.fillMaxSize(),
-        onBack = { onBack(backStack) },
+        onBack = { popCount -> repeat(popCount) { onBack(backStack) } },
         entryDecorators = listOf(
+            rememberSceneSetupNavEntryDecorator(),
             rememberSaveableStateHolderNavEntryDecorator(),
             rememberViewModelStoreNavEntryDecorator()
         ),
@@ -212,7 +214,7 @@ private fun ModifyVersionContent(
             modifier = Modifier
                 .fillMaxSize()
                 .nonInteractiveScrollbar(
-                    state = scrollState.scrollIndicatorState!!,
+                    state = scrollState,
                     orientation = Orientation.Vertical,
                 ),
             isVisible = isVisible,
@@ -751,12 +753,16 @@ private fun MCVersionRow(
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
+        onClick = onClick,
         color = cardColor(),
         contentColor = onCardColor()
     ) {
         Row(
             modifier = Modifier
-                .clickable(onClick = onClick)
+                .backgroundGlass(
+                    blur = LauncherSettings.backgroundBlur.state,
+                    color = cardColor()
+                )
                 .padding(vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -820,7 +826,7 @@ private fun ModifyTipItem(
     ) {
         Row(
             modifier = Modifier
-                .backgroundGlass(AllSettings.backgroundBlur.state, color)
+                .backgroundGlass(LauncherSettings.backgroundBlur.state, color)
                 .padding(horizontal = 16.dp, vertical = 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {

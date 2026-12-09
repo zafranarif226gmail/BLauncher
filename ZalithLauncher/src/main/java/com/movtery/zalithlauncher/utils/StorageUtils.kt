@@ -185,6 +185,12 @@ private interface RequestPermissions {
  * @return 获取所有可插拔的外置 SD卡路径
  */
 fun getExternalSDCardPaths(context: Context): List<SDCardInfo>? {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) return null
+    return getExternalSDCardPathsApi24(context)
+}
+
+@RequiresApi(Build.VERSION_CODES.N)
+private fun getExternalSDCardPathsApi24(context: Context): List<SDCardInfo>? {
     return runCatching {
         val storageManager = context.getSystemService(Context.STORAGE_SERVICE) as StorageManager
         val storageVolumeClazz = Class.forName("android.os.storage.StorageVolume")

@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.game.renderer
 
+import android.os.Build
 import com.movtery.zalithlauncher.game.plugin.Plugin
 import com.movtery.zalithlauncher.game.version.installed.Version
 import com.movtery.zalithlauncher.game.version.mod.LocalMod
@@ -36,6 +37,7 @@ fun getSfpewLibraryPath(): String = "${PathManager.DIR_NATIVE_LIB}/libSimpleFPEW
  * @return 判断启动 [version] 时是否已为 [renderer] 配置 SFPEW
  */
 fun isSfpewConfiguredFor(renderer: RendererInterface, version: Version): Boolean {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false
     return if (renderer is Plugin) {
         version.isSfpewPluginLayerEnabled()
     } else {
@@ -54,7 +56,8 @@ fun isSfpewEnabledFor(
     version: Version,
     launchConfig: RendererLaunchConfig? = null
 ): Boolean =
-    !version.fpeEmulatorModDetected &&
+    Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+        !version.fpeEmulatorModDetected &&
         (launchConfig?.sfpewLayerEnabled ?: isSfpewConfiguredFor(renderer, version))
 
 /**

@@ -110,6 +110,12 @@
     <string name="splash_screen_unpack_desc">Kailangang i-install ng launcher ang mga file na ito para matiyak na gumagana nang maayos ang Minecraft. Kasama ang mga ito sa app at dapat na i-extract muna. Pindutin ang pindutan sa ibaba upang simulan ang pag-extract at pag-update.</string>
     <string name="splash_screen_installing">Ini-extract ng launcher ang mga file na ito. Kapag tapos na, awtomatiko itong papasok sa pangunahing screen. Mangyaring maghintay.</string>
     <string name="splash_screen_agree">I-install</string>
+    <string name="splash_arch_mismatch_title">Mukhang maling bersyon ang na-install mo!</string>
+    <string name="splash_arch_mismatch_package_arch">Build architecture ng naka-install na launcher: %s</string>
+    <string name="splash_arch_mismatch_device_arch">Architecture ng iyong device: %s</string>
+    <string name="splash_arch_mismatch_desc1">Hindi tugma sa iyong device ang mga runtime na kasama sa APK at hindi ito magagamit para pagsimulan ang laro.</string>
+    <string name="splash_arch_mismatch_desc2">Mag-download ng APK para sa mga %s device mula sa opisyal na channel at i-install ito nang napapalitan ang dati.</string>
+    <string name="splash_arch_mismatch_footer">Ang impormasyon ng architecture ay nagmumula sa build configuration ng APK at sa sistema, para sanggunian lamang.</string>
     <string name="notification_title">Tingnan ang Pahintulot sa Abiso</string>
     <string name="notification_request">Humiling ng Pahintulot</string>
     <string name="notification_data_jvm_service_message">Upang matiyak ang maayos na pag-install, kailangang patakbuhin ng launcher ang installer sa foreground. Susubukan naming magsimula ng serbisyo sa foreground upang mapanatili ang katatagan, ngunit nangangailangan ito ng mga pahintulot sa abiso. Matutulungan mo ba kaming paganahin ang mga pahintulot sa abiso? Makakatulong ito na maiwasan ang mga pagkaantala sa pag-install!</string>
@@ -258,6 +264,9 @@
     <string name="guide_main_welcome_text">Tingnan natin nang mabilis ang mga feature ng main screen.</string>
     <string name="guide_main_account">I-tap dito para buksan ang account manager, kung saan maaari mong idagdag o ipamahala ang mga Minecraft account</string>
     <string name="guide_main_version_list">I-tap dito para buksan ang listahan ng bersyon, doon makikita ang lahat ng game version na iyong i-install</string>
+    <string name="guide_main_version_icon_title">Icon ng bersyon at pasok sa mga setting</string>
+    <string name="guide_main_version_icon_text">I-tap dito para buksan ang mga setting ng kasalukuyang bersyon at ayusin ang mga opsyong para lamang sa bersyong ito</string>
+    <string name="guide_main_version_launch">Direktong pinapatakbo ng button sa kanan ang kasalukuyang bersyon</string>
     <string name="guide_main_card_drag_title">Ayaw mo ba ang lokasyon ng action menu?</string>
     <string name="guide_main_card_drag_text">Pindutin nang matagal ang card para itaas ito, saka i-drag at i-drop para ilagay sa kabilang gilid</string>
     <string name="guide_main_card_tip_title">Mukhang medyo walang laman dito?</string>
@@ -297,5 +306,15 @@
     <string name="guide_editor_save">Kapag tapos nang mag-edit, huwag kalimutang i-save ang control layout!</string>
     <string name="guide_tip_blank">I-tap ang anumang walang lamang bahagi para tumuloy sa susunod na hakbang</string>
     <string name="guide_tip_finish">I-tap ang anumang walang lamang bahagi para matapos ang gabay</string>
+    <string name="guide_joystick_events_welcome_title">Gabay sa pag-edit ng mga direction event ng joystick</string>
+    <string name="guide_joystick_events_welcome_text">Ang bawat direksyon ng joystick ay maaaring bigyan ng sariling trigger event</string>
+    <string name="guide_joystick_events_direction_title">May 8 direksyon ang joystick na maaaring i-trigger</string>
+    <string name="guide_joystick_events_direction_text">Kapag itinulak ang joystick sa katumbas na area, matitrigger ang mga event na nakatala sa direksyong iyon</string>
+    <string name="guide_joystick_events_lock_text1">Mayroong detection area mismo sa itaas ng joystick: habang tinutulak ang joystick, i-slide ang daliri papunta sa area na iyon para ma-trigger ang “Forward Lock”</string>
+    <string name="guide_joystick_events_lock_text2">Maaaring i-on o i-off ang “Forward Lock” sa “Joystick Config”, kung saan mo rin maa-ayos ang layo ng trigger area na ito</string>
+    <string name="guide_joystick_events_lock_text3">Kapag pumasok ang daliri sa lockable area, magti-trigger ang joystick ng “Lock Events”; walang epekto ito kapag naka-off ang “Forward Lock”</string>
+    <string name="guide_joystick_events_lock_text4">I-tap ang button para i-edit ang mga trigger event nito</string>
+    <string name="guide_joystick_events_events_text1">Ang mga event na maaaring i-trigger ay pareho lang ng sa mga ordinaryong button, napakalaya nito</string>
+    <string name="guide_joystick_events_events_text2">Kung gusto mo lang kontrolin ang laro, i-edit lang ang mga aktwal na key binding sa section na “Key”</string>
     <string name="about_acknowledgements_modrinth_text">%s nag-port ng mga preset ng animation ng player model mula sa Modrinth</string>
 </resources>

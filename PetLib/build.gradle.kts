@@ -1,4 +1,3 @@
-import java.io.File
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -8,10 +7,14 @@ plugins {
 
 android {
     namespace = "com.movtery.petlib"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
-        minSdk = 26
+        minSdk = 21
         consumerProguardFiles("proguard-rules.pro")
     }
 
@@ -61,47 +64,62 @@ val rustAbis = mapOf(
 )
 val petlibJniLibs = layout.buildDirectory.dir("petlib-jniLibs")
 
-
 val cargoBuild = tasks.register("cargoBuild") {
     group = "build"
-    description = "Builds PetLib Rust core for ARM64 Android via cargo-ndk."
+    description = "Cross-compiles the PetLib Rust core (cdylib) for all ABIs via cargo-ndk."
     inputs.dir("rust/src")
     inputs.file("rust/Cargo.toml")
     inputs.file("rust/Cargo.lock")
     outputs.dir(petlibJniLibs)
-
     doLast {
-        val rustDir = project.file("rust")
-        val output = petlibJniLibs.get().asFile
+        fun tool(command: String, args: List<String>): String? = try {
+            val process = ProcessBuilder(listOf(command) + args)
+                .redirectErrorStream(true)
+                .start()
+            val output = process.inputStream.bufferedReader().readText()
+            process.waitFor()
+            if (process.exitValue() == 0) output.trim() else null
+        } catch (_: java.io.IOException) {
+            null
+        }
 
+        if (tool("cargo", listOf("--version")) == null) {
+            throw GradleException(
+                "Rust toolchain is required to build PetLib. Install it from https://rustup.rs and retry."
+            )
+        }
+        if (tool("cargo", listOf("ndk", "--version")) == null) {
+            throw GradleException(
+                "cargo-ndk is required to build PetLib. Install it with: cargo install cargo-ndk"
+            )
+        }
+        val installedTargets = tool("rustup", listOf("target", "list", "--installed")) ?: ""
+        val missing = rustAbis.values.filter { triple -> !installedTargets.contains(triple) }
+        if (missing.isNotEmpty()) {
+            throw GradleException(
+                "Missing Rust Android targets for PetLib. Install them with: rustup target add ${missing.joinToString(" ")}"
+            )
+        }
+
+        val outDir = petlibJniLibs.get().asFile.apply { mkdirs() }
         val command = listOf(
-            "cargo", "ndk", "-t", "arm64-v8a", "build",
-            "--release", "-j", "1",
-            "-o", output.absolutePath
-        )
-
+            "cargo", "ndk",
+            "--platform", "26",
+            "--output-dir", outDir.absolutePath,
+        ) + rustAbis.values.flatMap { listOf("--target", it) } +
+            listOf("build", "--release")
         val process = ProcessBuilder(command)
-            .directory(rustDir)
+            .directory(project.file("rust"))
             .redirectErrorStream(true)
             .start()
-
-        val log = process.inputStream.bufferedReader().readText()
+        val output = process.inputStream.bufferedReader().readText()
         val exit = process.waitFor()
-        println(log)
-
+        println(output)
         if (exit != 0) {
-            throw GradleException("PetLib Rust cargo-ndk build failed:\n$log")
+            throw GradleException("cargo-ndk build failed with exit code $exit.\n$output")
         }
-
-        val library = File(output, "arm64-v8a/libpetlib.so")
-        if (!library.isFile) {
-            throw GradleException("libpetlib.so was not generated: ${library.absolutePath}")
-        }
-
-        println("PetLib ARM64 library built at ${library.absolutePath}")
     }
 }
-
 
 androidComponents {
     onVariants { variant ->

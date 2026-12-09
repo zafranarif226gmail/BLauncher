@@ -49,7 +49,7 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.nonInteractiveScrollbar
+import com.movtery.zalithlauncher.ui.components.nonInteractiveScrollbar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -64,7 +64,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.materialkolor.PaletteStyle
 import com.movtery.colorpicker.ColorPickerController
@@ -73,9 +72,11 @@ import com.movtery.colorpicker.rememberColorPickerController
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.contract.MediaPickerContract
 import com.movtery.zalithlauncher.coroutine.Task
+import com.movtery.zalithlauncher.game.download.addon.platform.Platform
 import com.movtery.zalithlauncher.coroutine.TaskSystem
 import com.movtery.zalithlauncher.path.PathManager
-import com.movtery.zalithlauncher.setting.AllSettings
+import com.movtery.zalithlauncher.setting.LauncherSettings
+import com.movtery.zalithlauncher.setting.MiscSettings
 import com.movtery.zalithlauncher.setting.enums.AppLanguage
 import com.movtery.zalithlauncher.setting.enums.BackgroundBlur
 import com.movtery.zalithlauncher.setting.enums.DarkMode
@@ -84,7 +85,9 @@ import com.movtery.zalithlauncher.setting.enums.applyLanguage
 import com.movtery.zalithlauncher.setting.unit.floatRange
 import com.movtery.zalithlauncher.ui.androidText
 import com.movtery.zalithlauncher.ui.base.BaseScreen
+import com.movtery.zalithlauncher.ui.components.AddonPlatformIntroVideoDialog
 import com.movtery.zalithlauncher.ui.components.AnimatedColumn
+import com.movtery.zalithlauncher.ui.components.AppDialog
 import com.movtery.zalithlauncher.ui.components.IconTextButton
 import com.movtery.zalithlauncher.ui.components.MarqueeText
 import com.movtery.zalithlauncher.ui.components.RadioCard
@@ -118,6 +121,7 @@ import com.movtery.zalithlauncher.utils.logging.Logger
 import com.movtery.zalithlauncher.utils.string.getMessageOrToString
 import com.movtery.zalithlauncher.viewmodel.BackgroundViewModel
 import com.movtery.zalithlauncher.viewmodel.ErrorViewModel
+import com.movtery.zalithlauncher.viewmodel.EventViewModel
 import com.movtery.zalithlauncher.viewmodel.LocalBackgroundViewModel
 import kotlinx.coroutines.Dispatchers
 import java.io.File
@@ -136,6 +140,9 @@ fun LauncherSettingsScreen(
     settingsScreenKey: TitledNavKey?,
     mainScreenKey: TitledNavKey?,
     submitError: (ErrorViewModel.ThrowableMessage) -> Unit,
+    replayLauncherGuide: () -> Unit,
+    eventViewModel: EventViewModel,
+    openCurrentVersionFpsBoost: () -> Unit,
 ) {
     val context = LocalContext.current
 
@@ -143,6 +150,8 @@ fun LauncherSettingsScreen(
         Triple(key, mainScreenKey, false),
         Triple(NormalNavKey.Settings.Launcher, settingsScreenKey, false)
     ) { isVisible ->
+        var selectedIntroPlatform by remember { mutableStateOf<Platform?>(null) }
+
         AnimatedColumn(
             modifier = Modifier
                 .fillMaxWidth()
@@ -165,7 +174,7 @@ fun LauncherSettingsScreen(
                     EnumSettingsCard(
                         modifier = Modifier.fillMaxWidth(),
                         position = CardPosition.Top,
-                        unit = AllSettings.launcherColorTheme,
+                        unit = LauncherSettings.launcherColorTheme,
                         title = stringResource(R.string.settings_launcher_color_theme_title),
                         summary = stringResource(R.string.settings_launcher_color_theme_summary),
                         entries = ColorThemeType.entries,
@@ -194,7 +203,7 @@ fun LauncherSettingsScreen(
                     ListSettingsCard(
                         modifier = Modifier.fillMaxWidth(),
                         position = CardPosition.Middle,
-                        unit = AllSettings.launcherDarkMode,
+                        unit = LauncherSettings.launcherDarkMode,
                         items = DarkMode.entries,
                         title = stringResource(R.string.settings_launcher_dark_mode_title),
                         getItemText = { stringResource(it.textRes) }
@@ -203,7 +212,7 @@ fun LauncherSettingsScreen(
                     ListSettingsCard(
                         modifier = Modifier.fillMaxWidth(),
                         position = CardPosition.Middle,
-                        unit = AllSettings.launcherLanguage,
+                        unit = LauncherSettings.launcherLanguage,
                         items = AppLanguage.entries,
                         title = systemLocaleStringResource(R.string.settings_launcher_language),
                         getItemText = {
@@ -218,7 +227,7 @@ fun LauncherSettingsScreen(
                     SwitchSettingsCard(
                         modifier = Modifier.fillMaxWidth(),
                         position = CardPosition.Middle,
-                        unit = AllSettings.launcherFestivalEffects,
+                        unit = LauncherSettings.launcherFestivalEffects,
                         title = stringResource(R.string.settings_launcher_festivals_effects_title),
                         summary = stringResource(R.string.settings_launcher_festivals_effects_summary)
                     )
@@ -226,10 +235,94 @@ fun LauncherSettingsScreen(
                     SwitchSettingsCard(
                         modifier = Modifier.fillMaxWidth(),
                         position = CardPosition.Bottom,
-                        unit = AllSettings.launcherFullScreen,
+                        unit = LauncherSettings.launcherFullScreen,
                         title = stringResource(R.string.settings_launcher_full_screen_title),
                         summary = stringResource(R.string.settings_launcher_full_screen_summary)
                     )
+                }
+            }
+
+            AnimatedItem { ctx ->
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .animated(ctx),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                        text = stringResource(R.string.settings_launcher_guides_title),
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                    SettingsCardColumn(modifier = Modifier.fillMaxWidth()) {
+                        SettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Top,
+                            title = stringResource(R.string.settings_launcher_guide_replay_title),
+                            summary = stringResource(R.string.settings_launcher_guide_replay_summary),
+                            onClick = replayLauncherGuide
+                        )
+                        SettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Middle,
+                            title = stringResource(R.string.settings_launcher_intro_video_title),
+                            summary = stringResource(R.string.settings_launcher_intro_video_summary),
+                            onClick = {
+                                eventViewModel.sendEvent(
+                                    EventViewModel.Event.OpenLink("https://youtu.be/TCUQjATDOwE")
+                                )
+                            }
+                        )
+                        SwitchSettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Middle,
+                            unit = MiscSettings.showModrinthIntroVideo,
+                            title = stringResource(R.string.settings_launcher_modrinth_auto_title),
+                            summary = stringResource(R.string.settings_launcher_modrinth_auto_summary),
+                            onCheckedChange = { enabled ->
+                                if (enabled) MiscSettings.hasShownModrinthIntroVideo.save(false)
+                            }
+                        )
+                        SettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Middle,
+                            title = stringResource(R.string.settings_launcher_modrinth_watch_title),
+                            summary = stringResource(R.string.settings_launcher_modrinth_watch_summary),
+                            onClick = {
+                                MiscSettings.hasShownModrinthIntroVideo.save(true)
+                                selectedIntroPlatform = Platform.MODRINTH
+                            }
+                        )
+                        SwitchSettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Middle,
+                            unit = MiscSettings.showCurseForgeIntroVideo,
+                            title = stringResource(R.string.settings_launcher_curseforge_auto_title),
+                            summary = stringResource(R.string.settings_launcher_curseforge_auto_summary),
+                            onCheckedChange = { enabled ->
+                                if (enabled) MiscSettings.hasShownCurseForgeIntroVideo.save(false)
+                            }
+                        )
+                        SettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Bottom,
+                            title = stringResource(R.string.settings_launcher_curseforge_watch_title),
+                            summary = stringResource(R.string.settings_launcher_curseforge_watch_summary),
+                            onClick = {
+                                MiscSettings.hasShownCurseForgeIntroVideo.save(true)
+                                selectedIntroPlatform = Platform.CURSEFORGE
+                            }
+                        )
+                    }
+                    SettingsCardColumn(modifier = Modifier.fillMaxWidth()) {
+                        SettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Single,
+                            title = stringResource(R.string.settings_launcher_fps_boost_title),
+                            summary = stringResource(R.string.settings_launcher_fps_boost_summary),
+                            onClick = openCurrentVersionFpsBoost
+                        )
+                    }
                 }
             }
 
@@ -252,13 +345,21 @@ fun LauncherSettingsScreen(
                             )
                         }
 
+                        SwitchSettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Middle,
+                            unit = LauncherSettings.launcherBackgroundVideoEnabled,
+                            title = stringResource(R.string.settings_launcher_background_video_enabled_title),
+                            summary = stringResource(R.string.settings_launcher_background_video_enabled_summary)
+                        )
+
                         IntSliderSettingsCard(
                             modifier = Modifier.fillMaxWidth(),
                             position = CardPosition.Middle,
-                            unit = AllSettings.launcherBackgroundOpacity,
+                            unit = LauncherSettings.launcherBackgroundOpacity,
                             title = stringResource(R.string.settings_launcher_background_opacity_title),
                             summary = stringResource(R.string.settings_launcher_background_opacity_summary),
-                            valueRange = AllSettings.launcherBackgroundOpacity.floatRange,
+                            valueRange = LauncherSettings.launcherBackgroundOpacity.floatRange,
                             suffix = "%",
                             enabled = backgroundViewModel.isValid,
                             fineTuningControl = true
@@ -267,10 +368,10 @@ fun LauncherSettingsScreen(
                         IntSliderSettingsCard(
                             modifier = Modifier.fillMaxWidth(),
                             position = CardPosition.Middle,
-                            unit = AllSettings.videoBackgroundVolume,
+                            unit = LauncherSettings.videoBackgroundVolume,
                             title = stringResource(R.string.settings_launcher_background_video_volume_title),
                             summary = stringResource(R.string.settings_launcher_background_video_volume_summary),
-                            valueRange = AllSettings.videoBackgroundVolume.floatRange,
+                            valueRange = LauncherSettings.videoBackgroundVolume.floatRange,
                             suffix = "%",
                             enabled = backgroundViewModel.isValid && backgroundViewModel.isVideo,
                             fineTuningControl = true
@@ -279,15 +380,15 @@ fun LauncherSettingsScreen(
                         IntSliderSettingsCard(
                             modifier = Modifier.fillMaxWidth(),
                             position = CardPosition.Bottom,
-                            unit = AllSettings.backgroundBlur,
+                            unit = LauncherSettings.backgroundBlur,
                             title = stringResource(R.string.settings_title_blur),
                             summary = stringResource(R.string.settings_launcher_background_blur_summary),
-                            valueRange = AllSettings.backgroundBlur.floatRange,
+                            valueRange = LauncherSettings.backgroundBlur.floatRange,
                             suffix = "Dp",
                             enabled = backgroundViewModel.isValid,
                             fineTuningControl = true,
                             appendContent = {
-                                val unit = AllSettings.backgroundBlurType
+                                val unit = LauncherSettings.backgroundBlurType
                                 val state = unit.state
                                 IconButton(
                                     modifier = Modifier
@@ -333,7 +434,7 @@ fun LauncherSettingsScreen(
                     SwitchSettingsCard(
                         modifier = Modifier.fillMaxWidth(),
                         position = CardPosition.Top,
-                        unit = AllSettings.launcherSwapAnimEnabled,
+                        unit = LauncherSettings.launcherSwapAnimEnabled,
                         title = stringResource(R.string.settings_launcher_swap_anim_enabled_title),
                         summary = stringResource(R.string.settings_launcher_swap_anim_enabled_summary)
                     )
@@ -341,12 +442,12 @@ fun LauncherSettingsScreen(
                     IntSliderSettingsCard(
                         modifier = Modifier.fillMaxWidth(),
                         position = CardPosition.Bottom,
-                        unit = AllSettings.launcherAnimateSpeedLevel,
+                        unit = LauncherSettings.launcherAnimateSpeedLevel,
                         title = stringResource(R.string.settings_launcher_animate_speed_title),
                         summary = stringResource(R.string.settings_launcher_animate_speed_summary),
-                        valueRange = AllSettings.launcherAnimateSpeedLevel.floatRange,
+                        valueRange = LauncherSettings.launcherAnimateSpeedLevel.floatRange,
                         valueText = { value -> "×" + (value / 10f) },
-                        enabled = AllSettings.launcherSwapAnimEnabled.state,
+                        enabled = LauncherSettings.launcherSwapAnimEnabled.state,
                     )
                 }
             }
@@ -365,7 +466,7 @@ fun LauncherSettingsScreen(
                         ListSettingsCard(
                             modifier = Modifier.fillMaxWidth(),
                             position = CardPosition.Top,
-                            unit = AllSettings.gameDownloadSource,
+                            unit = LauncherSettings.gameDownloadSource,
                             items = MirrorSourceType.entries,
                             title = stringResource(R.string.settings_launcher_mirror_game_source_title),
                             getItemText = { stringResource(it.textRes) }
@@ -374,7 +475,7 @@ fun LauncherSettingsScreen(
                         ListSettingsCard(
                             modifier = Modifier.fillMaxWidth(),
                             position = CardPosition.Middle,
-                            unit = AllSettings.addonPlatformSource,
+                            unit = LauncherSettings.addonPlatformSource,
                             items = MirrorSourceType.entries,
                             title = stringResource(R.string.settings_launcher_mirror_addon_platform_source_title),
                             getItemText = { stringResource(it.textRes) }
@@ -388,10 +489,10 @@ fun LauncherSettingsScreen(
                         } else {
                             CardPosition.Top
                         },
-                        unit = AllSettings.launcherLogRetentionDays,
+                        unit = LauncherSettings.launcherLogRetentionDays,
                         title = stringResource(R.string.settings_launcher_log_retention_days_title),
                         summary = stringResource(R.string.settings_launcher_log_retention_days_summary),
-                        valueRange = AllSettings.launcherLogRetentionDays.floatRange,
+                        valueRange = LauncherSettings.launcherLogRetentionDays.floatRange,
                         suffix = stringResource(R.string.unit_day)
                     )
 
@@ -427,6 +528,19 @@ fun LauncherSettingsScreen(
                 }
             }
         }
+        selectedIntroPlatform?.let { platform ->
+            AddonPlatformIntroVideoDialog(
+                platform = platform,
+                onDismiss = { selectedIntroPlatform = null },
+                onDisableFuturePlayback = {
+                    when (platform) {
+                        Platform.MODRINTH -> MiscSettings.showModrinthIntroVideo.save(false)
+                        Platform.CURSEFORGE -> MiscSettings.showCurseForgeIntroVideo.save(false)
+                    }
+                    selectedIntroPlatform = null
+                }
+            )
+        }
     }
 }
 
@@ -439,10 +553,10 @@ private fun CustomColorOperation(
         is CustomColorOperation.None -> {}
         is CustomColorOperation.Dialog -> {
             var tempColor by remember {
-                mutableStateOf(Color(AllSettings.launcherCustomColor.getValue()))
+                mutableStateOf(Color(LauncherSettings.launcherCustomColor.getValue()))
             }
             //配色主题临时状态
-            val originalStyle = remember { AllSettings.launcherCustomPaletteStyle.getValue() }
+            val originalStyle = remember { LauncherSettings.launcherCustomPaletteStyle.getValue() }
             var paletteStyle by remember {
                 mutableStateOf(originalStyle)
             }
@@ -455,20 +569,20 @@ private fun CustomColorOperation(
                 paletteStyle = paletteStyle,
                 onPaletteStyleChange = { style ->
                     paletteStyle = style
-                    AllSettings.launcherCustomPaletteStyle.updateState(style)
+                    LauncherSettings.launcherCustomPaletteStyle.updateState(style)
                 },
                 onChangeFinished = {
-                    AllSettings.launcherCustomColor.updateState(currentColor.toArgb())
+                    LauncherSettings.launcherCustomColor.updateState(currentColor.toArgb())
                 },
                 onCancel = {
                     //还原颜色、配色主题
-                    AllSettings.launcherCustomColor.updateState(colorController.getOriginalColor().toArgb())
-                    AllSettings.launcherCustomPaletteStyle.updateState(originalStyle)
+                    LauncherSettings.launcherCustomColor.updateState(colorController.getOriginalColor().toArgb())
+                    LauncherSettings.launcherCustomPaletteStyle.updateState(originalStyle)
                     updateOperation(CustomColorOperation.None)
                 },
                 onConfirm = { selectedColor ->
-                    AllSettings.launcherCustomColor.save(selectedColor.toArgb())
-                    AllSettings.launcherCustomPaletteStyle.save(paletteStyle)
+                    LauncherSettings.launcherCustomColor.save(selectedColor.toArgb())
+                    LauncherSettings.launcherCustomPaletteStyle.save(paletteStyle)
                     updateOperation(CustomColorOperation.None)
                 },
             )
@@ -497,7 +611,7 @@ private fun CustomThemeDialog(
         mutableStateOf(false)
     }
 
-    Dialog(
+    AppDialog(
         onDismissRequest = {},
         properties = DialogProperties(
             dismissOnClickOutside = false,
@@ -550,7 +664,7 @@ private fun CustomThemeDialog(
                                     .weight(1f)
                                     .fadeEdge(scrollState)
                                     .nonInteractiveScrollbar(
-                                        state = scrollState.scrollIndicatorState!!,
+                                        state = scrollState,
                                         orientation = Orientation.Vertical,
                                     ),
                                 verticalArrangement = Arrangement.spacedBy(12.dp),

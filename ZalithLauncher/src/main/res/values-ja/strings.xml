@@ -31,6 +31,12 @@
     <string name="years_ago">%d 年前</string>
     <string name="crash_share_logs">ログを共有</string>
     <string name="splash_screen_agree">インストール</string>
+    <string name="splash_arch_mismatch_title">誤ったバージョンをインストールした可能性があります!</string>
+    <string name="splash_arch_mismatch_package_arch">インストール済みランチャーのビルドアーキテクチャ:%s</string>
+    <string name="splash_arch_mismatch_device_arch">お使いのデバイスのアーキテクチャ:%s</string>
+    <string name="splash_arch_mismatch_desc1">APK に含まれるランタイムはデバイスと一致せず、ゲームの起動には使用できません。</string>
+    <string name="splash_arch_mismatch_desc2">公式チャンネルから %s デバイス向けの APK をダウンロードし、上書きインストールしてください。</string>
+    <string name="splash_arch_mismatch_footer">アーキテクチャ情報は APK のビルド構成とシステムの結果に基づくもので、参考情報です。</string>
     <string name="main_launch_game">起動</string>
     <string name="main_task_menu">タスクメニュー</string>
     <string name="download_category_game">ゲーム</string>
@@ -363,7 +369,6 @@
     <string name="settings_renderer_global_renderer_summary">グローバルデフォルトレンダラーはモバイルでも快適に動作するために動的ライブラリ変換レイヤーを利用しています</string>
     <string name="settings_renderer_global_vulkan_driver_title">Vulkan ドライバー</string>
     <string name="settings_renderer_from_plugins">%s プラグインから</string>
-    <string name="settings_element_selected">現在の選択: %s</string>
     <string name="minecraft_download_downloading_game_files">ファイルをダウンロード \n(%1$d/%2$d, %3$s/%4$s)</string>
     <string name="minecraft_download_verifying_and_repairing_files">ファイルを検証 \n(%1$d/%2$d, %3$s/%4$s)</string>
     <string name="resource_pack_manage_formats">フォーマットのバージョン: %s</string>
@@ -669,7 +674,7 @@
     <string name="cape_name_cherry_blossom">Cherry Blossomマント</string>
     <string name="files_current_path">現在のパス: %s</string>
     <string name="files_no_selectable_content">選択可能なコンテンツがありません</string>
-    <string name="file_invalid_length">名前が長いです！ (現在: %d, 最長: %d)</string>
+    <string name="file_invalid_length">名前が長いです！ (現在: %1$d, 最長: %2$d)</string>
     <string name="multirt_runtime_delete_message">Javaランタイム %s を削除しますか？これは元に戻せません！</string>
     <string name="multirt_runtime_import_failed_file_name">無効なファイル名</string>
     <string name="multirt_runtime_import_failed_input_stream">ファイルの読み取りに失敗しました</string>
@@ -1143,6 +1148,9 @@
     <string name="guide_main_welcome_text">メイン画面の機能を簡単に見ていきましょう。</string>
     <string name="guide_main_account">タップするとアカウント管理画面を開けます。Minecraft アカウントの追加や管理ができます</string>
     <string name="guide_main_version_list">タップするとバージョンリストが開きます。インストールしたゲームバージョンはすべてここに表示されます</string>
+    <string name="guide_main_version_icon_title">バージョンアイコンと設定入口</string>
+    <string name="guide_main_version_icon_text">タップすると現在のバージョンの設定を開き、このバージョン専用のオプションを調整できます</string>
+    <string name="guide_main_version_launch">右側のゲーム起動ボタンをタップすると、現在のバージョンを直接起動します</string>
     <string name="guide_main_card_drag_title">操作メニューの場所が気に入らない？</string>
     <string name="guide_main_card_drag_text">カードを長押しして持ち上げ、ドラッグ＆ドロップで反対側にドッキングできます</string>
     <string name="guide_main_card_tip_title">ここ、少し寂しくない？</string>
@@ -1182,4 +1190,14 @@
     <string name="guide_editor_save">編集が終わったら、コントロールレイアウトの保存を忘れずに！</string>
     <string name="guide_tip_blank">空いている場所をタップして次に進みましょう</string>
     <string name="guide_tip_finish">空いている場所をタップしてガイドを終了しましょう</string>
+    <string name="guide_joystick_events_welcome_title">ジョイスティックの方向イベント編集ガイド</string>
+    <string name="guide_joystick_events_welcome_text">ジョイスティックのすべての方向に、個別にトリガーイベントを設定できます</string>
+    <string name="guide_joystick_events_direction_title">ジョイスティックにはトリガー可能な 8 つの方向があります</string>
+    <string name="guide_joystick_events_direction_text">ジョイスティックを対応する領域へ倒すと、その方向にバインドされたイベントがトリガーされます</string>
+    <string name="guide_joystick_events_lock_text1">ジョイスティックの真上には判定領域があります。ジョイスティックを倒しながら指をその領域まで滑らせると「前進ロック」がトリガーされます</string>
+    <string name="guide_joystick_events_lock_text2">「ジョイスティック設定」では「前進ロック」のオン/オフや、このトリガー領域までの距離を調整できます</string>
+    <string name="guide_joystick_events_lock_text3">指がロック可能な領域に入ると、ジョイスティックは「ロックイベント」をトリガーします。「前進ロック」がオフの場合は効果がありません</string>
+    <string name="guide_joystick_events_lock_text4">ボタンをタップしてトリガーイベントを編集してください</string>
+    <string name="guide_joystick_events_events_text1">トリガーできるイベントは通常のボタンと同じで、自由度がとても高いです</string>
+    <string name="guide_joystick_events_events_text2">ゲームの操作だけに使いたい場合は、「キー」セクションで実際のキーバインドを編集してください</string>
 </resources>

@@ -28,6 +28,7 @@ import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
+import java.util.Locale
 
 @Serializable(with = PlatformReleaseType.Serializer::class)
 enum class PlatformReleaseType(val curseforgeCode: Int, val textRes: Int, val color: Color) {
@@ -52,7 +53,9 @@ enum class PlatformReleaseType(val curseforgeCode: Int, val textRes: Int, val co
         override fun deserialize(decoder: Decoder): PlatformReleaseType {
             return when (val input = runCatching { decoder.decodeInt() }.getOrNull()) {
                 null -> {
-                    val name = decoder.decodeString().lowercase()
+                    val encoded = decoder.decodeString()
+                    encoded.toIntOrNull()?.let { return PlatformReleaseType.fromCurseForgeCode(it) }
+                    val name = encoded.lowercase(Locale.ROOT)
                     when (name) {
                         "release" -> RELEASE
                         "beta" -> BETA

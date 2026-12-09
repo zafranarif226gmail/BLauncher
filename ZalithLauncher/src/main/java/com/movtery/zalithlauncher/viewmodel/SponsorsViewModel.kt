@@ -63,7 +63,6 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -74,13 +73,14 @@ import com.movtery.zalithlauncher.launcherName
 import com.movtery.zalithlauncher.path.GLOBAL_CLIENT
 import com.movtery.zalithlauncher.path.GLOBAL_JSON
 import com.movtery.zalithlauncher.path.PathManager
-import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.sponsor.LastMonthSponsors
 import com.movtery.zalithlauncher.sponsor.MonthlySponsors
 import com.movtery.zalithlauncher.sponsor.Sponsor
 import com.movtery.zalithlauncher.sponsor.SponsorPlan
 import com.movtery.zalithlauncher.sponsor.SponsorPlanEffect
+import com.movtery.zalithlauncher.sponsor.SponsorPrefs
 import com.movtery.zalithlauncher.sponsor.SponsorUser
+import com.movtery.zalithlauncher.ui.components.AppDialog
 import com.movtery.zalithlauncher.ui.components.SponsorEffectBox
 import com.movtery.zalithlauncher.ui.components.SponsorEffectClock
 import com.movtery.zalithlauncher.ui.components.SponsorText
@@ -223,16 +223,16 @@ class SponsorsViewModel : ViewModel() {
      * 关闭上月赞助者结算报告对话框，并写入已结算月份标记
      */
     fun closeLastMonthDialog(settledMonth: String) {
-        AllSettings.lastSponsorReportMonth.save(settledMonth)
+        SponsorPrefs.lastReportMonth = settledMonth
         _ui.update { SponsorsOperation.None }
     }
 
     private fun checkLastMonthReport(operation: DataOperation) {
         val lastMonth = operation.dataOrNull()?.lastMonth ?: return
-        if (lastMonth.month == AllSettings.lastSponsorReportMonth.getValue()) return
+        if (lastMonth.month == SponsorPrefs.lastReportMonth) return
 
         if (lastMonth.list.isEmpty()) {
-            AllSettings.lastSponsorReportMonth.save(lastMonth.month)
+            SponsorPrefs.lastReportMonth = lastMonth.month
         } else {
             _ui.update { SponsorsOperation.LastMonth }
         }
@@ -348,7 +348,7 @@ fun SponsorsDialog(
             val dialogBackground = cardColor(false)
             val outsideColor = onCardColor()
 
-            Dialog(
+            AppDialog(
                 onDismissRequest = viewModel::closeDialog,
                 properties = DialogProperties(usePlatformDefaultWidth = false)
             ) {
@@ -465,7 +465,7 @@ private fun LastMonthReportDialog(
     onSupportClick: () -> Unit,
     onClose: () -> Unit
 ) {
-    Dialog(
+    AppDialog(
         onDismissRequest = onClose,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
@@ -681,7 +681,7 @@ private fun sponsorAmountText(plan: SponsorPlan): AnnotatedString {
 }
 
 private fun formatAmount(value: Double): String {
-    return String.format(Locale.ROOT, "¥%.2f", value)
+    return String.format(Locale.ROOT, "CNY %.2f", value)
 }
 
 private val sponsorPreviewItems = listOf(

@@ -31,12 +31,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.SaveableStateHolder
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
-import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavEntryDecorator
-import androidx.navigation3.runtime.SaveableStateHolderNavEntryDecorator
-import androidx.navigation3.scene.Scene
 import androidx.navigation3.ui.NavDisplay
+import androidx.navigation3.ui.rememberSceneSetupNavEntryDecorator
 
 /**
  * 按嵌套 key 实例分桶的 [SaveableStateHolder] 集合，由 [NavStateHost] 创建并维护
@@ -157,20 +155,18 @@ fun <E : TitledNavKey> NestedNavDisplay(
     modifier: Modifier = Modifier,
     onBack: () -> Unit = { backStack.removeLastOrNull() },
     extraDecorators: List<NavEntryDecorator<E>> = emptyList(),
-    transitionSpec: AnimatedContentTransitionScope<Scene<E>>.() -> ContentTransform,
-    popTransitionSpec: AnimatedContentTransitionScope<Scene<E>>.() -> ContentTransform,
+    transitionSpec: AnimatedContentTransitionScope<*>.() -> ContentTransform,
+    popTransitionSpec: AnimatedContentTransitionScope<*>.() -> ContentTransform,
     entryProvider: (key: E) -> NavEntry<E>
 ) {
     val stateHolder = rememberNavKeyStateHolder(ownerKey)
-    val saveableDecorator = remember(stateHolder) {
-        SaveableStateHolderNavEntryDecorator<E>(stateHolder)
-    }
+    val saveableDecorator = rememberSaveableStateHolderNavEntryDecorator<E>(stateHolder)
 
     NavDisplay(
         backStack = backStack,
         modifier = modifier,
-        onBack = onBack,
-        entryDecorators = listOf(saveableDecorator) + extraDecorators,
+        onBack = { popCount -> repeat(popCount) { onBack() } },
+        entryDecorators = listOf(rememberSceneSetupNavEntryDecorator(), saveableDecorator) + extraDecorators,
         transitionSpec = transitionSpec,
         popTransitionSpec = popTransitionSpec,
         entryProvider = entryProvider

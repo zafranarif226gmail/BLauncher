@@ -58,7 +58,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.movtery.zalithlauncher.BuildKeys
 import com.movtery.zalithlauncher.R
-import com.movtery.zalithlauncher.setting.AllSettings
+import com.movtery.zalithlauncher.setting.LauncherSettings
 import com.movtery.zalithlauncher.ui.activities.CrashType
 import com.movtery.zalithlauncher.ui.components.BackgroundCard
 import com.movtery.zalithlauncher.ui.components.MarqueeText
@@ -165,8 +165,8 @@ private fun ErrorScreenLandscape(
         modifier = Modifier.fillMaxSize(),
         containerColor = backgroundColor(),
         contentColor = onBackgroundColor(),
-        contentWindowInsets = if (AllSettings.launcherFullScreen.state) {
-            WindowInsets()
+        contentWindowInsets = if (LauncherSettings.launcherFullScreen.state) {
+            WindowInsets(0, 0, 0, 0)
         } else {
             WindowInsets.safeContent.only(WindowInsetsSides.Horizontal)
         }

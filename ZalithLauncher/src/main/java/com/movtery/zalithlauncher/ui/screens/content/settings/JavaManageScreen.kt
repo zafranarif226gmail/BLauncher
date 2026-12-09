@@ -44,7 +44,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.nonInteractiveScrollbar
+import com.movtery.zalithlauncher.ui.components.nonInteractiveScrollbar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -59,7 +59,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.ZLApplication
@@ -70,10 +69,10 @@ import com.movtery.zalithlauncher.game.launch.executeJarWithUri
 import com.movtery.zalithlauncher.game.multirt.Runtime
 import com.movtery.zalithlauncher.game.multirt.RuntimesManager
 import com.movtery.zalithlauncher.path.PathManager
-import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.ui.AndroidStringText
 import com.movtery.zalithlauncher.ui.androidText
 import com.movtery.zalithlauncher.ui.base.BaseScreen
+import com.movtery.zalithlauncher.ui.components.AppDialog
 import com.movtery.zalithlauncher.ui.components.CardTitleLayout
 import com.movtery.zalithlauncher.ui.components.IconTextButton
 import com.movtery.zalithlauncher.ui.components.MarqueeText
@@ -211,8 +210,7 @@ fun JavaManageScreen(
                                         return@ImportSingleFileButton
                                     }
                                     (context as? Activity)?.let { activity ->
-                                        val jreName = AllSettings.javaRuntime.takeIf { AllSettings.autoPickJavaRuntime.getValue() }?.getValue()
-                                        executeJarWithUri(activity, uri, jreName)
+                                        executeJarWithUri(activity, uri)
                                     }
                                 }
                             }
@@ -229,7 +227,7 @@ fun JavaManageScreen(
                     .fillMaxWidth()
                     .weight(1f)
                     .nonInteractiveScrollbar(
-                        state = scrollState.scrollIndicatorState!!,
+                        state = scrollState,
                         orientation = Orientation.Vertical,
                     ),
                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
@@ -455,7 +453,7 @@ private fun SelectJavaRuntimeDialog(
     onDismissRequest: () -> Unit,
     onSelectRuntime: (Runtime) -> Unit
 ) {
-    Dialog(
+    AppDialog(
         onDismissRequest = onDismissRequest,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
@@ -494,7 +492,7 @@ private fun SelectJavaRuntimeDialog(
                             .fillMaxWidth()
                             .weight(1f, fill = false)
                             .nonInteractiveScrollbar(
-                                state = scrollState.scrollIndicatorState!!,
+                                state = scrollState,
                                 orientation = Orientation.Vertical,
                             ),
                         state = scrollState,

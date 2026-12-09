@@ -22,6 +22,7 @@ import com.google.gson.JsonObject
 import com.google.gson.JsonParseException
 import com.movtery.zalithlauncher.game.addons.modloader.ModLoader
 import com.movtery.zalithlauncher.game.version.mod.LocalMod
+import com.movtery.zalithlauncher.game.version.mod.ModDependency
 import com.movtery.zalithlauncher.game.version.mod.ModMetadataReader
 import com.movtery.zalithlauncher.game.version.mod.meta.QuiltModMetadata
 import com.movtery.zalithlauncher.utils.GSON
@@ -68,7 +69,8 @@ object QuiltModMetadataReader : ModMetadataReader {
                             description = quiltLoader.metadata.description,
                             version = quiltLoader.version,
                             authors = contributors,
-                            icon = icon
+                            icon = icon,
+                            dependencies = parseDependencies(quiltLoader.depends)
                         )
                     }
                 } catch (e: Exception) {
@@ -113,10 +115,24 @@ object QuiltModMetadataReader : ModMetadataReader {
                     description = quiltLoader.metadata.description,
                     version = quiltLoader.version,
                     authors = contributors,
-                    icon = icon
+                    icon = icon,
+                    dependencies = parseDependencies(quiltLoader.depends)
                 )
             }
         }
+    }
+
+    private fun parseDependencies(
+        dependencies: List<QuiltModMetadata.QuiltLoader.Dependency>?
+    ): List<ModDependency> = dependencies.orEmpty().map { dependency ->
+        val versions = dependency.versions
+        ModDependency(
+            modId = dependency.id,
+            required = dependency.unless == null,
+            versionRange = versions?.let {
+                if (it.isJsonPrimitive) it.asString else it.toString()
+            }
+        )
     }
 
     private fun parseContributors(contributors: JsonObject?): List<String> {

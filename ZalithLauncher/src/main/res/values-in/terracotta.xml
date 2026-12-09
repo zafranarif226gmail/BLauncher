@@ -26,7 +26,7 @@
     <string name="terracotta_custom_note_list_hint">Kosongkan untuk menggunakan node bawaan</string>
     <string name="terracotta_menu">Menu Multiplayer</string>
     <string name="terracotta_notification_title">Terracota | Multiplayer Sedang Berjalan</string>
-    <string name="terracotta_notification_desc">Identitas: %s, Status: %s</string>
+    <string name="terracotta_notification_desc">Identitas: %1$s, Status: %2$s</string>
     <string name="terracotta_notification_state_preparing">Menyiapkan koneksi…</string>
     <string name="terracotta_status_waiting_host_title">Saya ingin menjadi host sesi</string>
     <string name="terracotta_status_waiting_host_desc">Buat room dan hasilkan kode undangan untuk bermain bersama teman</string>

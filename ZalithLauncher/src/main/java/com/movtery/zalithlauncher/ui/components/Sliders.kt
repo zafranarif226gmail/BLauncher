@@ -217,16 +217,16 @@ fun IndicatorSlider(
             val state = rememberSliderState(
                 value = value,
                 steps = steps,
-                trackRange = valueRange,
+                onValueChangeFinished = onValueChangeFinished,
+                valueRange = valueRange,
             )
+            state.onValueChange = { newValue ->
+                onValueChange(newValue)
+                state.value = newValue
+            }
             Slider(
                 state = state,
-                onValueChange = { value ->
-                    onValueChange(value)
-                    state.value = value
-                },
                 enabled = enabled,
-                onValueChangeFinished = onValueChangeFinished,
                 interactionSource = interactionSource,
                 colors = colors,
                 thumb = {

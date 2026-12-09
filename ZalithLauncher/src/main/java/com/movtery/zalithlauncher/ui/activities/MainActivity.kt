@@ -56,7 +56,8 @@ import com.movtery.zalithlauncher.game.version.installed.VersionsManager
 import com.movtery.zalithlauncher.notification.NotificationManager
 import com.movtery.zalithlauncher.path.PathManager
 import com.movtery.zalithlauncher.path.URL_SUPPORT
-import com.movtery.zalithlauncher.setting.AllSettings
+import com.movtery.zalithlauncher.setting.LauncherSettings
+import com.movtery.zalithlauncher.setting.MiscSettings
 import com.movtery.zalithlauncher.ui.AndroidStringText
 import com.movtery.zalithlauncher.ui.androidText
 import com.movtery.zalithlauncher.ui.base.BaseAppCompatActivity
@@ -86,6 +87,7 @@ import com.movtery.zalithlauncher.ui.toAndroidString
 import com.movtery.zalithlauncher.ui.vulkan_checker.VCOperation
 import com.movtery.zalithlauncher.ui.vulkan_checker.VulkanChecker
 import com.movtery.zalithlauncher.upgrade.TooFrequentOperationException
+import com.movtery.zalithlauncher.upgrade.UpgradePrefs
 import com.movtery.zalithlauncher.utils.compareLangTag
 import com.movtery.zalithlauncher.utils.copyText
 import com.movtery.zalithlauncher.utils.festival.getTodayFestivals
@@ -124,12 +126,32 @@ private const val TAG = "MainActivity"
 
 @AndroidEntryPoint
 class MainActivity : BaseAppCompatActivity() {
-    override fun isIgnoreNotch(): Boolean = AllSettings.launcherFullScreen.getValue()
+    override fun isIgnoreNotch(): Boolean = LauncherSettings.launcherFullScreen.getValue()
 
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
-        FestivalTapObserver.observe(event)
-        PetGazeRouter.onTouchEvent(event)
+        observeTouchSafely("festival taps") {
+            FestivalTapObserver.observe(event)
+        }
+        observeTouchSafely("pet gaze") {
+            PetGazeRouter.onTouchEvent(event)
+        }
         return super.dispatchTouchEvent(event)
+    }
+
+    private inline fun observeTouchSafely(name: String, observe: () -> Unit) {
+        try {
+            observe()
+        } catch (failure: RuntimeException) {
+            logTouchObserverFailure(name, failure)
+        } catch (failure: LinkageError) {
+            logTouchObserverFailure(name, failure)
+        }
+    }
+
+    private fun logTouchObserverFailure(name: String, failure: Throwable) {
+        if (failedTouchObservers.add(name)) {
+            Logger.error(TAG, "Optional $name touch observer failed; continuing touch dispatch", failure)
+        }
     }
 
     override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean {
@@ -201,6 +223,7 @@ class MainActivity : BaseAppCompatActivity() {
      * 是否开启捕获按键模式
      */
     private var isCaptureKey = false
+    private val failedTouchObservers = mutableSetOf<String>()
 
     /**
      * 文件管理器事件监听
@@ -324,8 +347,8 @@ class MainActivity : BaseAppCompatActivity() {
             }
         }
 
-        val finishedGame = AllSettings.finishedGame
-        val showSponsorship = AllSettings.showSponsorship
+        val finishedGame = MiscSettings.finishedGame
+        val showSponsorship = MiscSettings.showSponsorship
 
         val festivals = getTodayFestivals(
             containsChinese = isChinese(this@MainActivity)
@@ -336,7 +359,7 @@ class MainActivity : BaseAppCompatActivity() {
                 backgroundViewModel = backgroundViewModel,
                 festivals = festivals
             ) {
-                ObserveFullScreenSetting(AllSettings.launcherFullScreen.state)
+                ObserveFullScreenSetting(LauncherSettings.launcherFullScreen.state)
 
                 val guides = rememberAppGuides(eventViewModel)
                 GuideHost(
@@ -509,7 +532,7 @@ class MainActivity : BaseAppCompatActivity() {
                     operation = launcherUpgradeViewModel.operation,
                     onChanged = { launcherUpgradeViewModel.operation = it },
                     onIgnoredClick = { ver ->
-                        AllSettings.lastIgnoredVersion.save(ver)
+                        UpgradePrefs.lastIgnoredVersion = ver
                     },
                     onLinkClick = { eventViewModel.sendEvent(EventViewModel.Event.OpenLink(it)) }
                 )
@@ -552,6 +575,7 @@ class MainActivity : BaseAppCompatActivity() {
                         vulkanCheckerViewModel.resumeCont()
                     }
                 )
+
             }
         }
     }
