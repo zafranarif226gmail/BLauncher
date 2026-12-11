@@ -63,3 +63,49 @@ Primary next integration risk is Android JVM + native-library namespace + window
 - Final hosted run https://github.com/zafranarif226gmail/BLauncher/actions/runs/48781359772 **SUCCESS**, job **149970361101**, tested source **204608f39**. **15 integration tests** (12 domain and 3 CLI), host unit/doc harnesses, offline `clippy --all-targets -D warnings`, `cargo check --lib` for `aarch64-linux-android`, `armv7-linux-androideabi`, `x86_64-linux-android`, `i686-linux-android`, formatter parse without changing tested sources, and CLI help/demo all passed. No third-party Cargo dependencies or inherited launcher modules used.
 - Android target checks compile the Rust **library only**. They do not link/package an APK, exercise Android lifecycle, render a UI, authenticate or launch Minecraft. No device testing or performance claims.
 - Evidence artifact `independent-rust-foundation-evidence` retained by Actions for 14 days. All original app/source/assets/releases/site/trailer and unrelated workspace files remain untouched by this foundation (except additive documentation/CI registration).
+
+## Next implementation slice — original Rust Android shell
+
+User authorized proceeding. Added an isolated `NativeActivity` implementation using
+only Rust std and explicit NDK ABI declarations, plus the existing approved B logo.
+Includes a real initialization/result screen, Continue, Home/Status/About navigation,
+rotation-aware letterboxed rendering and matching input mapping, native back behavior,
+window/input lifecycle handling and a separate private storage directory. New package
+`com.blauncher.rust.preview` does not overwrite the working app. C is used solely for a
+compile-time ABI-layout audit, not as application code; Android's platform activity is
+not presented as authored Rust. No custom Java/Kotlin classes, inherited launcher code,
+network permission, fake Play button or staged fake loading percentage.
+
+The software UI is a minimal original shell spike, not a Minecraft renderer. Accessible
+text/IME, localization, controller support and process-death state restoration remain
+unfinished. Main-game backend, metadata/download/auth and JVM/native graphics integration
+also remain unfinished. Publication is gated on host tests, four-ABI native linking,
+APK static/signature checks and real API 29 x86_64 emulator smoke tests. Build and emulator
+results are recorded separately below; creating CI definitions alone is not a pass.
+
+### Rust Android shell delivery receipt
+
+Workflow https://github.com/zafranarif226gmail/BLauncher/actions/runs/48784828835
+**SUCCESS**, job **149982371689**, source **f9701f350**. All **20 host integration
+tests** (12 foundation, 3 CLI, 5 shell), clippy, four-ABI native linking, official NDK
+layout assertions, APK inspection/alignment/debug-signature verification and actual
+API 29 x86_64 emulator install/render/navigation/rotation/resume/restart checks passed.
+The emulator smoke gate requires native page-change logs and nonblank cream/green
+pixels, not just an installed package or a screenshot file existing.
+
+Published prerelease:
+https://github.com/zafranarif226gmail/BLauncher/releases/tag/rust-shell-preview-f9701f35
+
+APK **BLauncher-Rust-shell-preview.apk**, asset **865362872**, **1,475,286 bytes**,
+SHA-256 **f4dac834678eda3ac82d72ef5f7987f6d0d49598b8fa3bbcfc029c4960e8cf70**:
+https://github.com/zafranarif226gmail/BLauncher/releases/download/rust-shell-preview-f9701f35/BLauncher-Rust-shell-preview.apk
+
+Published `verification.json`, `emulator-verification.json`, SHA-256 sidecar and nine
+`emulator-*.png` screenshots document the shell. Screenshots are actual emulator
+captures; separately archived host previews are labelled host renders. Release asset
+metadata and job/step conclusions confirmed via GitHub API. Local release/log downloads
+were blocked at redirected storage endpoints; no local APK transfer/inspection,
+personal screenshot visual inspection, local Rust execution or physical-phone testing
+is claimed. APK static checks and emulator execution occurred in the successful hosted
+job. The legacy APK/site/trailer are unchanged; this is a separate test package, not a
+replacement production launcher, and **Minecraft launch is still not implemented**.
