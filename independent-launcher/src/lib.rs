@@ -198,3 +198,8 @@ pub mod theme {
     pub const ACCENT: &str = "#12b87b";
     pub const CREDIT: &str = "Made by Arif the gamer and other developer";
 }
+
+/// Independently authored Rust presentation and Android adapter.
+pub mod shell;
+#[cfg(target_os = "android")]
+mod android;

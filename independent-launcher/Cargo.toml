@@ -8,6 +8,7 @@ description = "Independently authored Rust launcher foundation; not yet an Andro
 
 [lib]
 path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
 
 [[bin]]
 name = "blauncher-next"
