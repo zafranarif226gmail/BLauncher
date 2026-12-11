@@ -1,0 +1,47 @@
+# Independent Rust Android launcher — discovery, not a completed rewrite
+
+## Request
+
+Research Fold, Amethyst, Zalith, Mojo and MJ launchers; develop BLauncher's own program, loading screen, theme and logo, implemented in Rust. Do not change the trailer. Preserve the currently working launcher and user data until replacement scope and migration are agreed.
+
+## Repository discovery
+
+The current Android app derives from ZalithLauncher2. Renaming it or changing its theme would not make it an independently implemented launcher. `BLauncherCore/rust` already provides a small Rust JNI domain component (FPS options/history); `PetLib/rust` also exists. These do not constitute a Rust-owned launcher UI, installer or launch supervisor. See `docs/RUST-MIGRATION.md` for existing boundaries and unfinished milestones.
+
+## Reference review
+
+Reviewed GitHub repository metadata, top-level module listings and README through `gh api`. This is an initial architecture/documentation survey, **not** a full source audit or runtime/device test. No reference source or assets copied into this project.
+
+| Requested reference | Repository | Observations from repository documentation |
+| --- | --- | --- |
+| Fold / Fold Craft | https://github.com/FCL-Team/FoldCraftLauncher | Android launcher; HMCL-derived core functionality and Amethyst/Pojav backend; separate FCL, LWJGL and supporting modules. README describes runtime imports, mod loaders, touch controls, resource management and themes. GitHub identifies GPL-3.0. |
+| Amethyst | https://github.com/AngelAuraMC/Amethyst-Android | Pojav-derived Android project, `app_pojavlauncher`, JVM/LWJGL glue and installer tooling. GitHub identifies LGPL-3.0. |
+| Zalith | https://github.com/ZalithLauncher/ZalithLauncher2 | Compose/Material Android UI with Pojav launch engine; separate input, controls and native modules. GPL-3.0 plus stated additional terms: retain applicable notices, distinguish modified builds, do not copy proprietary policy documents. Current BLauncher is derived from this codebase. |
+| Mojo | https://github.com/MojoLauncher/MojoLauncher | README calls it “MojoLauncher (a.k.a. MJLauncher)”; Pojav-derived, modules `app_mojo`, `mojoexec`, `sdl`, `glfw`. Documentation describes instances, modpack import and renderer work. GitHub identifies LGPL-3.0. |
+| MJ | Potentially the same project as Mojo; user confirmation required | Search also finds https://github.com/BOMBA-NA/MJLauncher; metadata has no detected license and root lookup did not yield inspectable contents in this survey. Do not assume it is the intended reference or copy from it. Ask for a URL if a distinct launcher is intended. |
+
+Licenses listed above are initial metadata observations, not a substitute for checking each particular file and bundled dependency before reuse. Public availability alone is not permission to copy. Do not import third-party agent-instruction files or build secrets.
+
+## Initial boundaries and confirmed user choice
+
+- Own Rust domain code: instance model, version metadata validation, installation plans, safe file paths, downloads/checksums, Java/runtime selection, launch argument construction and process state.
+- Own UI and identity: loading state based on actual work (no fake completion), original theme/navigation, own brand assets with requested creator credit.
+- Android boundary: lifecycle, storage permissions, surfaces/input, system APIs and JNI where required. Choose a Rust UI toolkit after Android surface/IME/accessibility feasibility work, not by promising an entirely Rust dependency tree.
+- Minecraft remains Java and requires an Android-compatible JVM. Graphics bridges, LWJGL and native drivers remain distinct dependencies. A Rust launcher does not rewrite Minecraft or guarantee higher FPS.
+- Reusing permitted reference engine components is different from cloning an app. Agree whether the user wants independently authored launcher logic with allowed engine reuse or an entirely new launch/graphics backend before implementation.
+- Keep the released app operational. New implementation can live in an isolated directory within this repository/current branch without inheriting the old application source, before any cutover. An independently installed test package would require a deliberate package-ID and data-import decision.
+
+## Gates before claiming a usable replacement
+
+1. Confirm independent implementation versus staged migration, permitted reference engine reuse, identity direction and which MJ repository is intended.
+2. Source-level review of the relevant runtime/launch/input modules and file-level dependency/license inventory.
+3. Rust core and isolated UI prototype; tests for paths, corrupt metadata, checksums, cancellation/retry and state transitions. No placeholder Play action presented as working gameplay.
+4. Android build, then genuine JVM/render/input integration and Microsoft authentication without embedded credentials or authentication bypass.
+5. Physical-device vanilla launch tests before mod-loader/device compatibility claims; data-safe migration/rollback and notices before replacement release.
+
+## Confirmed choice and first implementation slice
+
+User selected **an independently written backend too**, not staged migration or copied engine code, and explicitly requested retaining the logo. New original Rust program lives in `independent-launcher/`, outside existing Gradle modules. No reference launcher code has been imported. The initial foundation implements validated IDs/paths, installation budgeting, SHA-256 format parsing, launch-argument skeleton, runtime/memory checks and event-driven loading state with tests and an explicitly simulated host diagnostic. It is not a completed Android app, download client, authentication flow or game-launch backend. Original theme tokens/credit are preserved; actual loading UI remains unimplemented. The existing logo is reused, not regenerated.
+
+The isolated program has no Cargo dependencies. Rust standard library, Android OS, JVM, and eventual graphics libraries are separate dependencies, not falsely described as authored entirely in Rust. There is no FPS or full-compatibility claim. Current app, user data, published APK/site and trailer remain unchanged.
+

@@ -2,6 +2,10 @@ name: Verify live BLauncher website and downloads
 on:
   workflow_dispatch:
     inputs:
+      verify_independent_rust:
+        description: Test independently authored Rust launcher foundation (no APK publication)
+        type: boolean
+        default: false
       publish_media:
         description: Publish trailer, renamed-APK checksum, website ZIP and QR to the existing preview release
         type: boolean
@@ -67,6 +71,37 @@ on:
 permissions:
   contents: read
 jobs:
+  independent_rust:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.verify_independent_rust }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+          targets: aarch64-linux-android
+      - name: Format independent Rust sources
+        run: cargo fmt --manifest-path independent-launcher/Cargo.toml
+      - name: Offline domain tests and lint
+        run: |
+          set -euo pipefail
+          cargo test --manifest-path independent-launcher/Cargo.toml --locked --offline 2>&1 | tee independent-rust-tests.log
+          cargo clippy --manifest-path independent-launcher/Cargo.toml --locked --offline --all-targets -- -D warnings
+          cargo check --manifest-path independent-launcher/Cargo.toml --locked --offline --lib --target aarch64-linux-android
+          cargo run --manifest-path independent-launcher/Cargo.toml --locked --offline -- --help
+          cargo run --manifest-path independent-launcher/Cargo.toml --locked --offline -- --demo-loading
+      - name: Archive small verification evidence and formatted sources (not an APK)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: independent-rust-foundation-evidence
+          path: |
+            independent-launcher/src/
+            independent-launcher/tests/
+            independent-rust-tests.log
+          retention-days: 14
+
   natural_editor:
     if: github.event_name == 'workflow_dispatch' && inputs.publish_natural_editor
     runs-on: ubuntu-latest

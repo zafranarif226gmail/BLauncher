@@ -1,0 +1,21 @@
+[package]
+name = "blauncher-next"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "GPL-3.0-only"
+description = "Independently authored Rust launcher foundation; not yet an Android game launcher"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "blauncher-next"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
