@@ -41,12 +41,12 @@ Requires Rust stable and its standard library; no crates.io dependencies.
 ```sh
 cargo test --manifest-path independent-launcher/Cargo.toml --locked --offline
 cargo clippy --manifest-path independent-launcher/Cargo.toml --locked --offline --all-targets -- -D warnings
-cargo fmt --manifest-path independent-launcher/Cargo.toml -- --check
+cargo fmt --manifest-path independent-launcher/Cargo.toml
 cargo run --manifest-path independent-launcher/Cargo.toml --locked --offline -- --help
 cargo run --manifest-path independent-launcher/Cargo.toml --locked --offline -- --demo-loading
 ```
 
-The CI job also checks the Rust library against Android's arm64 target. A target
+The CI job also checks the Rust library against Android's arm64, armv7, x86_64 and x86 targets. A target
 library check is **not** APK packaging, Android runtime execution or gameplay proof.
 
 ## Required security/integration work before connecting to real files

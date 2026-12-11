@@ -80,18 +80,20 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy, rustfmt
-          targets: aarch64-linux-android
-      - name: Format independent Rust sources
-        run: cargo fmt --manifest-path independent-launcher/Cargo.toml
+          targets: aarch64-linux-android, armv7-linux-androideabi, x86_64-linux-android, i686-linux-android
+      - name: Check Rust formatter parsing without altering tested sources
+        run: cargo fmt --manifest-path independent-launcher/Cargo.toml -- --emit stdout > /dev/null
       - name: Offline domain tests and lint
         run: |
           set -euo pipefail
           cargo test --manifest-path independent-launcher/Cargo.toml --locked --offline 2>&1 | tee independent-rust-tests.log
           cargo clippy --manifest-path independent-launcher/Cargo.toml --locked --offline --all-targets -- -D warnings
-          cargo check --manifest-path independent-launcher/Cargo.toml --locked --offline --lib --target aarch64-linux-android
+          for target in aarch64-linux-android armv7-linux-androideabi x86_64-linux-android i686-linux-android; do
+            cargo check --manifest-path independent-launcher/Cargo.toml --locked --offline --lib --target "$target"
+          done
           cargo run --manifest-path independent-launcher/Cargo.toml --locked --offline -- --help
           cargo run --manifest-path independent-launcher/Cargo.toml --locked --offline -- --demo-loading
-      - name: Archive small verification evidence and formatted sources (not an APK)
+      - name: Archive small verification evidence and tested sources (not an APK)
         if: always()
         uses: actions/upload-artifact@v4
         with:

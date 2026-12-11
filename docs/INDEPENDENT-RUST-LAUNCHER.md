@@ -45,3 +45,14 @@ User selected **an independently written backend too**, not staged migration or 
 
 The isolated program has no Cargo dependencies. Rust standard library, Android OS, JVM, and eventual graphics libraries are separate dependencies, not falsely described as authored entirely in Rust. There is no FPS or full-compatibility claim. Current app, user data, published APK/site and trailer remain unchanged.
 
+
+## Targeted source-interface reading
+
+After the initial README survey, fetched recursive source trees and read targeted launch/runtime excerpts via GitHub Contents API. This is still **not a whole-codebase audit**. No snippets were copied into the independent implementation.
+
+- Fold `FCL/src/main/java/com/tungsten/fcl/game/FCLGameLauncher.java`, blob `290a99dc9a1fdc5ad4afbafd4ba3f23a436aacf7`: extends a default launch abstraction, accepts repository/version/auth/options, exposes a bridge result, and applies renderer-specific configuration adjustments before launch. Its source header identifies HMCL provenance. Independent rewrite needs separate metadata/options, runtime and renderer policy boundaries; it must not silently edit users' mod configs.
+- Amethyst `app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/utils/JREUtils.java`, blob `5c7e51d737459ea345472d9c31f3b00c1bbb5e1b`: native JVM-library loading, environment and library-path setup, runtime selection, renderer loading, `VMLauncher` invocation, native surface bridge setup/release and hooks. A Rust argument vector alone cannot replace this Android runtime integration.
+- Zalith `ZalithLauncher/src/main/java/com/movtery/zalithlauncher/game/launch/JvmLauncher.kt`, blob `8cf686e75172a39b05765160fa26ed0647342098`: lifecycle/context-dependent launch abstraction, runtime/component initialization, argument preparation and JVM invocation. Original Rust code must separate lifecycle cancellation from process completion; old Kotlin is not imported into the new crate.
+- Mojo `app_mojo/src/main/java/git/artdeell/mojo/utils/JREUtils.java`, blob `1dee69654537aa576e5d6367ee08659ae99ab13c`: environment mapping, native library-path/override boundary and explicit native runtime/AWT libraries. Do not mistake JNI declarations for an implementation of JVM execution, graphics or AWT.
+
+Primary next integration risk is Android JVM + native-library namespace + window/input lifecycle, not merely drawing a home screen. The first domain milestone intentionally does not claim these interfaces exist.
