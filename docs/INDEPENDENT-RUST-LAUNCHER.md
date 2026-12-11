@@ -100,7 +100,7 @@ APK **BLauncher-Rust-shell-preview.apk**, asset **865362872**, **1,475,286 bytes
 SHA-256 **f4dac834678eda3ac82d72ef5f7987f6d0d49598b8fa3bbcfc029c4960e8cf70**:
 https://github.com/zafranarif226gmail/BLauncher/releases/download/rust-shell-preview-f9701f35/BLauncher-Rust-shell-preview.apk
 
-Published `verification.json`, `emulator-verification.json`, SHA-256 sidecar and nine
+Published `verification.json`, `emulator-verification.json`, SHA-256 sidecar and eight
 `emulator-*.png` screenshots document the shell. Screenshots are actual emulator
 captures; separately archived host previews are labelled host renders. Release asset
 metadata and job/step conclusions confirmed via GitHub API. Local release/log downloads
