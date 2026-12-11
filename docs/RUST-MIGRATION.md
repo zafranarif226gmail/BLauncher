@@ -1,5 +1,12 @@
 # Full Rust launcher rewrite — staged work, not yet complete
 
+> **Direction update:** The user has now selected a separately authored Rust program
+> and backend, not continued replacement of the Zalith-based launcher. See
+> [`INDEPENDENT-RUST-LAUNCHER.md`](INDEPENDENT-RUST-LAUNCHER.md) and
+> [`independent-launcher/`](../independent-launcher/README.md). This document records
+> the existing app’s earlier staged migration; it is not evidence the new program
+> already has Android UI or Minecraft launch support.
+
 The user selected an experimental full Rust migration after being told that a
 language change does not guarantee Minecraft FPS gains. Work stays on
 `arena/3d10ec35-blauncher`. No separate branch or replacement app was created.

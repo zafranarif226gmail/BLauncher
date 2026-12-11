@@ -56,3 +56,10 @@ After the initial README survey, fetched recursive source trees and read targete
 - Mojo `app_mojo/src/main/java/git/artdeell/mojo/utils/JREUtils.java`, blob `1dee69654537aa576e5d6367ee08659ae99ab13c`: environment mapping, native library-path/override boundary and explicit native runtime/AWT libraries. Do not mistake JNI declarations for an implementation of JVM execution, graphics or AWT.
 
 Primary next integration risk is Android JVM + native-library namespace + window/input lifecycle, not merely drawing a home screen. The first domain milestone intentionally does not claim these interfaces exist.
+
+## Verification receipt — foundation only
+
+- First hosted run https://github.com/zafranarif226gmail/BLauncher/actions/runs/48781112669 **SUCCESS** for initial domain tests, clippy and ARM64 library check. Local artifact download failed at the redirected storage endpoint; no local Rust execution or artifact inspection is claimed.
+- Final hosted run https://github.com/zafranarif226gmail/BLauncher/actions/runs/48781359772 **SUCCESS**, job **149970361101**, tested source **204608f39**. **15 integration tests** (12 domain and 3 CLI), host unit/doc harnesses, offline `clippy --all-targets -D warnings`, `cargo check --lib` for `aarch64-linux-android`, `armv7-linux-androideabi`, `x86_64-linux-android`, `i686-linux-android`, formatter parse without changing tested sources, and CLI help/demo all passed. No third-party Cargo dependencies or inherited launcher modules used.
+- Android target checks compile the Rust **library only**. They do not link/package an APK, exercise Android lifecycle, render a UI, authenticate or launch Minecraft. No device testing or performance claims.
+- Evidence artifact `independent-rust-foundation-evidence` retained by Actions for 14 days. All original app/source/assets/releases/site/trailer and unrelated workspace files remain untouched by this foundation (except additive documentation/CI registration).
